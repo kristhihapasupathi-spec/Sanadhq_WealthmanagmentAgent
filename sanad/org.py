@@ -20,9 +20,9 @@ corrupted on its way to a client.
 The structure
 -------------
 
-    Saqr - Managing Director                    [Command Centre is his desk]
+    Investment Committee                   [the Committee Room is its table]
     |
-    +-- Chief Investment Officer .............. owns the budget
+    +-- Chief Investment Officer ...... owns the budget and the running order
     |   +-- Head of Research ............ filings, research, forecast, market
     |   +-- Head of Wealth Management ................... wealth
     |   +-- Head of Digital Assets ................ tokenization
@@ -30,8 +30,8 @@ The structure
     +-- Chief Risk & Compliance Officer ....... owns the gate
         +-- Head of Quality Control ...................... quality
 
-Why two officers and not one
-----------------------------
+Why the risk officer is not under the investment officer
+--------------------------------------------------------
 
 Because the two decisions above are in tension. The officer who wants output
 must not be the officer who approves output; if the Risk officer reported to
@@ -39,6 +39,13 @@ the Investment officer the veto would be worth exactly nothing, which is the
 whole reason the separation is required of regulated firms in the first place.
 `test_the_gate_holder_does_not_report_to_the_production_officer` holds this
 open.
+
+There is no Managing Director above the two of them, and that is deliberate.
+A seat whose only power was "decide what to look at first" did not make a
+decision the CIO could not make, and the rule in this module is that a layer
+must make a decision nobody below it can make. What a single person cannot do
+is settle a dispute between the CIO and the Risk officer while being neither
+of them -- so that, and only that, sits above them, as a committee.
 
 One consequence is worth stating plainly, because it is what makes the
 separation real rather than nominal: **the gate costs no model quota.**
@@ -65,11 +72,12 @@ class Level(str, Enum):
 
 
 class Authority(str, Enum):
-    """A power that spans departments. There are only three."""
+    """A power that spans departments. There are only four."""
 
     ALLOCATION = "decides what the budget is spent on"
     PUBLISH_GATE = "decides what may be published"
     PLANNING = "decides what gets looked at first"
+    ESCALATION = "settles a disagreement the officers cannot settle"
 
 
 @dataclass(frozen=True)
@@ -94,35 +102,38 @@ class Department:
 # ----------------------------------------------------------------- the people
 _PEOPLE: List[Person] = [
     Person(
-        id="md", title="Managing Director", level=Level.HEAD,
+        id="ic", title="Investment Committee", level=Level.HEAD,
         reports_to=None,
-        authorities=(Authority.PLANNING,),
-        mechanisms=("sanad.agents.scout.plan_investigation",),
-        remit="Sets what the firm looks at, and settles disputes between "
-              "officers. Sits in the Command Centre and has no department of "
-              "his own, on purpose: a head with staff competes with his own "
-              "managers.",
+        authorities=(Authority.ESCALATION,),
+        mechanisms=("sanad.agents.coordinator.route_challenge",),
+        remit="Not a manager and not a desk: the only body that can settle a "
+              "disagreement between the two officers while being neither of "
+              "them. It has no staff and no department, because a chair with "
+              "staff competes with the officers it is meant to arbitrate.",
     ),
     Person(
         id="cio", title="Chief Investment Officer", level=Level.OFFICER,
-        reports_to="md",
-        authorities=(Authority.ALLOCATION,),
+        reports_to="ic",
+        authorities=(Authority.ALLOCATION, Authority.PLANNING),
         mechanisms=("sanad.agents.budget.Budget",
-                    "sanad.agents.coordinator.stop_or_continue"),
-        remit="Owns the page budget and the coverage universe: what we "
-              "research, for whom, and when to stop spending on a question. "
-              "Everything client-facing reports here.",
+                    "sanad.agents.coordinator.stop_or_continue",
+                    "sanad.agents.scout.plan_investigation"),
+        remit="Heads the investment side of the firm. Owns the page budget, "
+              "the coverage universe and the running order: what we research, "
+              "for whom, in what sequence, and when to stop spending on a "
+              "question. Everything client-facing reports here.",
     ),
     Person(
         id="crco", title="Chief Risk & Compliance Officer", level=Level.OFFICER,
-        reports_to="md",
+        reports_to="ic",
         authorities=(Authority.PUBLISH_GATE,),
         mechanisms=("sanad.agents.coordinator.publish_gate",
                     "sanad.agents.evidence.disagreeing"),
         remit="Holds the veto. Nothing leaves the building that the evidence "
-              "does not support. Deliberately outside the CIO's line, and "
-              "deliberately cheap to run, so the veto can be neither "
-              "overruled nor starved.",
+              "does not support. Reports to the Committee rather than to the "
+              "CIO, and costs no model quota to run, so the veto can be "
+              "neither overruled by the officer it blocks nor starved of the "
+              "budget that officer controls.",
     ),
     Person(
         id="head-research", title="Head of Research", level=Level.MANAGER,
@@ -219,9 +230,32 @@ def mechanisms_of(pid: str) -> tuple:
 
 
 def chain_of_command(did: str) -> List[str]:
-    """Everyone above a department, nearest first."""
+    """Everyone above a department, nearest first.
+
+    Strict about its argument on purpose. This used to return `[]` for
+    anything that was not a department, including a person id -- which made
+    the segregation-of-duties test pass without testing anything, since
+    `assert cio not in []` holds however the firm is wired. A silent empty
+    answer to a wrong question is worse than an error.
+    """
+    if did not in _DEPT_BY_ID:
+        raise KeyError(
+            f"{did!r} is not a department. For a person, use chain_above()."
+        )
     out: List[str] = []
     cur = manager_of(did)
+    while cur:
+        out.append(cur)
+        cur = superior_of(cur)
+    return out
+
+
+def chain_above(pid: str) -> List[str]:
+    """Everyone above a person, nearest first."""
+    if pid not in _BY_ID:
+        raise KeyError(f"{pid!r} is not a person on the chart")
+    out: List[str] = []
+    cur = superior_of(pid)
     while cur:
         out.append(cur)
         cur = superior_of(cur)

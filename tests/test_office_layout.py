@@ -208,6 +208,43 @@ def test_no_figure_is_left_facing_a_random_direction(page):
         "a figure with a random facing angle has come back")
 
 
+def test_the_cabin_guests_are_aimed_rather_than_hand_rotated(page):
+    """Both guests in the Managing Director's cabin once sat facing outward.
+
+    The cause was a hardcoded `x<0?Math.PI/2:-Math.PI/2` with the signs the
+    wrong way round. Aiming them with atan2 at the thing they should look at
+    is the only form that cannot be got backwards, so the hardcoded version
+    must not come back.
+    """
+    assert "const faceTowards = (fx, fz, tx, tz) => Math.atan2(" in page, (
+        "the cabin guests are no longer aimed at the table")
+    assert "c.rotation.y = faceTowards(x, 0, 0, 0)" in page
+    assert "g.rotation.y = faceTowards(x, 0, 0, 0)" in page
+    assert "x<0?Math.PI/2:-Math.PI/2" not in page, (
+        "the hand-rotated cabin guests are back, and they face the wall")
+
+
+def test_a_figure_aimed_with_facetowards_really_does_face_its_target():
+    """Check the convention itself, not just that the helper is called.
+
+    rotation.y = t turns local forward (0,0,-1) into world (-sin t, -cos t).
+    If that ever stops being true the aiming helper is silently wrong, and
+    every figure in the building turns the wrong way at once.
+    """
+    import math
+
+    def face(fx, fz, tx, tz):
+        return math.atan2(-(tx - fx), -(tz - fz))
+
+    for fx, fz, tx, tz in [(-2.1, 0, 0, 0), (2.1, 0, 0, 0),
+                           (0, 3, 0, 0), (0, -3, 0, 0), (4, 4, 0, 0)]:
+        t = face(fx, fz, tx, tz)
+        forward = (-math.sin(t), -math.cos(t))
+        to_target = (tx - fx, tz - fz)
+        dot = forward[0] * to_target[0] + forward[1] * to_target[1]
+        assert dot > 0, f"a figure at ({fx},{fz}) faces away from ({tx},{tz})"
+
+
 def test_the_chief_investment_officer_has_the_largest_cabin(zones):
     cab = {k: (z["x2"] - z["x1"]) * (z["z2"] - z["z1"])
            for k, z in zones.items() if z["kind"] == "cabin"}
@@ -235,3 +272,61 @@ def test_labels_are_decluttered_rather_than_all_drawn_at_once(page):
 def test_the_page_still_carries_the_company_name(page):
     assert "<title>SANAD HQ</title>" in page
     assert not re.search(r"\bFIN\b", page), "the old name survives on the page"
+
+
+# ------------------------------------------------- furniture vs the doorways
+def test_the_living_wall_leaves_the_committee_doorway_clear(page, zones):
+    """A single 8.6m green panel once sat centred on this door.
+
+    The wall tests only know about walls generated from the zone table, so a
+    decorative panel parked across a doorway passed every one of them while
+    the door opened into a hedge. This checks the decoration too.
+    """
+    m = re.search(r"const GREEN_PANELS = \[(.*?)\];", page)
+    assert m, "the living wall is no longer declared as data a test can read"
+    panels = [(float(a), float(b)) for a, b in
+              re.findall(r"\[(-?[\d.]+),\s*(-?[\d.]+)\]", m.group(1))]
+    assert panels, "no green panels parsed"
+
+    door = zones["command"]["door"]
+    lo, hi = door - DOOR_W / 2, door + DOOR_W / 2
+    for cx, length in panels:
+        a, b = cx - length / 2, cx + length / 2
+        assert not (a < hi and b > lo), (
+            f"a green panel spanning x {a}..{b} blocks the doorway at "
+            f"x {lo}..{hi}")
+
+
+def test_the_evidence_display_is_not_parked_in_the_doorway(page, zones):
+    m = re.search(r"const SCREEN_X = (-?[\d.]+)", page)
+    assert m, "the evidence display has no parseable position"
+    sx = float(m.group(1))
+    door = zones["command"]["door"]
+    assert abs(sx - door) > DOOR_W, (
+        f"the display at x={sx} stands in the doorway at x={door}")
+
+
+def test_the_evidence_store_is_shown_on_a_wall_and_not_as_a_floating_orb(page):
+    """It used to be a glowing icosahedron hovering over the meeting table."""
+    assert "const SCREEN_X" in page, "the wall display is gone"
+    assert "EVIDENCE STORE" in page, "the display lost its caption"
+    assert "THE BRAIN" not in page, "the orb's caption is back"
+    assert "brainRings" not in page, "the orb's rings are back"
+    # the leaf geometry legitimately uses an icosahedron; the orb did not
+    assert "IcosahedronGeometry(0.62" not in page, "the orb is back"
+
+
+def test_the_committee_room_is_labelled_from_the_org_chart(page, zones):
+    """The room takes its name from whoever holds the escalation authority.
+
+    Tying the label to `org` rather than to a string in the page means a future
+    change of that role cannot leave a retired job title painted on the floor,
+    which is exactly what happened to "MANAGING DIRECTOR".
+    """
+    chair = org.person(org.holder_of(org.Authority.ESCALATION))
+    assert "command" in zones, "the committee room is missing from the plan"
+    assert zones["command"]["kind"] == "cabin"
+    assert zones["command"]["label"] == chair.title.upper(), (
+        f"the room says {zones['command']['label']!r} but the chart says "
+        f"{chair.title.upper()!r}")
+    assert "MANAGING DIRECTOR" not in page, "the room kept the retired title"

@@ -54,12 +54,54 @@ def test_the_chain_of_command_ends_at_one_person():
 
 # ──────────────────────────────────────────── segregation of duties: the point
 def test_the_gate_holder_does_not_report_to_the_production_officer():
-    """The veto is worthless if the person vetoed signs the vetoer's reviews."""
+    """The veto is worthless if the person vetoed signs the vetoer's reviews.
+
+    This test used to call `chain_of_command(gate)`, which takes a department
+    and answered `[]` for an officer, so the assertion was `production not in
+    []` and held no matter how the firm was wired. The empty chain is now
+    asserted against directly, so the test cannot go quiet again.
+    """
     gate = org.holder_of(org.Authority.PUBLISH_GATE)
     production = org.holder_of(org.Authority.ALLOCATION)
     assert gate != production, "one officer holding both is no separation at all"
-    assert production not in org.chain_of_command(gate), (
+
+    above_gate = org.chain_above(gate)
+    assert above_gate, (
+        "the gate holder reports to nobody, so this test would prove nothing")
+    assert production not in above_gate, (
         "the gate holder reports through the officer whose work it blocks")
+
+
+def test_the_two_officers_answer_to_the_same_body_and_not_to_each_other():
+    """Peers under one committee, which is what makes the veto survivable."""
+    gate = org.holder_of(org.Authority.PUBLISH_GATE)
+    production = org.holder_of(org.Authority.ALLOCATION)
+    assert org.superior_of(gate) == org.superior_of(production)
+    assert gate not in org.chain_above(production)
+    assert production not in org.chain_above(gate)
+
+
+def test_the_escalation_body_runs_no_department_of_its_own():
+    """A chair with staff competes with the officers it is meant to arbitrate."""
+    chair = org.holder_of(org.Authority.ESCALATION)
+    assert org.departments_under(chair) == [d.id for d in org.departments()], (
+        "the committee should sit above every department, not beside some")
+    assert not [d for d in org.departments() if d.manager == chair], (
+        "the escalation body directly manages a department")
+
+
+def test_chain_of_command_refuses_a_person_id():
+    """The silent empty answer that made the segregation test vacuous."""
+    with pytest.raises(KeyError):
+        org.chain_of_command(org.holder_of(org.Authority.PUBLISH_GATE))
+
+
+def test_a_dispute_between_the_two_officers_lands_on_the_committee():
+    """Wealth sits under the CIO, Quality under the risk officer."""
+    chair = org.holder_of(org.Authority.ESCALATION)
+    assert org.escalates_to("wealth", "quality") == chair
+    # but two desks of the same officer stop at that officer, not the committee
+    assert org.escalates_to("wealth", "tokenization") != chair
 
 
 def test_the_gate_reaches_every_department():
