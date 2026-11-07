@@ -1,0 +1,766 @@
+<meta name="dash-one-writer">
+<style>
+  /* Layout: an audit trail read top to bottom -- the run, then the finding,
+     then what was read, then what it cost, then every figure. */
+  .fin { --fin-rule: color-mix(in srgb, var(--color-border-line) 70%, transparent); }
+  .fin h2 {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-heading);
+    font-weight: var(--cds-font-weight-medium);
+    margin: var(--cds-gap-xl) 0 var(--cds-gap-sm);
+    padding-bottom: var(--cds-pad-xs);
+    border-bottom: 1px solid var(--fin-rule);
+  }
+  .fin h1 {
+    font-family: var(--font-anthropic-serif);
+    font-weight: 400;
+    font-size: var(--cds-font-size-title);
+    margin: 0 0 var(--cds-gap-xs);
+    text-wrap: balance;
+  }
+  .fin-take {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-body);
+    color: var(--color-fg-muted);
+    max-width: 62ch;
+    margin: 0;
+    line-height: 1.55;
+  }
+  .fin-take b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+
+  .fin-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--cds-gap-md);
+    margin-top: var(--cds-gap-lg);
+  }
+  .fin-tile {
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-line);
+    border-radius: var(--cds-radius);
+    padding: var(--cds-pad-lg);
+    min-width: 0;
+  }
+  .fin-tile-n {
+    font-family: var(--font-anthropic-serif);
+    font-weight: 400;
+    font-size: var(--cds-font-size-title);
+    font-variant-numeric: tabular-nums;
+    display: block;
+    line-height: 1.1;
+  }
+  .fin-tile-k {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    color: var(--color-fg-muted);
+    display: block;
+    margin-top: var(--cds-gap-xs);
+  }
+  .fin-tile.is-good .fin-tile-n { color: var(--color-ok); }
+
+  .card {
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-line);
+    border-radius: var(--cds-radius);
+    padding: var(--cds-pad-lg);
+    margin-top: var(--cds-gap-md);
+    min-width: 0;
+  }
+  .card h3 {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-body);
+    font-weight: var(--cds-font-weight-medium);
+    margin: 0;
+  }
+  .card .note {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    color: var(--color-fg-muted);
+    margin: var(--cds-gap-xs) 0 var(--cds-gap-md);
+    max-width: 70ch;
+    line-height: 1.5;
+  }
+  .card .note b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+
+  .fin-chart { position: relative; min-height: 180px; }
+  .fin-chart svg { display: block; width: 100%; height: auto; }
+  .fin-tip {
+    position: absolute;
+    background: var(--cds-surface-popover);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--cds-radius);
+    box-shadow: var(--cds-shadow-popover);
+    padding: var(--cds-pad-xs) var(--cds-pad-sm);
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--cds-dur-fast, .12s);
+    max-width: 18rem;
+  }
+  .fin-tip.on { opacity: 1; }
+  .fin-tip-h { color: var(--cds-text-secondary); display: block; }
+
+  .fin-scroll { overflow-x: auto; }
+  .fin-tall { max-height: 26rem; overflow: auto; }
+  .fin table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+  }
+  .fin th {
+    text-align: left;
+    font-weight: var(--cds-font-weight-medium);
+    color: var(--color-fg-muted);
+    padding: var(--cds-pad-xs) var(--cds-pad-sm);
+    border-bottom: 1px solid var(--color-border-line);
+    white-space: nowrap;
+  }
+  .fin-tall th { position: sticky; top: 0; background: var(--color-panel); z-index: 1; }
+  .fin th button {
+    all: unset;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+  .fin th button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .fin td {
+    padding: var(--cds-pad-xs) var(--cds-pad-sm);
+    border-bottom: 1px solid var(--fin-rule);
+    vertical-align: top;
+  }
+  .fin td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fin td.q {
+    color: var(--color-fg-muted);
+    font-size: var(--cds-font-size-caption);
+    min-width: 14rem;
+  }
+  .fin-search {
+    font: inherit;
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    padding: var(--cds-pad-xs) var(--cds-pad-sm);
+    border: 1px solid var(--color-border-line);
+    border-radius: var(--cds-radius);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    width: min(100%, 22rem);
+    margin-bottom: var(--cds-gap-sm);
+  }
+  .fin-count {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    color: var(--color-fg-muted);
+    margin: 0 0 var(--cds-gap-sm);
+  }
+  .fin-fail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 180px;
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    color: var(--color-fg-muted);
+  }
+  .fin-dot { width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+  [data-dash-source-state="empty"] { color: transparent; }
+  [data-dash-source-state="refreshing"] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+</style>
+
+<div class="fin">
+  <header>
+    <h1>What the agents read, and what it cost</h1>
+    <p class="fin-take">Three UAE issuers, seven published filings,
+      <b data-draw="takePages" data-source="run" data-field="value" data-where="measure=Pages charged to the budget">—</b>
+      pages of a hundred-page budget. Every figure below carries the document and page
+      it was read from, and the quoted sentence was checked against that page twice —
+      once when the agent proposed it and again when it entered the store.
+      <b data-draw="takeRefused" data-source="run" data-field="value" data-where="measure=Citations refused on re-check">—</b>
+      failed the second check.</p>
+  </header>
+
+  <section class="fin-tiles" aria-label="The run in figures">
+    <div class="fin-tile">
+      <span class="fin-tile-n dash-skeleton" data-draw="tileFacts" data-source="run" data-field="value" data-where="measure=Facts verified and cited">—</span>
+      <span class="fin-tile-k">Figures verified and cited</span>
+    </div>
+    <div class="fin-tile">
+      <span class="fin-tile-n dash-skeleton" data-draw="tilePages" data-source="run" data-field="value" data-where="measure=Pages charged to the budget">—</span>
+      <span class="fin-tile-k">Pages read by a model</span>
+    </div>
+    <div class="fin-tile">
+      <span class="fin-tile-n dash-skeleton" data-draw="tileLeft" data-source="run" data-field="value" data-where="measure=Budget left unspent">—</span>
+      <span class="fin-tile-k">Pages of budget unspent</span>
+    </div>
+    <div class="fin-tile">
+      <span class="fin-tile-n dash-skeleton" data-draw="tileSkills" data-source="run" data-field="value" data-where="measure=Skills executing of 75">—</span>
+      <span class="fin-tile-k">Skills executing, of 75</span>
+    </div>
+    <div class="fin-tile">
+      <span class="fin-tile-n dash-skeleton" data-draw="tileTests" data-source="run" data-field="value" data-where="measure=Tests passing">—</span>
+      <span class="fin-tile-k">Tests passing</span>
+    </div>
+  </section>
+
+  <h2>The finding</h2>
+
+  <div class="card">
+    <h3>Aldar's leverage has three defensible values</h3>
+    <p class="note">Aldar carries AED 5.5bn of subordinated hybrid notes. Its own
+      disclosure is that these are <b>100%</b> debt for accounting and carry
+      <b>50%</b> equity credit with the rating agencies — the second stated on page 19
+      of the earnings call. Net debt to EBITDA therefore depends on a choice the
+      company discloses and the headline does not. The dashed line is the
+      <b data-draw="pubRatio" data-source="inputs" data-field="value" data-where="figure=net_debt_to_adj_ebitda">—</b>x
+      Aldar publishes on page 13; the accounting basis reproduces it from four
+      separately cited figures.</p>
+    <div class="fin-chart" data-draw="leverageChart" data-source="leverage inputs"></div>
+  </div>
+
+  <div class="card">
+    <h3>Every figure behind that number</h3>
+    <p class="note">Five figures, each with the page a reader can open and the
+      sentence it was read from. Nothing here was typed in by hand.</p>
+    <div class="fin-scroll">
+      <table data-source="inputs" data-row-key="figure">
+        <thead>
+          <tr>
+            <th data-field="figure">Figure</th>
+            <th data-field="value">Value</th>
+            <th data-field="unit">Unit</th>
+            <th data-field="page">Page</th>
+            <th data-field="quoted_from_the_page">Quoted from that page</th>
+          </tr>
+        </thead>
+        <tbody data-draw="inputsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>What was read</h2>
+
+  <div class="card">
+    <h3>Seven filings, ranked by how much weight each carries</h3>
+    <p class="note">An audited annual report outranks a management presentation, which
+      outranks a press release, which outranks what someone said aloud on an earnings
+      call. Where two documents of equal standing disagree, the system escalates
+      instead of choosing.</p>
+    <div class="fin-chart" data-draw="docsChart" data-source="documents"></div>
+  </div>
+
+  <div class="card">
+    <h3>The documents, as read</h3>
+    <div class="fin-scroll">
+      <table data-source="documents" data-row-key="document">
+        <thead>
+          <tr>
+            <th data-field="document">Document</th>
+            <th data-field="company">Company</th>
+            <th data-field="authority">Standing</th>
+            <th data-field="pages_read">Pages read</th>
+            <th data-field="facts">Figures</th>
+          </tr>
+        </thead>
+        <tbody data-draw="docsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>What it cost</h2>
+
+  <div class="card">
+    <h3>The budget, page by page</h3>
+    <p class="note">One model call per page. The cap is enforced in code and is
+      cumulative across runs, so a second run cannot spend the same hundred pages
+      again. The line is what remained after each page.</p>
+    <div class="fin-chart" data-draw="budgetChart" data-source="budget"></div>
+  </div>
+
+  <h2>Every figure the agents verified</h2>
+
+  <div class="card">
+    <h3>The debt, sukuk, hybrid, cash and capital figures</h3>
+    <p class="note">The store holds every figure read; these are the ones bearing on
+      debt and capital. Search by company, figure name, document or quoted text.</p>
+    <label class="fin-tile-k" for="fin-search">Search</label>
+    <input class="fin-search" id="fin-search" type="search" placeholder="sukuk, hybrid, Emirates NBD, page 179…">
+    <p class="fin-count" data-draw="factsCount">—</p>
+    <div class="fin-scroll fin-tall">
+      <table data-source="facts" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="company"><button type="button" data-sort="company">Company</button></th>
+            <th data-field="figure"><button type="button" data-sort="figure">Figure</button></th>
+            <th data-field="value"><button type="button" data-sort="value">Value</button></th>
+            <th data-field="unit">Unit</th>
+            <th data-field="period">Period</th>
+            <th data-field="page"><button type="button" data-sort="page">Page</button></th>
+            <th data-field="quoted_from_the_page">Quoted from that page</th>
+          </tr>
+        </thead>
+        <tbody data-draw="factsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.SANAD = (function () {
+    const fmt = d3.format(',');
+    const num = (v) => {
+      const n = Number(String(v).replace(/,/g, ''));
+      return Number.isFinite(n) ? n : null;
+    };
+    const rowsOf = (id) => {
+      const d = dash.data(id);
+      return d.status === 'ok' && Array.isArray(d.data) ? d.data : [];
+    };
+    const failed = (id) => dash.data(id).status === 'error';
+    const showFail = (el) => {
+      el.replaceChildren();
+      const wrap = document.createElement('div');
+      wrap.className = 'fin-fail';
+      const dot = document.createElement('span');
+      dot.className = 'fin-dot';
+      const txt = document.createElement('span');
+      txt.textContent = 'Failed to load';
+      wrap.append(dot, txt);
+      el.append(wrap);
+    };
+    const tip = (host) => {
+      const t = document.createElement('div');
+      t.className = 'fin-tip';
+      host.append(t);
+      return {
+        show(x, y, head, lines) {
+          t.replaceChildren();
+          const h = document.createElement('span');
+          h.className = 'fin-tip-h';
+          h.textContent = head;
+          t.append(h);
+          lines.forEach((l) => {
+            const p = document.createElement('div');
+            p.textContent = l;
+            t.append(p);
+          });
+          t.classList.add('on');
+          const w = t.offsetWidth, hh = t.offsetHeight;
+          t.style.left = Math.max(0, Math.min(host.clientWidth - w, x - w / 2)) + 'px';
+          t.style.top = Math.max(0, y - hh - 8) + 'px';
+        },
+        hide() { t.classList.remove('on'); },
+      };
+    };
+    const axisTidy = (g) => g.attr('font-size', null).attr('font-family', null);
+    const widest = (svg, texts, size) => {
+      const probe = svg.append('g').attr('opacity', 0);
+      let w = 0;
+      texts.forEach((s) => {
+        const n = probe.append('text').attr('font-size', size).text(s).node();
+        w = Math.max(w, n.getComputedTextLength());
+      });
+      probe.remove();
+      return w;
+    };
+    return { fmt, num, rowsOf, failed, showFail, tip, axisTidy, widest };
+  })();
+</script>
+
+<script>
+  (function () {
+    const F = window.SANAD;
+
+    const tile = (name, source, field, where) => dash.draw(name, (el) => {
+      const d = dash.data(source);
+      el.classList.toggle('dash-skeleton', d.status === 'loading');
+      if (d.status === 'error') { el.textContent = '—'; return; }
+      const rows = F.rowsOf(source);
+      const key = Object.keys(where)[0];
+      const hit = rows.find((r) => String(r[key]) === where[key]);
+      if (!hit) { el.textContent = '—'; return; }
+      const n = F.num(hit[field]);
+      el.textContent = n === null ? String(hit[field]) : F.fmt(n);
+    });
+
+    tile('tileFacts', 'run', 'value', { measure: 'Facts verified and cited' });
+    tile('tilePages', 'run', 'value', { measure: 'Pages charged to the budget' });
+    tile('tileLeft', 'run', 'value', { measure: 'Budget left unspent' });
+    tile('tileSkills', 'run', 'value', { measure: 'Skills executing of 75' });
+    tile('tileTests', 'run', 'value', { measure: 'Tests passing' });
+    tile('takePages', 'run', 'value', { measure: 'Pages charged to the budget' });
+    tile('takeRefused', 'run', 'value', { measure: 'Citations refused on re-check' });
+
+    dash.draw('pubRatio', (el) => {
+      const hit = F.rowsOf('inputs').find((r) => r.figure === 'net_debt_to_adj_ebitda');
+      el.textContent = hit ? String(hit.value) : '—';
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    const F = window.SANAD;
+
+    dash.draw('leverageChart', (el) => {
+      if (F.failed('leverage')) { F.showFail(el); return; }
+      const rows = F.rowsOf('leverage');
+      el.replaceChildren();
+      if (!rows.length) return;
+
+      const pub = F.rowsOf('inputs').find((r) => r.figure === 'net_debt_to_adj_ebitda');
+      const published = pub ? F.num(pub.value) : null;
+
+      const tt = F.tip(el);
+      const width = Math.max(260, el.clientWidth);
+      const barH = 34, gap = 16;
+      const svg = d3.select(el).append('svg').attr('width', '100%');
+
+      const labels = rows.map((r) => r.basis);
+      const left = Math.min(width * 0.42, F.widest(svg, labels, 12) + 12);
+      const right = 56;
+      const top = 8, bottomPad = 28;
+      const inner = Math.max(80, width - left - right);
+      const height = rows.length * barH + (rows.length - 1) * gap + top + bottomPad;
+      svg.attr('viewBox', `0 0 ${width} ${height}`).attr('height', height);
+
+      const maxV = Math.max(
+        d3.max(rows, (r) => F.num(r.net_debt_to_ebitda)) || 1,
+        published || 0
+      );
+      const x = d3.scaleLinear([0, maxV * 1.12], [0, inner]);
+      const y = d3.scaleBand(labels, [top, top + rows.length * (barH + gap) - gap])
+        .paddingInner(gap / (barH + gap));
+
+      const g = svg.append('g').attr('transform', `translate(${left},0)`);
+
+      g.append('g')
+        .attr('transform', `translate(0,${top + rows.length * (barH + gap) - gap})`)
+        .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(inner / 70))).tickFormat((v) => v + 'x'))
+        .call(F.axisTidy)
+        .call((sel) => {
+          sel.selectAll('line').attr('stroke', 'var(--cds-chart-axis)');
+          sel.select('.domain').attr('stroke', 'var(--cds-chart-axis)');
+          sel.selectAll('text').attr('fill', 'var(--color-fg-muted)').attr('font-size', 11);
+        });
+
+      rows.forEach((r, i) => {
+        const v = F.num(r.net_debt_to_ebitda);
+        if (v === null) return;
+        const yy = y(r.basis);
+        g.append('rect')
+          .attr('x', 0).attr('y', yy)
+          .attr('width', Math.max(1, x(v))).attr('height', y.bandwidth())
+          .attr('rx', 4)
+          .attr('fill', i === 0 ? dash.colors[0] : 'var(--cds-chart-muted)')
+          .on('pointerenter pointermove', (ev) => {
+            const [px, py] = d3.pointer(ev, el);
+            tt.show(px, py, r.basis, [
+              v + 'x net debt to EBITDA',
+              r.who_reads_it_this_way + ' reads it this way',
+            ]);
+          })
+          .on('pointerleave', tt.hide);
+
+        svg.append('text')
+          .attr('x', left - 10).attr('y', yy + y.bandwidth() / 2)
+          .attr('text-anchor', 'end').attr('dominant-baseline', 'middle')
+          .attr('font-size', 12).attr('fill', 'var(--color-fg)')
+          .text(r.basis);
+
+        g.append('text')
+          .attr('x', x(v) + 8).attr('y', yy + y.bandwidth() / 2)
+          .attr('dominant-baseline', 'middle')
+          .attr('font-size', 12).attr('font-weight', 500)
+          .attr('fill', 'var(--color-fg)')
+          .style('font-variant-numeric', 'tabular-nums')
+          .text(v + 'x');
+      });
+
+      if (published !== null) {
+        const px = x(published);
+        g.append('line')
+          .attr('x1', px).attr('x2', px)
+          .attr('y1', top - 4).attr('y2', top + rows.length * (barH + gap) - gap)
+          .attr('stroke', 'var(--cds-chart-reference)')
+          .attr('stroke-width', 1)
+          .attr('stroke-dasharray', '4 4');
+      }
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    const F = window.SANAD;
+
+    dash.draw('docsChart', (el) => {
+      if (F.failed('documents')) { F.showFail(el); return; }
+      const rows = F.rowsOf('documents');
+      el.replaceChildren();
+      if (!rows.length) return;
+
+      const RANK = ['Audited annual report', 'Management presentation',
+                    'Press release', 'Earnings call transcript'];
+      const sorted = rows.slice().sort((a, b) => {
+        const d = RANK.indexOf(a.authority) - RANK.indexOf(b.authority);
+        return d || (F.num(b.facts) - F.num(a.facts));
+      });
+
+      const tt = F.tip(el);
+      const width = Math.max(260, el.clientWidth);
+      const barH = 22, gap = 10;
+      const svg = d3.select(el).append('svg').attr('width', '100%');
+      const short = sorted.map((r) => r.document.replace(/\.pdf$/, ''));
+      const left = Math.min(width * 0.46, F.widest(svg, short, 11) + 10);
+      const right = 48, top = 6, bottomPad = 26;
+      const inner = Math.max(80, width - left - right);
+      const height = sorted.length * (barH + gap) - gap + top + bottomPad;
+      svg.attr('viewBox', `0 0 ${width} ${height}`).attr('height', height);
+
+      const x = d3.scaleLinear([0, (d3.max(sorted, (r) => F.num(r.facts)) || 1) * 1.1], [0, inner]);
+      const g = svg.append('g').attr('transform', `translate(${left},0)`);
+
+      g.append('g')
+        .attr('transform', `translate(0,${top + sorted.length * (barH + gap) - gap})`)
+        .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(inner / 80))).tickFormat(F.fmt))
+        .call(F.axisTidy)
+        .call((sel) => {
+          sel.selectAll('line').attr('stroke', 'var(--cds-chart-axis)');
+          sel.select('.domain').attr('stroke', 'var(--cds-chart-axis)');
+          sel.selectAll('text').attr('fill', 'var(--color-fg-muted)').attr('font-size', 11);
+        });
+
+      sorted.forEach((r, i) => {
+        const n = F.num(r.facts);
+        const yy = top + i * (barH + gap);
+        const audited = r.authority === 'Audited annual report';
+        g.append('rect')
+          .attr('x', 0).attr('y', yy)
+          .attr('width', Math.max(1, x(n))).attr('height', barH)
+          .attr('rx', 3)
+          .attr('fill', audited ? dash.colors[0] : 'var(--cds-chart-muted)')
+          .on('pointerenter pointermove', (ev) => {
+            const [px, py] = d3.pointer(ev, el);
+            tt.show(px, py, r.document, [
+              r.company,
+              r.authority,
+              F.fmt(n) + ' figures from ' + r.pages_read + ' pages',
+            ]);
+          })
+          .on('pointerleave', tt.hide);
+
+        svg.append('text')
+          .attr('x', left - 8).attr('y', yy + barH / 2)
+          .attr('text-anchor', 'end').attr('dominant-baseline', 'middle')
+          .attr('font-size', 11).attr('fill', 'var(--color-fg)')
+          .text(short[i]);
+
+        g.append('text')
+          .attr('x', x(n) + 6).attr('y', yy + barH / 2)
+          .attr('dominant-baseline', 'middle')
+          .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)')
+          .style('font-variant-numeric', 'tabular-nums')
+          .text(F.fmt(n));
+      });
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    const F = window.SANAD;
+
+    dash.draw('budgetChart', (el) => {
+      if (F.failed('budget')) { F.showFail(el); return; }
+      const rows = F.rowsOf('budget');
+      el.replaceChildren();
+      if (!rows.length) return;
+
+      const pts = rows.map((r, i) => ({
+        i: i + 1,
+        left: F.num(r.budget_left),
+        doc: String(r.document || '').replace(/\.pdf$/, ''),
+        page: r.page,
+      })).filter((p) => p.left !== null);
+      if (!pts.length) return;
+
+      const tt = F.tip(el);
+      const width = Math.max(260, el.clientWidth);
+      const svg = d3.select(el).append('svg').attr('width', '100%');
+      const yLabels = [0, 50, 100].map(String);
+      const left = F.widest(svg, yLabels, 11) + 14;
+      const right = 14, top = 10, bottom = 30;
+      const height = 220;
+      svg.attr('viewBox', `0 0 ${width} ${height}`).attr('height', height);
+
+      const x = d3.scaleLinear([1, pts.length], [left, width - right]);
+      const y = d3.scaleLinear([0, 100], [height - bottom, top]);
+
+      [0, 25, 50, 75, 100].forEach((v) => {
+        svg.append('line')
+          .attr('x1', left).attr('x2', width - right)
+          .attr('y1', y(v)).attr('y2', y(v))
+          .attr('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
+        svg.append('text')
+          .attr('x', left - 8).attr('y', y(v))
+          .attr('text-anchor', 'end').attr('dominant-baseline', 'middle')
+          .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)')
+          .style('font-variant-numeric', 'tabular-nums')
+          .text(v);
+      });
+
+      svg.append('path')
+        .attr('fill', 'none')
+        .attr('stroke', dash.colors[0])
+        .attr('stroke-width', 2)
+        .attr('stroke-linecap', 'round')
+        .attr('stroke-linejoin', 'round')
+        .attr('d', d3.line().x((p) => x(p.i)).y((p) => y(p.left))(pts));
+
+      const last = pts[pts.length - 1];
+      svg.append('circle')
+        .attr('cx', x(last.i)).attr('cy', y(last.left)).attr('r', 3.5)
+        .attr('fill', dash.colors[0]);
+
+      svg.append('text')
+        .attr('x', left).attr('y', height - 8)
+        .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)')
+        .text('first page read');
+      svg.append('text')
+        .attr('x', width - right).attr('y', height - 8)
+        .attr('text-anchor', 'end')
+        .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)')
+        .text('page ' + pts.length);
+
+      svg.append('rect')
+        .attr('x', left).attr('y', top)
+        .attr('width', Math.max(1, width - right - left))
+        .attr('height', Math.max(1, height - bottom - top))
+        .attr('fill', 'transparent')
+        .on('pointerenter pointermove', (ev) => {
+          const [px, py] = d3.pointer(ev, el);
+          const idx = Math.round(x.invert(px));
+          const p = pts[Math.max(0, Math.min(pts.length - 1, idx - 1))];
+          if (!p) return;
+          tt.show(px, py, p.doc, [
+            'page ' + p.page,
+            p.left + ' pages of budget left after it',
+          ]);
+        })
+        .on('pointerleave', tt.hide);
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    const F = window.SANAD;
+
+    const fill = (tbody, rows, cols) => {
+      tbody.replaceChildren();
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        if (r.id !== undefined) tr.dataset.key = String(r.id);
+        cols.forEach((c) => {
+          const td = document.createElement('td');
+          if (c.cls) td.className = c.cls;
+          td.textContent = String(r[c.field] ?? '');
+          tr.append(td);
+        });
+        tbody.append(tr);
+      });
+    };
+
+    dash.draw('inputsBody', (el) => {
+      if (F.failed('inputs')) { el.replaceChildren(); return; }
+      fill(el, F.rowsOf('inputs'), [
+        { field: 'figure' },
+        { field: 'value', cls: 'n' },
+        { field: 'unit' },
+        { field: 'page', cls: 'n' },
+        { field: 'quoted_from_the_page', cls: 'q' },
+      ]);
+    });
+
+    dash.draw('docsBody', (el) => {
+      if (F.failed('documents')) { el.replaceChildren(); return; }
+      const RANK = ['Audited annual report', 'Management presentation',
+                    'Press release', 'Earnings call transcript'];
+      const rows = F.rowsOf('documents').slice().sort((a, b) => {
+        const d = RANK.indexOf(a.authority) - RANK.indexOf(b.authority);
+        return d || (F.num(b.facts) - F.num(a.facts));
+      });
+      fill(el, rows, [
+        { field: 'document' },
+        { field: 'company' },
+        { field: 'authority' },
+        { field: 'pages_read', cls: 'n' },
+        { field: 'facts', cls: 'n' },
+      ]);
+    });
+
+    let query = '';
+    let sortKey = '';
+    let sortDir = 1;
+
+    const shown = () => {
+      let rows = F.rowsOf('facts');
+      if (query) {
+        const q = query.toLowerCase();
+        rows = rows.filter((r) => Object.values(r).some(
+          (v) => String(v).toLowerCase().includes(q)));
+      }
+      if (sortKey) {
+        rows = rows.slice().sort((a, b) => {
+          const na = F.num(a[sortKey]), nb = F.num(b[sortKey]);
+          if (na !== null && nb !== null) return (na - nb) * sortDir;
+          return String(a[sortKey]).localeCompare(String(b[sortKey])) * sortDir;
+        });
+      }
+      return rows;
+    };
+
+    dash.draw('factsBody', (el) => {
+      if (F.failed('facts')) { el.replaceChildren(); return; }
+      fill(el, shown(), [
+        { field: 'company' },
+        { field: 'figure' },
+        { field: 'value', cls: 'n' },
+        { field: 'unit' },
+        { field: 'period' },
+        { field: 'page', cls: 'n' },
+        { field: 'quoted_from_the_page', cls: 'q' },
+      ]);
+    });
+
+    dash.draw('factsCount', (el) => {
+      const total = F.rowsOf('facts').length;
+      const n = shown().length;
+      el.textContent = n === total
+        ? F.fmt(total) + ' figures'
+        : F.fmt(n) + ' of ' + F.fmt(total) + ' figures';
+    });
+
+    document.querySelectorAll('#fin-search').forEach((input) => {
+      input.addEventListener('input', () => {
+        query = input.value.trim();
+        dash.draw('factsBody');
+        dash.draw('factsCount');
+      });
+    });
+
+    document.querySelectorAll('[data-sort]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.sort;
+        sortDir = sortKey === key ? -sortDir : 1;
+        sortKey = key;
+        document.querySelectorAll('th').forEach((th) => th.removeAttribute('aria-sort'));
+        const th = btn.closest('th');
+        if (th) th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+        dash.draw('factsBody');
+      });
+    });
+  })();
+</script>

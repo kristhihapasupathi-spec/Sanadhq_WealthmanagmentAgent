@@ -1,0 +1,337 @@
+id,company,figure,value,unit,period,document,page,quoted_from_the_page,caveat_the_agent_kept
+1,Aldar Properties,adj_ebitda_to_interest_expense,7.9,TIMES,FY2024,aldar-fy2025-results-presentation.pdf,13,Adj. EBITDA to Interest expense 2 7.6x 7.9x,excludes IFRS 16 liabilities
+2,Aldar Properties,adj_ebitda_to_interest_expense,7.6,TIMES,FY2025,aldar-fy2025-results-presentation.pdf,13,Adj. EBITDA to Interest expense 2 7.6x 7.9x,excludes IFRS 16 liabilities
+3,Aldar Properties,adjusted_ebitda,6813,AED_MN,FY2024,aldar-fy2025-results-presentation.pdf,21,"Adjusted EBITDA1 2,663 1,836 45% 9,858 6,813 45%",Adjusted per footnote 1
+4,Aldar Properties,adjusted_ebitda,9858,AED_MN,FY2025,aldar-fy2025-results-presentation.pdf,21,"Adjusted EBITDA1 2,663 1,836 45% 9,858 6,813 45%","Adjusted for fair value movements, impairments and one-off acquisition gains/losses (footnote 1)"
+5,Aldar Properties,adjusted_ebitda,2663,AED_MN,Q4-2025,aldar-fy2025-results-presentation.pdf,21,"Adjusted EBITDA1 2,663 1,836 45% 9,858 6,813 45%",Adjusted per footnote 1
+6,Aldar Properties,adjusted_ebitda_margin,30,PERCENT,FY2024,aldar-fy2025-results-presentation.pdf,21,Margin (%) 26% 28% -231bps 29% 30% -48bps,Margin row directly below Adjusted EBITDA
+7,Aldar Properties,adjusted_ebitda_margin,29,PERCENT,FY2025,aldar-fy2025-results-presentation.pdf,21,Margin (%) 26% 28% -231bps 29% 30% -48bps,Margin row directly below Adjusted EBITDA
+8,Aldar Properties,adjusted_ebitda_margin,26,PERCENT,Q4-2025,aldar-fy2025-results-presentation.pdf,21,Margin (%) 26% 28% -231bps 29% 30% -48bps,Margin row directly below Adjusted EBITDA
+9,Aldar Properties,aldar_development_ebitda_growth_yoy,67,PERCENT,FY2025,aldar-fy2025-results-presentation.pdf,8,EBITDA (AED bn) UAE International +67% +66% UAE,"This is the group figure, checked as 7.2 divided by 4.3, which gives about +67%."
+10,Aldar Properties,aldar_development_ebitda_international,0.2,AED_BN,FY2024,aldar-fy2025-results-presentation.pdf,8,0.2 0.2 0.4 1.5,Read from a bar chart.
+11,Aldar Properties,aldar_development_ebitda_international,0.4,AED_BN,FY2025,aldar-fy2025-results-presentation.pdf,8,0.2 0.4 1.5 2.5,Read from a bar chart.
+12,Aldar Properties,aldar_development_ebitda_total,4.3,AED_BN,FY2024,aldar-fy2025-results-presentation.pdf,8,2.5 4.3 7.2 FY 22 FY 23 FY 24 FY 25,Read from a bar chart. This equals 4.1 plus 0.2.
+13,Aldar Properties,aldar_development_ebitda_total,7.2,AED_BN,FY2025,aldar-fy2025-results-presentation.pdf,8,4.3 7.2 FY 22 FY 23 FY 24 FY 25 EBITDA (AED bn),Read from a bar chart. This equals UAE 6.8 plus International 0.4.
+14,Aldar Properties,aldar_development_ebitda_uae,4.1,AED_BN,FY2024,aldar-fy2025-results-presentation.pdf,8,1.2 2.2 4.1 6.8,Read from a bar chart.
+15,Aldar Properties,aldar_development_ebitda_uae,6.8,AED_BN,FY2025,aldar-fy2025-results-presentation.pdf,8,2.2 4.1 6.8 0.3,Read from a bar chart.
+16,Aldar Properties,aldar_development_ebitda_uae_growth_yoy,66,PERCENT,FY2025,aldar-fy2025-results-presentation.pdf,8,EBITDA (AED bn) UAE International +67% +66% UAE,"This is the UAE figure, checked as 6.8 divided by 4.1, which gives about +66%."
+17,Aldar Properties,aldar_education_adj_ebitda,274,AED_MN,FY2025,aldar-q4fy25-press-release.pdf,7,Aldar Education Adj. EBITDA increased 3% YoY to AED 274 million in the full-year 2025,
+18,Aldar Properties,aldar_education_adj_ebitda,62,AED_MN,Q4-2025,aldar-q4fy25-press-release.pdf,7,rose 10% YoY to AED 62 million in Q4 2025,
+19,Aldar Properties,aldar_education_adj_ebitda_yoy_growth,3,PERCENT,FY2025,aldar-q4fy25-press-release.pdf,7,Aldar Education Adj. EBITDA increased 3% YoY to AED 274 million in the full-year 2025,
+20,Aldar Properties,aldar_education_adj_ebitda_yoy_growth,10,PERCENT,Q4-2025,aldar-q4fy25-press-release.pdf,7,rose 10% YoY to AED 62 million in Q4 2025,
+21,Aldar Properties,aldar_estates_adj_ebitda,481,AED_MN,FY2025,aldar-q4fy25-press-release.pdf,7,adjusted EBITDA rising 19% to AED 481 million in full-year 2025,the quote crosses a line break in the source
+22,Aldar Properties,aldar_estates_adj_ebitda,168,AED_MN,Q4-2025,aldar-q4fy25-press-release.pdf,7,9% to AED 168 million in Q4 2025,
+23,Aldar Properties,aldar_estates_adj_ebitda_yoy_growth,19,PERCENT,FY2025,aldar-q4fy25-press-release.pdf,7,adjusted EBITDA rising 19% to AED 481 million in full-year 2025,the quote crosses a line break in the source
+24,Aldar Properties,aldar_estates_adj_ebitda_yoy_growth,9,PERCENT,Q4-2025,aldar-q4fy25-press-release.pdf,7,9% to AED 168 million in Q4 2025,
+25,Aldar Properties,aldar_investment_adjusted_ebitda,3.2,AED_BN,FY2025,aldar-q4fy25-press-release.pdf,1,"to AED 3.2 billion 2, driven by high occupancy",excludes Pivot (footnote 2)
+26,Aldar Properties,aldar_investment_adjusted_ebitda_growth_yoy,20,PERCENT,FY2025,aldar-q4fy25-press-release.pdf,1,Aldar Investment’s full-year adjusted EBITDA rose 20% YoY,excludes Pivot
+27,Aldar Properties,average_debt_maturity,5.0,YEARS,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,Avg. maturity2 5.0 years,Excludes hybrid notes
+28,Aldar Properties,average_senior_debt_maturity,5,YEARS,AT-2025-12-31,aldar-fy2025-earnings-call.pdf,8,"The average senior debt maturity stood at 5 years, with no material refinancing requirements in the near term.","the page gives no date; taken as year-end 2025 from the surrounding text. Senior debt only, so excludes the hybrid/subordinated issuance"
+29,Aldar Properties,bank_debt_sodic,0.8,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,SODIC: AED 0.8bn,
+30,Aldar Properties,bank_debt_uae,6.2,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,UAE : AED 6.2bn,
+31,Aldar Properties,bank_debt_uk,1.6,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,UK: AED 1.6bn,
+32,Aldar Properties,borrowings_and_sukuk_drawn,8803223,AED_000,FY2022,aldar-annual-report-2023-full.pdf,216,"AED 6,860,190 thousand (2022: AED 8,803,223 thousand)",includes non-convertible sukuk
+33,Aldar Properties,borrowings_and_sukuk_drawn,6860190,AED_000,FY2023,aldar-annual-report-2023-full.pdf,216,"Bank borrowings and non-convertible sukuk drawn during the year amounted to AED 6,860,190 thousand",includes non-convertible sukuk
+34,Aldar Properties,borrowings_and_sukuk_repaid,6772798,AED_000,FY2022,aldar-annual-report-2023-full.pdf,216,"to AED 5,641,850 thousand (2022: AED 6,772,798 thousand)",includes non-convertible sukuk
+35,Aldar Properties,borrowings_and_sukuk_repaid,5641850,AED_000,FY2023,aldar-annual-report-2023-full.pdf,216,"repaid during the year amounted to AED 5,641,850 thousand",includes non-convertible sukuk
+36,Aldar Properties,cash,21335,AED_MN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,13,"Cash 21,335 15,136",
+37,Aldar Properties,cash,21335,AED_MN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,"Cash 21,335 15,136",Balance-sheet cash. This is not the same as the AED 14.2bn free and unrestricted cash
+38,Aldar Properties,cash,15136,AED_MN,FY2024,aldar-fy2025-results-presentation.pdf,13,"Cash 21,335 15,136",as at 31 Dec 2024
+39,Aldar Properties,cash,15136,AED_MN,FY2024,aldar-fy2025-results-presentation.pdf,22,"Cash 21,335 15,136",As at 31 Dec 2024
+40,Aldar Properties,cash_and_cash_equivalents_beginning_of_year,5383855,AED_000,AT-2022-01-01,aldar-annual-report-2023-full.pdf,161,"Cash and cash equivalents at beginning of the year 15 7,020,318 5,383,855",opening balance for FY2022
+41,Aldar Properties,cash_and_cash_equivalents_beginning_of_year,7020318,AED_000,AT-2023-01-01,aldar-annual-report-2023-full.pdf,161,"Cash and cash equivalents at beginning of the year 15 7,020,318 5,383,855","opening balance for FY2023, same as the 31 Dec 2022 closing balance"
+42,Aldar Properties,cash_and_cash_equivalents_end_of_year,7020318,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,161,"Cash and cash equivalents at end of the year 15 4,963,096 7,020,318",
+43,Aldar Properties,cash_and_cash_equivalents_end_of_year,4963096,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,161,"Cash and cash equivalents at end of the year 15 4,963,096 7,020,318",
+44,Aldar Properties,committed_undrawn_bank_facilities,16.4,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,13,undrawn bank facilities 16.4,
+45,Aldar Properties,committed_undrawn_bank_facilities,16.4,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,AED 16.4bn committed undrawn bank facilities,
+46,Aldar Properties,committed_undrawn_bank_facilities,16.4,AED_BN,AT-2025-12-31,aldar-q4fy25-press-release.pdf,1,"and unrestricted cash, and AED 16.4 billion in committed",
+47,Aldar Properties,committed_undrawn_facilities,16.4,AED_BN,AT-2025-12-31,aldar-fy2025-earnings-call.pdf,8,and committed undrawn facilities at 16.4 billion.,dirhams implied by preceding clause in same sentence
+48,Aldar Properties,cost_of_debt,5.5,PERCENT,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,Cost of debt 5.5%,Entity scope not stated clearly on the page
+49,Aldar Properties,coupon_paid_on_hybrid_equity_investment,-51645,AED_000,FY2022,aldar-annual-report-2023-full.pdf,161,"Coupon paid on hybrid equity investment 17 (103,289) (51,645)",printed in parentheses (outflow)
+50,Aldar Properties,coupon_paid_on_hybrid_equity_investment,-103289,AED_000,FY2023,aldar-annual-report-2023-full.pdf,161,"Coupon paid on hybrid equity investment 17 (103,289) (51,645)",printed in parentheses (outflow)
+51,Aldar Properties,current_sukuk,37104,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,154,"Non-convertible sukuk 19 46,098 37,104",
+52,Aldar Properties,current_sukuk,46098,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,154,"Non-convertible sukuk 19 46,098 37,104",
+53,Aldar Properties,debt,25187,AED_MN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,"Debt 25,187 16,386",
+54,Aldar Properties,debt,16386,AED_MN,FY2024,aldar-fy2025-results-presentation.pdf,22,"Debt 25,187 16,386",As at 31 Dec 2024
+55,Aldar Properties,ebitda,7709,AED_MN,FY2024,aldar-fy2025-results-presentation.pdf,21,"EBITDA 3,438 2,312 49% 11,230 7,709 46%",
+56,Aldar Properties,ebitda,11.2,AED_BN,FY2025,aldar-fy2025-results-presentation.pdf,5,EBITDA 2.4 11.2 36%,
+57,Aldar Properties,ebitda,11230,AED_MN,FY2025,aldar-fy2025-results-presentation.pdf,21,"EBITDA 3,438 2,312 49% 11,230 7,709 46%",
+58,Aldar Properties,ebitda,11.2,AED_BN,FY2025,aldar-q4fy25-press-release.pdf,1,AED 11.2 bn + 46% YoY,
+59,Aldar Properties,ebitda,3438,AED_MN,Q4-2025,aldar-fy2025-results-presentation.pdf,21,"EBITDA 3,438 2,312 49% 11,230 7,709 46%",
+60,Aldar Properties,ebitda,3.4,AED_BN,Q4-2025,aldar-q4fy25-press-release.pdf,1,AED 3.4 bn + 49% YoY,
+61,Aldar Properties,ebitda_5yr_cagr,36,PERCENT,FY2025,aldar-fy2025-results-presentation.pdf,5,EBITDA 2.4 11.2 36%,5-yr CAGR 2020-2025
+62,Aldar Properties,ebitda_growth_yoy,46,PERCENT,FY2025,aldar-q4fy25-press-release.pdf,1,AED 11.2 bn + 46% YoY,
+63,Aldar Properties,ebitda_growth_yoy,49,PERCENT,Q4-2025,aldar-q4fy25-press-release.pdf,1,AED 3.4 bn + 49% YoY,
+64,Aldar Properties,ebitda_margin,34,PERCENT,FY2024,aldar-fy2025-results-presentation.pdf,21,Margin (%) 33% 36% -208bps 33% 34% -31bps,Margin row directly below EBITDA
+65,Aldar Properties,ebitda_margin,33,PERCENT,FY2025,aldar-fy2025-results-presentation.pdf,21,Margin (%) 33% 36% -208bps 33% 34% -31bps,Margin row directly below EBITDA
+66,Aldar Properties,ebitda_margin,33,PERCENT,Q4-2025,aldar-fy2025-results-presentation.pdf,21,Margin (%) 33% 36% -208bps 33% 34% -31bps,Margin row directly below EBITDA
+67,Aldar Properties,ebitda_yoy_growth,46,PERCENT,FY2025,aldar-fy2025-results-presentation.pdf,21,"EBITDA 3,438 2,312 49% 11,230 7,709 46%",FY25 vs FY24
+68,Aldar Properties,education_adjusted_ebitda,274,AED_MN,FY2025,aldar-fy2025-earnings-call.pdf,7,"The Education platform recorded adjusted EBITDA of 274 million, up 3% year on year.",Currency not printed in this sentence; dirhams assumed from context. Includes pre-opening costs for new schools
+69,Aldar Properties,education_adjusted_ebitda_growth_yoy,3,PERCENT,FY2025,aldar-fy2025-earnings-call.pdf,7,"The Education platform recorded adjusted EBITDA of 274 million, up 3% year on year.",
+70,Aldar Properties,effect_of_foreign_exchange_rate_changes_on_cash,-140226,AED_000,FY2022,aldar-annual-report-2023-full.pdf,161,"Effect of foreign exchange rate changes (50,229) (140,226)",printed in parentheses
+71,Aldar Properties,effect_of_foreign_exchange_rate_changes_on_cash,-50229,AED_000,FY2023,aldar-annual-report-2023-full.pdf,161,"Effect of foreign exchange rate changes (50,229) (140,226)",printed in parentheses
+72,Aldar Properties,epra_ltv_cash_and_cash_equivalents_combined,12186204,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,96,"Cash and cash equivalents * 11,718,158 361,904 11,356,254 12,548,108 361,904 12,186,204","Combined column; NCI cash printed as 361,904 in both years"
+73,Aldar Properties,epra_ltv_cash_and_cash_equivalents_combined,11356254,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,96,"Cash and cash equivalents * 11,718,158 361,904 11,356,254 12,548,108 361,904 12,186,204","Combined column; NCI cash printed as 361,904 in both years"
+74,Aldar Properties,epra_ltv_cash_and_cash_equivalents_group,12548108,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,96,"Cash and cash equivalents * 11,718,158 361,904 11,356,254 12,548,108 361,904 12,186,204",Includes full cash and bank balances; Group column
+75,Aldar Properties,epra_ltv_cash_and_cash_equivalents_group,11718158,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,96,"Cash and cash equivalents * 11,718,158 361,904 11,356,254 12,548,108 361,904 12,186,204",Includes full cash and bank balances; Group column
+76,Aldar Properties,epra_ltv_hybrids_combined,1600112,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,96,"shares, debt, options, perpetuals) 1,815,647 215,535 1,600,112 1,815,647 215,535 1,600,112",Combined column
+77,Aldar Properties,epra_ltv_hybrids_combined,1600112,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,96,"shares, debt, options, perpetuals) 1,815,647 215,535 1,600,112 1,815,647 215,535 1,600,112",Combined column
+78,Aldar Properties,epra_ltv_hybrids_group,1815647,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,96,"shares, debt, options, perpetuals) 1,815,647 215,535 1,600,112 1,815,647 215,535 1,600,112",Group column; same figure as 2023
+79,Aldar Properties,epra_ltv_hybrids_group,1815647,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,96,"shares, debt, options, perpetuals) 1,815,647 215,535 1,600,112 1,815,647 215,535 1,600,112","Hybrids incl. convertibles, preference shares, perpetuals; Group column"
+80,Aldar Properties,epra_ltv_net_debt_combined,5345149,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,96,"Net Debt A 13,855,332 4,970,626 8,884,706 7,267,876 1,922,727 5,345,149",Combined column
+81,Aldar Properties,epra_ltv_net_debt_combined,8884706,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,96,"Net Debt A 13,855,332 4,970,626 8,884,706 7,267,876 1,922,727 5,345,149",Combined column
+82,Aldar Properties,epra_ltv_net_debt_group,7267876,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,96,"Net Debt A 13,855,332 4,970,626 8,884,706 7,267,876 1,922,727 5,345,149",EPRA net debt incl. net payables and hybrids
+83,Aldar Properties,epra_ltv_net_debt_group,13855332,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,96,"Net Debt A 13,855,332 4,970,626 8,884,706 7,267,876 1,922,727 5,345,149","EPRA net debt incl. net payables and hybrids, not a balance-sheet net debt"
+84,Aldar Properties,estates_adjusted_ebitda,481,AED_MN,FY2025,aldar-fy2025-earnings-call.pdf,7,with adjusted EBITDA rising 19% to 481 million dirhams,
+85,Aldar Properties,estates_adjusted_ebitda_growth_yoy,19,PERCENT,FY2025,aldar-fy2025-earnings-call.pdf,7,with adjusted EBITDA rising 19% to 481 million dirhams,
+86,Aldar Properties,finance_costs_on_bank_borrowings_and_sukuk,368915,AED_000,FY2022,aldar-annual-report-2023-full.pdf,223,"Finance costs on bank borrowings and non-convertible sukuk 583,593 368,915",Note 33
+87,Aldar Properties,finance_costs_on_bank_borrowings_and_sukuk,583593,AED_000,FY2023,aldar-annual-report-2023-full.pdf,223,"Finance costs on bank borrowings and non-convertible sukuk 583,593 368,915",Note 33
+88,Aldar Properties,fixed_debt_share,15,PERCENT,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,Fixed vs Floating 15% : 85%,"Printed near the Aldar Investment label, so entity scope is unclear"
+89,Aldar Properties,floating_debt_share,85,PERCENT,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,Fixed vs Floating 15% : 85%,"Printed near the Aldar Investment label, so entity scope is unclear"
+90,Aldar Properties,free_unrestricted_cash,14.2,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,13,cash 3 14.2,"includes escrow for projects over 20% progress, and for projects under 20% where the authority has approved"
+91,Aldar Properties,free_unrestricted_cash,14.2,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,AED 14.2bn free & unrestricted cash3,Includes escrow balances that have been reclassified as available cash
+92,Aldar Properties,free_unrestricted_cash,14.2,AED_BN,AT-2025-12-31,aldar-fy2025-earnings-call.pdf,8,"As at the end of 2025, free and unrestricted cash stood at 14.2 billion dirhams",free and unrestricted cash only; excludes restricted cash
+93,Aldar Properties,free_unrestricted_cash,14.2,AED_BN,AT-2025-12-31,aldar-q4fy25-press-release.pdf,1,"capital deployment strategy, with AED 14.2 billion in free",
+94,Aldar Properties,gross_debt_hybrid_notes_issued_2025,5.5,AED_BN,FY2025,aldar-fy2025-results-presentation.pdf,22,"Gross debt, includes AED 5.5bn of Subordinated Hybrid notes issued in 2025 by Aldar Properties PJSC","Hybrid notes issued by Aldar Properties PJSC, included in gross debt"
+95,Aldar Properties,gross_debt_to_total_assets,23,PERCENT,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,13,Gross Debt to Total Assets 23% 19%,
+96,Aldar Properties,gross_debt_to_total_assets,19,PERCENT,FY2024,aldar-fy2025-results-presentation.pdf,13,Gross Debt to Total Assets 23% 19%,as at 31 Dec 2024
+97,Aldar Properties,group_available_liquidity,30.6,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,13,Robust Group liquidity of AED 30.6bn,free and unrestricted cash 14.2 plus committed undrawn facilities 16.4
+98,Aldar Properties,hospitality_adjusted_ebitda,372,AED_MN,FY2025,aldar-fy2025-earnings-call.pdf,7,"Adjusted EBITDA reached 372 million dirhams, up 6%",
+99,Aldar Properties,hospitality_adjusted_ebitda_growth_yoy,6,PERCENT,FY2025,aldar-fy2025-earnings-call.pdf,7,"Adjusted EBITDA reached 372 million dirhams, up 6%",
+100,Aldar Properties,hybrid_equity_instrument,1815647,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,154,"Hybrid equity instrument 17 1,815,647 1,815,647","17 is the note reference, not a value"
+101,Aldar Properties,hybrid_equity_instrument,1815647,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,154,"Hybrid equity instrument 17 1,815,647 1,815,647","17 is the note reference, not a value"
+102,Aldar Properties,hybrid_equity_instrument,1816,AED_MN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,"Hybrid Equity Instrument 1,816 1,816",
+103,Aldar Properties,hybrid_equity_instrument,1816,AED_MN,FY2024,aldar-fy2025-results-presentation.pdf,22,"Hybrid Equity Instrument 1,816 1,816",As at 31 Dec 2024
+104,Aldar Properties,hybrid_notes_accounting_debt_classification,100,PERCENT,FY2025,aldar-fy2025-earnings-call.pdf,19,So while they are 100% debt from an accounting basis and they end up becoming tax deductible,Accounting classification of hybrid notes; they are also described as tax deductible
+105,Aldar Properties,hybrid_notes_rating_agency_equity_credit,50,PERCENT,FY2025,aldar-fy2025-earnings-call.pdf,19,"they get 50% equity credit rating. So they might seem higher here. But from a rating point of view, we get that 50% credit","Rating-agency treatment of hybrid notes, not shown in reported leverage figures"
+106,Aldar Properties,industrial_logistics_adjusted_ebitda,106,AED_MN,FY2025,aldar-fy2025-earnings-call.pdf,7,Industrial and Logistics adjusted EBITDA rose 72% to 106 million dirhams,
+107,Aldar Properties,industrial_logistics_adjusted_ebitda_growth_yoy,72,PERCENT,FY2025,aldar-fy2025-earnings-call.pdf,7,Industrial and Logistics adjusted EBITDA rose 72% to 106 million dirhams,
+108,Aldar Properties,net_cash_from_financing_activities,5327247,AED_000,FY2022,aldar-annual-report-2023-full.pdf,161,"Net cash (used in)/generated from in financing activities (1,533,145) 5,327,247",
+109,Aldar Properties,net_cash_from_financing_activities,-1533145,AED_000,FY2023,aldar-annual-report-2023-full.pdf,161,"Net cash (used in)/generated from in financing activities (1,533,145) 5,327,247",printed in parentheses (net outflow)
+110,Aldar Properties,net_change_in_cash_and_cash_equivalents,1776689,AED_000,FY2022,aldar-annual-report-2023-full.pdf,161,"Net (decrease)/increase in cash and cash equivalents (2,006,993) 1,776,689",
+111,Aldar Properties,net_change_in_cash_and_cash_equivalents,-2006993,AED_000,FY2023,aldar-annual-report-2023-full.pdf,161,"Net (decrease)/increase in cash and cash equivalents (2,006,993) 1,776,689",printed in parentheses (decrease)
+112,Aldar Properties,net_debt_to_adj_ebitda,0.8,TIMES,FY2024,aldar-fy2025-results-presentation.pdf,13,Net Debt to Adj. EBITDA 2 1.0x 0.8x,excludes IFRS 16 liabilities
+113,Aldar Properties,net_debt_to_adj_ebitda,1.0,TIMES,FY2025,aldar-fy2025-results-presentation.pdf,13,Net Debt to Adj. EBITDA 2 1.0x 0.8x,excludes IFRS 16 liabilities
+114,Aldar Properties,net_debt_to_adjusted_ebitda_capacity_ceiling,3,TIMES,FY2025,aldar-fy2025-earnings-call.pdf,19,I'd say we have capacity to go up somewhere around 3x net debt to adjusted EBITDA,"Approximate forward-looking leverage headroom stated by CFO, not a reported actual; framed against investment-grade rating metrics"
+115,Aldar Properties,new_murabaha_credit_facility_initial_maturity,3,YEARS,FY2023,aldar-annual-report-2023-full.pdf,216,Murabaha Credit facility of AED 500 million with an initial maturity of 3 years extendable to a maximum of 6 years,
+116,Aldar Properties,new_murabaha_credit_facility_max_maturity,6,YEARS,FY2023,aldar-annual-report-2023-full.pdf,216,Murabaha Credit facility of AED 500 million with an initial maturity of 3 years extendable to a maximum of 6 years,
+117,Aldar Properties,new_sustainability_linked_rcf_ijarah_maturity,5,YEARS,FY2023,aldar-annual-report-2023-full.pdf,216,revolving credit Ijarah facility of AED 1 billion with a fixed maturity of 5 years,
+118,Aldar Properties,new_sustainability_linked_term_loan_signed_initial_maturity,5,YEARS,FY2023,aldar-annual-report-2023-full.pdf,216,Term loan of AED 500 million with an initial maturity of 5 years extendable for up to a maximum of 7 years,
+119,Aldar Properties,new_sustainability_linked_term_loan_signed_max_maturity,7,YEARS,FY2023,aldar-annual-report-2023-full.pdf,216,Term loan of AED 500 million with an initial maturity of 5 years extendable for up to a maximum of 7 years,
+120,Aldar Properties,new_sustainability_linked_term_loans_initial_maturity,1,YEARS,FY2023,aldar-annual-report-2023-full.pdf,216,with an initial maturity of 1 year extendable for up to a total of 3 years,
+121,Aldar Properties,new_sustainability_linked_term_loans_max_maturity,3,YEARS,FY2023,aldar-annual-report-2023-full.pdf,216,with an initial maturity of 1 year extendable for up to a total of 3 years,
+122,Aldar Properties,non_current_sukuk,3644812,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,154,"Non-convertible sukuk 19 5,456,856 3,644,812",
+123,Aldar Properties,non_current_sukuk,5456856,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,154,"Non-convertible sukuk 19 5,456,856 3,644,812",
+124,Aldar Properties,outstanding_bank_debt,11.1,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,13,Bank debt 11.1,
+125,Aldar Properties,outstanding_debt_bank,8.1,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,Bank: AED 8.1bn,Gross debt basis
+126,Aldar Properties,outstanding_debt_sukuk,8.5,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,Sukuk: AED 8.5bn,"Gross debt basis, includes hybrid notes"
+127,Aldar Properties,outstanding_senior_public_debt,8.4,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,13,Senior Public Debt 8.4,
+128,Aldar Properties,outstanding_subordinated_hybrid_notes,5.5,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,13,Subordinated Hybrid Notes 5.5,
+129,Aldar Properties,proceeds_from_issuance_of_hybrid_equity_instruments,1815647,AED_000,FY2022,aldar-annual-report-2023-full.pdf,161,"Proceeds from issuance of hybrid equity instruments 17 – 1,815,647",FY2023 printed as a dash
+130,Aldar Properties,proceeds_from_non_convertible_sukuk,1804551,AED_000,FY2023,aldar-annual-report-2023-full.pdf,161,"Proceeds from non-convertible sukuk 19 1,804,551 –",FY2022 printed as a dash
+131,Aldar Properties,receivables_other_assets_cash_bank_amortised_cost,18565756,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,229,"bank balances (at amortised cost) 20,568,732 18,565,756",Comparative
+132,Aldar Properties,receivables_other_assets_cash_bank_amortised_cost,20568732,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,229,"bank balances (at amortised cost) 20,568,732 18,565,756","Line label: Receivables, other assets and cash and bank balances (at amortised cost)"
+133,Aldar Properties,secured_debt_to_total_assets,0.7,PERCENT,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,13,Secured Debt to Total Assets 0.7% 0.3%,
+134,Aldar Properties,secured_debt_to_total_assets,0.3,PERCENT,FY2024,aldar-fy2025-results-presentation.pdf,13,Secured Debt to Total Assets 0.7% 0.3%,as at 31 Dec 2024
+135,Aldar Properties,subordinated_hybrid_notes_issued,5.5,AED_BN,FY2025,aldar-fy2025-results-presentation.pdf,13,Includes AED 5.5bn of Subordinated Hybrid notes issued in 2025 by Aldar Properties PJSC,issued by Aldar Properties PJSC; included in debt figure
+136,Aldar Properties,total_debt,25187,AED_MN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,13,"Debt1 25,187 16,386",includes AED 5.5bn subordinated hybrid notes issued in 2025
+137,Aldar Properties,total_debt,16386,AED_MN,FY2024,aldar-fy2025-results-presentation.pdf,13,"Debt1 25,187 16,386",as at 31 Dec 2024
+138,Aldar Properties,total_liquidity,30.6,AED_BN,AT-2025-12-31,aldar-fy2025-results-presentation.pdf,22,AED 30.6bn total liquidity:,
+139,Aldar Properties,undrawn_committed_facilities,3973864,AED_000,AT-2022-12-31,aldar-annual-report-2023-full.pdf,216,"in the form of bilateral agreements (2022: AED 3,973,864 thousand)",
+140,Aldar Properties,undrawn_committed_facilities,7465489,AED_000,AT-2023-12-31,aldar-annual-report-2023-full.pdf,216,"As at 31 December 2023, the Group had AED 7,465,489 thousand of undrawn, committed term and revolving credit facilities",bilateral agreements
+141,Dubai Islamic Bank,additions_investment_in_sukuk,-21729952,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Additions in Investment in Sukuk (20,378,723) (21,729,952)",printed in parentheses (outflow)
+142,Dubai Islamic Bank,additions_investment_in_sukuk,-20378723,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Additions in Investment in Sukuk (20,378,723) (21,729,952)",printed in parentheses (outflow)
+143,Dubai Islamic Bank,adj_gain_on_sale_investment_in_sukuk,-96657,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Gain on sale of investment in Sukuk (140,898) (96,657)",printed in parentheses (deduction)
+144,Dubai Islamic Bank,adj_gain_on_sale_investment_in_sukuk,-140898,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Gain on sale of investment in Sukuk (140,898) (96,657)",printed in parentheses (deduction)
+145,Dubai Islamic Bank,amortization_sukuk_premium_discount,170,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Amortization of Sukuk premium/discount (1,131) 170",
+146,Dubai Islamic Bank,amortization_sukuk_premium_discount,-1131,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Amortization of Sukuk premium/discount (1,131) 170",printed in parentheses (deduction)
+147,Dubai Islamic Bank,capital_adequacy_ratio,18.3,PERCENT,AT-2024-12-31,dib-annual-report-2025.pdf,204,Capital adequacy ratio 15.5% 18.3%,Basel III per CBUAE
+148,Dubai Islamic Bank,capital_adequacy_ratio,15.5,PERCENT,AT-2025-12-31,dib-annual-report-2025.pdf,204,Capital adequacy ratio 15.5% 18.3%,Basel III per CBUAE; after the impact of the proposed dividend
+149,Dubai Islamic Bank,capital_adequacy_ratio,18.3,PERCENT,FY2024,dib-q2-2025-earnings-presentation.pdf,17,17.5% 18.1% 18.3% 18.3% 17.3% 16.7%,"Q4 '24 (year-end 2024) value, 4th in series; row assigned to CAR by legend order"
+150,Dubai Islamic Bank,capital_adequacy_ratio,16.7,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,17,17.5% 18.1% 18.3% 18.3% 17.3% 16.7%,"Q2 '25 (as at 30 Jun 2025) value; row read as CAR, the first series in the 'CAR CET1 Ratio Tier 1' legend"
+151,Dubai Islamic Bank,cash_and_balances_with_central_banks,26700468,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,140,"Cash and balances with central banks 7 36,869,986 26,700,468",comparative column
+152,Dubai Islamic Bank,cash_and_balances_with_central_banks,26700468,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,182,"Cash and balances with the central banks 7. 1 36,869,986 26,700,468",7.1 is a note reference
+153,Dubai Islamic Bank,cash_and_balances_with_central_banks,36869986,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,140,"Cash and balances with central banks 7 36,869,986 26,700,468",
+154,Dubai Islamic Bank,cash_and_balances_with_central_banks,36869986,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,182,"Cash and balances with the central banks 7. 1 36,869,986 26,700,468",7.1 is a note reference; figure is from the cash and cash equivalents note
+155,Dubai Islamic Bank,cash_and_balances_with_central_banks,26700,AED_MN,FY2024,dib-q2-2025-earnings-presentation.pdf,32,"Cash and balances with central banks 22,950 26,700",balance as at 31 Dec 2024
+156,Dubai Islamic Bank,cash_and_balances_with_central_banks,22950,AED_MN,H1-2025,dib-q2-2025-earnings-presentation.pdf,32,"Cash and balances with central banks 22,950 26,700",balance as at 30 Jun 2025; no point-in-time code for this date in the period list
+157,Dubai Islamic Bank,cash_and_balances_with_central_banks_total,36869986,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,195,"Cash and balances with central banks 26,831,511 10,038,475 – – – 36,869,986",Total column of maturity table
+158,Dubai Islamic Bank,cash_and_cash_equivalents,32342578,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,182,"Balance at 31 December 31,300,164 32,342,578",
+159,Dubai Islamic Bank,cash_and_cash_equivalents,31300164,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,182,"Balance at 31 December 31,300,164 32,342,578",
+160,Dubai Islamic Bank,cash_and_cash_equivalents_beginning_of_year,28503211,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Cash and cash equivalents at the beginning of the year 32,342,578 28,503,211","opening balance, i.e. at 31 Dec 2023"
+161,Dubai Islamic Bank,cash_and_cash_equivalents_beginning_of_year,32342578,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Cash and cash equivalents at the beginning of the year 32,342,578 28,503,211","opening balance, i.e. at 31 Dec 2024"
+162,Dubai Islamic Bank,cash_and_cash_equivalents_end_of_year,32342578,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,143,"Cash and cash equivalents at the end of the year (note 42) 31,300,164 32,342,578",
+163,Dubai Islamic Bank,cash_and_cash_equivalents_end_of_year,31300164,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,143,"Cash and cash equivalents at the end of the year (note 42) 31,300,164 32,342,578",
+164,Dubai Islamic Bank,cash_and_due_from_banks_gross,32342578,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,182,"42,256,889 32,342,578",unlabelled subtotal
+165,Dubai Islamic Bank,cash_and_due_from_banks_gross,42256889,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,182,"42,256,889 32,342,578",unlabelled subtotal before deducting balances over three months
+166,Dubai Islamic Bank,cash_generated_from_operations,15429047,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Cash generated from operations 13,781,459 15,429,047",
+167,Dubai Islamic Bank,cash_generated_from_operations,13781459,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Cash generated from operations 13,781,459 15,429,047",
+168,Dubai Islamic Bank,cet1_movement_at1_payment,-0.3,AED_BN,H1-2025,dib-q2-2025-earnings-presentation.pdf,17,(0.4) (0.1) (0.3) (0.1),"Printed (0.3), the 3rd deduction (AT1 Payment)"
+169,Dubai Islamic Bank,cet1_movement_net_profit,3.6,AED_BN,H1-2025,dib-q2-2025-earnings-presentation.pdf,17,CET1 FY '24 Net Profit Retained Earnings* OCI Movement AT1 Payment Others CET1 H1 '25,"CET1 bridge item, printed 3.6"
+170,Dubai Islamic Bank,cet1_movement_oci,-0.1,AED_BN,H1-2025,dib-q2-2025-earnings-presentation.pdf,17,(0.4) (0.1) (0.3) (0.1),"Printed (0.1), the 2nd deduction (OCI Movement)"
+171,Dubai Islamic Bank,cet1_movement_others,-0.1,AED_BN,H1-2025,dib-q2-2025-earnings-presentation.pdf,17,(0.4) (0.1) (0.3) (0.1),"Printed (0.1), the 4th deduction (Others). The bridge adds to 36.7 against the printed 36.8, a rounding gap"
+172,Dubai Islamic Bank,cet1_movement_retained_earnings,-0.4,AED_BN,H1-2025,dib-q2-2025-earnings-presentation.pdf,17,* RCRR movement (Retained Earnings),Printed (0.4). The footnote marks it as RCRR movement
+173,Dubai Islamic Bank,cet1_ratio,13.2,PERCENT,AT-2024-12-31,dib-annual-report-2025.pdf,204,Common Equity Tier 1 ratio 12.3% 13.2%,
+174,Dubai Islamic Bank,cet1_ratio,12.3,PERCENT,AT-2025-12-31,dib-annual-report-2025.pdf,204,Common Equity Tier 1 ratio 12.3% 13.2%,after the impact of the proposed dividend
+175,Dubai Islamic Bank,cet1_ratio,13.2,PERCENT,FY2024,dib-q2-2025-earnings-presentation.pdf,17,13.1% 13.7% 13.9% 13.2% 13.4% 13.0%,"Q4 '24 value, 4th in series"
+176,Dubai Islamic Bank,cet1_ratio,13.0,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,17,13.1% 13.7% 13.9% 13.2% 13.4% 13.0%,Q2 '25 value; row assigned to CET1 by legend order and because it is the lowest ratio
+177,Dubai Islamic Bank,collective_impairment_allowance_tier2,2925424,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Collective impairment allowance 2,106,086 2,925,424",
+178,Dubai Islamic Bank,collective_impairment_allowance_tier2,2106086,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Collective impairment allowance 2,106,086 2,925,424",
+179,Dubai Islamic Bank,cumulative_deferred_exchange_losses_cet1,-2028690,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Cumulative deferred exchange losses (2,371,129) (2,028,690)","deduction, printed in parentheses"
+180,Dubai Islamic Bank,cumulative_deferred_exchange_losses_cet1,-2371129,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Cumulative deferred exchange losses (2,371,129) (2,028,690)","deduction, printed in parentheses"
+181,Dubai Islamic Bank,dcm_deal_adnoc_2035_sukuk_coupon,4.750,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,4.750% 2035 Sukuk,"ADNOC sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 1.5bn size left out"
+182,Dubai Islamic Bank,dcm_deal_ajman_bank_2030_sukuk_coupon,5.125,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,5.125% 2030 Sukuk,"Ajman Bank sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"
+183,Dubai Islamic Bank,dcm_deal_al_rajhi_bank_sukuk_at1_coupon,6.250,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,6.250% 20230 Sukuk AT1,"Al Rajhi AT1 sukuk, January 2025. The page prints the year as '20230', which looks like a typo. Issuer coupon, not a DIB metric. US$ 1.5bn size left out"
+184,Dubai Islamic Bank,dcm_deal_al_rayan_bank_2030_sukuk_coupon,4.875,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,4.875% 2030 Sukuk,"Al Rayan sukuk, May 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"
+185,Dubai Islamic Bank,dcm_deal_aldar_investment_2035_sukuk_coupon,5.250,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,5.250% 2035 Sukuk,"Aldar Investment sukuk, March 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"
+186,Dubai Islamic Bank,dcm_deal_bapco_energies_2035_sukuk_coupon,6.250,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,6.250% 2035 Sukuk,"Bapco Energies sukuk, January 2025. Issuer coupon, not a DIB metric. US$ 1.0bn size left out"
+187,Dubai Islamic Bank,dcm_deal_boubyan_bank_2030_sukuk_coupon,4.973,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,4.973% 2030 Sukuk,"Boubyan sukuk, May 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"
+188,Dubai Islamic Bank,dcm_deal_damac_real_estate_sukuk_coupon,7.000,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,7.000% 20028 Sukuk,"Damac sukuk, February 2025. The page prints the year as '20028', which looks like a typo. Issuer coupon, not a DIB metric. US$ 750mn size left out"
+189,Dubai Islamic Bank,dcm_deal_dp_world_2035_sukuk_coupon,5.500,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,5.500% 2035 Sukuk,"DP World sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 1.5bn size left out"
+190,Dubai Islamic Bank,dcm_deal_emirates_islamic_bank_2030_sukuk_coupon,5.059,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,5.059% 2030 Sukuk,"Emirates Islamic sukuk, March 2025. Issuer coupon, not a DIB metric. US$ 750mn size left out"
+191,Dubai Islamic Bank,dcm_deal_first_abu_dhabi_bank_2030_sukuk_coupon,5.153,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,5.153% 2030 Sukuk,"FAB sukuk, January 2025. Issuer coupon, not a DIB metric. US$ 800mn size left out (no USD unit)"
+192,Dubai Islamic Bank,dcm_deal_islamic_development_bank_2030_sukuk_coupon,4.211,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,4.211% 2030 Sukuk,"IsDB sukuk, March 2025. Issuer coupon, not a DIB metric. US$ 1.75bn size left out (no USD unit)"
+193,Dubai Islamic Bank,dcm_deal_kingdom_of_bahrain_2033_sukuk_coupon,6.250,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,6.250% 2033 Sukuk,"Kingdom of Bahrain sukuk, April 2025. The coupon is the issuer's, not a DIB metric. DIB was JLM & Bookrunner. The US$ 1.75bn deal size is left out because no USD unit is allowed"
+194,Dubai Islamic Bank,dcm_deal_kuwait_finance_house_2029_sukuk_coupon,5.376,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,5.376% 2029 Sukuk,"KFH sukuk, January 2025. Issuer coupon, not a DIB metric. US$ 1.00bn size left out"
+195,Dubai Islamic Bank,dcm_deal_mashreq_bank_2030_sukuk_coupon,5.030,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,5.030% 2030 Sukuk,"Mashreq sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"
+196,Dubai Islamic Bank,dcm_deal_omniyat_2028_sukuk_coupon,8.375,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,8.375% 2028 Sukuk,"Omniyat sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"
+197,Dubai Islamic Bank,dcm_deal_public_investment_fund_2032_sukuk_coupon,4.875,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,4.875% 2032 Sukuk,"PIF sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 1.25bn size left out"
+198,Dubai Islamic Bank,dcm_deal_qatar_islamic_bank_2030_sukuk_coupon,4.803,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,4.803% 2030 Sukuk,"QIB sukuk, June 2025. Issuer coupon, not a DIB metric. US$ 750mn size left out"
+199,Dubai Islamic Bank,dcm_deal_republic_of_turkiye_2030_sukuk_coupon,6.750,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,6.750% 2030 Sukuk,"Republic of Turkiye sukuk, June 2025. Issuer coupon, not a DIB metric. US$ 2.50bn size left out"
+200,Dubai Islamic Bank,dcm_deal_saudi_electricity_2030_sukuk_coupon,5.225,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,5.225% 2030 sukuk,"SEC 2030 tranche, February 2025. The US$ 2.75bn total covers both tranches and is left out. Issuer coupon, not a DIB metric"
+201,Dubai Islamic Bank,dcm_deal_saudi_electricity_2035_sukuk_coupon,5.489,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,5.489% 2035 sukuk,"SEC 2035 tranche, February 2025. Issuer coupon, not a DIB metric"
+202,Dubai Islamic Bank,dcm_deal_sharjah_islamic_bank_2030_sukuk_coupon,5.200,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,5.200% 2030 Sukuk,"SIB senior sukuk, February 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"
+203,Dubai Islamic Bank,dcm_deal_sharjah_islamic_bank_2031_sukuk_at1_coupon,6.125,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,6.125% 2031 Sukuk AT1,"SIB AT1 sukuk, May 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"
+204,Dubai Islamic Bank,dcm_deal_sobha_realty_2029_sukuk_coupon,7.996,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,34,7.996% 2029 Sukuk,"Sobha Realty sukuk, May 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"
+205,Dubai Islamic Bank,deferred_tax_assets_deduction_cet1,-126997,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Deferred tax assets (123,533) (126,997)","deduction, printed in parentheses"
+206,Dubai Islamic Bank,deferred_tax_assets_deduction_cet1,-123533,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Deferred tax assets (123,533) (126,997)","deduction, printed in parentheses"
+207,Dubai Islamic Bank,equity_attributable_to_owners_and_sukuk_holders,44557309,AED_000,AT-2024-01-01,dib-annual-report-2025.pdf,142,"Balance at 1 January 2024 7, 24 0 ,74 4 8,264,250 14,784,668 (1,331,986) (1,741,437) 17, 3 41 , 07 0 4 4, 55 7, 3 0 9 2,876,824 47, 43 4, 1 33",opening balance; includes Tier 1 Sukuk
+208,Dubai Islamic Bank,equity_attributable_to_owners_and_sukuk_holders,49824798,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,140,"Equity attributable to owners and Sukuk-holders of the Bank 49,907,972 49,824,798",comparative column; includes Tier 1 Sukuk
+209,Dubai Islamic Bank,equity_attributable_to_owners_and_sukuk_holders,49824798,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,142,"Balance at 1 January 2025 7,240,744 10,100,750 15,874,668 (1,267,060) (2,028,690) 19,904,386 49,824,798 3,028,081 52,852,879",includes Tier 1 Sukuk
+210,Dubai Islamic Bank,equity_attributable_to_owners_and_sukuk_holders,49907972,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,140,"Equity attributable to owners and Sukuk-holders of the Bank 49,907,972 49,824,798",includes Tier 1 Sukuk
+211,Dubai Islamic Bank,equity_attributable_to_owners_and_sukuk_holders,49907972,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,142,"Balance at 31 December 2025 7,240,744 7,346,000 16,476,768 (1,196,843) (2,371,129) 22,412,432 49,907,972 3,227,512 53,135,484",includes Tier 1 Sukuk
+212,Dubai Islamic Bank,funding_share_sukuk_financing,6,PERCENT,AT-2025-06-30,dib-q2-2025-earnings-presentation.pdf,16,Sukuk Financing 6%,
+213,Dubai Islamic Bank,fx_effect_on_cash_held_in_foreign_currencies,4988,AED_000,FY2024,dib-annual-report-2025.pdf,143,"foreign currencies (43,222) 4,988",line: Effect of exchange rate changes on the balance of cash held in foreign currencies
+214,Dubai Islamic Bank,fx_effect_on_cash_held_in_foreign_currencies,-43222,AED_000,FY2025,dib-annual-report-2025.pdf,143,"foreign currencies (43,222) 4,988",line: Effect of exchange rate changes on the balance of cash held in foreign currencies; parentheses = negative
+215,Dubai Islamic Bank,intangible_assets_deduction_cet1,-215824,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Intangible assets (311,557) (215,824)","deduction, printed in parentheses"
+216,Dubai Islamic Bank,intangible_assets_deduction_cet1,-311557,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Intangible assets (311,557) (215,824)","deduction, printed in parentheses"
+217,Dubai Islamic Bank,investment_fair_value_reserve_cet1,-1270120,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Investment fair value reserve (1,204,416) (1,270,120)","deduction, printed in parentheses"
+218,Dubai Islamic Bank,investment_fair_value_reserve_cet1,-1204416,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Investment fair value reserve (1,204,416) (1,270,120)","deduction, printed in parentheses"
+219,Dubai Islamic Bank,investment_in_sukuk,82160734,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,140,"Investment in Sukuk 10 90,588,649 82,160,734",comparative column
+220,Dubai Islamic Bank,investment_in_sukuk,90588649,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,140,"Investment in Sukuk 10 90,588,649 82,160,734",
+221,Dubai Islamic Bank,investments_in_islamic_sukuk_amortized_cost,82161,AED_MN,FY2024,dib-q2-2025-earnings-presentation.pdf,32,"Investments in Islamic Sukuk measured at amortized cost 89,285 82,161",balance as at 31 Dec 2024
+222,Dubai Islamic Bank,investments_in_islamic_sukuk_amortized_cost,89285,AED_MN,H1-2025,dib-q2-2025-earnings-presentation.pdf,32,"Investments in Islamic Sukuk measured at amortized cost 89,285 82,161",balance as at 30 Jun 2025
+223,Dubai Islamic Bank,investments_in_sukuk_total,90588649,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,195,"Investments in Sukuk 1,951,819 8,200,445 53,677,353 26,759,032 – 90,588,649",Total column
+224,Dubai Islamic Bank,issuance_of_sukuk,3673000,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Issuance of Sukuk 3,673,000 3,673,000",
+225,Dubai Islamic Bank,issuance_of_sukuk,3673000,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Issuance of Sukuk 3,673,000 3,673,000",
+226,Dubai Islamic Bank,liquidity_coverage_ratio,146,PERCENT,AT-2024-06-30,dib-q2-2025-earnings-presentation.pdf,16,146% 140% 159% 133% 128%,Q2 '24. Assigned to the series as above; check against the chart
+227,Dubai Islamic Bank,liquidity_coverage_ratio,159,PERCENT,AT-2024-12-31,dib-q2-2025-earnings-presentation.pdf,16,146% 140% 159% 133% 128%,Q4 '24. Assigned to the series as above; check against the chart
+228,Dubai Islamic Bank,liquidity_coverage_ratio,128,PERCENT,AT-2025-06-30,dib-q2-2025-earnings-presentation.pdf,16,146% 140% 159% 133% 128%,Q2 '25. The text extraction does not say which series is LCR; it is taken from the higher series (168..128). Check against the chart
+229,Dubai Islamic Bank,net_cash_from_financing_activities,1262311,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Net cash (used in)/generated from financing activities (6,205,557) 1,262,311",
+230,Dubai Islamic Bank,net_cash_from_financing_activities,-6205557,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Net cash (used in)/generated from financing activities (6,205,557) 1,262,311",printed in parentheses (net outflow)
+231,Dubai Islamic Bank,net_cash_from_operating_activities,15259792,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Net cash generated from operating activities 12,982,923 15,259,792",
+232,Dubai Islamic Bank,net_cash_from_operating_activities,12982923,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Net cash generated from operating activities 12,982,923 15,259,792",
+233,Dubai Islamic Bank,net_cash_used_in_investing_activities,-12687724,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Net cash used in investing activities (7,776,558) (12,687 ,724)","printed with stray space as (12,687 ,724); parentheses = outflow"
+234,Dubai Islamic Bank,net_cash_used_in_investing_activities,-7776558,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Net cash used in investing activities (7,776,558) (12,687 ,724)",printed in parentheses (outflow)
+235,Dubai Islamic Bank,net_change_in_cash_and_cash_equivalents,3834379,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Net (decrease)/increase in cash and cash equivalents (999,192) 3,834,379",
+236,Dubai Islamic Bank,net_change_in_cash_and_cash_equivalents,-999192,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Net (decrease)/increase in cash and cash equivalents (999,192) 3,834,379",printed in parentheses (decrease)
+237,Dubai Islamic Bank,net_financing_assets_and_sukuk_investments,295,AED_BN,FY2024,dib-q2-2025-earnings-presentation.pdf,12,Net Financing Assets & Sukuk Investments 327 295 11% 278 18%,
+238,Dubai Islamic Bank,net_financing_assets_and_sukuk_investments,327,AED_BN,H1-2025,dib-q2-2025-earnings-presentation.pdf,12,Net Financing Assets & Sukuk Investments 327 295 11% 278 18%,The parts 237 + 89 add to 326. The printed 327 probably reflects rounding.
+239,Dubai Islamic Bank,net_financing_assets_and_sukuk_investments_growth_yoy,18,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,12,Net Financing Assets & Sukuk Investments 327 295 11% 278 18%,
+240,Dubai Islamic Bank,net_financing_assets_and_sukuk_investments_growth_ytd,11,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,12,Net Financing Assets & Sukuk Investments 327 295 11% 278 18%,
+241,Dubai Islamic Bank,operating_cash_flow_before_working_capital_changes,8431030,AED_000,FY2024,dib-annual-report-2025.pdf,143,"assets and liabilities 8,576,511 8,431,030",line: Operating cash flow before changes in operating assets and liabilities
+242,Dubai Islamic Bank,operating_cash_flow_before_working_capital_changes,8576511,AED_000,FY2025,dib-annual-report-2025.pdf,143,"assets and liabilities 8,576,511 8,431,030",line: Operating cash flow before changes in operating assets and liabilities
+243,Dubai Islamic Bank,other_reserves_cet1,13784668,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Other reserves 13,784,668 13,784,668",
+244,Dubai Islamic Bank,other_reserves_cet1,13784668,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Other reserves 13,784,668 13,784,668",
+245,Dubai Islamic Bank,payment_of_sukuk,0,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Payment of Sukuk (2,754,572) –",printed as a dash (nil)
+246,Dubai Islamic Bank,payment_of_sukuk,-2754572,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Payment of Sukuk (2,754,572) –",printed in parentheses (outflow)
+247,Dubai Islamic Bank,proceeds_disposal_maturity_investment_in_sukuk,7858978,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Proceeds from disposal/maturity of investment in Sukuk 12,115,232 7, 8 5 8 , 97 8","printed with stray spaces as 7, 8 5 8 , 97 8"
+248,Dubai Islamic Bank,proceeds_disposal_maturity_investment_in_sukuk,12115232,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Proceeds from disposal/maturity of investment in Sukuk 12,115,232 7, 8 5 8 , 97 8",
+249,Dubai Islamic Bank,profit_attributable_to_tier1_sukuk_holders,-404030,AED_000,FY2024,dib-annual-report-2025.pdf,182,"Profit attributable to Tier 1 Sukuk-holders (414,360) (404,030)",printed in parentheses; a deduction in the EPS calculation
+250,Dubai Islamic Bank,profit_attributable_to_tier1_sukuk_holders,-414360,AED_000,FY2025,dib-annual-report-2025.pdf,182,"Profit attributable to Tier 1 Sukuk-holders (414,360) (404,030)",printed in parentheses; a deduction in the EPS calculation
+251,Dubai Islamic Bank,regulatory_capital_cet1,34.0,AED_BN,FY2024,dib-q2-2025-earnings-presentation.pdf,17,32.9 34.4 36.1 34.0 35.6 36.8,Q4 '24 value
+252,Dubai Islamic Bank,regulatory_capital_cet1,36.8,AED_BN,H1-2025,dib-q2-2025-earnings-presentation.pdf,17,32.9 34.4 36.1 34.0 35.6 36.8,Q2 '25 value in the Regulatory Capital (AED Bn) chart
+253,Dubai Islamic Bank,regulatory_capital_tier2,2.9,AED_BN,FY2024,dib-q2-2025-earnings-presentation.pdf,17,8.3 8.3 8.3 10.1 7.3 7.32.9 2.9 3.0 2.9 3.1 3.2,"Q4 '24 Tier 2, 4th Tier 2 value"
+254,Dubai Islamic Bank,regulatory_capital_tier2,3.2,AED_BN,H1-2025,dib-q2-2025-earnings-presentation.pdf,17,8.3 8.3 8.3 10.1 7.3 7.32.9 2.9 3.0 2.9 3.1 3.2,"Q2 '25 Tier 2, last value in the string"
+255,Dubai Islamic Bank,retained_earnings_cet1,16652186,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Retained earnings 19,882,943 16,652,186",
+256,Dubai Islamic Bank,retained_earnings_cet1,19882943,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Retained earnings 19,882,943 16,652,186",
+257,Dubai Islamic Bank,share_capital_cet1,7240744,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Share capital 7,240,744 7, 24 0 ,74 4",2024 figure printed with irregular spacing in source
+258,Dubai Islamic Bank,share_capital_cet1,7240744,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Share capital 7,240,744 7, 24 0 ,74 4",
+259,Dubai Islamic Bank,sukuk_financing_instruments,24,AED_BN,FY2024,dib-q2-2025-earnings-presentation.pdf,12,Sukuk financing instruments 21 24 (11%) 24 (11%),Balance as at 31 Dec 2024
+260,Dubai Islamic Bank,sukuk_financing_instruments,24154,AED_MN,FY2024,dib-q2-2025-earnings-presentation.pdf,32,"Sukuk financing instruments 21,397 24,154","balance as at 31 Dec 2024; liability, separate from Tier 1 Sukuk in equity"
+261,Dubai Islamic Bank,sukuk_financing_instruments,21,AED_BN,H1-2025,dib-q2-2025-earnings-presentation.pdf,12,Sukuk financing instruments 21 24 (11%) 24 (11%),Balance as at 30 June 2025
+262,Dubai Islamic Bank,sukuk_financing_instruments,21397,AED_MN,H1-2025,dib-q2-2025-earnings-presentation.pdf,32,"Sukuk financing instruments 21,397 24,154","balance as at 30 Jun 2025; liability, separate from Tier 1 Sukuk in equity"
+263,Dubai Islamic Bank,sukuk_financing_instruments_growth_yoy,-11,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,12,Sukuk financing instruments 21 24 (11%) 24 (11%),"Printed as (11%), meaning a decrease"
+264,Dubai Islamic Bank,sukuk_financing_instruments_growth_ytd,-11,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,12,Sukuk financing instruments 21 24 (11%) 24 (11%),"Printed as (11%), meaning a decrease"
+265,Dubai Islamic Bank,sukuk_investments,82,AED_BN,FY2024,dib-q2-2025-earnings-presentation.pdf,12,Sukuk Investments 89 82 9% 79 14%,Balance as at 31 Dec 2024
+266,Dubai Islamic Bank,sukuk_investments,89,AED_BN,H1-2025,dib-q2-2025-earnings-presentation.pdf,12,Sukuk Investments 89 82 9% 79 14%,Balance as at 30 June 2025
+267,Dubai Islamic Bank,sukuk_investments_growth_yoy,14,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,12,Sukuk Investments 89 82 9% 79 14%,
+268,Dubai Islamic Bank,sukuk_investments_growth_ytd,9,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,12,Sukuk Investments 89 82 9% 79 14%,
+269,Dubai Islamic Bank,sukuk_issued,24154397,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,140,"Sukuk issued 20 25,070,676 24,154,397",comparative column
+270,Dubai Islamic Bank,sukuk_issued,25070676,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,140,"Sukuk issued 20 25,070,676 24,154,397",
+271,Dubai Islamic Bank,sukuk_issued_1_to_5_years,16528546,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,195,"Sukuk issued 4,774,901 3,673,000 16,528,546 94,229 – 25,070,676",1 year to 5 years bucket
+272,Dubai Islamic Bank,sukuk_issued_3_months_to_1_year,3673000,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,195,"Sukuk issued 4,774,901 3,673,000 16,528,546 94,229 – 25,070,676",3 months to 1 year bucket
+273,Dubai Islamic Bank,sukuk_issued_less_than_3_months,4774901,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,195,"Sukuk issued 4,774,901 3,673,000 16,528,546 94,229 – 25,070,676",Less than 3 months bucket
+274,Dubai Islamic Bank,sukuk_issued_over_5_years,94229,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,195,"Sukuk issued 4,774,901 3,673,000 16,528,546 94,229 – 25,070,676",Over 5 years bucket
+275,Dubai Islamic Bank,sukuk_issued_total,25070676,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,195,"Sukuk issued 4,774,901 3,673,000 16,528,546 94,229 – 25,070,676",Total column
+276,Dubai Islamic Bank,tier1_capital_ratio,17.2,PERCENT,AT-2024-12-31,dib-annual-report-2025.pdf,204,Tier 1 Capital ratio 14.8% 17. 2 %,2024 figure printed with irregular spacing in source
+277,Dubai Islamic Bank,tier1_capital_ratio,14.8,PERCENT,AT-2025-12-31,dib-annual-report-2025.pdf,204,Tier 1 Capital ratio 14.8% 17. 2 %,after the impact of the proposed dividend
+278,Dubai Islamic Bank,tier1_ratio,17.2,PERCENT,FY2024,dib-q2-2025-earnings-presentation.pdf,17,16.4% 16.9% 17.1% 17.2% 16.1% 15.6%,"Q4 '24 value, 4th in series"
+279,Dubai Islamic Bank,tier1_ratio,15.6,PERCENT,H1-2025,dib-q2-2025-earnings-presentation.pdf,17,16.4% 16.9% 17.1% 17.2% 16.1% 15.6%,"Q2 '25 value; row assigned to Tier 1 by legend order, and it falls between CET1 and CAR"
+280,Dubai Islamic Bank,tier1_sukuk_3_issuance_amount,2754750,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,179,"6.25% per annum paid semi-annually On or after January 2025 – 2,754,750",nil at 31 Dec 2025
+281,Dubai Islamic Bank,tier1_sukuk_3_profit_rate,6.25,PERCENT,AT-2024-12-31,dib-annual-report-2025.pdf,179,6.25% per annum paid semi-annually,"DIB Tier 1 Sukuk (3), issued Jan 2019"
+282,Dubai Islamic Bank,tier1_sukuk_4_issuance_amount,3673000,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,179,"4.63% per annum paid semi-annually On or after May 2026 3,673,000 3,673,000",
+283,Dubai Islamic Bank,tier1_sukuk_4_issuance_amount,3673000,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,179,"4.63% per annum paid semi-annually On or after May 2026 3,673,000 3,673,000",
+284,Dubai Islamic Bank,tier1_sukuk_4_profit_rate,4.63,PERCENT,AT-2025-12-31,dib-annual-report-2025.pdf,179,4.63% per annum paid semi-annually,"DIB Tier 1 Sukuk (4), issued Nov 2020"
+285,Dubai Islamic Bank,tier1_sukuk_5_issuance_amount,1836500,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,179,"3.38% per annum paid semi-annually On or after October 2026 1,836,500 1,836,500",
+286,Dubai Islamic Bank,tier1_sukuk_5_issuance_amount,1836500,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,179,"3.38% per annum paid semi-annually On or after October 2026 1,836,500 1,836,500",
+287,Dubai Islamic Bank,tier1_sukuk_5_profit_rate,3.38,PERCENT,AT-2025-12-31,dib-annual-report-2025.pdf,179,3.38% per annum paid semi-annually,"DIB Tier 1 Sukuk (5), issued Apr 2021"
+288,Dubai Islamic Bank,tier1_sukuk_6_issuance_amount,1836500,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,179,"5.25% per annum paid semi-annually On or after April 2030 1,836,500 1,836,500",
+289,Dubai Islamic Bank,tier1_sukuk_6_issuance_amount,1836500,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,179,"5.25% per annum paid semi-annually On or after April 2030 1,836,500 1,836,500",
+290,Dubai Islamic Bank,tier1_sukuk_6_profit_rate,5.25,PERCENT,AT-2025-12-31,dib-annual-report-2025.pdf,179,5.25% per annum paid semi-annually,"DIB Tier 1 Sukuk (6), issued Oct 2024"
+291,Dubai Islamic Bank,tier1_sukuk_at1,10100750,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Tier 1 Sukuk 7,346,000 10,100,750",
+292,Dubai Islamic Bank,tier1_sukuk_at1,7346000,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Tier 1 Sukuk 7,346,000 10,100,750",
+293,Dubai Islamic Bank,tier1_sukuk_issuance,1836500,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Tier 1 Sukuk issuance – 1,836,500",
+294,Dubai Islamic Bank,tier1_sukuk_issuance,0,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Tier 1 Sukuk issuance – 1,836,500",printed as a dash (nil)
+295,Dubai Islamic Bank,tier1_sukuk_issuance_cost,-3286,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Tier 1 Sukuk issuance cost (751) (3,286)",printed in parentheses (outflow)
+296,Dubai Islamic Bank,tier1_sukuk_issuance_cost,-751,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Tier 1 Sukuk issuance cost (751) (3,286)",printed in parentheses (outflow)
+297,Dubai Islamic Bank,tier1_sukuk_profit_distribution,-404030,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Tier 1 Sukuk profit distribution (414,360) (404,030)",printed in parentheses (outflow)
+298,Dubai Islamic Bank,tier1_sukuk_profit_distribution,-414360,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Tier 1 Sukuk profit distribution (414,360) (404,030)",printed in parentheses (outflow)
+299,Dubai Islamic Bank,tier1_sukuk_redemption,0,AED_000,FY2024,dib-annual-report-2025.pdf,143,"Tier 1 Sukuk redemption (2,754,750) –",printed as a dash (nil)
+300,Dubai Islamic Bank,tier1_sukuk_redemption,-2754750,AED_000,FY2025,dib-annual-report-2025.pdf,143,"Tier 1 Sukuk redemption (2,754,750) –",printed in parentheses (outflow)
+301,Dubai Islamic Bank,tier1_sukuk_total,10100750,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,179,"7,346,000 10,100,750",
+302,Dubai Islamic Bank,tier1_sukuk_total,7346000,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,179,"7,346,000 10,100,750",
+303,Dubai Islamic Bank,tier_1_sukuk,8264250,AED_000,AT-2024-01-01,dib-annual-report-2025.pdf,142,"Balance at 1 January 2024 7, 24 0 ,74 4 8,264,250 14,784,668 (1,331,986) (1,741,437) 17, 3 41 , 07 0 4 4, 55 7, 3 0 9 2,876,824 47, 43 4, 1 33",opening balance; PDF text has broken digit spacing
+304,Dubai Islamic Bank,tier_1_sukuk,10100750,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,140,"Tier 1 Sukuk 25 7,346,000 10,100,750",comparative column; equity-classified hybrid capital
+305,Dubai Islamic Bank,tier_1_sukuk,10100750,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,142,"Balance at 1 January 2025 7,240,744 10,100,750 15,874,668 (1,267,060) (2,028,690) 19,904,386 49,824,798 3,028,081 52,852,879",
+306,Dubai Islamic Bank,tier_1_sukuk,7346000,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,140,"Tier 1 Sukuk 25 7,346,000 10,100,750",equity-classified hybrid capital
+307,Dubai Islamic Bank,tier_1_sukuk,7346000,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,142,"Balance at 31 December 2025 7,240,744 7,346,000 16,476,768 (1,196,843) (2,371,129) 22,412,432 49,907,972 3,227,512 53,135,484",
+308,Dubai Islamic Bank,tier_1_sukuk,10101,AED_MN,FY2024,dib-q2-2025-earnings-presentation.pdf,32,"Tier 1 Sukuk 7,346 10,101",balance as at 31 Dec 2024; hybrid capital shown in equity
+309,Dubai Islamic Bank,tier_1_sukuk,7346,AED_MN,H1-2025,dib-q2-2025-earnings-presentation.pdf,32,"Tier 1 Sukuk 7,346 10,101",balance as at 30 Jun 2025; hybrid capital shown in equity
+310,Dubai Islamic Bank,tier_1_sukuk_issuance,1836500,AED_000,FY2024,dib-annual-report-2025.pdf,142,"Tier 1 Sukuk issuance – 1,836,500 – – – – 1,836,500 – 1,836,500",
+311,Dubai Islamic Bank,tier_1_sukuk_profit_distribution,-404030,AED_000,FY2024,dib-annual-report-2025.pdf,142,"Tier 1 Sukuk profit distribution – – – – – (404,030) (404,030) – (404,030)",printed in parentheses (negative)
+312,Dubai Islamic Bank,tier_1_sukuk_profit_distribution,-414360,AED_000,FY2025,dib-annual-report-2025.pdf,142,"Tier 1 Sukuk profit distribution – – – – – (414,360) (414,360) – (414,360)",printed in parentheses (negative)
+313,Dubai Islamic Bank,tier_1_sukuk_redemption,-2754750,AED_000,FY2025,dib-annual-report-2025.pdf,142,"Tier 1 Sukuk redemption – (2,754,750) – – – – (2,754,750) – (2,754,750)",printed in parentheses (negative)
+314,Dubai Islamic Bank,total_additional_tier1_capital,10100750,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Total Additional Tier 1 Capital 7,346,000 10,100,750",
+315,Dubai Islamic Bank,total_additional_tier1_capital,7346000,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Total Additional Tier 1 Capital 7,346,000 10,100,750",
+316,Dubai Islamic Bank,total_assets_no_maturity,11602978,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,195,"Total assets 57,389,845 56,103,020 182,584,518 108,267,882 11,602,978 415,948,243",No maturity bucket
+317,Dubai Islamic Bank,total_cet1_capital,34035967,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Total CET 1 Capital 36,897,720 34,035,967",
+318,Dubai Islamic Bank,total_cet1_capital,36897720,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Total CET 1 Capital 36,897,720 34,035,967",
+319,Dubai Islamic Bank,total_tier1_capital,44136717,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Total Tier 1 Capital 44,243,720 44,136,717",
+320,Dubai Islamic Bank,total_tier1_capital,44243720,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Total Tier 1 Capital 44,243,720 44,136,717",
+321,Dubai Islamic Bank,total_tier2_capital,2925424,AED_000,AT-2024-12-31,dib-annual-report-2025.pdf,204,"Total Tier 2 Capital 2,106,086 2,925,424",
+322,Dubai Islamic Bank,total_tier2_capital,2106086,AED_000,AT-2025-12-31,dib-annual-report-2025.pdf,204,"Total Tier 2 Capital 2,106,086 2,925,424",
+323,Emirates NBD,cbuae_minimum_cet1_ratio,11.07,PERCENT,AT-2025-12-31,enbd-fy2025-investor-presentation.pdf,23,"CET-1: 11.07%, T1: 12.57% & CAR: 14.57%","Regulatory minimum, not ENBD's actual ratio; minima rise 30bps from January 2026 (CCyB)"
+324,Emirates NBD,cet1_capital,119.0,AED_BN,AT-2025-12-31,enbd-fy2025-investor-presentation.pdf,23,101.3 25.6 (6.3) (0.9) (0.7) 119.0,Capital progression waterfall; opening CET1 at 31-Dec-24 of 101.3 AED bn not reported because the period is not in the schema
+325,Emirates NBD,cet1_movement_cessation_of_ecl,-0.9,AED_BN,FY2025,enbd-fy2025-investor-presentation.pdf,23,101.3 25.6 (6.3) (0.9) (0.7) 119.0,Printed as (0.9); waterfall step labelled Cessation of ECL
+326,Emirates NBD,cet1_movement_dividend,-6.3,AED_BN,FY2025,enbd-fy2025-investor-presentation.pdf,23,101.3 25.6 (6.3) (0.9) (0.7) 119.0,"Printed as (6.3). Relates to the 100fils proposed dividend, which is not reported separately because fils is not a schema unit"
+327,Emirates NBD,cet1_movement_others,-0.7,AED_BN,FY2025,enbd-fy2025-investor-presentation.pdf,23,101.3 25.6 (6.3) (0.9) (0.7) 119.0,Printed as (0.7); footnote breaks it into the two items below
+328,Emirates NBD,cet1_movement_others_at1_interest_and_other,0.9,AED_BN,FY2025,enbd-fy2025-investor-presentation.pdf,23,*Others include (1.6) hyperinflation adj. & 0.9 interest on AT1s and others,"Printed without brackets, so recorded as positive; -1.6 + 0.9 = -0.7 matches the Others step"
+329,Emirates NBD,cet1_movement_others_hyperinflation_adjustment,-1.6,AED_BN,FY2025,enbd-fy2025-investor-presentation.pdf,23,*Others include (1.6) hyperinflation adj. & 0.9 interest on AT1s and others,IAS 29 adjustment; the slide calls it capital neutral
+330,Emirates NBD,cet1_movement_profit_and_oci,25.6,AED_BN,FY2025,enbd-fy2025-investor-presentation.pdf,23,101.3 25.6 (6.3) (0.9) (0.7) 119.0,Waterfall step labelled Profit & OCI
+331,Emirates NBD,cet1_ratio,14.4,PERCENT,AT-2025-12-31,enbd-fy2025-investor-presentation.pdf,23,Healthy Common Equity Tier 1 (CET-1) ratio at 14.4% supporting strong,Q1-Q3 2025 and Q4-24 chart values not reported because those periods are not in the schema
+332,Emirates NBD,liabilities_share_debt_sukuk,9,PERCENT,AT-2025-12-31,enbd-fy2025-investor-presentation.pdf,22,Customer deposits 77% Debt / Sukuk 9%,Share of composition of liabilities and debt issued
+333,Emirates NBD,liquidity_coverage_ratio,152,PERCENT,AT-2025-12-31,enbd-fy2025-investor-presentation.pdf,22,LCR of 152% and ADR of 81% demonstrating healthy liquidity,
+334,Emirates NBD,term_debt_and_sukuk_issued,33.4,AED_BN,FY2025,enbd-fy2025-investor-presentation.pdf,22,ENBD issued over AED 33.4bn of term Debt & Sukuk in FY 25,"Stated as 'over', so this is a lower bound"
+335,Emirates NBD,term_debt_sukuk_syndicated_loans_outstanding,90,AED_BN,AT-2025-12-31,enbd-fy2025-investor-presentation.pdf,22,Maturity profile of AED 90bn Term debt/Sukuk/Syndicated loans,Total behind the maturity profile chart; includes DenizBank
+336,Emirates NBD,total_capital_adequacy_ratio,16.6,PERCENT,AT-2025-12-31,enbd-fy2025-investor-presentation.pdf,23,17.1 17.0 17.0 16.9 16.6,"Chart series Total, last value (Q4-25)"

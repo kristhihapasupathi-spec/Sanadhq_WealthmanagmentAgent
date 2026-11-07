@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Filings are the issuers' copyright. They are fetched from public investor-
+# relations pages for analysis, which is fair use; redistributing them in a
+# repository is not. Keep them local. The evidence store records the document
+# name, page and quote, which is what a reader needs to check a claim -- and a
+# short quote with a citation is quotation, not republication.
+data/filings/
+
+# Extracted page text, rebuilt from the PDFs on demand.
+data/cache/

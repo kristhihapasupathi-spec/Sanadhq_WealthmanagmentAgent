@@ -1,0 +1,233 @@
+[
+ {
+  "key": "noya_retail_leased_occupancy",
+  "value": "100",
+  "unit": "PERCENT",
+  "period": "AT-2025-12-31",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "Collection and Noya Retail, both being d -hold assets, were also completed in 2025, with the latter now 100% leased.",
+  "agent": "filings-reader",
+  "note": "Status given as 'now', at the 9 Feb 2026 call; not stated as of 31 Dec 2025"
+ },
+ {
+  "key": "industrial_logistics_adjusted_ebitda",
+  "value": "106",
+  "unit": "AED_MN",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "Industrial and Logistics  adjusted EBITDA rose 72% to 106 million dirhams",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "industrial_logistics_adjusted_ebitda_growth_yoy",
+  "value": "72",
+  "unit": "PERCENT",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "Industrial and Logistics  adjusted EBITDA rose 72% to 106 million dirhams",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "hospitality_occupancy",
+  "value": "72",
+  "unit": "PERCENT",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "The Hospitality portfolio maintained 72% occupancy in 2025",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "hospitality_adr_growth_yoy",
+  "value": "12",
+  "unit": "PERCENT",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "achieved a 12% increase in average daily rates alongside a 10% rise in RevPAR",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "hospitality_revpar_growth_yoy",
+  "value": "10",
+  "unit": "PERCENT",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "achieved a 12% increase in average daily rates alongside a 10% rise in RevPAR",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "hospitality_adjusted_ebitda",
+  "value": "372",
+  "unit": "AED_MN",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "Adjusted EBITDA reached 372 million dirhams, up 6%",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "hospitality_adjusted_ebitda_growth_yoy",
+  "value": "6",
+  "unit": "PERCENT",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "Adjusted EBITDA reached 372 million dirhams, up 6%",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "hospitality_transformation_programme_size",
+  "value": "1.5",
+  "unit": "AED_BN",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "as part of our 1.5-billion-dirham transformation programme",
+  "agent": "filings-reader",
+  "note": "Total programme size, not money spent in 2025"
+ },
+ {
+  "key": "education_adjusted_ebitda",
+  "value": "274",
+  "unit": "AED_MN",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "The Education platform recorded adjusted EBITDA of 274 million, up 3% year on year.",
+  "agent": "filings-reader",
+  "note": "Currency not printed in this sentence; dirhams assumed from context. Includes pre-opening costs for new schools"
+ },
+ {
+  "key": "education_adjusted_ebitda_growth_yoy",
+  "value": "3",
+  "unit": "PERCENT",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "The Education platform recorded adjusted EBITDA of 274 million, up 3% year on year.",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "estates_adjusted_ebitda",
+  "value": "481",
+  "unit": "AED_MN",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "with adjusted EBITDA rising 19% to 481 million dirhams",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "estates_adjusted_ebitda_growth_yoy",
+  "value": "19",
+  "unit": "PERCENT",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "with adjusted EBITDA rising 19% to 481 million dirhams",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "capital_raised",
+  "value": "18.7",
+  "unit": "AED_BN",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "In 2025, we raised 18.7 billion dirhams in capital",
+  "agent": "filings-reader",
+  "note": ""
+ },
+ {
+  "key": "sustainability_linked_revolving_credit_facility",
+  "value": "9",
+  "unit": "AED_BN",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 7,
+  "quote": "This funding included a 9 billion dirham sustainability -linked revolving credit facility",
+  "agent": "filings-reader",
+  "note": "Part of the 18.7bn raised in 2025. The USD 2.3bn hybrid/green sukuk and the USD 1bn Jan-2026 hybrid are left out because the allowed units have no USD"
+ },
+ {
+  "key": "free_unrestricted_cash",
+  "value": "14.2",
+  "unit": "AED_BN",
+  "period": "AT-2025-12-31",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 8,
+  "quote": "As at the end of 2025, free and unrestricted cash stood at 14.2 billion dirhams",
+  "agent": "filings-reader",
+  "note": "free and unrestricted cash only; excludes restricted cash"
+ },
+ {
+  "key": "committed_undrawn_facilities",
+  "value": "16.4",
+  "unit": "AED_BN",
+  "period": "AT-2025-12-31",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 8,
+  "quote": "and committed undrawn facilities at 16.4 billion.",
+  "agent": "filings-reader",
+  "note": "dirhams implied by preceding clause in same sentence"
+ },
+ {
+  "key": "average_senior_debt_maturity",
+  "value": "5",
+  "unit": "YEARS",
+  "period": "AT-2025-12-31",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 8,
+  "quote": "The average senior debt maturity stood at 5 years, with no material refinancing requirements in the near term.",
+  "agent": "filings-reader",
+  "note": "the page gives no date; taken as year-end 2025 from the surrounding text. Senior debt only, so excludes the hybrid/subordinated issuance"
+ },
+ {
+  "key": "net_debt_to_adjusted_ebitda_capacity_ceiling",
+  "value": "3",
+  "unit": "TIMES",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 19,
+  "quote": "I'd say we have capacity to go up somewhere around 3x net debt to adjusted EBITDA",
+  "agent": "filings-reader",
+  "note": "Approximate forward-looking leverage headroom stated by CFO, not a reported actual; framed against investment-grade rating metrics"
+ },
+ {
+  "key": "hybrid_notes_rating_agency_equity_credit",
+  "value": "50",
+  "unit": "PERCENT",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 19,
+  "quote": "they get 50% equity credit rating. So they might seem higher here. But from a rating point of view, we get that 50% credit",
+  "agent": "filings-reader",
+  "note": "Rating-agency treatment of hybrid notes, not shown in reported leverage figures"
+ },
+ {
+  "key": "hybrid_notes_accounting_debt_classification",
+  "value": "100",
+  "unit": "PERCENT",
+  "period": "FY2025",
+  "doc": "aldar-fy2025-earnings-call.pdf",
+  "page": 19,
+  "quote": "So while they are 100% debt from an accounting basis and they end up becoming tax deductible",
+  "agent": "filings-reader",
+  "note": "Accounting classification of hybrid notes; they are also described as tax deductible"
+ }
+]

@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANAD agent run</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400&family=Inter:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+  /* The tokens the hosted dashboard would provide. Light values on :root,
+     redefined for dark so the page follows the reader's system setting. */
+  :root {
+    --color-bg: #fbfaf9;
+    --color-panel: #ffffff;
+    --color-fg: #1c1a17;
+    --color-fg-muted: #6b665f;
+    --color-border-line: #e3dfd9;
+    --color-ok: #1f7a4d;
+    --color-warn: #8a5a12;
+    --color-bad: #a32b22;
+    --cds-chart-muted: #c9c3ba;
+    --cds-chart-grid: #ece8e2;
+    --cds-chart-axis: #cfc9c1;
+    --cds-chart-reference: #8f8880;
+    --cds-surface-popover: #ffffff;
+    --cds-border: #ddd8d1;
+    --cds-shadow-popover: 0 6px 20px rgba(28, 26, 23, .12);
+    --cds-text-secondary: #6b665f;
+    --cds-radius: 8px;
+    --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px;
+    --cds-pad-lg: 16px; --cds-pad-xl: 24px;
+    --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px;
+    --cds-gap-lg: 20px; --cds-gap-xl: 32px;
+    --cds-font-size-caption: 12px;
+    --cds-font-size-body: 14px;
+    --cds-font-size-heading: 17px;
+    --cds-font-size-title: 26px;
+    --cds-font-weight-medium: 500;
+    --cds-dur-slow: .3s;
+    --cds-dur-fast: .12s;
+    --font-anthropic-sans: Inter, -apple-system, "Segoe UI", system-ui, sans-serif;
+    --font-anthropic-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-bg: #15130f;
+      --color-panel: #1e1b17;
+      --color-fg: #f2ece3;
+      --color-fg-muted: #a39b90;
+      --color-border-line: #342f28;
+      --color-ok: #5fcf96;
+      --color-warn: #d9a654;
+      --color-bad: #e8766b;
+      --cds-chart-muted: #4a443b;
+      --cds-chart-grid: #2a2520;
+      --cds-chart-axis: #4a443b;
+      --cds-chart-reference: #7e766a;
+      --cds-surface-popover: #262118;
+      --cds-border: #3a342c;
+      --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .5);
+      --cds-text-secondary: #a39b90;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --color-bg: #15130f;
+    --color-panel: #1e1b17;
+    --color-fg: #f2ece3;
+    --color-fg-muted: #a39b90;
+    --color-border-line: #342f28;
+    --color-ok: #5fcf96;
+    --color-warn: #d9a654;
+    --color-bad: #e8766b;
+    --cds-chart-muted: #4a443b;
+    --cds-chart-grid: #2a2520;
+    --cds-chart-axis: #4a443b;
+    --cds-chart-reference: #7e766a;
+    --cds-surface-popover: #262118;
+    --cds-border: #3a342c;
+    --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .5);
+    --cds-text-secondary: #a39b90;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-body);
+  }
+  #dash-root {
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-block: var(--cds-pad-xl);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  .dash-skeleton {
+    display: inline-block;
+    min-width: 3.5rem;
+    border-radius: 4px;
+    background: var(--cds-chart-grid);
+    color: transparent !important;
+  }
+  .standalone-note {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--cds-pad-sm) max(16px, env(safe-area-inset-left, 0px));
+    font-size: var(--cds-font-size-caption);
+    color: var(--color-fg-muted);
+    border-bottom: 1px solid var(--color-border-line);
+  }
+  table { min-width: 0; }
+</style>
+</head>
+<body>
+<p class="standalone-note">Offline copy, built from the evidence store on
+2026-11-02. The hosted version is the same page.</p>
+<div id="dash-root">
+
+<script>
+  // Stands in for the dashboard host: the same small surface the page uses,
+  // over data baked into this file instead of fetched per reader.
+  (function () {
+    const RAW = {"run": {"rows": [{"measure": "Facts verified and cited", "value": "1218", "unit": "facts"}, {"measure": "Citations refused on re-check", "value": "0", "unit": "facts"}, {"measure": "Pages charged to the budget", "value": "35", "unit": "pages"}, {"measure": "Budget left unspent", "value": "65", "unit": "pages"}, {"measure": "Documents read", "value": "7", "unit": "documents"}, {"measure": "Companies covered", "value": "3", "unit": "companies"}, {"measure": "Genuine disagreements found", "value": "0", "unit": "conflicts"}, {"measure": "Tests passing", "value": "353", "unit": "tests"}, {"measure": "Skills executing of 75", "value": "40", "unit": "skills"}], "columns": ["measure", "value", "unit"]}, "documents": {"rows": [{"document": "dib-annual-report-2025.pdf", "company": "Dubai Islamic Bank", "authority": "Audited annual report", "facts": "398", "pages_read": "8"}, {"document": "aldar-annual-report-2023-full.pdf", "company": "Aldar Properties", "authority": "Audited annual report", "facts": "308", "pages_read": "8"}, {"document": "aldar-fy2025-results-presentation.pdf", "company": "Aldar Properties", "authority": "Management presentation", "facts": "162", "pages_read": "5"}, {"document": "dib-q2-2025-earnings-presentation.pdf", "company": "Dubai Islamic Bank", "authority": "Management presentation", "facts": "155", "pages_read": "5"}, {"document": "enbd-fy2025-investor-presentation.pdf", "company": "Emirates NBD", "authority": "Management presentation", "facts": "109", "pages_read": "5"}, {"document": "aldar-q4fy25-press-release.pdf", "company": "Aldar Properties", "authority": "Press release", "facts": "65", "pages_read": "2"}, {"document": "aldar-fy2025-earnings-call.pdf", "company": "Aldar Properties", "authority": "Earnings call transcript", "facts": "21", "pages_read": "3"}], "columns": ["document", "company", "authority", "facts", "pages_read"]}, "leverage": {"rows": [{"basis": "accounting basis", "who_reads_it_this_way": "A creditor", "net_debt_to_ebitda": "0.98", "net_debt_aed": "10987000000.0"}, {"basis": "rating-agency basis", "who_reads_it_this_way": "A rating agency", "net_debt_to_ebitda": "0.74", "net_debt_aed": "8237000000.0"}, {"basis": "subordinated basis", "who_reads_it_this_way": "Aldar's own maturity figure", "net_debt_to_ebitda": "0.49", "net_debt_aed": "5487000000.0"}], "columns": ["basis", "who_reads_it_this_way", "net_debt_to_ebitda", "net_debt_aed"]}, "inputs": {"rows": [{"figure": "total_debt", "value": "25187", "unit": "AED_MN", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Debt1 25,187 16,386"}, {"figure": "outstanding_subordinated_hybrid_notes", "value": "5.5", "unit": "AED_BN", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Subordinated Hybrid Notes 5.5"}, {"figure": "free_unrestricted_cash", "value": "14.2", "unit": "AED_BN", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "cash 3 14.2"}, {"figure": "ebitda", "value": "11.2", "unit": "AED_BN", "document": "aldar-fy2025-results-presentation.pdf", "page": "5", "quoted_from_the_page": "EBITDA 2.4 11.2 36%"}, {"figure": "net_debt_to_adj_ebitda", "value": "1.0", "unit": "TIMES", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Net Debt to Adj. EBITDA 2 1.0x 0.8x"}], "columns": ["figure", "value", "unit", "document", "page", "quoted_from_the_page"]}, "budget": {"rows": [{"read_at": "2026-11-01T14:05:42+00:00", "document": "aldar-annual-report-2023-full.pdf", "page": "219", "pages_charged": "1", "running_total": "1", "budget_left": "99"}, {"read_at": "2026-11-01T14:08:10+00:00", "document": "aldar-annual-report-2023-full.pdf", "page": "219", "pages_charged": "1", "running_total": "2", "budget_left": "98"}, {"read_at": "2026-11-01T14:09:13+00:00", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "pages_charged": "1", "running_total": "3", "budget_left": "97"}, {"read_at": "2026-11-01T14:10:07+00:00", "document": "aldar-annual-report-2023-full.pdf", "page": "154", "pages_charged": "1", "running_total": "4", "budget_left": "96"}, {"read_at": "2026-11-01T14:10:34+00:00", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "pages_charged": "1", "running_total": "5", "budget_left": "95"}, {"read_at": "2026-11-01T14:11:04+00:00", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "pages_charged": "1", "running_total": "6", "budget_left": "94"}, {"read_at": "2026-11-01T14:11:53+00:00", "document": "aldar-annual-report-2023-full.pdf", "page": "217", "pages_charged": "1", "running_total": "7", "budget_left": "93"}, {"read_at": "2026-11-01T14:12:17+00:00", "document": "aldar-annual-report-2023-full.pdf", "page": "223", "pages_charged": "1", "running_total": "8", "budget_left": "92"}, {"read_at": "2026-11-01T14:12:59+00:00", "document": "aldar-annual-report-2023-full.pdf", "page": "229", "pages_charged": "1", "running_total": "9", "budget_left": "91"}, {"read_at": "2026-11-01T14:13:22+00:00", "document": "aldar-fy2025-results-presentation.pdf", "page": "5", "pages_charged": "1", "running_total": "10", "budget_left": "90"}, {"read_at": "2026-11-01T14:13:44+00:00", "document": "aldar-fy2025-results-presentation.pdf", "page": "8", "pages_charged": "1", "running_total": "11", "budget_left": "89"}, {"read_at": "2026-11-01T14:14:36+00:00", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "pages_charged": "1", "running_total": "12", "budget_left": "88"}, {"read_at": "2026-11-01T14:15:12+00:00", "document": "aldar-fy2025-earnings-call.pdf", "page": "7", "pages_charged": "1", "running_total": "13", "budget_left": "87"}, {"read_at": "2026-11-01T14:15:32+00:00", "document": "aldar-fy2025-earnings-call.pdf", "page": "8", "pages_charged": "1", "running_total": "14", "budget_left": "86"}, {"read_at": "2026-11-01T14:15:43+00:00", "document": "aldar-fy2025-earnings-call.pdf", "page": "19", "pages_charged": "1", "running_total": "15", "budget_left": "85"}, {"read_at": "2026-11-01T14:16:00+00:00", "document": "aldar-q4fy25-press-release.pdf", "page": "1", "pages_charged": "1", "running_total": "16", "budget_left": "84"}, {"read_at": "2026-11-01T14:17:03+00:00", "document": "aldar-q4fy25-press-release.pdf", "page": "7", "pages_charged": "1", "running_total": "17", "budget_left": "83"}, {"read_at": "2026-11-01T14:17:49+00:00", "document": "dib-annual-report-2025.pdf", "page": "127", "pages_charged": "1", "running_total": "18", "budget_left": "82"}, {"read_at": "2026-11-01T14:18:12+00:00", "document": "dib-annual-report-2025.pdf", "page": "140", "pages_charged": "1", "running_total": "19", "budget_left": "81"}, {"read_at": "2026-11-01T14:18:49+00:00", "document": "dib-annual-report-2025.pdf", "page": "142", "pages_charged": "1", "running_total": "20", "budget_left": "80"}, {"read_at": "2026-11-01T14:19:52+00:00", "document": "dib-annual-report-2025.pdf", "page": "143", "pages_charged": "1", "running_total": "21", "budget_left": "79"}, {"read_at": "2026-11-01T14:21:07+00:00", "document": "dib-annual-report-2025.pdf", "page": "179", "pages_charged": "1", "running_total": "22", "budget_left": "78"}, {"read_at": "2026-11-01T14:21:45+00:00", "document": "dib-annual-report-2025.pdf", "page": "182", "pages_charged": "1", "running_total": "23", "budget_left": "77"}, {"read_at": "2026-11-01T14:22:21+00:00", "document": "dib-annual-report-2025.pdf", "page": "195", "pages_charged": "1", "running_total": "24", "budget_left": "76"}, {"read_at": "2026-11-01T14:23:00+00:00", "document": "dib-annual-report-2025.pdf", "page": "204", "pages_charged": "1", "running_total": "25", "budget_left": "75"}, {"read_at": "2026-11-01T14:23:38+00:00", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "pages_charged": "1", "running_total": "26", "budget_left": "74"}, {"read_at": "2026-11-01T14:24:08+00:00", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "16", "pages_charged": "1", "running_total": "27", "budget_left": "73"}, {"read_at": "2026-11-01T14:24:37+00:00", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "pages_charged": "1", "running_total": "28", "budget_left": "72"}, {"read_at": "2026-11-01T14:25:12+00:00", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "32", "pages_charged": "1", "running_total": "29", "budget_left": "71"}, {"read_at": "2026-11-01T14:25:53+00:00", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "pages_charged": "1", "running_total": "30", "budget_left": "70"}, {"read_at": "2026-11-01T14:26:37+00:00", "document": "enbd-fy2025-investor-presentation.pdf", "page": "22", "pages_charged": "1", "running_total": "31", "budget_left": "69"}, {"read_at": "2026-11-01T14:27:01+00:00", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "pages_charged": "1", "running_total": "32", "budget_left": "68"}, {"read_at": "2026-11-01T14:27:39+00:00", "document": "enbd-fy2025-investor-presentation.pdf", "page": "24", "pages_charged": "1", "running_total": "33", "budget_left": "67"}, {"read_at": "2026-11-01T14:28:44+00:00", "document": "enbd-fy2025-investor-presentation.pdf", "page": "26", "pages_charged": "1", "running_total": "34", "budget_left": "66"}, {"read_at": "2026-11-01T14:29:04+00:00", "document": "enbd-fy2025-investor-presentation.pdf", "page": "35", "pages_charged": "1", "running_total": "35", "budget_left": "65"}], "columns": ["read_at", "document", "page", "pages_charged", "running_total", "budget_left"]}, "facts": {"rows": [{"id": "1", "company": "Aldar Properties", "figure": "adj_ebitda_to_interest_expense", "value": "7.9", "unit": "TIMES", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Adj. EBITDA to Interest expense 2 7.6x 7.9x", "caveat_the_agent_kept": "excludes IFRS 16 liabilities"}, {"id": "2", "company": "Aldar Properties", "figure": "adj_ebitda_to_interest_expense", "value": "7.6", "unit": "TIMES", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Adj. EBITDA to Interest expense 2 7.6x 7.9x", "caveat_the_agent_kept": "excludes IFRS 16 liabilities"}, {"id": "3", "company": "Aldar Properties", "figure": "adjusted_ebitda", "value": "6813", "unit": "AED_MN", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "Adjusted EBITDA1 2,663 1,836 45% 9,858 6,813 45%", "caveat_the_agent_kept": "Adjusted per footnote 1"}, {"id": "4", "company": "Aldar Properties", "figure": "adjusted_ebitda", "value": "9858", "unit": "AED_MN", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "Adjusted EBITDA1 2,663 1,836 45% 9,858 6,813 45%", "caveat_the_agent_kept": "Adjusted for fair value movements, impairments and one-off acquisition gains/losses (footnote 1)"}, {"id": "5", "company": "Aldar Properties", "figure": "adjusted_ebitda", "value": "2663", "unit": "AED_MN", "period": "Q4-2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "Adjusted EBITDA1 2,663 1,836 45% 9,858 6,813 45%", "caveat_the_agent_kept": "Adjusted per footnote 1"}, {"id": "6", "company": "Aldar Properties", "figure": "adjusted_ebitda_margin", "value": "30", "unit": "PERCENT", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "Margin (%) 26% 28% -231bps 29% 30% -48bps", "caveat_the_agent_kept": "Margin row directly below Adjusted EBITDA"}, {"id": "7", "company": "Aldar Properties", "figure": "adjusted_ebitda_margin", "value": "29", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "Margin (%) 26% 28% -231bps 29% 30% -48bps", "caveat_the_agent_kept": "Margin row directly below Adjusted EBITDA"}, {"id": "8", "company": "Aldar Properties", "figure": "adjusted_ebitda_margin", "value": "26", "unit": "PERCENT", "period": "Q4-2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "Margin (%) 26% 28% -231bps 29% 30% -48bps", "caveat_the_agent_kept": "Margin row directly below Adjusted EBITDA"}, {"id": "9", "company": "Aldar Properties", "figure": "aldar_development_ebitda_growth_yoy", "value": "67", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "8", "quoted_from_the_page": "EBITDA (AED bn) UAE International +67% +66% UAE", "caveat_the_agent_kept": "This is the group figure, checked as 7.2 divided by 4.3, which gives about +67%."}, {"id": "10", "company": "Aldar Properties", "figure": "aldar_development_ebitda_international", "value": "0.2", "unit": "AED_BN", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "8", "quoted_from_the_page": "0.2 0.2 0.4 1.5", "caveat_the_agent_kept": "Read from a bar chart."}, {"id": "11", "company": "Aldar Properties", "figure": "aldar_development_ebitda_international", "value": "0.4", "unit": "AED_BN", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "8", "quoted_from_the_page": "0.2 0.4 1.5 2.5", "caveat_the_agent_kept": "Read from a bar chart."}, {"id": "12", "company": "Aldar Properties", "figure": "aldar_development_ebitda_total", "value": "4.3", "unit": "AED_BN", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "8", "quoted_from_the_page": "2.5 4.3 7.2 FY 22 FY 23 FY 24 FY 25", "caveat_the_agent_kept": "Read from a bar chart. This equals 4.1 plus 0.2."}, {"id": "13", "company": "Aldar Properties", "figure": "aldar_development_ebitda_total", "value": "7.2", "unit": "AED_BN", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "8", "quoted_from_the_page": "4.3 7.2 FY 22 FY 23 FY 24 FY 25 EBITDA (AED bn)", "caveat_the_agent_kept": "Read from a bar chart. This equals UAE 6.8 plus International 0.4."}, {"id": "14", "company": "Aldar Properties", "figure": "aldar_development_ebitda_uae", "value": "4.1", "unit": "AED_BN", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "8", "quoted_from_the_page": "1.2 2.2 4.1 6.8", "caveat_the_agent_kept": "Read from a bar chart."}, {"id": "15", "company": "Aldar Properties", "figure": "aldar_development_ebitda_uae", "value": "6.8", "unit": "AED_BN", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "8", "quoted_from_the_page": "2.2 4.1 6.8 0.3", "caveat_the_agent_kept": "Read from a bar chart."}, {"id": "16", "company": "Aldar Properties", "figure": "aldar_development_ebitda_uae_growth_yoy", "value": "66", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "8", "quoted_from_the_page": "EBITDA (AED bn) UAE International +67% +66% UAE", "caveat_the_agent_kept": "This is the UAE figure, checked as 6.8 divided by 4.1, which gives about +66%."}, {"id": "17", "company": "Aldar Properties", "figure": "aldar_education_adj_ebitda", "value": "274", "unit": "AED_MN", "period": "FY2025", "document": "aldar-q4fy25-press-release.pdf", "page": "7", "quoted_from_the_page": "Aldar Education Adj. EBITDA increased 3% YoY to AED 274 million in the full-year 2025", "caveat_the_agent_kept": ""}, {"id": "18", "company": "Aldar Properties", "figure": "aldar_education_adj_ebitda", "value": "62", "unit": "AED_MN", "period": "Q4-2025", "document": "aldar-q4fy25-press-release.pdf", "page": "7", "quoted_from_the_page": "rose 10% YoY to AED 62 million in Q4 2025", "caveat_the_agent_kept": ""}, {"id": "19", "company": "Aldar Properties", "figure": "aldar_education_adj_ebitda_yoy_growth", "value": "3", "unit": "PERCENT", "period": "FY2025", "document": "aldar-q4fy25-press-release.pdf", "page": "7", "quoted_from_the_page": "Aldar Education Adj. EBITDA increased 3% YoY to AED 274 million in the full-year 2025", "caveat_the_agent_kept": ""}, {"id": "20", "company": "Aldar Properties", "figure": "aldar_education_adj_ebitda_yoy_growth", "value": "10", "unit": "PERCENT", "period": "Q4-2025", "document": "aldar-q4fy25-press-release.pdf", "page": "7", "quoted_from_the_page": "rose 10% YoY to AED 62 million in Q4 2025", "caveat_the_agent_kept": ""}, {"id": "21", "company": "Aldar Properties", "figure": "aldar_estates_adj_ebitda", "value": "481", "unit": "AED_MN", "period": "FY2025", "document": "aldar-q4fy25-press-release.pdf", "page": "7", "quoted_from_the_page": "adjusted EBITDA rising 19% to AED 481 million in full-year 2025", "caveat_the_agent_kept": "the quote crosses a line break in the source"}, {"id": "22", "company": "Aldar Properties", "figure": "aldar_estates_adj_ebitda", "value": "168", "unit": "AED_MN", "period": "Q4-2025", "document": "aldar-q4fy25-press-release.pdf", "page": "7", "quoted_from_the_page": "9% to AED 168 million in Q4 2025", "caveat_the_agent_kept": ""}, {"id": "23", "company": "Aldar Properties", "figure": "aldar_estates_adj_ebitda_yoy_growth", "value": "19", "unit": "PERCENT", "period": "FY2025", "document": "aldar-q4fy25-press-release.pdf", "page": "7", "quoted_from_the_page": "adjusted EBITDA rising 19% to AED 481 million in full-year 2025", "caveat_the_agent_kept": "the quote crosses a line break in the source"}, {"id": "24", "company": "Aldar Properties", "figure": "aldar_estates_adj_ebitda_yoy_growth", "value": "9", "unit": "PERCENT", "period": "Q4-2025", "document": "aldar-q4fy25-press-release.pdf", "page": "7", "quoted_from_the_page": "9% to AED 168 million in Q4 2025", "caveat_the_agent_kept": ""}, {"id": "25", "company": "Aldar Properties", "figure": "aldar_investment_adjusted_ebitda", "value": "3.2", "unit": "AED_BN", "period": "FY2025", "document": "aldar-q4fy25-press-release.pdf", "page": "1", "quoted_from_the_page": "to AED 3.2 billion 2, driven by high occupancy", "caveat_the_agent_kept": "excludes Pivot (footnote 2)"}, {"id": "26", "company": "Aldar Properties", "figure": "aldar_investment_adjusted_ebitda_growth_yoy", "value": "20", "unit": "PERCENT", "period": "FY2025", "document": "aldar-q4fy25-press-release.pdf", "page": "1", "quoted_from_the_page": "Aldar Investment’s full-year adjusted EBITDA rose 20% YoY", "caveat_the_agent_kept": "excludes Pivot"}, {"id": "27", "company": "Aldar Properties", "figure": "average_debt_maturity", "value": "5.0", "unit": "YEARS", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Avg. maturity2 5.0 years", "caveat_the_agent_kept": "Excludes hybrid notes"}, {"id": "28", "company": "Aldar Properties", "figure": "average_senior_debt_maturity", "value": "5", "unit": "YEARS", "period": "AT-2025-12-31", "document": "aldar-fy2025-earnings-call.pdf", "page": "8", "quoted_from_the_page": "The average senior debt maturity stood at 5 years, with no material refinancing requirements in the near term.", "caveat_the_agent_kept": "the page gives no date; taken as year-end 2025 from the surrounding text. Senior debt only, so excludes the hybrid/subordinated issuance"}, {"id": "29", "company": "Aldar Properties", "figure": "bank_debt_sodic", "value": "0.8", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "SODIC: AED 0.8bn", "caveat_the_agent_kept": ""}, {"id": "30", "company": "Aldar Properties", "figure": "bank_debt_uae", "value": "6.2", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "UAE : AED 6.2bn", "caveat_the_agent_kept": ""}, {"id": "31", "company": "Aldar Properties", "figure": "bank_debt_uk", "value": "1.6", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "UK: AED 1.6bn", "caveat_the_agent_kept": ""}, {"id": "32", "company": "Aldar Properties", "figure": "borrowings_and_sukuk_drawn", "value": "8803223", "unit": "AED_000", "period": "FY2022", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "AED 6,860,190 thousand (2022: AED 8,803,223 thousand)", "caveat_the_agent_kept": "includes non-convertible sukuk"}, {"id": "33", "company": "Aldar Properties", "figure": "borrowings_and_sukuk_drawn", "value": "6860190", "unit": "AED_000", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "Bank borrowings and non-convertible sukuk drawn during the year amounted to AED 6,860,190 thousand", "caveat_the_agent_kept": "includes non-convertible sukuk"}, {"id": "34", "company": "Aldar Properties", "figure": "borrowings_and_sukuk_repaid", "value": "6772798", "unit": "AED_000", "period": "FY2022", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "to AED 5,641,850 thousand (2022: AED 6,772,798 thousand)", "caveat_the_agent_kept": "includes non-convertible sukuk"}, {"id": "35", "company": "Aldar Properties", "figure": "borrowings_and_sukuk_repaid", "value": "5641850", "unit": "AED_000", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "repaid during the year amounted to AED 5,641,850 thousand", "caveat_the_agent_kept": "includes non-convertible sukuk"}, {"id": "36", "company": "Aldar Properties", "figure": "cash", "value": "21335", "unit": "AED_MN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Cash 21,335 15,136", "caveat_the_agent_kept": ""}, {"id": "37", "company": "Aldar Properties", "figure": "cash", "value": "21335", "unit": "AED_MN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Cash 21,335 15,136", "caveat_the_agent_kept": "Balance-sheet cash. This is not the same as the AED 14.2bn free and unrestricted cash"}, {"id": "38", "company": "Aldar Properties", "figure": "cash", "value": "15136", "unit": "AED_MN", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Cash 21,335 15,136", "caveat_the_agent_kept": "as at 31 Dec 2024"}, {"id": "39", "company": "Aldar Properties", "figure": "cash", "value": "15136", "unit": "AED_MN", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Cash 21,335 15,136", "caveat_the_agent_kept": "As at 31 Dec 2024"}, {"id": "40", "company": "Aldar Properties", "figure": "cash_and_cash_equivalents_beginning_of_year", "value": "5383855", "unit": "AED_000", "period": "AT-2022-01-01", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Cash and cash equivalents at beginning of the year 15 7,020,318 5,383,855", "caveat_the_agent_kept": "opening balance for FY2022"}, {"id": "41", "company": "Aldar Properties", "figure": "cash_and_cash_equivalents_beginning_of_year", "value": "7020318", "unit": "AED_000", "period": "AT-2023-01-01", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Cash and cash equivalents at beginning of the year 15 7,020,318 5,383,855", "caveat_the_agent_kept": "opening balance for FY2023, same as the 31 Dec 2022 closing balance"}, {"id": "42", "company": "Aldar Properties", "figure": "cash_and_cash_equivalents_end_of_year", "value": "7020318", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Cash and cash equivalents at end of the year 15 4,963,096 7,020,318", "caveat_the_agent_kept": ""}, {"id": "43", "company": "Aldar Properties", "figure": "cash_and_cash_equivalents_end_of_year", "value": "4963096", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Cash and cash equivalents at end of the year 15 4,963,096 7,020,318", "caveat_the_agent_kept": ""}, {"id": "44", "company": "Aldar Properties", "figure": "committed_undrawn_bank_facilities", "value": "16.4", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "undrawn bank facilities 16.4", "caveat_the_agent_kept": ""}, {"id": "45", "company": "Aldar Properties", "figure": "committed_undrawn_bank_facilities", "value": "16.4", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "AED 16.4bn committed undrawn bank facilities", "caveat_the_agent_kept": ""}, {"id": "46", "company": "Aldar Properties", "figure": "committed_undrawn_bank_facilities", "value": "16.4", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-q4fy25-press-release.pdf", "page": "1", "quoted_from_the_page": "and unrestricted cash, and AED 16.4 billion in committed", "caveat_the_agent_kept": ""}, {"id": "47", "company": "Aldar Properties", "figure": "committed_undrawn_facilities", "value": "16.4", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-earnings-call.pdf", "page": "8", "quoted_from_the_page": "and committed undrawn facilities at 16.4 billion.", "caveat_the_agent_kept": "dirhams implied by preceding clause in same sentence"}, {"id": "48", "company": "Aldar Properties", "figure": "cost_of_debt", "value": "5.5", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Cost of debt 5.5%", "caveat_the_agent_kept": "Entity scope not stated clearly on the page"}, {"id": "49", "company": "Aldar Properties", "figure": "coupon_paid_on_hybrid_equity_investment", "value": "-51645", "unit": "AED_000", "period": "FY2022", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Coupon paid on hybrid equity investment 17 (103,289) (51,645)", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "50", "company": "Aldar Properties", "figure": "coupon_paid_on_hybrid_equity_investment", "value": "-103289", "unit": "AED_000", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Coupon paid on hybrid equity investment 17 (103,289) (51,645)", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "51", "company": "Aldar Properties", "figure": "current_sukuk", "value": "37104", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "154", "quoted_from_the_page": "Non-convertible sukuk 19 46,098 37,104", "caveat_the_agent_kept": ""}, {"id": "52", "company": "Aldar Properties", "figure": "current_sukuk", "value": "46098", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "154", "quoted_from_the_page": "Non-convertible sukuk 19 46,098 37,104", "caveat_the_agent_kept": ""}, {"id": "53", "company": "Aldar Properties", "figure": "debt", "value": "25187", "unit": "AED_MN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Debt 25,187 16,386", "caveat_the_agent_kept": ""}, {"id": "54", "company": "Aldar Properties", "figure": "debt", "value": "16386", "unit": "AED_MN", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Debt 25,187 16,386", "caveat_the_agent_kept": "As at 31 Dec 2024"}, {"id": "55", "company": "Aldar Properties", "figure": "ebitda", "value": "7709", "unit": "AED_MN", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "EBITDA 3,438 2,312 49% 11,230 7,709 46%", "caveat_the_agent_kept": ""}, {"id": "56", "company": "Aldar Properties", "figure": "ebitda", "value": "11.2", "unit": "AED_BN", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "5", "quoted_from_the_page": "EBITDA 2.4 11.2 36%", "caveat_the_agent_kept": ""}, {"id": "57", "company": "Aldar Properties", "figure": "ebitda", "value": "11230", "unit": "AED_MN", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "EBITDA 3,438 2,312 49% 11,230 7,709 46%", "caveat_the_agent_kept": ""}, {"id": "58", "company": "Aldar Properties", "figure": "ebitda", "value": "11.2", "unit": "AED_BN", "period": "FY2025", "document": "aldar-q4fy25-press-release.pdf", "page": "1", "quoted_from_the_page": "AED 11.2 bn + 46% YoY", "caveat_the_agent_kept": ""}, {"id": "59", "company": "Aldar Properties", "figure": "ebitda", "value": "3438", "unit": "AED_MN", "period": "Q4-2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "EBITDA 3,438 2,312 49% 11,230 7,709 46%", "caveat_the_agent_kept": ""}, {"id": "60", "company": "Aldar Properties", "figure": "ebitda", "value": "3.4", "unit": "AED_BN", "period": "Q4-2025", "document": "aldar-q4fy25-press-release.pdf", "page": "1", "quoted_from_the_page": "AED 3.4 bn + 49% YoY", "caveat_the_agent_kept": ""}, {"id": "61", "company": "Aldar Properties", "figure": "ebitda_5yr_cagr", "value": "36", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "5", "quoted_from_the_page": "EBITDA 2.4 11.2 36%", "caveat_the_agent_kept": "5-yr CAGR 2020-2025"}, {"id": "62", "company": "Aldar Properties", "figure": "ebitda_growth_yoy", "value": "46", "unit": "PERCENT", "period": "FY2025", "document": "aldar-q4fy25-press-release.pdf", "page": "1", "quoted_from_the_page": "AED 11.2 bn + 46% YoY", "caveat_the_agent_kept": ""}, {"id": "63", "company": "Aldar Properties", "figure": "ebitda_growth_yoy", "value": "49", "unit": "PERCENT", "period": "Q4-2025", "document": "aldar-q4fy25-press-release.pdf", "page": "1", "quoted_from_the_page": "AED 3.4 bn + 49% YoY", "caveat_the_agent_kept": ""}, {"id": "64", "company": "Aldar Properties", "figure": "ebitda_margin", "value": "34", "unit": "PERCENT", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "Margin (%) 33% 36% -208bps 33% 34% -31bps", "caveat_the_agent_kept": "Margin row directly below EBITDA"}, {"id": "65", "company": "Aldar Properties", "figure": "ebitda_margin", "value": "33", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "Margin (%) 33% 36% -208bps 33% 34% -31bps", "caveat_the_agent_kept": "Margin row directly below EBITDA"}, {"id": "66", "company": "Aldar Properties", "figure": "ebitda_margin", "value": "33", "unit": "PERCENT", "period": "Q4-2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "Margin (%) 33% 36% -208bps 33% 34% -31bps", "caveat_the_agent_kept": "Margin row directly below EBITDA"}, {"id": "67", "company": "Aldar Properties", "figure": "ebitda_yoy_growth", "value": "46", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "21", "quoted_from_the_page": "EBITDA 3,438 2,312 49% 11,230 7,709 46%", "caveat_the_agent_kept": "FY25 vs FY24"}, {"id": "68", "company": "Aldar Properties", "figure": "education_adjusted_ebitda", "value": "274", "unit": "AED_MN", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "7", "quoted_from_the_page": "The Education platform recorded adjusted EBITDA of 274 million, up 3% year on year.", "caveat_the_agent_kept": "Currency not printed in this sentence; dirhams assumed from context. Includes pre-opening costs for new schools"}, {"id": "69", "company": "Aldar Properties", "figure": "education_adjusted_ebitda_growth_yoy", "value": "3", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "7", "quoted_from_the_page": "The Education platform recorded adjusted EBITDA of 274 million, up 3% year on year.", "caveat_the_agent_kept": ""}, {"id": "70", "company": "Aldar Properties", "figure": "effect_of_foreign_exchange_rate_changes_on_cash", "value": "-140226", "unit": "AED_000", "period": "FY2022", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Effect of foreign exchange rate changes (50,229) (140,226)", "caveat_the_agent_kept": "printed in parentheses"}, {"id": "71", "company": "Aldar Properties", "figure": "effect_of_foreign_exchange_rate_changes_on_cash", "value": "-50229", "unit": "AED_000", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Effect of foreign exchange rate changes (50,229) (140,226)", "caveat_the_agent_kept": "printed in parentheses"}, {"id": "72", "company": "Aldar Properties", "figure": "epra_ltv_cash_and_cash_equivalents_combined", "value": "12186204", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "Cash and cash equivalents * 11,718,158 361,904 11,356,254 12,548,108 361,904 12,186,204", "caveat_the_agent_kept": "Combined column; NCI cash printed as 361,904 in both years"}, {"id": "73", "company": "Aldar Properties", "figure": "epra_ltv_cash_and_cash_equivalents_combined", "value": "11356254", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "Cash and cash equivalents * 11,718,158 361,904 11,356,254 12,548,108 361,904 12,186,204", "caveat_the_agent_kept": "Combined column; NCI cash printed as 361,904 in both years"}, {"id": "74", "company": "Aldar Properties", "figure": "epra_ltv_cash_and_cash_equivalents_group", "value": "12548108", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "Cash and cash equivalents * 11,718,158 361,904 11,356,254 12,548,108 361,904 12,186,204", "caveat_the_agent_kept": "Includes full cash and bank balances; Group column"}, {"id": "75", "company": "Aldar Properties", "figure": "epra_ltv_cash_and_cash_equivalents_group", "value": "11718158", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "Cash and cash equivalents * 11,718,158 361,904 11,356,254 12,548,108 361,904 12,186,204", "caveat_the_agent_kept": "Includes full cash and bank balances; Group column"}, {"id": "76", "company": "Aldar Properties", "figure": "epra_ltv_hybrids_combined", "value": "1600112", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "shares, debt, options, perpetuals) 1,815,647 215,535 1,600,112 1,815,647 215,535 1,600,112", "caveat_the_agent_kept": "Combined column"}, {"id": "77", "company": "Aldar Properties", "figure": "epra_ltv_hybrids_combined", "value": "1600112", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "shares, debt, options, perpetuals) 1,815,647 215,535 1,600,112 1,815,647 215,535 1,600,112", "caveat_the_agent_kept": "Combined column"}, {"id": "78", "company": "Aldar Properties", "figure": "epra_ltv_hybrids_group", "value": "1815647", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "shares, debt, options, perpetuals) 1,815,647 215,535 1,600,112 1,815,647 215,535 1,600,112", "caveat_the_agent_kept": "Group column; same figure as 2023"}, {"id": "79", "company": "Aldar Properties", "figure": "epra_ltv_hybrids_group", "value": "1815647", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "shares, debt, options, perpetuals) 1,815,647 215,535 1,600,112 1,815,647 215,535 1,600,112", "caveat_the_agent_kept": "Hybrids incl. convertibles, preference shares, perpetuals; Group column"}, {"id": "80", "company": "Aldar Properties", "figure": "epra_ltv_net_debt_combined", "value": "5345149", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "Net Debt A 13,855,332 4,970,626 8,884,706 7,267,876 1,922,727 5,345,149", "caveat_the_agent_kept": "Combined column"}, {"id": "81", "company": "Aldar Properties", "figure": "epra_ltv_net_debt_combined", "value": "8884706", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "Net Debt A 13,855,332 4,970,626 8,884,706 7,267,876 1,922,727 5,345,149", "caveat_the_agent_kept": "Combined column"}, {"id": "82", "company": "Aldar Properties", "figure": "epra_ltv_net_debt_group", "value": "7267876", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "Net Debt A 13,855,332 4,970,626 8,884,706 7,267,876 1,922,727 5,345,149", "caveat_the_agent_kept": "EPRA net debt incl. net payables and hybrids"}, {"id": "83", "company": "Aldar Properties", "figure": "epra_ltv_net_debt_group", "value": "13855332", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "96", "quoted_from_the_page": "Net Debt A 13,855,332 4,970,626 8,884,706 7,267,876 1,922,727 5,345,149", "caveat_the_agent_kept": "EPRA net debt incl. net payables and hybrids, not a balance-sheet net debt"}, {"id": "84", "company": "Aldar Properties", "figure": "estates_adjusted_ebitda", "value": "481", "unit": "AED_MN", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "7", "quoted_from_the_page": "with adjusted EBITDA rising 19% to 481 million dirhams", "caveat_the_agent_kept": ""}, {"id": "85", "company": "Aldar Properties", "figure": "estates_adjusted_ebitda_growth_yoy", "value": "19", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "7", "quoted_from_the_page": "with adjusted EBITDA rising 19% to 481 million dirhams", "caveat_the_agent_kept": ""}, {"id": "86", "company": "Aldar Properties", "figure": "finance_costs_on_bank_borrowings_and_sukuk", "value": "368915", "unit": "AED_000", "period": "FY2022", "document": "aldar-annual-report-2023-full.pdf", "page": "223", "quoted_from_the_page": "Finance costs on bank borrowings and non-convertible sukuk 583,593 368,915", "caveat_the_agent_kept": "Note 33"}, {"id": "87", "company": "Aldar Properties", "figure": "finance_costs_on_bank_borrowings_and_sukuk", "value": "583593", "unit": "AED_000", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "223", "quoted_from_the_page": "Finance costs on bank borrowings and non-convertible sukuk 583,593 368,915", "caveat_the_agent_kept": "Note 33"}, {"id": "88", "company": "Aldar Properties", "figure": "fixed_debt_share", "value": "15", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Fixed vs Floating 15% : 85%", "caveat_the_agent_kept": "Printed near the Aldar Investment label, so entity scope is unclear"}, {"id": "89", "company": "Aldar Properties", "figure": "floating_debt_share", "value": "85", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Fixed vs Floating 15% : 85%", "caveat_the_agent_kept": "Printed near the Aldar Investment label, so entity scope is unclear"}, {"id": "90", "company": "Aldar Properties", "figure": "free_unrestricted_cash", "value": "14.2", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "cash 3 14.2", "caveat_the_agent_kept": "includes escrow for projects over 20% progress, and for projects under 20% where the authority has approved"}, {"id": "91", "company": "Aldar Properties", "figure": "free_unrestricted_cash", "value": "14.2", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "AED 14.2bn free & unrestricted cash3", "caveat_the_agent_kept": "Includes escrow balances that have been reclassified as available cash"}, {"id": "92", "company": "Aldar Properties", "figure": "free_unrestricted_cash", "value": "14.2", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-earnings-call.pdf", "page": "8", "quoted_from_the_page": "As at the end of 2025, free and unrestricted cash stood at 14.2 billion dirhams", "caveat_the_agent_kept": "free and unrestricted cash only; excludes restricted cash"}, {"id": "93", "company": "Aldar Properties", "figure": "free_unrestricted_cash", "value": "14.2", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-q4fy25-press-release.pdf", "page": "1", "quoted_from_the_page": "capital deployment strategy, with AED 14.2 billion in free", "caveat_the_agent_kept": ""}, {"id": "94", "company": "Aldar Properties", "figure": "gross_debt_hybrid_notes_issued_2025", "value": "5.5", "unit": "AED_BN", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Gross debt, includes AED 5.5bn of Subordinated Hybrid notes issued in 2025 by Aldar Properties PJSC", "caveat_the_agent_kept": "Hybrid notes issued by Aldar Properties PJSC, included in gross debt"}, {"id": "95", "company": "Aldar Properties", "figure": "gross_debt_to_total_assets", "value": "23", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Gross Debt to Total Assets 23% 19%", "caveat_the_agent_kept": ""}, {"id": "96", "company": "Aldar Properties", "figure": "gross_debt_to_total_assets", "value": "19", "unit": "PERCENT", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Gross Debt to Total Assets 23% 19%", "caveat_the_agent_kept": "as at 31 Dec 2024"}, {"id": "97", "company": "Aldar Properties", "figure": "group_available_liquidity", "value": "30.6", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Robust Group liquidity of AED 30.6bn", "caveat_the_agent_kept": "free and unrestricted cash 14.2 plus committed undrawn facilities 16.4"}, {"id": "98", "company": "Aldar Properties", "figure": "hospitality_adjusted_ebitda", "value": "372", "unit": "AED_MN", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "7", "quoted_from_the_page": "Adjusted EBITDA reached 372 million dirhams, up 6%", "caveat_the_agent_kept": ""}, {"id": "99", "company": "Aldar Properties", "figure": "hospitality_adjusted_ebitda_growth_yoy", "value": "6", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "7", "quoted_from_the_page": "Adjusted EBITDA reached 372 million dirhams, up 6%", "caveat_the_agent_kept": ""}, {"id": "100", "company": "Aldar Properties", "figure": "hybrid_equity_instrument", "value": "1815647", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "154", "quoted_from_the_page": "Hybrid equity instrument 17 1,815,647 1,815,647", "caveat_the_agent_kept": "17 is the note reference, not a value"}, {"id": "101", "company": "Aldar Properties", "figure": "hybrid_equity_instrument", "value": "1815647", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "154", "quoted_from_the_page": "Hybrid equity instrument 17 1,815,647 1,815,647", "caveat_the_agent_kept": "17 is the note reference, not a value"}, {"id": "102", "company": "Aldar Properties", "figure": "hybrid_equity_instrument", "value": "1816", "unit": "AED_MN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Hybrid Equity Instrument 1,816 1,816", "caveat_the_agent_kept": ""}, {"id": "103", "company": "Aldar Properties", "figure": "hybrid_equity_instrument", "value": "1816", "unit": "AED_MN", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Hybrid Equity Instrument 1,816 1,816", "caveat_the_agent_kept": "As at 31 Dec 2024"}, {"id": "104", "company": "Aldar Properties", "figure": "hybrid_notes_accounting_debt_classification", "value": "100", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "19", "quoted_from_the_page": "So while they are 100% debt from an accounting basis and they end up becoming tax deductible", "caveat_the_agent_kept": "Accounting classification of hybrid notes; they are also described as tax deductible"}, {"id": "105", "company": "Aldar Properties", "figure": "hybrid_notes_rating_agency_equity_credit", "value": "50", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "19", "quoted_from_the_page": "they get 50% equity credit rating. So they might seem higher here. But from a rating point of view, we get that 50% credit", "caveat_the_agent_kept": "Rating-agency treatment of hybrid notes, not shown in reported leverage figures"}, {"id": "106", "company": "Aldar Properties", "figure": "industrial_logistics_adjusted_ebitda", "value": "106", "unit": "AED_MN", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "7", "quoted_from_the_page": "Industrial and Logistics adjusted EBITDA rose 72% to 106 million dirhams", "caveat_the_agent_kept": ""}, {"id": "107", "company": "Aldar Properties", "figure": "industrial_logistics_adjusted_ebitda_growth_yoy", "value": "72", "unit": "PERCENT", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "7", "quoted_from_the_page": "Industrial and Logistics adjusted EBITDA rose 72% to 106 million dirhams", "caveat_the_agent_kept": ""}, {"id": "108", "company": "Aldar Properties", "figure": "net_cash_from_financing_activities", "value": "5327247", "unit": "AED_000", "period": "FY2022", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Net cash (used in)/generated from in financing activities (1,533,145) 5,327,247", "caveat_the_agent_kept": ""}, {"id": "109", "company": "Aldar Properties", "figure": "net_cash_from_financing_activities", "value": "-1533145", "unit": "AED_000", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Net cash (used in)/generated from in financing activities (1,533,145) 5,327,247", "caveat_the_agent_kept": "printed in parentheses (net outflow)"}, {"id": "110", "company": "Aldar Properties", "figure": "net_change_in_cash_and_cash_equivalents", "value": "1776689", "unit": "AED_000", "period": "FY2022", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Net (decrease)/increase in cash and cash equivalents (2,006,993) 1,776,689", "caveat_the_agent_kept": ""}, {"id": "111", "company": "Aldar Properties", "figure": "net_change_in_cash_and_cash_equivalents", "value": "-2006993", "unit": "AED_000", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Net (decrease)/increase in cash and cash equivalents (2,006,993) 1,776,689", "caveat_the_agent_kept": "printed in parentheses (decrease)"}, {"id": "112", "company": "Aldar Properties", "figure": "net_debt_to_adj_ebitda", "value": "0.8", "unit": "TIMES", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Net Debt to Adj. EBITDA 2 1.0x 0.8x", "caveat_the_agent_kept": "excludes IFRS 16 liabilities"}, {"id": "113", "company": "Aldar Properties", "figure": "net_debt_to_adj_ebitda", "value": "1.0", "unit": "TIMES", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Net Debt to Adj. EBITDA 2 1.0x 0.8x", "caveat_the_agent_kept": "excludes IFRS 16 liabilities"}, {"id": "114", "company": "Aldar Properties", "figure": "net_debt_to_adjusted_ebitda_capacity_ceiling", "value": "3", "unit": "TIMES", "period": "FY2025", "document": "aldar-fy2025-earnings-call.pdf", "page": "19", "quoted_from_the_page": "I'd say we have capacity to go up somewhere around 3x net debt to adjusted EBITDA", "caveat_the_agent_kept": "Approximate forward-looking leverage headroom stated by CFO, not a reported actual; framed against investment-grade rating metrics"}, {"id": "115", "company": "Aldar Properties", "figure": "new_murabaha_credit_facility_initial_maturity", "value": "3", "unit": "YEARS", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "Murabaha Credit facility of AED 500 million with an initial maturity of 3 years extendable to a maximum of 6 years", "caveat_the_agent_kept": ""}, {"id": "116", "company": "Aldar Properties", "figure": "new_murabaha_credit_facility_max_maturity", "value": "6", "unit": "YEARS", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "Murabaha Credit facility of AED 500 million with an initial maturity of 3 years extendable to a maximum of 6 years", "caveat_the_agent_kept": ""}, {"id": "117", "company": "Aldar Properties", "figure": "new_sustainability_linked_rcf_ijarah_maturity", "value": "5", "unit": "YEARS", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "revolving credit Ijarah facility of AED 1 billion with a fixed maturity of 5 years", "caveat_the_agent_kept": ""}, {"id": "118", "company": "Aldar Properties", "figure": "new_sustainability_linked_term_loan_signed_initial_maturity", "value": "5", "unit": "YEARS", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "Term loan of AED 500 million with an initial maturity of 5 years extendable for up to a maximum of 7 years", "caveat_the_agent_kept": ""}, {"id": "119", "company": "Aldar Properties", "figure": "new_sustainability_linked_term_loan_signed_max_maturity", "value": "7", "unit": "YEARS", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "Term loan of AED 500 million with an initial maturity of 5 years extendable for up to a maximum of 7 years", "caveat_the_agent_kept": ""}, {"id": "120", "company": "Aldar Properties", "figure": "new_sustainability_linked_term_loans_initial_maturity", "value": "1", "unit": "YEARS", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "with an initial maturity of 1 year extendable for up to a total of 3 years", "caveat_the_agent_kept": ""}, {"id": "121", "company": "Aldar Properties", "figure": "new_sustainability_linked_term_loans_max_maturity", "value": "3", "unit": "YEARS", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "with an initial maturity of 1 year extendable for up to a total of 3 years", "caveat_the_agent_kept": ""}, {"id": "122", "company": "Aldar Properties", "figure": "non_current_sukuk", "value": "3644812", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "154", "quoted_from_the_page": "Non-convertible sukuk 19 5,456,856 3,644,812", "caveat_the_agent_kept": ""}, {"id": "123", "company": "Aldar Properties", "figure": "non_current_sukuk", "value": "5456856", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "154", "quoted_from_the_page": "Non-convertible sukuk 19 5,456,856 3,644,812", "caveat_the_agent_kept": ""}, {"id": "124", "company": "Aldar Properties", "figure": "outstanding_bank_debt", "value": "11.1", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Bank debt 11.1", "caveat_the_agent_kept": ""}, {"id": "125", "company": "Aldar Properties", "figure": "outstanding_debt_bank", "value": "8.1", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Bank: AED 8.1bn", "caveat_the_agent_kept": "Gross debt basis"}, {"id": "126", "company": "Aldar Properties", "figure": "outstanding_debt_sukuk", "value": "8.5", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "Sukuk: AED 8.5bn", "caveat_the_agent_kept": "Gross debt basis, includes hybrid notes"}, {"id": "127", "company": "Aldar Properties", "figure": "outstanding_senior_public_debt", "value": "8.4", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Senior Public Debt 8.4", "caveat_the_agent_kept": ""}, {"id": "128", "company": "Aldar Properties", "figure": "outstanding_subordinated_hybrid_notes", "value": "5.5", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Subordinated Hybrid Notes 5.5", "caveat_the_agent_kept": ""}, {"id": "129", "company": "Aldar Properties", "figure": "proceeds_from_issuance_of_hybrid_equity_instruments", "value": "1815647", "unit": "AED_000", "period": "FY2022", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Proceeds from issuance of hybrid equity instruments 17 – 1,815,647", "caveat_the_agent_kept": "FY2023 printed as a dash"}, {"id": "130", "company": "Aldar Properties", "figure": "proceeds_from_non_convertible_sukuk", "value": "1804551", "unit": "AED_000", "period": "FY2023", "document": "aldar-annual-report-2023-full.pdf", "page": "161", "quoted_from_the_page": "Proceeds from non-convertible sukuk 19 1,804,551 –", "caveat_the_agent_kept": "FY2022 printed as a dash"}, {"id": "131", "company": "Aldar Properties", "figure": "receivables_other_assets_cash_bank_amortised_cost", "value": "18565756", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "229", "quoted_from_the_page": "bank balances (at amortised cost) 20,568,732 18,565,756", "caveat_the_agent_kept": "Comparative"}, {"id": "132", "company": "Aldar Properties", "figure": "receivables_other_assets_cash_bank_amortised_cost", "value": "20568732", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "229", "quoted_from_the_page": "bank balances (at amortised cost) 20,568,732 18,565,756", "caveat_the_agent_kept": "Line label: Receivables, other assets and cash and bank balances (at amortised cost)"}, {"id": "133", "company": "Aldar Properties", "figure": "secured_debt_to_total_assets", "value": "0.7", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Secured Debt to Total Assets 0.7% 0.3%", "caveat_the_agent_kept": ""}, {"id": "134", "company": "Aldar Properties", "figure": "secured_debt_to_total_assets", "value": "0.3", "unit": "PERCENT", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Secured Debt to Total Assets 0.7% 0.3%", "caveat_the_agent_kept": "as at 31 Dec 2024"}, {"id": "135", "company": "Aldar Properties", "figure": "subordinated_hybrid_notes_issued", "value": "5.5", "unit": "AED_BN", "period": "FY2025", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Includes AED 5.5bn of Subordinated Hybrid notes issued in 2025 by Aldar Properties PJSC", "caveat_the_agent_kept": "issued by Aldar Properties PJSC; included in debt figure"}, {"id": "136", "company": "Aldar Properties", "figure": "total_debt", "value": "25187", "unit": "AED_MN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Debt1 25,187 16,386", "caveat_the_agent_kept": "includes AED 5.5bn subordinated hybrid notes issued in 2025"}, {"id": "137", "company": "Aldar Properties", "figure": "total_debt", "value": "16386", "unit": "AED_MN", "period": "FY2024", "document": "aldar-fy2025-results-presentation.pdf", "page": "13", "quoted_from_the_page": "Debt1 25,187 16,386", "caveat_the_agent_kept": "as at 31 Dec 2024"}, {"id": "138", "company": "Aldar Properties", "figure": "total_liquidity", "value": "30.6", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "aldar-fy2025-results-presentation.pdf", "page": "22", "quoted_from_the_page": "AED 30.6bn total liquidity:", "caveat_the_agent_kept": ""}, {"id": "139", "company": "Aldar Properties", "figure": "undrawn_committed_facilities", "value": "3973864", "unit": "AED_000", "period": "AT-2022-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "in the form of bilateral agreements (2022: AED 3,973,864 thousand)", "caveat_the_agent_kept": ""}, {"id": "140", "company": "Aldar Properties", "figure": "undrawn_committed_facilities", "value": "7465489", "unit": "AED_000", "period": "AT-2023-12-31", "document": "aldar-annual-report-2023-full.pdf", "page": "216", "quoted_from_the_page": "As at 31 December 2023, the Group had AED 7,465,489 thousand of undrawn, committed term and revolving credit facilities", "caveat_the_agent_kept": "bilateral agreements"}, {"id": "141", "company": "Dubai Islamic Bank", "figure": "additions_investment_in_sukuk", "value": "-21729952", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Additions in Investment in Sukuk (20,378,723) (21,729,952)", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "142", "company": "Dubai Islamic Bank", "figure": "additions_investment_in_sukuk", "value": "-20378723", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Additions in Investment in Sukuk (20,378,723) (21,729,952)", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "143", "company": "Dubai Islamic Bank", "figure": "adj_gain_on_sale_investment_in_sukuk", "value": "-96657", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Gain on sale of investment in Sukuk (140,898) (96,657)", "caveat_the_agent_kept": "printed in parentheses (deduction)"}, {"id": "144", "company": "Dubai Islamic Bank", "figure": "adj_gain_on_sale_investment_in_sukuk", "value": "-140898", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Gain on sale of investment in Sukuk (140,898) (96,657)", "caveat_the_agent_kept": "printed in parentheses (deduction)"}, {"id": "145", "company": "Dubai Islamic Bank", "figure": "amortization_sukuk_premium_discount", "value": "170", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Amortization of Sukuk premium/discount (1,131) 170", "caveat_the_agent_kept": ""}, {"id": "146", "company": "Dubai Islamic Bank", "figure": "amortization_sukuk_premium_discount", "value": "-1131", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Amortization of Sukuk premium/discount (1,131) 170", "caveat_the_agent_kept": "printed in parentheses (deduction)"}, {"id": "147", "company": "Dubai Islamic Bank", "figure": "capital_adequacy_ratio", "value": "18.3", "unit": "PERCENT", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Capital adequacy ratio 15.5% 18.3%", "caveat_the_agent_kept": "Basel III per CBUAE"}, {"id": "148", "company": "Dubai Islamic Bank", "figure": "capital_adequacy_ratio", "value": "15.5", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Capital adequacy ratio 15.5% 18.3%", "caveat_the_agent_kept": "Basel III per CBUAE; after the impact of the proposed dividend"}, {"id": "149", "company": "Dubai Islamic Bank", "figure": "capital_adequacy_ratio", "value": "18.3", "unit": "PERCENT", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "17.5% 18.1% 18.3% 18.3% 17.3% 16.7%", "caveat_the_agent_kept": "Q4 '24 (year-end 2024) value, 4th in series; row assigned to CAR by legend order"}, {"id": "150", "company": "Dubai Islamic Bank", "figure": "capital_adequacy_ratio", "value": "16.7", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "17.5% 18.1% 18.3% 18.3% 17.3% 16.7%", "caveat_the_agent_kept": "Q2 '25 (as at 30 Jun 2025) value; row read as CAR, the first series in the 'CAR CET1 Ratio Tier 1' legend"}, {"id": "151", "company": "Dubai Islamic Bank", "figure": "cash_and_balances_with_central_banks", "value": "26700468", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "140", "quoted_from_the_page": "Cash and balances with central banks 7 36,869,986 26,700,468", "caveat_the_agent_kept": "comparative column"}, {"id": "152", "company": "Dubai Islamic Bank", "figure": "cash_and_balances_with_central_banks", "value": "26700468", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "182", "quoted_from_the_page": "Cash and balances with the central banks 7. 1 36,869,986 26,700,468", "caveat_the_agent_kept": "7.1 is a note reference"}, {"id": "153", "company": "Dubai Islamic Bank", "figure": "cash_and_balances_with_central_banks", "value": "36869986", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "140", "quoted_from_the_page": "Cash and balances with central banks 7 36,869,986 26,700,468", "caveat_the_agent_kept": ""}, {"id": "154", "company": "Dubai Islamic Bank", "figure": "cash_and_balances_with_central_banks", "value": "36869986", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "182", "quoted_from_the_page": "Cash and balances with the central banks 7. 1 36,869,986 26,700,468", "caveat_the_agent_kept": "7.1 is a note reference; figure is from the cash and cash equivalents note"}, {"id": "155", "company": "Dubai Islamic Bank", "figure": "cash_and_balances_with_central_banks", "value": "26700", "unit": "AED_MN", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "32", "quoted_from_the_page": "Cash and balances with central banks 22,950 26,700", "caveat_the_agent_kept": "balance as at 31 Dec 2024"}, {"id": "156", "company": "Dubai Islamic Bank", "figure": "cash_and_balances_with_central_banks", "value": "22950", "unit": "AED_MN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "32", "quoted_from_the_page": "Cash and balances with central banks 22,950 26,700", "caveat_the_agent_kept": "balance as at 30 Jun 2025; no point-in-time code for this date in the period list"}, {"id": "157", "company": "Dubai Islamic Bank", "figure": "cash_and_balances_with_central_banks_total", "value": "36869986", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "195", "quoted_from_the_page": "Cash and balances with central banks 26,831,511 10,038,475 – – – 36,869,986", "caveat_the_agent_kept": "Total column of maturity table"}, {"id": "158", "company": "Dubai Islamic Bank", "figure": "cash_and_cash_equivalents", "value": "32342578", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "182", "quoted_from_the_page": "Balance at 31 December 31,300,164 32,342,578", "caveat_the_agent_kept": ""}, {"id": "159", "company": "Dubai Islamic Bank", "figure": "cash_and_cash_equivalents", "value": "31300164", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "182", "quoted_from_the_page": "Balance at 31 December 31,300,164 32,342,578", "caveat_the_agent_kept": ""}, {"id": "160", "company": "Dubai Islamic Bank", "figure": "cash_and_cash_equivalents_beginning_of_year", "value": "28503211", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Cash and cash equivalents at the beginning of the year 32,342,578 28,503,211", "caveat_the_agent_kept": "opening balance, i.e. at 31 Dec 2023"}, {"id": "161", "company": "Dubai Islamic Bank", "figure": "cash_and_cash_equivalents_beginning_of_year", "value": "32342578", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Cash and cash equivalents at the beginning of the year 32,342,578 28,503,211", "caveat_the_agent_kept": "opening balance, i.e. at 31 Dec 2024"}, {"id": "162", "company": "Dubai Islamic Bank", "figure": "cash_and_cash_equivalents_end_of_year", "value": "32342578", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Cash and cash equivalents at the end of the year (note 42) 31,300,164 32,342,578", "caveat_the_agent_kept": ""}, {"id": "163", "company": "Dubai Islamic Bank", "figure": "cash_and_cash_equivalents_end_of_year", "value": "31300164", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Cash and cash equivalents at the end of the year (note 42) 31,300,164 32,342,578", "caveat_the_agent_kept": ""}, {"id": "164", "company": "Dubai Islamic Bank", "figure": "cash_and_due_from_banks_gross", "value": "32342578", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "182", "quoted_from_the_page": "42,256,889 32,342,578", "caveat_the_agent_kept": "unlabelled subtotal"}, {"id": "165", "company": "Dubai Islamic Bank", "figure": "cash_and_due_from_banks_gross", "value": "42256889", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "182", "quoted_from_the_page": "42,256,889 32,342,578", "caveat_the_agent_kept": "unlabelled subtotal before deducting balances over three months"}, {"id": "166", "company": "Dubai Islamic Bank", "figure": "cash_generated_from_operations", "value": "15429047", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Cash generated from operations 13,781,459 15,429,047", "caveat_the_agent_kept": ""}, {"id": "167", "company": "Dubai Islamic Bank", "figure": "cash_generated_from_operations", "value": "13781459", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Cash generated from operations 13,781,459 15,429,047", "caveat_the_agent_kept": ""}, {"id": "168", "company": "Dubai Islamic Bank", "figure": "cet1_movement_at1_payment", "value": "-0.3", "unit": "AED_BN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "(0.4) (0.1) (0.3) (0.1)", "caveat_the_agent_kept": "Printed (0.3), the 3rd deduction (AT1 Payment)"}, {"id": "169", "company": "Dubai Islamic Bank", "figure": "cet1_movement_net_profit", "value": "3.6", "unit": "AED_BN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "CET1 FY '24 Net Profit Retained Earnings* OCI Movement AT1 Payment Others CET1 H1 '25", "caveat_the_agent_kept": "CET1 bridge item, printed 3.6"}, {"id": "170", "company": "Dubai Islamic Bank", "figure": "cet1_movement_oci", "value": "-0.1", "unit": "AED_BN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "(0.4) (0.1) (0.3) (0.1)", "caveat_the_agent_kept": "Printed (0.1), the 2nd deduction (OCI Movement)"}, {"id": "171", "company": "Dubai Islamic Bank", "figure": "cet1_movement_others", "value": "-0.1", "unit": "AED_BN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "(0.4) (0.1) (0.3) (0.1)", "caveat_the_agent_kept": "Printed (0.1), the 4th deduction (Others). The bridge adds to 36.7 against the printed 36.8, a rounding gap"}, {"id": "172", "company": "Dubai Islamic Bank", "figure": "cet1_movement_retained_earnings", "value": "-0.4", "unit": "AED_BN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "* RCRR movement (Retained Earnings)", "caveat_the_agent_kept": "Printed (0.4). The footnote marks it as RCRR movement"}, {"id": "173", "company": "Dubai Islamic Bank", "figure": "cet1_ratio", "value": "13.2", "unit": "PERCENT", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Common Equity Tier 1 ratio 12.3% 13.2%", "caveat_the_agent_kept": ""}, {"id": "174", "company": "Dubai Islamic Bank", "figure": "cet1_ratio", "value": "12.3", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Common Equity Tier 1 ratio 12.3% 13.2%", "caveat_the_agent_kept": "after the impact of the proposed dividend"}, {"id": "175", "company": "Dubai Islamic Bank", "figure": "cet1_ratio", "value": "13.2", "unit": "PERCENT", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "13.1% 13.7% 13.9% 13.2% 13.4% 13.0%", "caveat_the_agent_kept": "Q4 '24 value, 4th in series"}, {"id": "176", "company": "Dubai Islamic Bank", "figure": "cet1_ratio", "value": "13.0", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "13.1% 13.7% 13.9% 13.2% 13.4% 13.0%", "caveat_the_agent_kept": "Q2 '25 value; row assigned to CET1 by legend order and because it is the lowest ratio"}, {"id": "177", "company": "Dubai Islamic Bank", "figure": "collective_impairment_allowance_tier2", "value": "2925424", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Collective impairment allowance 2,106,086 2,925,424", "caveat_the_agent_kept": ""}, {"id": "178", "company": "Dubai Islamic Bank", "figure": "collective_impairment_allowance_tier2", "value": "2106086", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Collective impairment allowance 2,106,086 2,925,424", "caveat_the_agent_kept": ""}, {"id": "179", "company": "Dubai Islamic Bank", "figure": "cumulative_deferred_exchange_losses_cet1", "value": "-2028690", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Cumulative deferred exchange losses (2,371,129) (2,028,690)", "caveat_the_agent_kept": "deduction, printed in parentheses"}, {"id": "180", "company": "Dubai Islamic Bank", "figure": "cumulative_deferred_exchange_losses_cet1", "value": "-2371129", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Cumulative deferred exchange losses (2,371,129) (2,028,690)", "caveat_the_agent_kept": "deduction, printed in parentheses"}, {"id": "181", "company": "Dubai Islamic Bank", "figure": "dcm_deal_adnoc_2035_sukuk_coupon", "value": "4.750", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "4.750% 2035 Sukuk", "caveat_the_agent_kept": "ADNOC sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 1.5bn size left out"}, {"id": "182", "company": "Dubai Islamic Bank", "figure": "dcm_deal_ajman_bank_2030_sukuk_coupon", "value": "5.125", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "5.125% 2030 Sukuk", "caveat_the_agent_kept": "Ajman Bank sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"}, {"id": "183", "company": "Dubai Islamic Bank", "figure": "dcm_deal_al_rajhi_bank_sukuk_at1_coupon", "value": "6.250", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "6.250% 20230 Sukuk AT1", "caveat_the_agent_kept": "Al Rajhi AT1 sukuk, January 2025. The page prints the year as '20230', which looks like a typo. Issuer coupon, not a DIB metric. US$ 1.5bn size left out"}, {"id": "184", "company": "Dubai Islamic Bank", "figure": "dcm_deal_al_rayan_bank_2030_sukuk_coupon", "value": "4.875", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "4.875% 2030 Sukuk", "caveat_the_agent_kept": "Al Rayan sukuk, May 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"}, {"id": "185", "company": "Dubai Islamic Bank", "figure": "dcm_deal_aldar_investment_2035_sukuk_coupon", "value": "5.250", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "5.250% 2035 Sukuk", "caveat_the_agent_kept": "Aldar Investment sukuk, March 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"}, {"id": "186", "company": "Dubai Islamic Bank", "figure": "dcm_deal_bapco_energies_2035_sukuk_coupon", "value": "6.250", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "6.250% 2035 Sukuk", "caveat_the_agent_kept": "Bapco Energies sukuk, January 2025. Issuer coupon, not a DIB metric. US$ 1.0bn size left out"}, {"id": "187", "company": "Dubai Islamic Bank", "figure": "dcm_deal_boubyan_bank_2030_sukuk_coupon", "value": "4.973", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "4.973% 2030 Sukuk", "caveat_the_agent_kept": "Boubyan sukuk, May 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"}, {"id": "188", "company": "Dubai Islamic Bank", "figure": "dcm_deal_damac_real_estate_sukuk_coupon", "value": "7.000", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "7.000% 20028 Sukuk", "caveat_the_agent_kept": "Damac sukuk, February 2025. The page prints the year as '20028', which looks like a typo. Issuer coupon, not a DIB metric. US$ 750mn size left out"}, {"id": "189", "company": "Dubai Islamic Bank", "figure": "dcm_deal_dp_world_2035_sukuk_coupon", "value": "5.500", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "5.500% 2035 Sukuk", "caveat_the_agent_kept": "DP World sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 1.5bn size left out"}, {"id": "190", "company": "Dubai Islamic Bank", "figure": "dcm_deal_emirates_islamic_bank_2030_sukuk_coupon", "value": "5.059", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "5.059% 2030 Sukuk", "caveat_the_agent_kept": "Emirates Islamic sukuk, March 2025. Issuer coupon, not a DIB metric. US$ 750mn size left out"}, {"id": "191", "company": "Dubai Islamic Bank", "figure": "dcm_deal_first_abu_dhabi_bank_2030_sukuk_coupon", "value": "5.153", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "5.153% 2030 Sukuk", "caveat_the_agent_kept": "FAB sukuk, January 2025. Issuer coupon, not a DIB metric. US$ 800mn size left out (no USD unit)"}, {"id": "192", "company": "Dubai Islamic Bank", "figure": "dcm_deal_islamic_development_bank_2030_sukuk_coupon", "value": "4.211", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "4.211% 2030 Sukuk", "caveat_the_agent_kept": "IsDB sukuk, March 2025. Issuer coupon, not a DIB metric. US$ 1.75bn size left out (no USD unit)"}, {"id": "193", "company": "Dubai Islamic Bank", "figure": "dcm_deal_kingdom_of_bahrain_2033_sukuk_coupon", "value": "6.250", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "6.250% 2033 Sukuk", "caveat_the_agent_kept": "Kingdom of Bahrain sukuk, April 2025. The coupon is the issuer's, not a DIB metric. DIB was JLM & Bookrunner. The US$ 1.75bn deal size is left out because no USD unit is allowed"}, {"id": "194", "company": "Dubai Islamic Bank", "figure": "dcm_deal_kuwait_finance_house_2029_sukuk_coupon", "value": "5.376", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "5.376% 2029 Sukuk", "caveat_the_agent_kept": "KFH sukuk, January 2025. Issuer coupon, not a DIB metric. US$ 1.00bn size left out"}, {"id": "195", "company": "Dubai Islamic Bank", "figure": "dcm_deal_mashreq_bank_2030_sukuk_coupon", "value": "5.030", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "5.030% 2030 Sukuk", "caveat_the_agent_kept": "Mashreq sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"}, {"id": "196", "company": "Dubai Islamic Bank", "figure": "dcm_deal_omniyat_2028_sukuk_coupon", "value": "8.375", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "8.375% 2028 Sukuk", "caveat_the_agent_kept": "Omniyat sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"}, {"id": "197", "company": "Dubai Islamic Bank", "figure": "dcm_deal_public_investment_fund_2032_sukuk_coupon", "value": "4.875", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "4.875% 2032 Sukuk", "caveat_the_agent_kept": "PIF sukuk, April 2025. Issuer coupon, not a DIB metric. US$ 1.25bn size left out"}, {"id": "198", "company": "Dubai Islamic Bank", "figure": "dcm_deal_qatar_islamic_bank_2030_sukuk_coupon", "value": "4.803", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "4.803% 2030 Sukuk", "caveat_the_agent_kept": "QIB sukuk, June 2025. Issuer coupon, not a DIB metric. US$ 750mn size left out"}, {"id": "199", "company": "Dubai Islamic Bank", "figure": "dcm_deal_republic_of_turkiye_2030_sukuk_coupon", "value": "6.750", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "6.750% 2030 Sukuk", "caveat_the_agent_kept": "Republic of Turkiye sukuk, June 2025. Issuer coupon, not a DIB metric. US$ 2.50bn size left out"}, {"id": "200", "company": "Dubai Islamic Bank", "figure": "dcm_deal_saudi_electricity_2030_sukuk_coupon", "value": "5.225", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "5.225% 2030 sukuk", "caveat_the_agent_kept": "SEC 2030 tranche, February 2025. The US$ 2.75bn total covers both tranches and is left out. Issuer coupon, not a DIB metric"}, {"id": "201", "company": "Dubai Islamic Bank", "figure": "dcm_deal_saudi_electricity_2035_sukuk_coupon", "value": "5.489", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "5.489% 2035 sukuk", "caveat_the_agent_kept": "SEC 2035 tranche, February 2025. Issuer coupon, not a DIB metric"}, {"id": "202", "company": "Dubai Islamic Bank", "figure": "dcm_deal_sharjah_islamic_bank_2030_sukuk_coupon", "value": "5.200", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "5.200% 2030 Sukuk", "caveat_the_agent_kept": "SIB senior sukuk, February 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"}, {"id": "203", "company": "Dubai Islamic Bank", "figure": "dcm_deal_sharjah_islamic_bank_2031_sukuk_at1_coupon", "value": "6.125", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "6.125% 2031 Sukuk AT1", "caveat_the_agent_kept": "SIB AT1 sukuk, May 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"}, {"id": "204", "company": "Dubai Islamic Bank", "figure": "dcm_deal_sobha_realty_2029_sukuk_coupon", "value": "7.996", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "34", "quoted_from_the_page": "7.996% 2029 Sukuk", "caveat_the_agent_kept": "Sobha Realty sukuk, May 2025. Issuer coupon, not a DIB metric. US$ 500mn size left out"}, {"id": "205", "company": "Dubai Islamic Bank", "figure": "deferred_tax_assets_deduction_cet1", "value": "-126997", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Deferred tax assets (123,533) (126,997)", "caveat_the_agent_kept": "deduction, printed in parentheses"}, {"id": "206", "company": "Dubai Islamic Bank", "figure": "deferred_tax_assets_deduction_cet1", "value": "-123533", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Deferred tax assets (123,533) (126,997)", "caveat_the_agent_kept": "deduction, printed in parentheses"}, {"id": "207", "company": "Dubai Islamic Bank", "figure": "equity_attributable_to_owners_and_sukuk_holders", "value": "44557309", "unit": "AED_000", "period": "AT-2024-01-01", "document": "dib-annual-report-2025.pdf", "page": "142", "quoted_from_the_page": "Balance at 1 January 2024 7, 24 0 ,74 4 8,264,250 14,784,668 (1,331,986) (1,741,437) 17, 3 41 , 07 0 4 4, 55 7, 3 0 9 2,876,824 47, 43 4, 1 33", "caveat_the_agent_kept": "opening balance; includes Tier 1 Sukuk"}, {"id": "208", "company": "Dubai Islamic Bank", "figure": "equity_attributable_to_owners_and_sukuk_holders", "value": "49824798", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "140", "quoted_from_the_page": "Equity attributable to owners and Sukuk-holders of the Bank 49,907,972 49,824,798", "caveat_the_agent_kept": "comparative column; includes Tier 1 Sukuk"}, {"id": "209", "company": "Dubai Islamic Bank", "figure": "equity_attributable_to_owners_and_sukuk_holders", "value": "49824798", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "142", "quoted_from_the_page": "Balance at 1 January 2025 7,240,744 10,100,750 15,874,668 (1,267,060) (2,028,690) 19,904,386 49,824,798 3,028,081 52,852,879", "caveat_the_agent_kept": "includes Tier 1 Sukuk"}, {"id": "210", "company": "Dubai Islamic Bank", "figure": "equity_attributable_to_owners_and_sukuk_holders", "value": "49907972", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "140", "quoted_from_the_page": "Equity attributable to owners and Sukuk-holders of the Bank 49,907,972 49,824,798", "caveat_the_agent_kept": "includes Tier 1 Sukuk"}, {"id": "211", "company": "Dubai Islamic Bank", "figure": "equity_attributable_to_owners_and_sukuk_holders", "value": "49907972", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "142", "quoted_from_the_page": "Balance at 31 December 2025 7,240,744 7,346,000 16,476,768 (1,196,843) (2,371,129) 22,412,432 49,907,972 3,227,512 53,135,484", "caveat_the_agent_kept": "includes Tier 1 Sukuk"}, {"id": "212", "company": "Dubai Islamic Bank", "figure": "funding_share_sukuk_financing", "value": "6", "unit": "PERCENT", "period": "AT-2025-06-30", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "16", "quoted_from_the_page": "Sukuk Financing 6%", "caveat_the_agent_kept": ""}, {"id": "213", "company": "Dubai Islamic Bank", "figure": "fx_effect_on_cash_held_in_foreign_currencies", "value": "4988", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "foreign currencies (43,222) 4,988", "caveat_the_agent_kept": "line: Effect of exchange rate changes on the balance of cash held in foreign currencies"}, {"id": "214", "company": "Dubai Islamic Bank", "figure": "fx_effect_on_cash_held_in_foreign_currencies", "value": "-43222", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "foreign currencies (43,222) 4,988", "caveat_the_agent_kept": "line: Effect of exchange rate changes on the balance of cash held in foreign currencies; parentheses = negative"}, {"id": "215", "company": "Dubai Islamic Bank", "figure": "intangible_assets_deduction_cet1", "value": "-215824", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Intangible assets (311,557) (215,824)", "caveat_the_agent_kept": "deduction, printed in parentheses"}, {"id": "216", "company": "Dubai Islamic Bank", "figure": "intangible_assets_deduction_cet1", "value": "-311557", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Intangible assets (311,557) (215,824)", "caveat_the_agent_kept": "deduction, printed in parentheses"}, {"id": "217", "company": "Dubai Islamic Bank", "figure": "investment_fair_value_reserve_cet1", "value": "-1270120", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Investment fair value reserve (1,204,416) (1,270,120)", "caveat_the_agent_kept": "deduction, printed in parentheses"}, {"id": "218", "company": "Dubai Islamic Bank", "figure": "investment_fair_value_reserve_cet1", "value": "-1204416", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Investment fair value reserve (1,204,416) (1,270,120)", "caveat_the_agent_kept": "deduction, printed in parentheses"}, {"id": "219", "company": "Dubai Islamic Bank", "figure": "investment_in_sukuk", "value": "82160734", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "140", "quoted_from_the_page": "Investment in Sukuk 10 90,588,649 82,160,734", "caveat_the_agent_kept": "comparative column"}, {"id": "220", "company": "Dubai Islamic Bank", "figure": "investment_in_sukuk", "value": "90588649", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "140", "quoted_from_the_page": "Investment in Sukuk 10 90,588,649 82,160,734", "caveat_the_agent_kept": ""}, {"id": "221", "company": "Dubai Islamic Bank", "figure": "investments_in_islamic_sukuk_amortized_cost", "value": "82161", "unit": "AED_MN", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "32", "quoted_from_the_page": "Investments in Islamic Sukuk measured at amortized cost 89,285 82,161", "caveat_the_agent_kept": "balance as at 31 Dec 2024"}, {"id": "222", "company": "Dubai Islamic Bank", "figure": "investments_in_islamic_sukuk_amortized_cost", "value": "89285", "unit": "AED_MN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "32", "quoted_from_the_page": "Investments in Islamic Sukuk measured at amortized cost 89,285 82,161", "caveat_the_agent_kept": "balance as at 30 Jun 2025"}, {"id": "223", "company": "Dubai Islamic Bank", "figure": "investments_in_sukuk_total", "value": "90588649", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "195", "quoted_from_the_page": "Investments in Sukuk 1,951,819 8,200,445 53,677,353 26,759,032 – 90,588,649", "caveat_the_agent_kept": "Total column"}, {"id": "224", "company": "Dubai Islamic Bank", "figure": "issuance_of_sukuk", "value": "3673000", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Issuance of Sukuk 3,673,000 3,673,000", "caveat_the_agent_kept": ""}, {"id": "225", "company": "Dubai Islamic Bank", "figure": "issuance_of_sukuk", "value": "3673000", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Issuance of Sukuk 3,673,000 3,673,000", "caveat_the_agent_kept": ""}, {"id": "226", "company": "Dubai Islamic Bank", "figure": "liquidity_coverage_ratio", "value": "146", "unit": "PERCENT", "period": "AT-2024-06-30", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "16", "quoted_from_the_page": "146% 140% 159% 133% 128%", "caveat_the_agent_kept": "Q2 '24. Assigned to the series as above; check against the chart"}, {"id": "227", "company": "Dubai Islamic Bank", "figure": "liquidity_coverage_ratio", "value": "159", "unit": "PERCENT", "period": "AT-2024-12-31", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "16", "quoted_from_the_page": "146% 140% 159% 133% 128%", "caveat_the_agent_kept": "Q4 '24. Assigned to the series as above; check against the chart"}, {"id": "228", "company": "Dubai Islamic Bank", "figure": "liquidity_coverage_ratio", "value": "128", "unit": "PERCENT", "period": "AT-2025-06-30", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "16", "quoted_from_the_page": "146% 140% 159% 133% 128%", "caveat_the_agent_kept": "Q2 '25. The text extraction does not say which series is LCR; it is taken from the higher series (168..128). Check against the chart"}, {"id": "229", "company": "Dubai Islamic Bank", "figure": "net_cash_from_financing_activities", "value": "1262311", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Net cash (used in)/generated from financing activities (6,205,557) 1,262,311", "caveat_the_agent_kept": ""}, {"id": "230", "company": "Dubai Islamic Bank", "figure": "net_cash_from_financing_activities", "value": "-6205557", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Net cash (used in)/generated from financing activities (6,205,557) 1,262,311", "caveat_the_agent_kept": "printed in parentheses (net outflow)"}, {"id": "231", "company": "Dubai Islamic Bank", "figure": "net_cash_from_operating_activities", "value": "15259792", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Net cash generated from operating activities 12,982,923 15,259,792", "caveat_the_agent_kept": ""}, {"id": "232", "company": "Dubai Islamic Bank", "figure": "net_cash_from_operating_activities", "value": "12982923", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Net cash generated from operating activities 12,982,923 15,259,792", "caveat_the_agent_kept": ""}, {"id": "233", "company": "Dubai Islamic Bank", "figure": "net_cash_used_in_investing_activities", "value": "-12687724", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Net cash used in investing activities (7,776,558) (12,687 ,724)", "caveat_the_agent_kept": "printed with stray space as (12,687 ,724); parentheses = outflow"}, {"id": "234", "company": "Dubai Islamic Bank", "figure": "net_cash_used_in_investing_activities", "value": "-7776558", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Net cash used in investing activities (7,776,558) (12,687 ,724)", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "235", "company": "Dubai Islamic Bank", "figure": "net_change_in_cash_and_cash_equivalents", "value": "3834379", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Net (decrease)/increase in cash and cash equivalents (999,192) 3,834,379", "caveat_the_agent_kept": ""}, {"id": "236", "company": "Dubai Islamic Bank", "figure": "net_change_in_cash_and_cash_equivalents", "value": "-999192", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Net (decrease)/increase in cash and cash equivalents (999,192) 3,834,379", "caveat_the_agent_kept": "printed in parentheses (decrease)"}, {"id": "237", "company": "Dubai Islamic Bank", "figure": "net_financing_assets_and_sukuk_investments", "value": "295", "unit": "AED_BN", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Net Financing Assets & Sukuk Investments 327 295 11% 278 18%", "caveat_the_agent_kept": ""}, {"id": "238", "company": "Dubai Islamic Bank", "figure": "net_financing_assets_and_sukuk_investments", "value": "327", "unit": "AED_BN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Net Financing Assets & Sukuk Investments 327 295 11% 278 18%", "caveat_the_agent_kept": "The parts 237 + 89 add to 326. The printed 327 probably reflects rounding."}, {"id": "239", "company": "Dubai Islamic Bank", "figure": "net_financing_assets_and_sukuk_investments_growth_yoy", "value": "18", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Net Financing Assets & Sukuk Investments 327 295 11% 278 18%", "caveat_the_agent_kept": ""}, {"id": "240", "company": "Dubai Islamic Bank", "figure": "net_financing_assets_and_sukuk_investments_growth_ytd", "value": "11", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Net Financing Assets & Sukuk Investments 327 295 11% 278 18%", "caveat_the_agent_kept": ""}, {"id": "241", "company": "Dubai Islamic Bank", "figure": "operating_cash_flow_before_working_capital_changes", "value": "8431030", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "assets and liabilities 8,576,511 8,431,030", "caveat_the_agent_kept": "line: Operating cash flow before changes in operating assets and liabilities"}, {"id": "242", "company": "Dubai Islamic Bank", "figure": "operating_cash_flow_before_working_capital_changes", "value": "8576511", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "assets and liabilities 8,576,511 8,431,030", "caveat_the_agent_kept": "line: Operating cash flow before changes in operating assets and liabilities"}, {"id": "243", "company": "Dubai Islamic Bank", "figure": "other_reserves_cet1", "value": "13784668", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Other reserves 13,784,668 13,784,668", "caveat_the_agent_kept": ""}, {"id": "244", "company": "Dubai Islamic Bank", "figure": "other_reserves_cet1", "value": "13784668", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Other reserves 13,784,668 13,784,668", "caveat_the_agent_kept": ""}, {"id": "245", "company": "Dubai Islamic Bank", "figure": "payment_of_sukuk", "value": "0", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Payment of Sukuk (2,754,572) –", "caveat_the_agent_kept": "printed as a dash (nil)"}, {"id": "246", "company": "Dubai Islamic Bank", "figure": "payment_of_sukuk", "value": "-2754572", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Payment of Sukuk (2,754,572) –", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "247", "company": "Dubai Islamic Bank", "figure": "proceeds_disposal_maturity_investment_in_sukuk", "value": "7858978", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Proceeds from disposal/maturity of investment in Sukuk 12,115,232 7, 8 5 8 , 97 8", "caveat_the_agent_kept": "printed with stray spaces as 7, 8 5 8 , 97 8"}, {"id": "248", "company": "Dubai Islamic Bank", "figure": "proceeds_disposal_maturity_investment_in_sukuk", "value": "12115232", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Proceeds from disposal/maturity of investment in Sukuk 12,115,232 7, 8 5 8 , 97 8", "caveat_the_agent_kept": ""}, {"id": "249", "company": "Dubai Islamic Bank", "figure": "profit_attributable_to_tier1_sukuk_holders", "value": "-404030", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "182", "quoted_from_the_page": "Profit attributable to Tier 1 Sukuk-holders (414,360) (404,030)", "caveat_the_agent_kept": "printed in parentheses; a deduction in the EPS calculation"}, {"id": "250", "company": "Dubai Islamic Bank", "figure": "profit_attributable_to_tier1_sukuk_holders", "value": "-414360", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "182", "quoted_from_the_page": "Profit attributable to Tier 1 Sukuk-holders (414,360) (404,030)", "caveat_the_agent_kept": "printed in parentheses; a deduction in the EPS calculation"}, {"id": "251", "company": "Dubai Islamic Bank", "figure": "regulatory_capital_cet1", "value": "34.0", "unit": "AED_BN", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "32.9 34.4 36.1 34.0 35.6 36.8", "caveat_the_agent_kept": "Q4 '24 value"}, {"id": "252", "company": "Dubai Islamic Bank", "figure": "regulatory_capital_cet1", "value": "36.8", "unit": "AED_BN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "32.9 34.4 36.1 34.0 35.6 36.8", "caveat_the_agent_kept": "Q2 '25 value in the Regulatory Capital (AED Bn) chart"}, {"id": "253", "company": "Dubai Islamic Bank", "figure": "regulatory_capital_tier2", "value": "2.9", "unit": "AED_BN", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "8.3 8.3 8.3 10.1 7.3 7.32.9 2.9 3.0 2.9 3.1 3.2", "caveat_the_agent_kept": "Q4 '24 Tier 2, 4th Tier 2 value"}, {"id": "254", "company": "Dubai Islamic Bank", "figure": "regulatory_capital_tier2", "value": "3.2", "unit": "AED_BN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "8.3 8.3 8.3 10.1 7.3 7.32.9 2.9 3.0 2.9 3.1 3.2", "caveat_the_agent_kept": "Q2 '25 Tier 2, last value in the string"}, {"id": "255", "company": "Dubai Islamic Bank", "figure": "retained_earnings_cet1", "value": "16652186", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Retained earnings 19,882,943 16,652,186", "caveat_the_agent_kept": ""}, {"id": "256", "company": "Dubai Islamic Bank", "figure": "retained_earnings_cet1", "value": "19882943", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Retained earnings 19,882,943 16,652,186", "caveat_the_agent_kept": ""}, {"id": "257", "company": "Dubai Islamic Bank", "figure": "share_capital_cet1", "value": "7240744", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Share capital 7,240,744 7, 24 0 ,74 4", "caveat_the_agent_kept": "2024 figure printed with irregular spacing in source"}, {"id": "258", "company": "Dubai Islamic Bank", "figure": "share_capital_cet1", "value": "7240744", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Share capital 7,240,744 7, 24 0 ,74 4", "caveat_the_agent_kept": ""}, {"id": "259", "company": "Dubai Islamic Bank", "figure": "sukuk_financing_instruments", "value": "24", "unit": "AED_BN", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Sukuk financing instruments 21 24 (11%) 24 (11%)", "caveat_the_agent_kept": "Balance as at 31 Dec 2024"}, {"id": "260", "company": "Dubai Islamic Bank", "figure": "sukuk_financing_instruments", "value": "24154", "unit": "AED_MN", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "32", "quoted_from_the_page": "Sukuk financing instruments 21,397 24,154", "caveat_the_agent_kept": "balance as at 31 Dec 2024; liability, separate from Tier 1 Sukuk in equity"}, {"id": "261", "company": "Dubai Islamic Bank", "figure": "sukuk_financing_instruments", "value": "21", "unit": "AED_BN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Sukuk financing instruments 21 24 (11%) 24 (11%)", "caveat_the_agent_kept": "Balance as at 30 June 2025"}, {"id": "262", "company": "Dubai Islamic Bank", "figure": "sukuk_financing_instruments", "value": "21397", "unit": "AED_MN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "32", "quoted_from_the_page": "Sukuk financing instruments 21,397 24,154", "caveat_the_agent_kept": "balance as at 30 Jun 2025; liability, separate from Tier 1 Sukuk in equity"}, {"id": "263", "company": "Dubai Islamic Bank", "figure": "sukuk_financing_instruments_growth_yoy", "value": "-11", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Sukuk financing instruments 21 24 (11%) 24 (11%)", "caveat_the_agent_kept": "Printed as (11%), meaning a decrease"}, {"id": "264", "company": "Dubai Islamic Bank", "figure": "sukuk_financing_instruments_growth_ytd", "value": "-11", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Sukuk financing instruments 21 24 (11%) 24 (11%)", "caveat_the_agent_kept": "Printed as (11%), meaning a decrease"}, {"id": "265", "company": "Dubai Islamic Bank", "figure": "sukuk_investments", "value": "82", "unit": "AED_BN", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Sukuk Investments 89 82 9% 79 14%", "caveat_the_agent_kept": "Balance as at 31 Dec 2024"}, {"id": "266", "company": "Dubai Islamic Bank", "figure": "sukuk_investments", "value": "89", "unit": "AED_BN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Sukuk Investments 89 82 9% 79 14%", "caveat_the_agent_kept": "Balance as at 30 June 2025"}, {"id": "267", "company": "Dubai Islamic Bank", "figure": "sukuk_investments_growth_yoy", "value": "14", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Sukuk Investments 89 82 9% 79 14%", "caveat_the_agent_kept": ""}, {"id": "268", "company": "Dubai Islamic Bank", "figure": "sukuk_investments_growth_ytd", "value": "9", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "12", "quoted_from_the_page": "Sukuk Investments 89 82 9% 79 14%", "caveat_the_agent_kept": ""}, {"id": "269", "company": "Dubai Islamic Bank", "figure": "sukuk_issued", "value": "24154397", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "140", "quoted_from_the_page": "Sukuk issued 20 25,070,676 24,154,397", "caveat_the_agent_kept": "comparative column"}, {"id": "270", "company": "Dubai Islamic Bank", "figure": "sukuk_issued", "value": "25070676", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "140", "quoted_from_the_page": "Sukuk issued 20 25,070,676 24,154,397", "caveat_the_agent_kept": ""}, {"id": "271", "company": "Dubai Islamic Bank", "figure": "sukuk_issued_1_to_5_years", "value": "16528546", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "195", "quoted_from_the_page": "Sukuk issued 4,774,901 3,673,000 16,528,546 94,229 – 25,070,676", "caveat_the_agent_kept": "1 year to 5 years bucket"}, {"id": "272", "company": "Dubai Islamic Bank", "figure": "sukuk_issued_3_months_to_1_year", "value": "3673000", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "195", "quoted_from_the_page": "Sukuk issued 4,774,901 3,673,000 16,528,546 94,229 – 25,070,676", "caveat_the_agent_kept": "3 months to 1 year bucket"}, {"id": "273", "company": "Dubai Islamic Bank", "figure": "sukuk_issued_less_than_3_months", "value": "4774901", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "195", "quoted_from_the_page": "Sukuk issued 4,774,901 3,673,000 16,528,546 94,229 – 25,070,676", "caveat_the_agent_kept": "Less than 3 months bucket"}, {"id": "274", "company": "Dubai Islamic Bank", "figure": "sukuk_issued_over_5_years", "value": "94229", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "195", "quoted_from_the_page": "Sukuk issued 4,774,901 3,673,000 16,528,546 94,229 – 25,070,676", "caveat_the_agent_kept": "Over 5 years bucket"}, {"id": "275", "company": "Dubai Islamic Bank", "figure": "sukuk_issued_total", "value": "25070676", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "195", "quoted_from_the_page": "Sukuk issued 4,774,901 3,673,000 16,528,546 94,229 – 25,070,676", "caveat_the_agent_kept": "Total column"}, {"id": "276", "company": "Dubai Islamic Bank", "figure": "tier1_capital_ratio", "value": "17.2", "unit": "PERCENT", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Tier 1 Capital ratio 14.8% 17. 2 %", "caveat_the_agent_kept": "2024 figure printed with irregular spacing in source"}, {"id": "277", "company": "Dubai Islamic Bank", "figure": "tier1_capital_ratio", "value": "14.8", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Tier 1 Capital ratio 14.8% 17. 2 %", "caveat_the_agent_kept": "after the impact of the proposed dividend"}, {"id": "278", "company": "Dubai Islamic Bank", "figure": "tier1_ratio", "value": "17.2", "unit": "PERCENT", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "16.4% 16.9% 17.1% 17.2% 16.1% 15.6%", "caveat_the_agent_kept": "Q4 '24 value, 4th in series"}, {"id": "279", "company": "Dubai Islamic Bank", "figure": "tier1_ratio", "value": "15.6", "unit": "PERCENT", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "17", "quoted_from_the_page": "16.4% 16.9% 17.1% 17.2% 16.1% 15.6%", "caveat_the_agent_kept": "Q2 '25 value; row assigned to Tier 1 by legend order, and it falls between CET1 and CAR"}, {"id": "280", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_3_issuance_amount", "value": "2754750", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "6.25% per annum paid semi-annually On or after January 2025 – 2,754,750", "caveat_the_agent_kept": "nil at 31 Dec 2025"}, {"id": "281", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_3_profit_rate", "value": "6.25", "unit": "PERCENT", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "6.25% per annum paid semi-annually", "caveat_the_agent_kept": "DIB Tier 1 Sukuk (3), issued Jan 2019"}, {"id": "282", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_4_issuance_amount", "value": "3673000", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "4.63% per annum paid semi-annually On or after May 2026 3,673,000 3,673,000", "caveat_the_agent_kept": ""}, {"id": "283", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_4_issuance_amount", "value": "3673000", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "4.63% per annum paid semi-annually On or after May 2026 3,673,000 3,673,000", "caveat_the_agent_kept": ""}, {"id": "284", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_4_profit_rate", "value": "4.63", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "4.63% per annum paid semi-annually", "caveat_the_agent_kept": "DIB Tier 1 Sukuk (4), issued Nov 2020"}, {"id": "285", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_5_issuance_amount", "value": "1836500", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "3.38% per annum paid semi-annually On or after October 2026 1,836,500 1,836,500", "caveat_the_agent_kept": ""}, {"id": "286", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_5_issuance_amount", "value": "1836500", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "3.38% per annum paid semi-annually On or after October 2026 1,836,500 1,836,500", "caveat_the_agent_kept": ""}, {"id": "287", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_5_profit_rate", "value": "3.38", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "3.38% per annum paid semi-annually", "caveat_the_agent_kept": "DIB Tier 1 Sukuk (5), issued Apr 2021"}, {"id": "288", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_6_issuance_amount", "value": "1836500", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "5.25% per annum paid semi-annually On or after April 2030 1,836,500 1,836,500", "caveat_the_agent_kept": ""}, {"id": "289", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_6_issuance_amount", "value": "1836500", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "5.25% per annum paid semi-annually On or after April 2030 1,836,500 1,836,500", "caveat_the_agent_kept": ""}, {"id": "290", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_6_profit_rate", "value": "5.25", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "5.25% per annum paid semi-annually", "caveat_the_agent_kept": "DIB Tier 1 Sukuk (6), issued Oct 2024"}, {"id": "291", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_at1", "value": "10100750", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Tier 1 Sukuk 7,346,000 10,100,750", "caveat_the_agent_kept": ""}, {"id": "292", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_at1", "value": "7346000", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Tier 1 Sukuk 7,346,000 10,100,750", "caveat_the_agent_kept": ""}, {"id": "293", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_issuance", "value": "1836500", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Tier 1 Sukuk issuance – 1,836,500", "caveat_the_agent_kept": ""}, {"id": "294", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_issuance", "value": "0", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Tier 1 Sukuk issuance – 1,836,500", "caveat_the_agent_kept": "printed as a dash (nil)"}, {"id": "295", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_issuance_cost", "value": "-3286", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Tier 1 Sukuk issuance cost (751) (3,286)", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "296", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_issuance_cost", "value": "-751", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Tier 1 Sukuk issuance cost (751) (3,286)", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "297", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_profit_distribution", "value": "-404030", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Tier 1 Sukuk profit distribution (414,360) (404,030)", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "298", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_profit_distribution", "value": "-414360", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Tier 1 Sukuk profit distribution (414,360) (404,030)", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "299", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_redemption", "value": "0", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Tier 1 Sukuk redemption (2,754,750) –", "caveat_the_agent_kept": "printed as a dash (nil)"}, {"id": "300", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_redemption", "value": "-2754750", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "143", "quoted_from_the_page": "Tier 1 Sukuk redemption (2,754,750) –", "caveat_the_agent_kept": "printed in parentheses (outflow)"}, {"id": "301", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_total", "value": "10100750", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "7,346,000 10,100,750", "caveat_the_agent_kept": ""}, {"id": "302", "company": "Dubai Islamic Bank", "figure": "tier1_sukuk_total", "value": "7346000", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "179", "quoted_from_the_page": "7,346,000 10,100,750", "caveat_the_agent_kept": ""}, {"id": "303", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk", "value": "8264250", "unit": "AED_000", "period": "AT-2024-01-01", "document": "dib-annual-report-2025.pdf", "page": "142", "quoted_from_the_page": "Balance at 1 January 2024 7, 24 0 ,74 4 8,264,250 14,784,668 (1,331,986) (1,741,437) 17, 3 41 , 07 0 4 4, 55 7, 3 0 9 2,876,824 47, 43 4, 1 33", "caveat_the_agent_kept": "opening balance; PDF text has broken digit spacing"}, {"id": "304", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk", "value": "10100750", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "140", "quoted_from_the_page": "Tier 1 Sukuk 25 7,346,000 10,100,750", "caveat_the_agent_kept": "comparative column; equity-classified hybrid capital"}, {"id": "305", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk", "value": "10100750", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "142", "quoted_from_the_page": "Balance at 1 January 2025 7,240,744 10,100,750 15,874,668 (1,267,060) (2,028,690) 19,904,386 49,824,798 3,028,081 52,852,879", "caveat_the_agent_kept": ""}, {"id": "306", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk", "value": "7346000", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "140", "quoted_from_the_page": "Tier 1 Sukuk 25 7,346,000 10,100,750", "caveat_the_agent_kept": "equity-classified hybrid capital"}, {"id": "307", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk", "value": "7346000", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "142", "quoted_from_the_page": "Balance at 31 December 2025 7,240,744 7,346,000 16,476,768 (1,196,843) (2,371,129) 22,412,432 49,907,972 3,227,512 53,135,484", "caveat_the_agent_kept": ""}, {"id": "308", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk", "value": "10101", "unit": "AED_MN", "period": "FY2024", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "32", "quoted_from_the_page": "Tier 1 Sukuk 7,346 10,101", "caveat_the_agent_kept": "balance as at 31 Dec 2024; hybrid capital shown in equity"}, {"id": "309", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk", "value": "7346", "unit": "AED_MN", "period": "H1-2025", "document": "dib-q2-2025-earnings-presentation.pdf", "page": "32", "quoted_from_the_page": "Tier 1 Sukuk 7,346 10,101", "caveat_the_agent_kept": "balance as at 30 Jun 2025; hybrid capital shown in equity"}, {"id": "310", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk_issuance", "value": "1836500", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "142", "quoted_from_the_page": "Tier 1 Sukuk issuance – 1,836,500 – – – – 1,836,500 – 1,836,500", "caveat_the_agent_kept": ""}, {"id": "311", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk_profit_distribution", "value": "-404030", "unit": "AED_000", "period": "FY2024", "document": "dib-annual-report-2025.pdf", "page": "142", "quoted_from_the_page": "Tier 1 Sukuk profit distribution – – – – – (404,030) (404,030) – (404,030)", "caveat_the_agent_kept": "printed in parentheses (negative)"}, {"id": "312", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk_profit_distribution", "value": "-414360", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "142", "quoted_from_the_page": "Tier 1 Sukuk profit distribution – – – – – (414,360) (414,360) – (414,360)", "caveat_the_agent_kept": "printed in parentheses (negative)"}, {"id": "313", "company": "Dubai Islamic Bank", "figure": "tier_1_sukuk_redemption", "value": "-2754750", "unit": "AED_000", "period": "FY2025", "document": "dib-annual-report-2025.pdf", "page": "142", "quoted_from_the_page": "Tier 1 Sukuk redemption – (2,754,750) – – – – (2,754,750) – (2,754,750)", "caveat_the_agent_kept": "printed in parentheses (negative)"}, {"id": "314", "company": "Dubai Islamic Bank", "figure": "total_additional_tier1_capital", "value": "10100750", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Total Additional Tier 1 Capital 7,346,000 10,100,750", "caveat_the_agent_kept": ""}, {"id": "315", "company": "Dubai Islamic Bank", "figure": "total_additional_tier1_capital", "value": "7346000", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Total Additional Tier 1 Capital 7,346,000 10,100,750", "caveat_the_agent_kept": ""}, {"id": "316", "company": "Dubai Islamic Bank", "figure": "total_assets_no_maturity", "value": "11602978", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "195", "quoted_from_the_page": "Total assets 57,389,845 56,103,020 182,584,518 108,267,882 11,602,978 415,948,243", "caveat_the_agent_kept": "No maturity bucket"}, {"id": "317", "company": "Dubai Islamic Bank", "figure": "total_cet1_capital", "value": "34035967", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Total CET 1 Capital 36,897,720 34,035,967", "caveat_the_agent_kept": ""}, {"id": "318", "company": "Dubai Islamic Bank", "figure": "total_cet1_capital", "value": "36897720", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Total CET 1 Capital 36,897,720 34,035,967", "caveat_the_agent_kept": ""}, {"id": "319", "company": "Dubai Islamic Bank", "figure": "total_tier1_capital", "value": "44136717", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Total Tier 1 Capital 44,243,720 44,136,717", "caveat_the_agent_kept": ""}, {"id": "320", "company": "Dubai Islamic Bank", "figure": "total_tier1_capital", "value": "44243720", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Total Tier 1 Capital 44,243,720 44,136,717", "caveat_the_agent_kept": ""}, {"id": "321", "company": "Dubai Islamic Bank", "figure": "total_tier2_capital", "value": "2925424", "unit": "AED_000", "period": "AT-2024-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Total Tier 2 Capital 2,106,086 2,925,424", "caveat_the_agent_kept": ""}, {"id": "322", "company": "Dubai Islamic Bank", "figure": "total_tier2_capital", "value": "2106086", "unit": "AED_000", "period": "AT-2025-12-31", "document": "dib-annual-report-2025.pdf", "page": "204", "quoted_from_the_page": "Total Tier 2 Capital 2,106,086 2,925,424", "caveat_the_agent_kept": ""}, {"id": "323", "company": "Emirates NBD", "figure": "cbuae_minimum_cet1_ratio", "value": "11.07", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "quoted_from_the_page": "CET-1: 11.07%, T1: 12.57% & CAR: 14.57%", "caveat_the_agent_kept": "Regulatory minimum, not ENBD's actual ratio; minima rise 30bps from January 2026 (CCyB)"}, {"id": "324", "company": "Emirates NBD", "figure": "cet1_capital", "value": "119.0", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "quoted_from_the_page": "101.3 25.6 (6.3) (0.9) (0.7) 119.0", "caveat_the_agent_kept": "Capital progression waterfall; opening CET1 at 31-Dec-24 of 101.3 AED bn not reported because the period is not in the schema"}, {"id": "325", "company": "Emirates NBD", "figure": "cet1_movement_cessation_of_ecl", "value": "-0.9", "unit": "AED_BN", "period": "FY2025", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "quoted_from_the_page": "101.3 25.6 (6.3) (0.9) (0.7) 119.0", "caveat_the_agent_kept": "Printed as (0.9); waterfall step labelled Cessation of ECL"}, {"id": "326", "company": "Emirates NBD", "figure": "cet1_movement_dividend", "value": "-6.3", "unit": "AED_BN", "period": "FY2025", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "quoted_from_the_page": "101.3 25.6 (6.3) (0.9) (0.7) 119.0", "caveat_the_agent_kept": "Printed as (6.3). Relates to the 100fils proposed dividend, which is not reported separately because fils is not a schema unit"}, {"id": "327", "company": "Emirates NBD", "figure": "cet1_movement_others", "value": "-0.7", "unit": "AED_BN", "period": "FY2025", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "quoted_from_the_page": "101.3 25.6 (6.3) (0.9) (0.7) 119.0", "caveat_the_agent_kept": "Printed as (0.7); footnote breaks it into the two items below"}, {"id": "328", "company": "Emirates NBD", "figure": "cet1_movement_others_at1_interest_and_other", "value": "0.9", "unit": "AED_BN", "period": "FY2025", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "quoted_from_the_page": "*Others include (1.6) hyperinflation adj. & 0.9 interest on AT1s and others", "caveat_the_agent_kept": "Printed without brackets, so recorded as positive; -1.6 + 0.9 = -0.7 matches the Others step"}, {"id": "329", "company": "Emirates NBD", "figure": "cet1_movement_others_hyperinflation_adjustment", "value": "-1.6", "unit": "AED_BN", "period": "FY2025", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "quoted_from_the_page": "*Others include (1.6) hyperinflation adj. & 0.9 interest on AT1s and others", "caveat_the_agent_kept": "IAS 29 adjustment; the slide calls it capital neutral"}, {"id": "330", "company": "Emirates NBD", "figure": "cet1_movement_profit_and_oci", "value": "25.6", "unit": "AED_BN", "period": "FY2025", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "quoted_from_the_page": "101.3 25.6 (6.3) (0.9) (0.7) 119.0", "caveat_the_agent_kept": "Waterfall step labelled Profit & OCI"}, {"id": "331", "company": "Emirates NBD", "figure": "cet1_ratio", "value": "14.4", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "quoted_from_the_page": "Healthy Common Equity Tier 1 (CET-1) ratio at 14.4% supporting strong", "caveat_the_agent_kept": "Q1-Q3 2025 and Q4-24 chart values not reported because those periods are not in the schema"}, {"id": "332", "company": "Emirates NBD", "figure": "liabilities_share_debt_sukuk", "value": "9", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "enbd-fy2025-investor-presentation.pdf", "page": "22", "quoted_from_the_page": "Customer deposits 77% Debt / Sukuk 9%", "caveat_the_agent_kept": "Share of composition of liabilities and debt issued"}, {"id": "333", "company": "Emirates NBD", "figure": "liquidity_coverage_ratio", "value": "152", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "enbd-fy2025-investor-presentation.pdf", "page": "22", "quoted_from_the_page": "LCR of 152% and ADR of 81% demonstrating healthy liquidity", "caveat_the_agent_kept": ""}, {"id": "334", "company": "Emirates NBD", "figure": "term_debt_and_sukuk_issued", "value": "33.4", "unit": "AED_BN", "period": "FY2025", "document": "enbd-fy2025-investor-presentation.pdf", "page": "22", "quoted_from_the_page": "ENBD issued over AED 33.4bn of term Debt & Sukuk in FY 25", "caveat_the_agent_kept": "Stated as 'over', so this is a lower bound"}, {"id": "335", "company": "Emirates NBD", "figure": "term_debt_sukuk_syndicated_loans_outstanding", "value": "90", "unit": "AED_BN", "period": "AT-2025-12-31", "document": "enbd-fy2025-investor-presentation.pdf", "page": "22", "quoted_from_the_page": "Maturity profile of AED 90bn Term debt/Sukuk/Syndicated loans", "caveat_the_agent_kept": "Total behind the maturity profile chart; includes DenizBank"}, {"id": "336", "company": "Emirates NBD", "figure": "total_capital_adequacy_ratio", "value": "16.6", "unit": "PERCENT", "period": "AT-2025-12-31", "document": "enbd-fy2025-investor-presentation.pdf", "page": "23", "quoted_from_the_page": "17.1 17.0 17.0 16.9 16.6", "caveat_the_agent_kept": "Chart series Total, last value (Q4-25)"}], "columns": ["id", "company", "figure", "value", "unit", "period", "document", "page", "quoted_from_the_page", "caveat_the_agent_kept"]}};
+    const made = {};
+    Object.entries(RAW).forEach(([id, d]) => {
+      made[id] = {status: 'ok', data: d.rows, columns: d.columns,
+                  message: '', refreshing: false, meta: []};
+    });
+
+    const draws = [];
+    const run = () => draws.forEach(({name, fn}) => {
+      document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+        try { fn(el); } catch (e) { console.error(name, e); }
+      });
+    });
+
+    window.dash = {
+      data: (id) => made[id] || {status: 'missing', data: [], columns: [],
+                                 message: 'no such dataset', refreshing: false,
+                                 meta: []},
+      draw: (name, fn) => {
+        if (typeof fn === 'function') { draws.push({name, fn}); return; }
+        draws.filter((d) => d.name === name).forEach(({fn: f}) => {
+          document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+            try { f(el); } catch (e) { console.error(name, e); }
+          });
+        });
+      },
+      onData: (fn) => { fn(); },
+      calc: () => {},
+      loader: () => {},
+      refresh: () => {},
+      params: () => ({}),
+      setParams: () => {},
+      resetParams: () => {},
+      setLink: () => {},
+      colors: ['#c9643c', '#4a7ba7', '#7a9a52', '#a3763c',
+               '#8a6a9c', '#4f9a8f', '#b05a72', '#6b7280'],
+    };
+
+    let ready = false;
+    const start = () => {
+      if (ready) return;
+      ready = true;
+      run();
+    };
+    window.addEventListener('load', start);
+    document.addEventListener('DOMContentLoaded', start);
+    let last = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (Math.abs(window.innerWidth - last) < 24) return;
+      last = window.innerWidth;
+      run();
+    });
+  })();
+</script>
+
+<style>
+  /* Layout: an audit trail read top to bottom -- the run, then the finding,
+     then what was read, then what it cost, then every figure. */
+  .fin { --fin-rule: color-mix(in srgb, var(--color-border-line) 70%, transparent); }
+  .fin h2 {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-heading);
+    font-weight: var(--cds-font-weight-medium);
+    margin: var(--cds-gap-xl) 0 var(--cds-gap-sm);
+    padding-bottom: var(--cds-pad-xs);
+    border-bottom: 1px solid var(--fin-rule);
+  }
+  .fin h1 {
+    font-family: var(--font-anthropic-serif);
+    font-weight: 400;
+    font-size: var(--cds-font-size-title);
+    margin: 0 0 var(--cds-gap-xs);
+    text-wrap: balance;
+  }
+  .fin-take {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-body);
+    color: var(--color-fg-muted);
+    max-width: 62ch;
+    margin: 0;
+    line-height: 1.55;
+  }
+  .fin-take b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+
+  .fin-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--cds-gap-md);
+    margin-top: var(--cds-gap-lg);
+  }
+  .fin-tile {
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-line);
+    border-radius: var(--cds-radius);
+    padding: var(--cds-pad-lg);
+    min-width: 0;
+  }
+  .fin-tile-n {
+    font-family: var(--font-anthropic-serif);
+    font-weight: 400;
+    font-size: var(--cds-font-size-title);
+    font-variant-numeric: tabular-nums;
+    display: block;
+    line-height: 1.1;
+  }
+  .fin-tile-k {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    color: var(--color-fg-muted);
+    display: block;
+    margin-top: var(--cds-gap-xs);
+  }
+  .fin-tile.is-good .fin-tile-n { color: var(--color-ok); }
+
+  .card {
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-line);
+    border-radius: var(--cds-radius);
+    padding: var(--cds-pad-lg);
+    margin-top: var(--cds-gap-md);
+    min-width: 0;
+  }
+  .card h3 {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-body);
+    font-weight: var(--cds-font-weight-medium);
+    margin: 0;
+  }
+  .card .note {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    color: var(--color-fg-muted);
+    margin: var(--cds-gap-xs) 0 var(--cds-gap-md);
+    max-width: 70ch;
+    line-height: 1.5;
+  }
+  .card .note b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+
+  .fin-chart { position: relative; min-height: 180px; }
+  .fin-chart svg { display: block; width: 100%; height: auto; }
+  .fin-tip {
+    position: absolute;
+    background: var(--cds-surface-popover);
+    border: 1px solid var(--cds-border);
+    border-radius: var(--cds-radius);
+    box-shadow: var(--cds-shadow-popover);
+    padding: var(--cds-pad-xs) var(--cds-pad-sm);
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--cds-dur-fast, .12s);
+    max-width: 18rem;
+  }
+  .fin-tip.on { opacity: 1; }
+  .fin-tip-h { color: var(--cds-text-secondary); display: block; }
+
+  .fin-scroll { overflow-x: auto; }
+  .fin-tall { max-height: 26rem; overflow: auto; }
+  .fin table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+  }
+  .fin th {
+    text-align: left;
+    font-weight: var(--cds-font-weight-medium);
+    color: var(--color-fg-muted);
+    padding: var(--cds-pad-xs) var(--cds-pad-sm);
+    border-bottom: 1px solid var(--color-border-line);
+    white-space: nowrap;
+  }
+  .fin-tall th { position: sticky; top: 0; background: var(--color-panel); z-index: 1; }
+  .fin th button {
+    all: unset;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+  .fin th button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .fin td {
+    padding: var(--cds-pad-xs) var(--cds-pad-sm);
+    border-bottom: 1px solid var(--fin-rule);
+    vertical-align: top;
+  }
+  .fin td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fin td.q {
+    color: var(--color-fg-muted);
+    font-size: var(--cds-font-size-caption);
+    min-width: 14rem;
+  }
+  .fin-search {
+    font: inherit;
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    padding: var(--cds-pad-xs) var(--cds-pad-sm);
+    border: 1px solid var(--color-border-line);
+    border-radius: var(--cds-radius);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    width: min(100%, 22rem);
+    margin-bottom: var(--cds-gap-sm);
+  }
+  .fin-count {
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    color: var(--color-fg-muted);
+    margin: 0 0 var(--cds-gap-sm);
+  }
+  .fin-fail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 180px;
+    font-family: var(--font-anthropic-sans);
+    font-size: var(--cds-font-size-caption);
+    color: var(--color-fg-muted);
+  }
+  .fin-dot { width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+  [data-dash-source-state="empty"] { color: transparent; }
+  [data-dash-source-state="refreshing"] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+</style>
+
+<div class="fin">
+  <header>
+    <h1>What the agents read, and what it cost</h1>
+    <p class="fin-take">Three UAE issuers, seven published filings,
+      <b data-draw="takePages" data-source="run" data-field="value" data-where="measure=Pages charged to the budget">—</b>
+      pages of a hundred-page budget. Every figure below carries the document and page
+      it was read from, and the quoted sentence was checked against that page twice —
+      once when the agent proposed it and again when it entered the store.
+      <b data-draw="takeRefused" data-source="run" data-field="value" data-where="measure=Citations refused on re-check">—</b>
+      failed the second check.</p>
+  </header>
+
+  <section class="fin-tiles" aria-label="The run in figures">
+    <div class="fin-tile">
+      <span class="fin-tile-n dash-skeleton" data-draw="tileFacts" data-source="run" data-field="value" data-where="measure=Facts verified and cited">—</span>
+      <span class="fin-tile-k">Figures verified and cited</span>
+    </div>
+    <div class="fin-tile">
+      <span class="fin-tile-n dash-skeleton" data-draw="tilePages" data-source="run" data-field="value" data-where="measure=Pages charged to the budget">—</span>
+      <span class="fin-tile-k">Pages read by a model</span>
+    </div>
+    <div class="fin-tile">
+      <span class="fin-tile-n dash-skeleton" data-draw="tileLeft" data-source="run" data-field="value" data-where="measure=Budget left unspent">—</span>
+      <span class="fin-tile-k">Pages of budget unspent</span>
+    </div>
+    <div class="fin-tile">
+      <span class="fin-tile-n dash-skeleton" data-draw="tileSkills" data-source="run" data-field="value" data-where="measure=Skills executing of 75">—</span>
+      <span class="fin-tile-k">Skills executing, of 75</span>
+    </div>
+    <div class="fin-tile">
+      <span class="fin-tile-n dash-skeleton" data-draw="tileTests" data-source="run" data-field="value" data-where="measure=Tests passing">—</span>
+      <span class="fin-tile-k">Tests passing</span>
+    </div>
+  </section>
+
+  <h2>The finding</h2>
+
+  <div class="card">
+    <h3>Aldar's leverage has three defensible values</h3>
+    <p class="note">Aldar carries AED 5.5bn of subordinated hybrid notes. Its own
+      disclosure is that these are <b>100%</b> debt for accounting and carry
+      <b>50%</b> equity credit with the rating agencies — the second stated on page 19
+      of the earnings call. Net debt to EBITDA therefore depends on a choice the
+      company discloses and the headline does not. The dashed line is the
+      <b data-draw="pubRatio" data-source="inputs" data-field="value" data-where="figure=net_debt_to_adj_ebitda">—</b>x
+      Aldar publishes on page 13; the accounting basis reproduces it from four
+      separately cited figures.</p>
+    <div class="fin-chart" data-draw="leverageChart" data-source="leverage inputs"></div>
+  </div>
+
+  <div class="card">
+    <h3>Every figure behind that number</h3>
+    <p class="note">Five figures, each with the page a reader can open and the
+      sentence it was read from. Nothing here was typed in by hand.</p>
+    <div class="fin-scroll">
+      <table data-source="inputs" data-row-key="figure">
+        <thead>
+          <tr>
+            <th data-field="figure">Figure</th>
+            <th data-field="value">Value</th>
+            <th data-field="unit">Unit</th>
+            <th data-field="page">Page</th>
+            <th data-field="quoted_from_the_page">Quoted from that page</th>
+          </tr>
+        </thead>
+        <tbody data-draw="inputsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>What was read</h2>
+
+  <div class="card">
+    <h3>Seven filings, ranked by how much weight each carries</h3>
+    <p class="note">An audited annual report outranks a management presentation, which
+      outranks a press release, which outranks what someone said aloud on an earnings
+      call. Where two documents of equal standing disagree, the system escalates
+      instead of choosing.</p>
+    <div class="fin-chart" data-draw="docsChart" data-source="documents"></div>
+  </div>
+
+  <div class="card">
+    <h3>The documents, as read</h3>
+    <div class="fin-scroll">
+      <table data-source="documents" data-row-key="document">
+        <thead>
+          <tr>
+            <th data-field="document">Document</th>
+            <th data-field="company">Company</th>
+            <th data-field="authority">Standing</th>
+            <th data-field="pages_read">Pages read</th>
+            <th data-field="facts">Figures</th>
+          </tr>
+        </thead>
+        <tbody data-draw="docsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>What it cost</h2>
+
+  <div class="card">
+    <h3>The budget, page by page</h3>
+    <p class="note">One model call per page. The cap is enforced in code and is
+      cumulative across runs, so a second run cannot spend the same hundred pages
+      again. The line is what remained after each page.</p>
+    <div class="fin-chart" data-draw="budgetChart" data-source="budget"></div>
+  </div>
+
+  <h2>Every figure the agents verified</h2>
+
+  <div class="card">
+    <h3>The debt, sukuk, hybrid, cash and capital figures</h3>
+    <p class="note">The store holds every figure read; these are the ones bearing on
+      debt and capital. Search by company, figure name, document or quoted text.</p>
+    <label class="fin-tile-k" for="fin-search">Search</label>
+    <input class="fin-search" id="fin-search" type="search" placeholder="sukuk, hybrid, Emirates NBD, page 179…">
+    <p class="fin-count" data-draw="factsCount">—</p>
+    <div class="fin-scroll fin-tall">
+      <table data-source="facts" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="company"><button type="button" data-sort="company">Company</button></th>
+            <th data-field="figure"><button type="button" data-sort="figure">Figure</button></th>
+            <th data-field="value"><button type="button" data-sort="value">Value</button></th>
+            <th data-field="unit">Unit</th>
+            <th data-field="period">Period</th>
+            <th data-field="page"><button type="button" data-sort="page">Page</button></th>
+            <th data-field="quoted_from_the_page">Quoted from that page</th>
+          </tr>
+        </thead>
+        <tbody data-draw="factsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.SANAD = (function () {
+    const fmt = d3.format(',');
+    const num = (v) => {
+      const n = Number(String(v).replace(/,/g, ''));
+      return Number.isFinite(n) ? n : null;
+    };
+    const rowsOf = (id) => {
+      const d = dash.data(id);
+      return d.status === 'ok' && Array.isArray(d.data) ? d.data : [];
+    };
+    const failed = (id) => dash.data(id).status === 'error';
+    const showFail = (el) => {
+      el.replaceChildren();
+      const wrap = document.createElement('div');
+      wrap.className = 'fin-fail';
+      const dot = document.createElement('span');
+      dot.className = 'fin-dot';
+      const txt = document.createElement('span');
+      txt.textContent = 'Failed to load';
+      wrap.append(dot, txt);
+      el.append(wrap);
+    };
+    const tip = (host) => {
+      const t = document.createElement('div');
+      t.className = 'fin-tip';
+      host.append(t);
+      return {
+        show(x, y, head, lines) {
+          t.replaceChildren();
+          const h = document.createElement('span');
+          h.className = 'fin-tip-h';
+          h.textContent = head;
+          t.append(h);
+          lines.forEach((l) => {
+            const p = document.createElement('div');
+            p.textContent = l;
+            t.append(p);
+          });
+          t.classList.add('on');
+          const w = t.offsetWidth, hh = t.offsetHeight;
+          t.style.left = Math.max(0, Math.min(host.clientWidth - w, x - w / 2)) + 'px';
+          t.style.top = Math.max(0, y - hh - 8) + 'px';
+        },
+        hide() { t.classList.remove('on'); },
+      };
+    };
+    const axisTidy = (g) => g.attr('font-size', null).attr('font-family', null);
+    const widest = (svg, texts, size) => {
+      const probe = svg.append('g').attr('opacity', 0);
+      let w = 0;
+      texts.forEach((s) => {
+        const n = probe.append('text').attr('font-size', size).text(s).node();
+        w = Math.max(w, n.getComputedTextLength());
+      });
+      probe.remove();
+      return w;
+    };
+    return { fmt, num, rowsOf, failed, showFail, tip, axisTidy, widest };
+  })();
+</script>
+
+<script>
+  (function () {
+    const F = window.SANAD;
+
+    const tile = (name, source, field, where) => dash.draw(name, (el) => {
+      const d = dash.data(source);
+      el.classList.toggle('dash-skeleton', d.status === 'loading');
+      if (d.status === 'error') { el.textContent = '—'; return; }
+      const rows = F.rowsOf(source);
+      const key = Object.keys(where)[0];
+      const hit = rows.find((r) => String(r[key]) === where[key]);
+      if (!hit) { el.textContent = '—'; return; }
+      const n = F.num(hit[field]);
+      el.textContent = n === null ? String(hit[field]) : F.fmt(n);
+    });
+
+    tile('tileFacts', 'run', 'value', { measure: 'Facts verified and cited' });
+    tile('tilePages', 'run', 'value', { measure: 'Pages charged to the budget' });
+    tile('tileLeft', 'run', 'value', { measure: 'Budget left unspent' });
+    tile('tileSkills', 'run', 'value', { measure: 'Skills executing of 75' });
+    tile('tileTests', 'run', 'value', { measure: 'Tests passing' });
+    tile('takePages', 'run', 'value', { measure: 'Pages charged to the budget' });
+    tile('takeRefused', 'run', 'value', { measure: 'Citations refused on re-check' });
+
+    dash.draw('pubRatio', (el) => {
+      const hit = F.rowsOf('inputs').find((r) => r.figure === 'net_debt_to_adj_ebitda');
+      el.textContent = hit ? String(hit.value) : '—';
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    const F = window.SANAD;
+
+    dash.draw('leverageChart', (el) => {
+      if (F.failed('leverage')) { F.showFail(el); return; }
+      const rows = F.rowsOf('leverage');
+      el.replaceChildren();
+      if (!rows.length) return;
+
+      const pub = F.rowsOf('inputs').find((r) => r.figure === 'net_debt_to_adj_ebitda');
+      const published = pub ? F.num(pub.value) : null;
+
+      const tt = F.tip(el);
+      const width = Math.max(260, el.clientWidth);
+      const barH = 34, gap = 16;
+      const svg = d3.select(el).append('svg').attr('width', '100%');
+
+      const labels = rows.map((r) => r.basis);
+      const left = Math.min(width * 0.42, F.widest(svg, labels, 12) + 12);
+      const right = 56;
+      const top = 8, bottomPad = 28;
+      const inner = Math.max(80, width - left - right);
+      const height = rows.length * barH + (rows.length - 1) * gap + top + bottomPad;
+      svg.attr('viewBox', `0 0 ${width} ${height}`).attr('height', height);
+
+      const maxV = Math.max(
+        d3.max(rows, (r) => F.num(r.net_debt_to_ebitda)) || 1,
+        published || 0
+      );
+      const x = d3.scaleLinear([0, maxV * 1.12], [0, inner]);
+      const y = d3.scaleBand(labels, [top, top + rows.length * (barH + gap) - gap])
+        .paddingInner(gap / (barH + gap));
+
+      const g = svg.append('g').attr('transform', `translate(${left},0)`);
+
+      g.append('g')
+        .attr('transform', `translate(0,${top + rows.length * (barH + gap) - gap})`)
+        .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(inner / 70))).tickFormat((v) => v + 'x'))
+        .call(F.axisTidy)
+        .call((sel) => {
+          sel.selectAll('line').attr('stroke', 'var(--cds-chart-axis)');
+          sel.select('.domain').attr('stroke', 'var(--cds-chart-axis)');
+          sel.selectAll('text').attr('fill', 'var(--color-fg-muted)').attr('font-size', 11);
+        });
+
+      rows.forEach((r, i) => {
+        const v = F.num(r.net_debt_to_ebitda);
+        if (v === null) return;
+        const yy = y(r.basis);
+        g.append('rect')
+          .attr('x', 0).attr('y', yy)
+          .attr('width', Math.max(1, x(v))).attr('height', y.bandwidth())
+          .attr('rx', 4)
+          .attr('fill', i === 0 ? dash.colors[0] : 'var(--cds-chart-muted)')
+          .on('pointerenter pointermove', (ev) => {
+            const [px, py] = d3.pointer(ev, el);
+            tt.show(px, py, r.basis, [
+              v + 'x net debt to EBITDA',
+              r.who_reads_it_this_way + ' reads it this way',
+            ]);
+          })
+          .on('pointerleave', tt.hide);
+
+        svg.append('text')
+          .attr('x', left - 10).attr('y', yy + y.bandwidth() / 2)
+          .attr('text-anchor', 'end').attr('dominant-baseline', 'middle')
+          .attr('font-size', 12).attr('fill', 'var(--color-fg)')
+          .text(r.basis);
+
+        g.append('text')
+          .attr('x', x(v) + 8).attr('y', yy + y.bandwidth() / 2)
+          .attr('dominant-baseline', 'middle')
+          .attr('font-size', 12).attr('font-weight', 500)
+          .attr('fill', 'var(--color-fg)')
+          .style('font-variant-numeric', 'tabular-nums')
+          .text(v + 'x');
+      });
+
+      if (published !== null) {
+        const px = x(published);
+        g.append('line')
+          .attr('x1', px).attr('x2', px)
+          .attr('y1', top - 4).attr('y2', top + rows.length * (barH + gap) - gap)
+          .attr('stroke', 'var(--cds-chart-reference)')
+          .attr('stroke-width', 1)
+          .attr('stroke-dasharray', '4 4');
+      }
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    const F = window.SANAD;
+
+    dash.draw('docsChart', (el) => {
+      if (F.failed('documents')) { F.showFail(el); return; }
+      const rows = F.rowsOf('documents');
+      el.replaceChildren();
+      if (!rows.length) return;
+
+      const RANK = ['Audited annual report', 'Management presentation',
+                    'Press release', 'Earnings call transcript'];
+      const sorted = rows.slice().sort((a, b) => {
+        const d = RANK.indexOf(a.authority) - RANK.indexOf(b.authority);
+        return d || (F.num(b.facts) - F.num(a.facts));
+      });
+
+      const tt = F.tip(el);
+      const width = Math.max(260, el.clientWidth);
+      const barH = 22, gap = 10;
+      const svg = d3.select(el).append('svg').attr('width', '100%');
+      const short = sorted.map((r) => r.document.replace(/\.pdf$/, ''));
+      const left = Math.min(width * 0.46, F.widest(svg, short, 11) + 10);
+      const right = 48, top = 6, bottomPad = 26;
+      const inner = Math.max(80, width - left - right);
+      const height = sorted.length * (barH + gap) - gap + top + bottomPad;
+      svg.attr('viewBox', `0 0 ${width} ${height}`).attr('height', height);
+
+      const x = d3.scaleLinear([0, (d3.max(sorted, (r) => F.num(r.facts)) || 1) * 1.1], [0, inner]);
+      const g = svg.append('g').attr('transform', `translate(${left},0)`);
+
+      g.append('g')
+        .attr('transform', `translate(0,${top + sorted.length * (barH + gap) - gap})`)
+        .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(inner / 80))).tickFormat(F.fmt))
+        .call(F.axisTidy)
+        .call((sel) => {
+          sel.selectAll('line').attr('stroke', 'var(--cds-chart-axis)');
+          sel.select('.domain').attr('stroke', 'var(--cds-chart-axis)');
+          sel.selectAll('text').attr('fill', 'var(--color-fg-muted)').attr('font-size', 11);
+        });
+
+      sorted.forEach((r, i) => {
+        const n = F.num(r.facts);
+        const yy = top + i * (barH + gap);
+        const audited = r.authority === 'Audited annual report';
+        g.append('rect')
+          .attr('x', 0).attr('y', yy)
+          .attr('width', Math.max(1, x(n))).attr('height', barH)
+          .attr('rx', 3)
+          .attr('fill', audited ? dash.colors[0] : 'var(--cds-chart-muted)')
+          .on('pointerenter pointermove', (ev) => {
+            const [px, py] = d3.pointer(ev, el);
+            tt.show(px, py, r.document, [
+              r.company,
+              r.authority,
+              F.fmt(n) + ' figures from ' + r.pages_read + ' pages',
+            ]);
+          })
+          .on('pointerleave', tt.hide);
+
+        svg.append('text')
+          .attr('x', left - 8).attr('y', yy + barH / 2)
+          .attr('text-anchor', 'end').attr('dominant-baseline', 'middle')
+          .attr('font-size', 11).attr('fill', 'var(--color-fg)')
+          .text(short[i]);
+
+        g.append('text')
+          .attr('x', x(n) + 6).attr('y', yy + barH / 2)
+          .attr('dominant-baseline', 'middle')
+          .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)')
+          .style('font-variant-numeric', 'tabular-nums')
+          .text(F.fmt(n));
+      });
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    const F = window.SANAD;
+
+    dash.draw('budgetChart', (el) => {
+      if (F.failed('budget')) { F.showFail(el); return; }
+      const rows = F.rowsOf('budget');
+      el.replaceChildren();
+      if (!rows.length) return;
+
+      const pts = rows.map((r, i) => ({
+        i: i + 1,
+        left: F.num(r.budget_left),
+        doc: String(r.document || '').replace(/\.pdf$/, ''),
+        page: r.page,
+      })).filter((p) => p.left !== null);
+      if (!pts.length) return;
+
+      const tt = F.tip(el);
+      const width = Math.max(260, el.clientWidth);
+      const svg = d3.select(el).append('svg').attr('width', '100%');
+      const yLabels = [0, 50, 100].map(String);
+      const left = F.widest(svg, yLabels, 11) + 14;
+      const right = 14, top = 10, bottom = 30;
+      const height = 220;
+      svg.attr('viewBox', `0 0 ${width} ${height}`).attr('height', height);
+
+      const x = d3.scaleLinear([1, pts.length], [left, width - right]);
+      const y = d3.scaleLinear([0, 100], [height - bottom, top]);
+
+      [0, 25, 50, 75, 100].forEach((v) => {
+        svg.append('line')
+          .attr('x1', left).attr('x2', width - right)
+          .attr('y1', y(v)).attr('y2', y(v))
+          .attr('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
+        svg.append('text')
+          .attr('x', left - 8).attr('y', y(v))
+          .attr('text-anchor', 'end').attr('dominant-baseline', 'middle')
+          .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)')
+          .style('font-variant-numeric', 'tabular-nums')
+          .text(v);
+      });
+
+      svg.append('path')
+        .attr('fill', 'none')
+        .attr('stroke', dash.colors[0])
+        .attr('stroke-width', 2)
+        .attr('stroke-linecap', 'round')
+        .attr('stroke-linejoin', 'round')
+        .attr('d', d3.line().x((p) => x(p.i)).y((p) => y(p.left))(pts));
+
+      const last = pts[pts.length - 1];
+      svg.append('circle')
+        .attr('cx', x(last.i)).attr('cy', y(last.left)).attr('r', 3.5)
+        .attr('fill', dash.colors[0]);
+
+      svg.append('text')
+        .attr('x', left).attr('y', height - 8)
+        .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)')
+        .text('first page read');
+      svg.append('text')
+        .attr('x', width - right).attr('y', height - 8)
+        .attr('text-anchor', 'end')
+        .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)')
+        .text('page ' + pts.length);
+
+      svg.append('rect')
+        .attr('x', left).attr('y', top)
+        .attr('width', Math.max(1, width - right - left))
+        .attr('height', Math.max(1, height - bottom - top))
+        .attr('fill', 'transparent')
+        .on('pointerenter pointermove', (ev) => {
+          const [px, py] = d3.pointer(ev, el);
+          const idx = Math.round(x.invert(px));
+          const p = pts[Math.max(0, Math.min(pts.length - 1, idx - 1))];
+          if (!p) return;
+          tt.show(px, py, p.doc, [
+            'page ' + p.page,
+            p.left + ' pages of budget left after it',
+          ]);
+        })
+        .on('pointerleave', tt.hide);
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    const F = window.SANAD;
+
+    const fill = (tbody, rows, cols) => {
+      tbody.replaceChildren();
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        if (r.id !== undefined) tr.dataset.key = String(r.id);
+        cols.forEach((c) => {
+          const td = document.createElement('td');
+          if (c.cls) td.className = c.cls;
+          td.textContent = String(r[c.field] ?? '');
+          tr.append(td);
+        });
+        tbody.append(tr);
+      });
+    };
+
+    dash.draw('inputsBody', (el) => {
+      if (F.failed('inputs')) { el.replaceChildren(); return; }
+      fill(el, F.rowsOf('inputs'), [
+        { field: 'figure' },
+        { field: 'value', cls: 'n' },
+        { field: 'unit' },
+        { field: 'page', cls: 'n' },
+        { field: 'quoted_from_the_page', cls: 'q' },
+      ]);
+    });
+
+    dash.draw('docsBody', (el) => {
+      if (F.failed('documents')) { el.replaceChildren(); return; }
+      const RANK = ['Audited annual report', 'Management presentation',
+                    'Press release', 'Earnings call transcript'];
+      const rows = F.rowsOf('documents').slice().sort((a, b) => {
+        const d = RANK.indexOf(a.authority) - RANK.indexOf(b.authority);
+        return d || (F.num(b.facts) - F.num(a.facts));
+      });
+      fill(el, rows, [
+        { field: 'document' },
+        { field: 'company' },
+        { field: 'authority' },
+        { field: 'pages_read', cls: 'n' },
+        { field: 'facts', cls: 'n' },
+      ]);
+    });
+
+    let query = '';
+    let sortKey = '';
+    let sortDir = 1;
+
+    const shown = () => {
+      let rows = F.rowsOf('facts');
+      if (query) {
+        const q = query.toLowerCase();
+        rows = rows.filter((r) => Object.values(r).some(
+          (v) => String(v).toLowerCase().includes(q)));
+      }
+      if (sortKey) {
+        rows = rows.slice().sort((a, b) => {
+          const na = F.num(a[sortKey]), nb = F.num(b[sortKey]);
+          if (na !== null && nb !== null) return (na - nb) * sortDir;
+          return String(a[sortKey]).localeCompare(String(b[sortKey])) * sortDir;
+        });
+      }
+      return rows;
+    };
+
+    dash.draw('factsBody', (el) => {
+      if (F.failed('facts')) { el.replaceChildren(); return; }
+      fill(el, shown(), [
+        { field: 'company' },
+        { field: 'figure' },
+        { field: 'value', cls: 'n' },
+        { field: 'unit' },
+        { field: 'period' },
+        { field: 'page', cls: 'n' },
+        { field: 'quoted_from_the_page', cls: 'q' },
+      ]);
+    });
+
+    dash.draw('factsCount', (el) => {
+      const total = F.rowsOf('facts').length;
+      const n = shown().length;
+      el.textContent = n === total
+        ? F.fmt(total) + ' figures'
+        : F.fmt(n) + ' of ' + F.fmt(total) + ' figures';
+    });
+
+    document.querySelectorAll('#fin-search').forEach((input) => {
+      input.addEventListener('input', () => {
+        query = input.value.trim();
+        dash.draw('factsBody');
+        dash.draw('factsCount');
+      });
+    });
+
+    document.querySelectorAll('[data-sort]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.sort;
+        sortDir = sortKey === key ? -sortDir : 1;
+        sortKey = key;
+        document.querySelectorAll('th').forEach((th) => th.removeAttribute('aria-sort'));
+        const th = btn.closest('th');
+        if (th) th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+        dash.draw('factsBody');
+      });
+    });
+  })();
+</script>
+
+</div>
+</body>
+</html>

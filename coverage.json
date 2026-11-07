@@ -1,0 +1,61 @@
+{
+ "defined": 75,
+ "working": 35,
+ "signature": 14,
+ "signature_working": 10,
+ "must": 42,
+ "must_working": 23,
+ "blockers": {
+  "NEEDS_FILING": 5,
+  "NEEDS_LLM": 16,
+  "NOT_STARTED": 4,
+  "NEEDS_STORE": 9,
+  "NEEDS_TEMPLATE": 3,
+  "NEEDS_PRICES": 1,
+  "NEEDS_VOICE": 2
+ },
+ "teams": {
+  "filings": {
+   "defined": 10,
+   "working": 4,
+   "must": 7,
+   "must_working": 3
+  },
+  "research": {
+   "defined": 28,
+   "working": 13,
+   "must": 14,
+   "must_working": 8
+  },
+  "forecast": {
+   "defined": 6,
+   "working": 0,
+   "must": 4,
+   "must_working": 0
+  },
+  "market": {
+   "defined": 10,
+   "working": 8,
+   "must": 5,
+   "must_working": 4
+  },
+  "quality": {
+   "defined": 5,
+   "working": 5,
+   "must": 4,
+   "must_working": 4
+  },
+  "client": {
+   "defined": 10,
+   "working": 4,
+   "must": 4,
+   "must_working": 3
+  },
+  "command": {
+   "defined": 6,
+   "working": 1,
+   "must": 4,
+   "must_working": 1
+  }
+ }
+}
