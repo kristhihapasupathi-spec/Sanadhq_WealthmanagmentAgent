@@ -1393,7 +1393,12 @@ const SCRIPT=[
   {room:'command',  who:'Coordinator — Saqr', t:'Investigation closed · published to the Brain', facts:0},
 ];
 
-let step = 0, facts = 4182;
+// Stamped from data/evidence/sanad.db, not invented. This was a hardcoded
+// 4182 while the store held 1218, so the page's headline number was the one
+// figure in the building that no page citation backed. A test now fails if
+// this drifts from the real count.
+const FACTS_IN_STORE = 1218;
+let step = 0, facts = FACTS_IN_STORE;
 function tick(){
   const e = SCRIPT[step % SCRIPT.length];
   pushEvent(e);

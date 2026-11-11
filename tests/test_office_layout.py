@@ -274,6 +274,31 @@ def test_the_page_still_carries_the_company_name(page):
     assert not re.search(r"\bFIN\b", page), "the old name survives on the page"
 
 
+def test_the_headline_fact_count_matches_the_real_store(page):
+    """The page's own number must come from the store, not from a literal.
+
+    This was a hardcoded 4182 while the store held 1218, so the figure the
+    page led with was the only number in the system that no page citation
+    supported. On a system whose claim is that every figure traces to a cited
+    page, that one is the most expensive to get wrong.
+    """
+    import sqlite3
+
+    m = re.search(r"const FACTS_IN_STORE = (\d+);", page)
+    assert m, "the page no longer stamps its fact count from the store"
+    stamped = int(m.group(1))
+
+    db = PAGE.parents[1] / "data" / "evidence" / "sanad.db"
+    if not db.exists():                       # a clone without the evidence store
+        pytest.skip(f"no evidence store at {db}")
+    real = sqlite3.connect(str(db)).execute("select count(*) from facts").fetchone()[0]
+
+    assert stamped == real, (
+        f"the page says {stamped} facts, the store holds {real}. Re-stamp "
+        f"FACTS_IN_STORE in office/SANAD-HQ.html."
+    )
+
+
 # ------------------------------------------------- furniture vs the doorways
 def test_the_living_wall_leaves_the_committee_doorway_clear(page, zones):
     """A single 8.6m green panel once sat centred on this door.
