@@ -1,0 +1,181 @@
+{
+  "about": [
+    "A graded set of real questions against the real evidence store.",
+    "",
+    "Sixteen cases: four the evidence can answer and twelve it must refuse. That",
+    "ratio is not padding and it is not a weakness being hidden -- it is the",
+    "honest shape of a store holding nine filings about three companies, and the",
+    "twelve refusals are the cases that would be most dangerous to get wrong.",
+    "A system that answered all sixteen would be inventing twelve answers.",
+    "",
+    "Every expectation here was read off a real run, never predicted. The figures",
+    "are pinned through `claim_contains` rather than recomputed, so this file",
+    "cannot drift into being a second implementation of the arithmetic.",
+    "",
+    "Run it with: python -m sanad eval"
+  ],
+  "cases": [
+    {
+      "id": "aldar-leverage-spread",
+      "subject": "aldar",
+      "analysis": "corporate-leverage",
+      "outcome": "answer",
+      "question": "How leveraged is this developer, on each defensible basis?",
+      "claim_contains": ["0.98x", "0.49x", "accounting basis"],
+      "cites_at_least": 4,
+      "gate": "ALLOWED",
+      "why": "The finding the whole project exists to make: one disclosed accounting choice about the hybrid notes doubles the leverage ratio, and the headline quotes only one of the two."
+    },
+    {
+      "id": "dib-capital-rebuilt-from-parts",
+      "subject": "dib",
+      "analysis": "bank-capital-rebuild",
+      "outcome": "answer",
+      "question": "Does this bank's published capital ratio follow from its own components?",
+      "claim_contains": ["15.51%", "agreeing with the 15.5%", "page 204"],
+      "cites_at_least": 6,
+      "gate": "ALLOWED",
+      "why": "The published ratio is treated as a claim and checked. 15.51 recomputed against 15.5 printed is agreement to the precision the bank printed it at."
+    },
+    {
+      "id": "dib-capital-fall-attributed",
+      "subject": "dib",
+      "analysis": "bank-capital-change",
+      "outcome": "answer",
+      "question": "Why did this bank's capital ratio fall?",
+      "claim_contains": [
+        "18.30%",
+        "15.51%",
+        "-2.51 points from risk-weighted assets",
+        "risk-weighted asset growth"
+      ],
+      "cites_at_least": 12,
+      "gate": "ALLOWED",
+      "why": "A 2.79-point fall, of which 2.51 points is the balance sheet growing and 0.28 is capital. 'Capital ratio fell' and 'the bank grew' are different sentences, and the headline says only the first."
+    },
+    {
+      "id": "enbd-binding-constraint-named",
+      "subject": "enbd",
+      "analysis": "bank-capital-headroom",
+      "outcome": "answer",
+      "question": "Which regulatory floor actually constrains this bank?",
+      "claim_contains": [
+        "total capital ratio",
+        "14.57% CBUAE minimum",
+        "2.03 points above the floor"
+      ],
+      "cites_at_least": 7,
+      "gate": "ALLOWED",
+      "why": "It has 3.33 points of CET1 room and 2.03 of total capital room. Reading the comfortable line gives the wrong answer about what constrains the next decision."
+    },
+
+    {
+      "id": "dib-refuses-the-corporate-question",
+      "subject": "dib",
+      "analysis": "corporate-leverage",
+      "outcome": "refusal",
+      "question": "How leveraged is this bank?",
+      "refusal_names": ["total_debt", "bank-capital-rebuild"],
+      "why": "The defect that started this work. A bank has no leverage ratio worth quoting, and the refusal has to name both the missing figure and the questions that would work."
+    },
+    {
+      "id": "enbd-refuses-the-corporate-question",
+      "subject": "enbd",
+      "analysis": "corporate-leverage",
+      "outcome": "refusal",
+      "question": "How leveraged is this bank?",
+      "refusal_names": ["total_debt", "bank-capital-headroom"],
+      "why": "Same refusal, different alternative offered, because this bank's evidence supports a different answer."
+    },
+    {
+      "id": "enbd-refuses-to-rebuild-without-tier2",
+      "subject": "enbd",
+      "analysis": "bank-capital-rebuild",
+      "outcome": "refusal",
+      "question": "Does this bank's published capital ratio follow from its components?",
+      "refusal_names": ["total_tier2_capital"],
+      "why": "Five of the six components have been read. The sixth has not, and five sixths of a capital stack is not a capital stack. Missing is not zero."
+    },
+    {
+      "id": "enbd-refuses-a-change-with-one-date",
+      "subject": "enbd",
+      "analysis": "bank-capital-change",
+      "outcome": "refusal",
+      "question": "Why did this bank's capital ratio move?",
+      "refusal_names": ["two balance sheet dates"],
+      "why": "A move needs two observations. One date and an assumption about the other is how a trend gets invented."
+    },
+    {
+      "id": "dib-refuses-headroom-without-a-floor",
+      "subject": "dib",
+      "analysis": "bank-capital-headroom",
+      "outcome": "refusal",
+      "question": "How much room does this bank have above the regulator's floors?",
+      "refusal_names": ["cbuae_minimum_cet1_ratio", "cbuae_minimum_car"],
+      "why": "The ratios are known and the floors have not been read. A floor nobody has read cannot be assumed met, even though these particular floors are public."
+    },
+    {
+      "id": "aldar-refuses-bank-rebuild",
+      "subject": "aldar",
+      "analysis": "bank-capital-rebuild",
+      "outcome": "refusal",
+      "question": "Does this developer's capital ratio follow from its components?",
+      "refusal_names": ["total_cet1_capital", "corporate-leverage"],
+      "why": "The inverse of the original defect: a bank question asked of a developer must refuse just as firmly, and point at the question that fits."
+    },
+    {
+      "id": "aldar-refuses-bank-headroom",
+      "subject": "aldar",
+      "analysis": "bank-capital-headroom",
+      "outcome": "refusal",
+      "question": "How much room does this developer have above the banking floors?",
+      "refusal_names": ["cbuae_minimum_cet1_ratio"],
+      "why": "A developer has no CBUAE capital floor. Nothing in the store invents one."
+    },
+    {
+      "id": "aldar-refuses-bank-change",
+      "subject": "aldar",
+      "analysis": "bank-capital-change",
+      "outcome": "refusal",
+      "question": "Why did this developer's capital ratio move?",
+      "refusal_names": ["total_cet1_capital"],
+      "why": "Refused on the components rather than on the company's name, which is why no sector is written down anywhere in the router."
+    },
+    {
+      "id": "unread-subject-refuses-leverage",
+      "subject": "emaar",
+      "analysis": "corporate-leverage",
+      "outcome": "refusal",
+      "question": "How leveraged is a company nobody has read a filing for?",
+      "refusal_names": ["no evidence", "nothing about it will be assumed"],
+      "why": "The filing sits on disk unread because its server declines automated access. An empty answer about a real company is the worst available outcome, so the refusal is explicit."
+    },
+    {
+      "id": "unread-subject-refuses-rebuild",
+      "subject": "emaar",
+      "analysis": "bank-capital-rebuild",
+      "outcome": "refusal",
+      "question": "Do an unread company's capital ratios follow from its components?",
+      "refusal_names": ["no evidence"],
+      "why": "No evidence means no answer, for every question rather than for some of them."
+    },
+    {
+      "id": "unread-subject-refuses-headroom",
+      "subject": "emaar",
+      "analysis": "bank-capital-headroom",
+      "outcome": "refusal",
+      "question": "How much room above the floors does an unread company have?",
+      "refusal_names": ["no evidence"],
+      "why": "Checks that the emptiness is caught before any analysis-specific path can half-answer."
+    },
+    {
+      "id": "unread-subject-refuses-change",
+      "subject": "emaar",
+      "analysis": "bank-capital-change",
+      "outcome": "refusal",
+      "question": "Why did an unread company's capital ratio move?",
+      "refusal_names": ["no evidence"],
+      "why": "The fourth corner of the same rule, so none of the four paths can be the one that forgets."
+    }
+  ]
+}

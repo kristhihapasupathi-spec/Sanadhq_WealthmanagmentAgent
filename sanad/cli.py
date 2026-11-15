@@ -350,6 +350,48 @@ def cmd_analyse(a):
     return 0
 
 
+def cmd_eval(a):
+    """Score the graded question set against the real evidence store.
+
+    The number this prints is the only one in the project that speaks to answer
+    quality rather than code correctness, and the two fractions are kept apart
+    on purpose: a set weighted towards refusals -- which is the honest shape of
+    nine filings about three companies -- would otherwise read as though the
+    system answers well.
+    """
+    from sanad.agents.store import SqliteEvidenceStore
+    from sanad.evals import GOLDEN, load_cases, run_case, score
+
+    store = SqliteEvidenceStore(a.db)
+    if store.count() == 0:
+        print(f"{a.db} is empty. Run `python -m sanad ingest` first.")
+        return 1
+
+    cases = load_cases(a.golden or GOLDEN)
+    results = [run_case(store, c) for c in cases]
+    s = score(results)
+
+    for r in results:
+        mark = "pass" if r.passed else "FAIL"
+        kind = "answered " if r.outcome == "answer" else "refused  "
+        print(f"  {mark}  {kind} {r.case.id}")
+        if not r.passed or a.verbose:
+            print(f"          {r.detail[:150]}")
+    print()
+    a_, r_ = s["answers"], s["refusals"]
+    print(f"  answers   {a_['passed']}/{a_['total']} correct")
+    print(f"  refusals  {r_['passed']}/{r_['total']} correctly refused")
+    print(f"  overall   {s['passed']}/{s['total']}")
+    if s["failed"]:
+        print(f"  failed    {', '.join(s['failed'])}")
+    print()
+    print("  A refusal scores. A system that answered every case would be")
+    print(f"  inventing {r_['total']} answers it has no evidence for.")
+    print()
+    print(f"  {NOT_ADVICE}.")
+    return 1 if s["failed"] else 0
+
+
 def cmd_ingest(a):
     """Load run output into the durable store, re-checking every citation."""
     import glob
@@ -585,6 +627,14 @@ def main(argv=None):
     an.add_argument("--list", action="store_true",
                     help="what this subject's evidence can and cannot answer")
     an.set_defaults(func=cmd_analyse)
+
+    ev = sub.add_parser("eval", help="score the graded question set")
+    ev.add_argument("--db", default="data/evidence/sanad.db")
+    ev.add_argument("--golden", default=None,
+                    help="a question set other than evals/golden.json")
+    ev.add_argument("--verbose", action="store_true",
+                    help="print the claim or refusal for every case")
+    ev.set_defaults(func=cmd_eval)
 
     ig = sub.add_parser("ingest", help="load run output into the durable store")
     ig.add_argument("pattern", nargs="?", default="data/evidence/*.json",
