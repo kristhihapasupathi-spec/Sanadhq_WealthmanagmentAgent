@@ -389,3 +389,36 @@ def routed_store():
                        doc="pillar-3-disclosure.pdf", page=204, quote=quote,
                        agent="filings-reader"), {204: page})
     return store
+
+
+def client_file():
+    """A client file with two signed policy versions and one suitability run.
+
+    The persona is invented, as every client in this project is: the store
+    refuses a record that is not marked fictional, because SANAD has not met
+    the obligations that UAE Federal Decree-Law No. 45 of 2021 places on anyone
+    holding real personal data. See LEGAL.md.
+
+    Two versions rather than one, so the skills that read history have history
+    to read -- a single-version fixture would let a version-aware skill pass
+    while being version-blind.
+    """
+    from dataclasses import replace
+
+    from sanad.agents.clients import Client, SqliteClientStore
+    from sanad.calc.rules import run_rules
+
+    f = client()
+    store = SqliteClientStore(":memory:")
+    store.add_client(Client(ref=f["profile"].client_ref,
+                            classification=f["profile"].classification,
+                            fictional=True))
+    store.save_ips(f["profile"], signed_off_on=date(2025, 10, 1))
+    store.record_suitability(f["profile"].client_ref,
+                             run_rules(f["profile"], evidence_for(f)),
+                             as_at=f["as_at"])
+    # The client tightened the stress-loss limit, which supersedes the policy
+    # the run above was judged against.
+    store.save_ips(replace(f["profile"], max_stress_loss=Decimal("0.10")),
+                   signed_off_on=date(2026, 11, 1))
+    return store

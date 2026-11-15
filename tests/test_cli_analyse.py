@@ -157,3 +157,25 @@ def test_the_publish_gate_runs_on_the_routed_claim(capsys, db):
     code, out = run(capsys, "dib", "--db", db)
     assert "publish gate" in out
     assert "ALLOWED" in out or "BLOCKED" in out
+
+
+# ------------------------------------------------------------ the client file
+def test_the_client_command_shows_policy_versions_and_runs(capsys):
+    """`--demo` reads the fictional file, because no real client file exists."""
+    from sanad.cli import main
+
+    code = main(["client", "--demo"])
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "FATIMA" in out
+    assert "version 1" in out and "version 2" in out
+    assert "superseded" in out.lower()
+
+
+def test_the_client_command_says_so_when_no_file_exists(capsys, tmp_path):
+    from sanad.cli import main
+
+    code = main(["client", "--db", str(tmp_path / "nothing.db")])
+    out = capsys.readouterr().out
+    assert code == 1
+    assert "--demo" in out

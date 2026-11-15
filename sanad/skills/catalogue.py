@@ -877,3 +877,65 @@ S("route-question", "command", "Coordinator — Saqr", "M", True,
   note="Decides which analysis this subject's evidence supports by attempting "
        "each one, so no sector is ever asserted. A refusal names both the "
        "figures that are missing and the questions that would work.")
+
+
+# ══════════════════════════════════ the client file (3) — see sanad/agents/clients.py
+# The twelve IPS rules worked against a Profile that vanished when the process
+# ended, so SANAD could judge suitability and could not evidence that it had.
+# These three read the file that now survives: the policy's own history, the
+# record of what was judged against which version, and the review clock.
+
+def _ips_versions(f=None):
+    store = f or fx.client_file()
+    ref = store.clients()[0].ref
+    history = store.ips_history(ref)
+    return {
+        "client": ref, "versions": len(history),
+        "current": store.current_ips(ref).version,
+        "changed": [{"version": v.version,
+                     "signed_off_on": v.signed_off_on,
+                     "max_stress_loss": v.profile.max_stress_loss}
+                    for v in history],
+    }
+
+def _suitability_record(f=None):
+    store = f or fx.client_file()
+    ref = store.clients()[0].ref
+    runs = store.suitability_history(ref)
+    stale = {r.run_at for r in store.stale_records(ref)}
+    return {
+        "client": ref, "runs": len(runs),
+        "records": [{"as_at": r.as_at, "ips_version": r.ips_version,
+                     "breaches": r.breaches, "failed": list(r.failed_rules),
+                     "judged_against_a_superseded_policy": r.run_at in stale}
+                    for r in runs],
+    }
+
+def _review_clock(f=None):
+    store = f or fx.client_file()
+    ref = store.clients()[0].ref
+    ips = store.current_ips(ref)
+    return {
+        "as_at": fx.AS_AT,
+        "due": store.due_for_review(fx.AS_AT),
+        "current_signed_off_on": ips.signed_off_on,
+        "review_months": ips.profile.review_months,
+    }
+
+S("ips-version-history", "wealth", "Wealth Manager", "M", True,
+  "An investment policy statement edited in place in a Word document",
+  run=_ips_versions,
+  note="A changed limit writes a new version and leaves the old one intact. "
+       "A policy edited in place destroys the only evidence of what the "
+       "advice was measured against.")
+S("suitability-record", "wealth", "Wealth Manager", "M", True,
+  "A suitability file nobody can reconstruct after the fact",
+  run=_suitability_record,
+  note="Each run names the policy version it was judged against, so a "
+       "decision can be reproduced years later. Records append; none is ever "
+       "amended, and a run judged against a superseded policy is flagged by "
+       "reading rather than by rewriting it.")
+S("review-due-list", "wealth", "Wealth Manager", "S", False,
+  "Noticing a review is overdue when the client asks", run=_review_clock,
+  note="The review interval is in the policy, so the clock is derived from "
+       "the file rather than kept in somebody's calendar.")

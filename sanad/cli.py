@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse, json, sys
+from datetime import date
 from decimal import Decimal
 
 from pathlib import Path
@@ -350,6 +351,69 @@ def cmd_analyse(a):
     return 0
 
 
+def cmd_client(a):
+    """The client file: policy versions, and what was judged against which one.
+
+    There is no real client file and there is not meant to be one. The store
+    refuses a record that is not marked fictional, because SANAD has not met
+    the obligations UAE Federal Decree-Law No. 45 of 2021 places on anyone
+    holding real personal data. `--demo` reads the invented persona.
+    """
+    from pathlib import Path as _Path
+
+    from sanad.agents.clients import SqliteClientStore
+    from sanad.skills import fixtures as fx
+
+    if a.demo:
+        store = fx.client_file()
+    elif _Path(a.db).exists():
+        store = SqliteClientStore(a.db)
+    else:
+        print(f"no client file at {a.db}.")
+        print()
+        print("  SANAD holds no real client data by design: the store refuses a")
+        print("  record that is not marked fictional, because the obligations")
+        print("  UAE Federal Decree-Law No. 45 of 2021 places on anyone holding")
+        print("  real personal data have not been met. See LEGAL.md.")
+        print()
+        print("  Run `python -m sanad client --demo` for the invented persona.")
+        return 1
+
+    for client in store.clients():
+        print(f"{client.ref}  ({client.classification}"
+              f"{', fictional' if client.fictional else ''})")
+        print()
+        print("  investment policy, newest last:")
+        for ips in store.ips_history(client.ref):
+            print(f"    version {ips.version}  signed {ips.signed_off_on}  "
+                  f"stress-loss limit {ips.profile.max_stress_loss}  "
+                  f"review every {ips.profile.review_months} months")
+        print()
+
+        runs = store.suitability_history(client.ref)
+        stale = {r.run_at for r in store.stale_records(client.ref)}
+        print("  suitability runs, each against the policy then in force:")
+        if not runs:
+            print("    none recorded")
+        for r in runs:
+            mark = ("  <- judged against a SUPERSEDED policy"
+                    if r.run_at in stale else "")
+            print(f"    {r.as_at}  policy version {r.ips_version}  "
+                  f"{r.breaches} breach(es) "
+                  f"{'(' + ', '.join(r.failed_rules) + ')' if r.failed_rules else ''}"
+                  f"{mark}")
+        print()
+        print("  a record is never amended and a policy is never overwritten, so")
+        print("  'was this suitable when it was given' always has an answer.")
+        print()
+
+    due = store.due_for_review(a.as_at)
+    print(f"  review due at {a.as_at}: {', '.join(due) if due else 'nobody'}")
+    print()
+    print(f"  {NOT_ADVICE}.")
+    return 0
+
+
 def cmd_eval(a):
     """Score the graded question set against the real evidence store.
 
@@ -627,6 +691,14 @@ def main(argv=None):
     an.add_argument("--list", action="store_true",
                     help="what this subject's evidence can and cannot answer")
     an.set_defaults(func=cmd_analyse)
+
+    cl = sub.add_parser("client", help="the client file: policy versions and runs")
+    cl.add_argument("--db", default="data/clients/clients.db")
+    cl.add_argument("--demo", action="store_true",
+                    help="read the fictional persona instead of a file on disk")
+    cl.add_argument("--as-at", type=date.fromisoformat, default=date.today(),
+                    dest="as_at", help="the date the review clock is read at")
+    cl.set_defaults(func=cmd_client)
 
     ev = sub.add_parser("eval", help="score the graded question set")
     ev.add_argument("--db", default="data/evidence/sanad.db")

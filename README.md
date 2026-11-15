@@ -10,13 +10,13 @@ reproducible and testable.
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install pytest
 .venv/Scripts/python.exe -m pip install pypdf
-.venv/Scripts/python.exe -m pytest -q          # 508 tests
+.venv/Scripts/python.exe -m pytest -q          # 546 tests
 .venv/Scripts/python.exe demo_refinancing_wall.py
 ```
 
 ## What is implemented
 
-Seventeen of the twenty signature skills from the catalogue, and 49 of 89 overall:
+Nineteen of the twenty-two signature skills from the catalogue, and 52 of 92 overall:
 
 | Module | Skills |
 |---|---|
@@ -445,7 +445,7 @@ python -m sanad run recompute-metric
   `etf-tracking-difference`) wait on the market-data licensing question, which
   is a legal question before it is a technical one. See `LEGAL.md`.
 - The remaining four signature skills, and the "should"/"later" skills.
-- 40 of 89 skills are still blocked, and the catalogue says why for each one:
+- 40 of 92 skills are still blocked, and the catalogue says why for each one:
   14 need a language model wired into *their* path, 7 need store-backed work
   that is not written, 4 need a filing parsed differently, 4 need a token
   offering document, 4 are not started, 3 need a sector template, 2 need a
