@@ -328,3 +328,64 @@ def token_offering() -> dict:
         "filed_decimals": 0,
         "weight": Decimal("0.40"),
     }
+
+
+def bank_capital() -> dict:
+    """An Islamic bank's regulatory capital at two year-ends.
+
+    Invented figures, in the shape a Basel III pillar 3 disclosure prints them:
+    the three capital layers and the three risk-weighted asset components, at a
+    closing and an opening date so a ratio's move can be attributed.
+
+    The minimums are the one exception to this file's invent-everything rule.
+    They are the Central Bank of the UAE's published floors, because a floor is
+    regulation rather than a figure about any particular bank, and a headroom
+    skill measured against an invented floor would be testing nothing.
+    """
+    return {
+        "cet1": 36_900_000, "at1": 7_350_000, "tier2": 2_100_000,
+        "rwa_credit": 272_800_000, "rwa_market": 3_200_000,
+        "rwa_operational": 22_900_000,
+        "opening": {
+            "cet1": 34_000_000, "at1": 10_100_000, "tier2": 2_900_000,
+            "rwa_credit": 234_000_000, "rwa_market": 2_100_000,
+            "rwa_operational": 21_100_000,
+        },
+        "minimums": {"cet1": "11.07", "tier1": "12.57", "car": "14.57"},
+    }
+
+
+def routed_store():
+    """An evidence store with one subject's capital components in it.
+
+    The router decides what can be answered by attempting each analysis against
+    a store, so its fixture has to be a store rather than a bag of numbers. The
+    subject name is deliberately not a real issuer: the router must not be able
+    to recognise a company, only the figures read about it.
+    """
+    from sanad.agents.evidence import Fact
+    from sanad.agents.store import SqliteEvidenceStore
+
+    page = (
+        "Total CET 1 Capital 36,900,000 Additional Tier 1 Capital 7,350,000 "
+        "Tier 2 Capital 2,100,000 Credit risk 272,800,000 "
+        "Market risk 3,200,000 Operational risk 22,900,000 "
+        "Capital adequacy ratio 15.5"
+    )
+    f = bank_capital()
+    rows = [
+        ("total_cet1_capital", f["cet1"], "Total CET 1 Capital 36,900,000"),
+        ("total_additional_tier1_capital", f["at1"],
+         "Additional Tier 1 Capital 7,350,000"),
+        ("total_tier2_capital", f["tier2"], "Tier 2 Capital 2,100,000"),
+        ("rwa_credit_risk", f["rwa_credit"], "Credit risk 272,800,000"),
+        ("rwa_market_risk", f["rwa_market"], "Market risk 3,200,000"),
+        ("rwa_operational_risk", f["rwa_operational"], "Operational risk 22,900,000"),
+    ]
+    store = SqliteEvidenceStore(":memory:")
+    for key, value, quote in rows:
+        store.add(Fact(key=key, value=Decimal(value), unit="AED_000",
+                       period="AT-2025-12-31", subject="a-listed-bank",
+                       doc="pillar-3-disclosure.pdf", page=204, quote=quote,
+                       agent="filings-reader"), {204: page})
+    return store

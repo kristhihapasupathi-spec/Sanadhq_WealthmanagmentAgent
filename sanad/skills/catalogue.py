@@ -1,7 +1,12 @@
-"""All 75 skills declared, each either bound to an implementation or blocked.
+"""Every skill declared, each either bound to an implementation or blocked.
 
 Implementations are thin adapters: they take a fixture, call the calculator, and return
 a result. The calculator holds the arithmetic; this layer holds the wiring.
+
+The count is deliberately not written down here. It was "all 75 skills" for a
+while after the registry held eighty-five, which is the small, ordinary way a
+document starts lying about the system it describes. `sanad coverage` counts
+them.
 """
 
 from __future__ import annotations
@@ -9,7 +14,9 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from sanad.calc import debt, liquidity, portfolio, rules, sharia, tokenized, valuation
+from sanad.calc import (
+    bank, debt, liquidity, portfolio, rules, sharia, tokenized, valuation,
+)
 from sanad.calc.money import D
 from sanad.skills import fixtures as fx
 from sanad.skills.registry import Blocker as B, S
@@ -797,3 +804,76 @@ S("platform-licence-check", "tokenization", "Token Verifier", "S", False,
   "Not knowing whether the platform is licensed", blocker=B.NOT_STARTED,
   note="Deliberately not automated: a licence register is a legal fact about "
        "a named firm and a wrong answer here is worse than no answer.")
+
+
+# ══════════════════════════════════════════ bank capital (4) — see sanad/calc/bank.py
+# A bank has no leverage ratio worth quoting: deposits are its product and there
+# is no EBITDA. What constrains it is capital against risk-weighted assets,
+# measured off a floor the central bank publishes. These four were the gap that
+# made `analyse` on a bank refuse while the figures to answer it sat in the
+# store, read and cited.
+
+def _capital_stack(f, which=None):
+    source = f if which is None else f[which]
+    return (bank.CapitalStack(cet1=source["cet1"], at1=source["at1"],
+                              tier2=source["tier2"]),
+            bank.RiskWeightedAssets(credit=source["rwa_credit"],
+                                    market=source["rwa_market"],
+                                    operational=source["rwa_operational"]))
+
+def _capital_rebuild(f=None):
+    f = f or fx.bank_capital()
+    stack, rwa = _capital_stack(f)
+    return bank.capital_ratios(stack, rwa)
+
+def _regulatory_headroom(f=None):
+    f = f or fx.bank_capital()
+    ratios = _capital_rebuild(f)
+    floors = {k: D(v) for k, v in f["minimums"].items()}
+    binds, points = bank.binding_constraint(ratios.as_map(), floors)
+    return {
+        "room": {name: bank.headroom(value, floors[name], ratios.rwa_total)
+                 for name, value in ratios.as_map().items()},
+        "binds": binds, "points": points,
+    }
+
+def _capital_attribution(f=None):
+    f = f or fx.bank_capital()
+    close_stack, close_rwa = _capital_stack(f)
+    open_stack, open_rwa = _capital_stack(f, "opening")
+    return bank.decompose_ratio_change(
+        opening_capital=open_stack.total, opening_rwa=open_rwa.total,
+        closing_capital=close_stack.total, closing_rwa=close_rwa.total)
+
+def _route_question(f=None):
+    from sanad.agents import router
+    store = f or fx.routed_store()
+    subject = "a-listed-bank"
+    return {
+        "available": [a.id for a in router.available(store, subject)],
+        "tried": [{"id": o.analysis.id, "available": o.available,
+                   "lacks": o.refusal[:90]} for o in router.offers(store, subject)],
+    }
+
+S("capital-adequacy-rebuild", "research", "Debt & Sukuk Detective", "M", True,
+  "Taking a bank's published capital ratio on trust", run=_capital_rebuild,
+  note="Rebuilds CET1, Tier 1 and total capital from the three layers and the "
+       "three risk-weighted asset components, so the published ratio becomes a "
+       "claim that can be checked rather than an input.")
+S("regulatory-headroom", "research", "Debt & Sukuk Detective", "M", True,
+  "Reading one ratio and assuming it is the binding one",
+  run=_regulatory_headroom,
+  note="Measures each ratio against the CBUAE floor and names which one binds. "
+       "The floors are not parallel, so the comfortable ratio is not the one "
+       "that constrains the next decision.")
+S("capital-ratio-attribution", "research", "Debt & Sukuk Detective", "M", True,
+  "Reporting that a ratio fell, without saying why",
+  run=_capital_attribution,
+  note="Splits a ratio's move into the capital effect and the balance-sheet "
+       "effect. A ratio that fell because the bank grew is a different "
+       "sentence from one that fell because capital was lost.")
+S("route-question", "command", "Coordinator — Saqr", "M", True,
+  "Asking every company the same hardcoded question", run=_route_question,
+  note="Decides which analysis this subject's evidence supports by attempting "
+       "each one, so no sector is ever asserted. A refusal names both the "
+       "figures that are missing and the questions that would work.")

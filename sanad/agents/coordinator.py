@@ -156,6 +156,12 @@ _MONTH = (
 )
 _MONTH_BEFORE = re.compile(rf"(?:{_MONTH})\s*$", re.I)
 _MONTH_AFTER = re.compile(rf"^\s*(?:{_MONTH})", re.I)
+# A balance sheet date, as the store writes periods: AT-2025-12-31. The year was
+# already excluded as a year; the month and the day were not.
+_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+# "6 cited figures" counts the citations under a claim. It is provenance, not a
+# figure about the company.
+_COUNT_AFTER = re.compile(r"^\s*cited\s+figures?\b", re.I)
 # Tried against a bare number in prose, which carries no unit of its own.
 _AED_UNITS = ("AED", "AED_000", "AED_MN", "AED_BN")
 
@@ -165,11 +171,27 @@ def _candidate_figures(text: str) -> List[Decimal]:
 
     Page references, years and date components are not claims about a company's
     finances, and flagging them would make the detector noise.
+
+    Two shapes used to leak through, and both of them arrived with the bank
+    analyses. A period written `AT-2025-12-31` had its year excluded and its
+    month and day flagged as unread figures. And a claim that said what it
+    rested on -- "from 6 cited figures" -- had the count flagged. Neither
+    asserts anything about a company's finances, and a gate that blocks a true
+    sentence is a gate that gets switched off.
+
+    Both exclusions are kept deliberately narrow, because a date is otherwise
+    an attractive place to hide a figure: only digits inside a full ISO date,
+    and only a count immediately followed by the words it counts.
     """
     out: List[Decimal] = []
+    inside_a_date = [m.span() for m in _ISO_DATE.finditer(text)]
     for m in _NUMBER.finditer(text):
         raw = m.group(0).rstrip(",")
         before, after = text[: m.start()], text[m.end() :]
+        if any(lo <= m.start() < hi for lo, hi in inside_a_date):
+            continue
+        if _COUNT_AFTER.match(after):
+            continue
         if _PAGE_REF.search(before):
             continue
         if _MONTH_BEFORE.search(before) or _MONTH_AFTER.match(after):

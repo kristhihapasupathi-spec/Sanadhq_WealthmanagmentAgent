@@ -285,3 +285,41 @@ def test_an_escalation_names_the_rank_both_sources_share():
                  doc="emaar-fy2025-results-presentation.pdf", agent="valuer")
     r = route_challenge(Conflict("gross_debt", "FY2025", [fact(), other]))
     assert "management presentation" in r.reason
+
+
+# --- what is not a financial claim -----------------------------------------
+# The detector's whole value is that it fires only on figures. It already
+# excludes page references, month names and years. Two shapes leaked through,
+# and both arrived with the bank analyses: an ISO balance-sheet date, and the
+# count of citations a claim says it rests on. Neither asserts anything about a
+# company's finances, and a gate that blocks a true sentence is a gate somebody
+# switches off.
+
+def test_an_iso_balance_sheet_date_is_not_treated_as_an_unsupported_figure():
+    store = EvidenceStore()
+    store.add(fact(), PAGES)
+    v = publish_gate("At AT-2025-12-31, gross debt stood at 25,187 AED mn.", store)
+    assert v.allowed, v.reasons
+
+
+def test_a_count_of_cited_figures_is_not_treated_as_an_unsupported_figure():
+    store = EvidenceStore()
+    store.add(fact(), PAGES)
+    v = publish_gate("Gross debt is 25,187 AED mn, from 6 cited figures.", store)
+    assert v.allowed, v.reasons
+
+
+def test_a_real_figure_standing_beside_a_date_is_still_checked():
+    """The exclusion has to be narrow, or a date becomes a place to hide a figure."""
+    store = EvidenceStore()
+    store.add(fact(), PAGES)
+    found = unsupported_numbers("At AT-2025-12-31 leases stood at 4,100.", store)
+    assert found == [Decimal("4100")]
+
+
+def test_a_real_figure_standing_beside_a_citation_count_is_still_checked():
+    store = EvidenceStore()
+    store.add(fact(), PAGES)
+    found = unsupported_numbers(
+        "From 6 cited figures, impairments were 7,431,992.", store)
+    assert found == [Decimal("7431992")]

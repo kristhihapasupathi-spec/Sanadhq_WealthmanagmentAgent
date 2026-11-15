@@ -12,9 +12,16 @@ from sanad.skills.runner import run_all, run_skill, verify
 
 # --------------------------------------------------------- registry integrity
 
-def test_all_eighty_five_skills_are_registered():
-    """A tripwire, not a target. If this number moves, it moved on purpose."""
-    assert len(all_skills()) == 85
+def test_all_eighty_nine_skills_are_registered():
+    """A tripwire, not a target. If this number moves, it moved on purpose.
+
+    It moved on purpose: four skills were added when the bank capital path was
+    built -- three for the capital arithmetic and one for the router that
+    chooses between questions. The number is written out in the test name as
+    well as the assertion so that growing the registry costs an edit here and
+    cannot happen quietly.
+    """
+    assert len(all_skills()) == 89
 
 
 def test_every_skill_is_either_implemented_or_has_a_blocker():
@@ -70,17 +77,17 @@ def test_blocked_skills_report_a_reason_not_a_crash():
 
 def test_coverage_numbers_are_derived_from_the_registry():
     c = coverage()
-    assert c["defined"] == 85
+    assert c["defined"] == 89
     assert c["working"] == sum(1 for s in all_skills() if s.status is Status.WORKING)
-    assert c["working"] + sum(c["blockers"].values()) == 85
+    assert c["working"] + sum(c["blockers"].values()) == 89
     # per-team figures must add back up to the total
-    assert sum(t["defined"] for t in c["teams"].values()) == 85
+    assert sum(t["defined"] for t in c["teams"].values()) == 89
     assert sum(t["working"] for t in c["teams"].values()) == c["working"]
 
 
 def test_signature_skills_are_counted():
     c = coverage()
-    assert c["signature"] == 16
+    assert c["signature"] == 20
     assert c["signature_working"] <= c["signature"]
 
 
