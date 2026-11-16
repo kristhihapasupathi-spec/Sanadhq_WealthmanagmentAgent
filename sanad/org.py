@@ -89,6 +89,8 @@ class Person:
     authorities: tuple = ()
     mechanisms: tuple = ()      # dotted paths to the code that backs the power
     remit: str = ""
+    office: Optional[str] = None    # the room id on the floor plan, if they have one
+    at_the_table: bool = False      # sits in the board room when a decision needs all of them
 
 
 @dataclass(frozen=True)
@@ -110,6 +112,7 @@ _PEOPLE: List[Person] = [
               "disagreement between the two officers while being neither of "
               "them. It has no staff and no department, because a chair with "
               "staff competes with the officers it is meant to arbitrate.",
+        office="command", at_the_table=True,
     ),
     Person(
         id="cio", title="Chief Investment Officer", level=Level.OFFICER,
@@ -122,6 +125,7 @@ _PEOPLE: List[Person] = [
               "the coverage universe and the running order: what we research, "
               "for whom, in what sequence, and when to stop spending on a "
               "question. Everything client-facing reports here.",
+        office="cio", at_the_table=True,
     ),
     Person(
         id="crco", title="Chief Risk & Compliance Officer", level=Level.OFFICER,
@@ -134,6 +138,7 @@ _PEOPLE: List[Person] = [
               "CIO, and costs no model quota to run, so the veto can be "
               "neither overruled by the officer it blocks nor starved of the "
               "budget that officer controls.",
+        office="crco", at_the_table=True,
     ),
     Person(
         id="head-research", title="Head of Research", level=Level.MANAGER,
@@ -148,12 +153,14 @@ _PEOPLE: List[Person] = [
         remit="Owns the client relationship, the investment policy statement "
               "and the suitability record. Consumes the factory's evidence "
               "and never re-derives it.",
+        office="headwealth", at_the_table=True,
     ),
     Person(
         id="head-digital", title="Head of Digital Assets", level=Level.MANAGER,
         reports_to="cio",
         remit="Owns tokenized and other non-traditional wrappers. Checks "
               "that what a token claims matches what the sponsor filed.",
+        office="headdigital", at_the_table=True,
     ),
     Person(
         id="head-quality", title="Head of Quality Control", level=Level.MANAGER,
@@ -265,6 +272,40 @@ def chain_above(pid: str) -> List[str]:
 def departments_under(pid: str) -> List[str]:
     """Every department whose chain of command passes through this person."""
     return [d.id for d in _DEPARTMENTS if pid in chain_of_command(d.id)]
+
+
+def board_members() -> List[Person]:
+    """Who has to be in the room when a decision needs all of them at once.
+
+    The Committee Room is the chair's own office: one desk, two guest chairs,
+    and the evidence display on the partition. It is where the chair settles a
+    dispute between two officers, which is a conversation between three people.
+
+    One decision in this firm is not that shape. "Is this tokenized building
+    worth what the sponsor filed, and may a client be put into it?" needs the
+    officer who owns the budget, the officer who holds the publish gate, the
+    head whose client would hold the thing, and the head who checked the
+    wrapper -- in one room, reading one valuation, at the same time. Four
+    people and a chair do not fit round a desk, and a decision taken down a
+    corridor in three separate conversations is a decision nobody can audit.
+
+    So the floor has a board room, and this is the list that fills it. It is
+    derived from the chart rather than written on the page, because a seat at
+    the table is a real piece of authority: anyone added here gets a chair and
+    an office, and `test_everyone_who_takes_the_final_decision_has_their_own_
+    office` fails until they have both.
+    """
+    return [p for p in _PEOPLE if p.at_the_table]
+
+
+def office_of(pid: str) -> Optional[str]:
+    """The room on the floor plan this person works in, if they have one.
+
+    The heads of Research and Quality Control deliberately return None. They
+    sit with the desks they run, and a head who hides in an office is a head
+    who stops hearing what the desk is finding.
+    """
+    return _BY_ID[pid].office
 
 
 def holder_of(authority: Authority) -> str:

@@ -1988,8 +1988,9 @@ bounce.position.set(30,20,-26); scene.add(bounce);
 // would cost more than the look is worth.
 const LAMPS = [
   [-15.5, -11],  [0.5, -11],  [16, -11],
-  [-18, 1.2],    [-7.5, 1.2], [16, 1.2],
-  [-18.5, 12.5], [-7.5, 12.5],[3, 13.0], [11, 12.5], [19, 12.5],
+  [-18, 1.2],    [-7.5, 1.2], [1, 1.2],   [10, 1.2],  [19, 1.2],
+  [-18.5, 12.5], [-7.5, 12.5],[3, 13.0],  [9.5, 12.5],
+  [13.5, 12.5],  [17.2, 12.5],[21.2, 12.5],
 ];
 const lamps = LAMPS.map(([x, z]) => {
   const l = new THREE.PointLight(0xFFC98A, 0, 17, 2.1);
@@ -2039,18 +2040,28 @@ const Z = {
   // far end from the CIO, reporting through Risk & Compliance beside it, so
   // the separation of duties is visible from the floor and not only true in
   // the org chart. The CIO's office is the largest room in the building.
+  //
+  // The Board Room sits between the Risk officer and the CIO, because those
+  // are the two seats whose disagreement it exists to settle. `kind` here
+  // means "a private room behind glass" rather than "somebody's desk", which
+  // is why the board room is a cabin: it gets the glazed front and the second
+  // door for the same reason the offices do.
   quality:  {x1:-23, z1:-3.5, x2:-13, z2:6,    label:'QUALITY CONTROL', floor:'wood', row:2, door:-18,  kind:'work'},
-  command:  {x1:-13, z1:-3.5, x2:-2,  z2:6,    label:'INVESTMENT COMMITTEE', floor:'wood', row:2, door:-7.5, kind:'cabin'},
-  crco:     {x1:-2,  z1:-3.5, x2:6,   z2:6,    label:'RISK & COMPLIANCE', floor:'wood', row:2, door:2,   kind:'cabin'},
-  cio:      {x1:6,   z1:-3.5, x2:23,  z2:6,    label:'CHIEF INVESTMENT OFFICER', floor:'wood', row:2, door:14, kind:'cabin'},
+  command:  {x1:-13, z1:-3.5, x2:-3,  z2:6,    label:'INVESTMENT COMMITTEE', floor:'wood', row:2, door:-7.5, kind:'cabin'},
+  crco:     {x1:-3,  z1:-3.5, x2:3.2, z2:6,    label:'RISK & COMPLIANCE', floor:'wood', row:2, door:1,   kind:'cabin'},
+  cio:      {x1:3.2, z1:-3.5, x2:14.8,z2:6,    label:'CHIEF INVESTMENT OFFICER', floor:'wood', row:2, door:12.5, kind:'cabin'},
+  board:    {x1:14.8,z1:-3.5, x2:23,  z2:6,    label:'BOARD ROOM',      floor:'wood', row:2, door:20.6, kind:'cabin'},
   // Row 3 — the client floor. A visitor reaches either desk from reception
-  // without ever crossing the research floor.
+  // without ever crossing the research floor. The two heads who sit at the
+  // board table have their offices here, each beside the desk it runs: a head
+  // who hides upstairs stops hearing what the desk is finding.
   bikes:    {x1:-23, z1:9,    x2:-16, z2:16,   label:'BIKE STORE',      floor:'concrete', row:3, door:-19, kind:'work'},
   cafe:     {x1:-16, z1:9,    x2:-1,  z2:16,   label:'CAFÉ',            floor:'concrete', row:3, door:-8,  kind:'work'},
   lobby:    {x1:-1,  z1:9,    x2:7,   z2:16,   label:'RECEPTION',       floor:'concrete', row:3, door:3,   kind:'work'},
-  wealth:   {x1:7,   z1:9,    x2:15,  z2:16,   label:'WEALTH MANAGEMENT', floor:'wood', row:3, door:11,   kind:'work'},
-  tokenization:{x1:15, z1:9,  x2:20,  z2:16,   label:'TOKENIZATION DESK', floor:'wood', row:3, door:17.5, kind:'work'},
-  terrace:  {x1:20,  z1:9,    x2:23,  z2:16,   label:'TERRACE',         floor:'concrete', row:3, door:21.5, kind:'work'},
+  wealth:   {x1:7,   z1:9,    x2:12,  z2:16,   label:'WEALTH MANAGEMENT', floor:'wood', row:3, door:9.5,  kind:'work'},
+  headwealth:{x1:12, z1:9,    x2:15,  z2:16,   label:'HEAD OF WEALTH',  floor:'wood', row:3, door:13.5, kind:'cabin'},
+  tokenization:{x1:15, z1:9,  x2:19.5,z2:16,   label:'TOKENIZATION DESK', floor:'wood', row:3, door:17,  kind:'work'},
+  headdigital:{x1:19.5,z1:9,  x2:23,  z2:16,   label:'HEAD OF DIGITAL ASSETS', floor:'wood', row:3, door:21, kind:'cabin'},
 };
 // Which wall each row's doors are in, and the corridor they open onto.
 const ROWDOOR = { 1:{wall:-6.5, corr:-5, aisle:-7.4}, 2:{wall:-3.5, corr:-5, aisle:-2.6},
@@ -2330,6 +2341,18 @@ function glassRail(len, horiz){
 }
 
 // ── the core: lifts, straight stair, spiral stair ───────────────────────────
+// Nine metres of geometry standing at the plan's origin, built as a group and
+// placed by `position.set`, which is why no wall test ever saw it: the straight
+// stair spent a long time cut in half by the Risk/CIO partition. Each piece's
+// footprint is written out here as [centre x, z, width, depth] so a test can
+// hold the rooms around it, and the Board Room was placed east of it rather
+// than over it. Move a piece below and this list has to move with it.
+const CORE_PIECES = [
+  [-0.2, -1.4, 1.8, 2.2],      // lift shaft, west
+  [2.0, -1.4, 1.8, 2.2],       // lift shaft, east
+  [5.62, 1.6, 2.44, 3.9],      // the straight stair with its handrail
+  [6.4, -1.2, 3.1, 3.1],       // the spiral
+];
 function buildCore(){
   const g = new THREE.Group();
   // lift shafts
@@ -2409,9 +2432,9 @@ const SEATS = {
   quality:  [[-18,1.4]],
   command:  [[-7.5,1.6]],
   crco:     [[2,1.4]],
-  cio:      [[14,1.4]],
-  wealth:   [[9.5,13.2],[12.5,13.2]],
-  tokenization:[[16.5,13.2],[18.8,13.2]],
+  cio:      [[12.5,1.4]],
+  wealth:   [[8.7,13.2],[10.5,13.2]],
+  tokenization:[[16.2,13.2],[18,13.2]],
 };
 const TABLE = new THREE.Vector3(-7.5, 0, -0.6);
 
@@ -2475,6 +2498,21 @@ TEAMS.forEach((team, ti) => {
     deptTags.push({el:tag, pos:new THREE.Vector3((z.x1+z.x2)/2, WH+1.4, z.z1+1.4)});
   }
 });
+
+// Rooms that belong to nobody on the agent roster still need their name over
+// the door. The Board Room and the two heads' offices are rooms, not desks,
+// so the seating loop above never reaches them; this gives them the same
+// label, placed the same way, and clicking one opens the panel for the team
+// whose work happens in it.
+[['board', 'command'], ['headwealth', 'wealth'], ['headdigital', 'tokenization']]
+  .forEach(([id, panel]) => {
+    const z = Z[id];
+    const tag = document.createElement('div');
+    tag.className = 'deptTag'; tag.textContent = z.label;
+    tag.onclick = () => openPanel(panel);
+    document.getElementById('labels3d').appendChild(tag);
+    deptTags.push({el:tag, pos:new THREE.Vector3((z.x1+z.x2)/2, WH+1.4, z.z1+1.4)});
+  });
 
 // ═══════════════════════════════════════════════════════ dress each zone
 // manager's cabin
@@ -2541,7 +2579,7 @@ room.add(brainGlow);
 // a single 8.6m panel centred on exactly that point, so the door opened into
 // a hedge. Two panels now, with the doorway between them. Declared as data so
 // a test can check the gap against the door rather than trusting the numbers.
-const GREEN_PANELS = [[-10.85, 3.5], [-4.15, 3.5]];   // [centre x, length]
+const GREEN_PANELS = [[-10.85, 3.5], [-4.55, 2.5]];   // [centre x, length]
 GREEN_PANELS.forEach(([gx, glen]) => {
   const gwp = greenWall(glen, 2.6); gwp.position.set(gx, 0, -3.3); room.add(gwp);
 });
@@ -2556,7 +2594,7 @@ for (let i=0;i<3;i++){
   const c = taskChair(); c.position.set(x, 0, -13.8); c.rotation.y = Math.PI; room.add(c);
   const m = monitor(); m.position.set(x, 0.78, -12.6); m.rotation.y = Math.PI; room.add(m);
 }
-const bc = bookcase(5.2); bc.position.set(-8.4, 0, -15.6); room.add(bc);
+const bc = bookcase(5.2); bc.position.set(-7.2, 0, -15.6); room.add(bc);
 
 // café
 room.add((()=>{ const c = cafeCounter(7.0); c.position.set(-10.5,0,10.4); return c; })());
@@ -2564,25 +2602,23 @@ for(let i=0;i<5;i++){ const s=barStool(); s.position.set(-13.4+i*1.5, 0, 11.7); 
 [[-4.0,13.4],[-11.2,14.2]].forEach(([x,z])=>{ const t=roundTable(); t.position.set(x,0,z); room.add(t); });
 
 // client lounge
-[[2.2,11.4,0.3],[5.0,11.4,-0.3],[9.4,13.6,2.2],[12.2,13.6,-2.4]].forEach(([x,z,r])=>{
+// The rug and the low table used to straddle the partition at x=7, which
+// is the same fault as a planter in a doorway and just as invisible to the
+// wall tests. Both now sit inside the lobby they belong to.
+[[2.2,11.4,0.3],[5.0,11.4,-0.3]].forEach(([x,z,r])=>{
   const c=loungeChair(); c.position.set(x,0,z); c.rotation.y=r; room.add(c); });
-room.add(brick(1.5,0.35,1.5, C.walnut, 7.0,0.17,12.0, {rough:0.7}));
-room.add(brick(1.3,0.07,1.3, C.wood, 7.0,0.38,12.0, {rough:0.5}));
-room.add(brick(6.0,0.02,4.0, 0xBFB7AA, 6.6,0.075,12.4, {rough:1}));   // rug
+room.add(brick(1.5,0.35,1.5, C.walnut, 5.2,0.17,12.0, {rough:0.7}));
+room.add(brick(1.3,0.07,1.3, C.wood, 5.2,0.38,12.0, {rough:0.5}));
+room.add(brick(4.4,0.02,4.0, 0xBFB7AA, 4.4,0.075,12.4, {rough:1}));   // rug
 
 // bike store
 for(let i=0;i<6;i++){ const b=bicycle(); b.position.set(-21.4+ (i%3)*1.3, 0, 11.0 + Math.floor(i/3)*3.2);
   b.rotation.y = Math.PI/2 + rnd(-0.12,0.12); room.add(b); }
 room.add(brick(0.1, 1.5, 6.4, C.chrome, -18.4, 1.5, 12.4, {rough:0.3,metal:0.9}));
 
-// terrace
-// The terrace gave up its western half to the Tokenization Desk, so its
-// rail, trees and table move east with it rather than ending up indoors.
-room.add(glassRail(3.0, true).translateX(21.5).translateZ(15.6));
-room.add(glassRail(6.6, false).translateX(22.6).translateZ(12.5));
-[[21.0,10.4],[21.4,14.6]].forEach(([x,z])=>{
-  const t=pottedTree(1.5); t.position.set(x,0,z); room.add(t); });
-const tt = roundTable(); tt.position.set(21.4,0,12.6); room.add(tt);
+// The terrace stood in this corner. It has given the corner up to the Head
+// of Digital Assets, who needed an office of their own before they could be
+// given a seat at the board table — see `sanad.org.board_members`.
 
 // ── the three cabins ───────────────────────────────────────────────────────
 // Glass fronts with the opening left clear, so the door the figures walk
@@ -2596,57 +2632,190 @@ const tt = roundTable(); tt.position.set(21.4,0,12.6); room.add(tt);
 // a desk, a meeting table, a seating area and a planted wall. The desk, chair
 // and screens come from the seating loop; everything here is what makes it
 // read as a room somebody is received in rather than a room somebody works in.
+// It gave up its eastern third to the Board Room next door, which is the
+// right trade: a corner office with a meeting table in it was doing the board
+// room's job badly, four to a round table with the numbers read off a laptop.
+// Its west third is the building core -- lifts and both staircases -- so
+// everything here sits east of x=8.2, where the spiral ends.
 {
-  const cx = 14.5;
-  room.add(brick(7.0, 0.02, 5.0, 0x8C6A4A, cx, 0.075, 1.2, {rough:1}));   // rug
+  room.add(brick(5.0, 0.02, 4.4, 0x8C6A4A, 11.2, 0.075, 1.2, {rough:1}));  // rug
   // a return and a credenza behind the desk
-  room.add(brick(1.1, 0.72, 2.2, C.walnut, 16.1, 0.36, 0.9, {rough:0.65}));
-  room.add(brick(3.4, 0.68, 0.5, C.walnut, 14, 0.34, -2.9, {rough:0.7}));
-  // a planted wall on the east return: the luxury cue that is also the
+  room.add(brick(1.1, 0.72, 2.2, C.walnut, 13.8, 0.36, 0.9, {rough:0.65}));
+  room.add(brick(3.0, 0.68, 0.5, C.walnut, 12.5, 0.34, -2.9, {rough:0.7}));
+  // a planted wall on the back return: the luxury cue that is also the
   // cheapest one to render, since the leaf geometry is shared
-  const gwc = greenWall(5.4, 2.4); gwc.position.set(20.2, 0, 5.6);
+  const gwc = greenWall(5.0, 2.4); gwc.position.set(11.8, 0, 5.6);
   gwc.rotation.y = Math.PI; room.add(gwc);
-  // meeting table with four chairs, all of them turned to face it
-  const mt = roundTable(); mt.position.set(19.6, 0, 1.4); room.add(mt);
-  [[19.6,-0.1],[19.6,2.9],[18.1,1.4],[21.1,1.4]].forEach(([x,z]) => {
-    const c = taskChair(); c.scale.setScalar(0.92);
-    c.position.set(x, 0, z); c.rotation.y = Math.atan2(-(19.6-x), -(1.4-z));
-    room.add(c);
-  });
-  // a seating area by the glass
-  [[8.4,3.6,-0.5],[10.6,3.6,0.5]].forEach(([x,z,r]) => {
+  // a seating area between the desk and the planting
+  [[9.0,4.2,-0.5],[10.8,4.2,0.5]].forEach(([x,z,r]) => {
     const c = loungeChair(); c.position.set(x, 0, z); c.rotation.y = r; room.add(c); });
-  room.add(brick(1.2,0.34,1.2, C.walnut, 9.5, 0.17, 1.9, {rough:0.7}));
-  room.add(brick(1.0,0.07,1.0, C.wood,   9.5, 0.38, 1.9, {rough:0.5}));
-  [[7.2,-2.4],[7.2,5.0],[21.8,-2.6]].forEach(([x,z]) => {
+  room.add(brick(1.1,0.34,1.1, C.walnut, 9.9, 0.17, 4.2, {rough:0.7}));
+  room.add(brick(0.9,0.07,0.9, C.wood,   9.9, 0.38, 4.2, {rough:0.5}));
+  [[8.7,-2.6],[14.0,-2.6],[14.1,4.9]].forEach(([x,z]) => {
     const t = pottedTree(rnd(1.7,2.1)); t.position.set(x,0,z); room.add(t); });
 }
 
-// ── the two smaller cabins ─────────────────────────────────────────────────
-// Deliberately plainer and about half the floor area: one desk, one guest
-// chair, a credenza and a plant.
-[['command', -7.5], ['crco', 2]].forEach(([id, cx]) => {
+// ── the Board Room ─────────────────────────────────────────────────────────
+// Where the decisions that need all of them in one room are taken.
+// `sanad.org.board_members()` says who those people are, and the chart gives
+// each of them an office of their own, so nobody is asked to hold a board
+// meeting at their own desk with three colleagues standing up.
+//
+// The screens are on the WEST partition, for the same reason the evidence
+// display is: the camera sits off the +x/+z corner of the building, so a panel
+// on the north wall faces away from every viewer the page will ever have, and
+// renders as the back of a blank box. A screen is only a screen from in front.
+//
+// The table then points at that wall rather than lying across it. A board
+// table parallel to its screen seats half the room with their backs to the
+// thing being decided, which is how a valuation gets agreed by the three
+// people who could actually see it.
+{
+  const B = Z.board;
+  const TX = 19.2, TZ = 1.25;         // the table's centre
+  const BOARD_SCREEN_X = B.x1;        // the partition shared with the CIO's office
+  // The panels, as [centre z, width]: a test checks they stay on this room's
+  // own wall, the way the living wall is checked against the committee door.
+  const BOARD_SCREENS = [[-0.85, 1.9], [1.25, 1.9], [3.35, 1.9]];
+  // Every chair at the table. A test holds this to at least one per person the
+  // chart sends here, inside the walls, and far enough off the screen wall to
+  // be looking at the screens rather than pressed against them.
+  const BOARD_SEATS = [
+    [17.7, -0.1], [19.2, -0.1], [20.7, -0.1],  // the north side
+    [17.7, 2.6],  [19.2, 2.6],  [20.7, 2.6],   // the south side
+    [22, 0.5], [22, 2],                        // the head, facing the screens
+  ];
+
+  room.add(brick(6.8, 0.02, 6.8, 0x7E5F43, 19.0, 0.075, 1.2, {rough:1}));  // rug
+  // the table: one slab on two solid plinths, the boardroom shape
+  room.add(brick(4.8, 0.07, 1.9, C.wood,   TX, 0.75, TZ, {rough:0.5}));
+  room.add(brick(1.1, 0.68, 1.5, C.walnut, TX - 1.5, 0.36, TZ, {rough:0.7}));
+  room.add(brick(1.1, 0.68, 1.5, C.walnut, TX + 1.5, 0.36, TZ, {rough:0.7}));
+  // The valuation, lit into the table top. This is the one thing the room is
+  // for: the number under discussion is in front of everyone at once, rather
+  // than on one laptop turned round at intervals.
+  room.add(brick(4.1, 0.012, 1.4, 0x0E3B52, TX, 0.787, TZ, {basic:true}));
+  const holo = brick(3.9, 0.014, 1.24, 0x6FD9F5, TX, 0.792, TZ,
+    {basic:true, params:{transparent:true, opacity:0.5}});
+  room.add(holo);
+  // a valuation bridge lit into the table: the bars that make up the number
+  [0.30, 0.52, 0.40, 0.66, 0.58, 0.80, 0.46].forEach((h, i) => {
+    room.add(brick(0.3, 0.016, h * 0.9, 0xBFF0FF,
+      TX - 1.7 + i * 0.56, 0.80, TZ, {basic:true}));
+  });
+
+  // the screen wall, built from the declared panels. Faces +x, into the room.
+  BOARD_SCREENS.forEach(([sz, sw], i) => {
+    room.add(brick(0.08, 1.28, sw + 0.1, C.plastic, BOARD_SCREEN_X + 0.2, 1.78, sz,
+      {rough:0.5}));
+    room.add(brick(0.02, 1.12, sw, C.screen, BOARD_SCREEN_X + 0.25, 1.78, sz,
+      {basic:true}));
+    const face = BOARD_SCREEN_X + 0.26;
+    room.add(brick(0.01, 0.13, sw - 0.1, 0x2F6E86, face, 2.24, sz, {basic:true}));
+    if (i === 0){                       // the valuation range, as bars
+      [0.30, 0.46, 0.62, 0.52, 0.72].forEach((h, k) =>
+        room.add(brick(0.01, h, 0.2, 0x7FD6EE,
+          face, 1.42 + h / 2, sz - 0.68 + k * 0.34, {basic:true})));
+    } else if (i === 1){                // the NAV line, as a staircase of segments
+      [0.18, 0.34, 0.28, 0.52, 0.64, 0.58].forEach((h, k) =>
+        room.add(brick(0.01, 0.05, 0.28, 0x9CE8B4,
+          face, 1.44 + h, sz - 0.74 + k * 0.3, {basic:true})));
+    } else {                            // the downside case, in the warning colour
+      [0.62, 0.44, 0.30, 0.22].forEach((h, k) =>
+        room.add(brick(0.01, h, 0.24, 0xF0B33A,
+          face, 1.42 + h / 2, sz - 0.51 + k * 0.34, {basic:true})));
+    }
+  });
+
+  // chairs at every seat, each aimed at the middle of the table
+  BOARD_SEATS.forEach(([sx, sz]) => {
+    const c = taskChair(); c.scale.setScalar(0.94);
+    c.position.set(sx, 0, sz); c.rotation.y = faceTowards(sx, sz, TX, TZ);
+    room.add(c);
+  });
+  // Four of them occupied, on the two long sides. The head of the table is
+  // left empty on purpose: the Committee is called in, it does not sit waiting.
+  [[17.7, -0.1], [20.7, -0.1], [17.7, 2.6], [20.7, 2.6]].forEach(([sx, sz], i) => {
+    const f = figure(newLook(i + 4), true);
+    const ang = faceTowards(sx, sz, TX, TZ);
+    // rotation.y = a faces (-sin a, -cos a), so this nudges them in towards
+    // the table rather than back out of their chair.
+    f.position.set(sx - Math.sin(ang) * 0.14, 0, sz - Math.cos(ang) * 0.14);
+    f.rotation.y = ang; room.add(f);
+    extras.push({grp:f, phase:Math.random()*6.28,
+      armL:f.getObjectByName('armL'), armR:f.getObjectByName('armR')});
+  });
+
+  // a credenza on the back wall, clear of the second doorway, and planting
+  room.add(brick(2.6, 0.62, 0.46, C.walnut, 17.0, 0.31, B.z2 - 0.42, {rough:0.7}));
+  const bt = pottedTree(1.9); bt.position.set(15.8, 0, 5.0); room.add(bt);
+  const bp = planter(2.2); bp.position.set(22.0, 0, 4.6);
+  bp.rotation.y = Math.PI/2; room.add(bp);
+}
+
+// ── the offices ───────────────────────────────────────────────────────────
+// Deliberately plainer than the CIO's: one desk, one guest chair, a credenza
+// and a plant. The desk's x comes from the same SEATS entry the figure and
+// the monitor are placed from, and the credenza, rug and plant are sized and
+// placed off the room's own bounds. The Risk & Compliance office lost 1.8m
+// to the Board Room next door; with the widths written out here, that trim
+// would have pushed its credenza and its tree through the new wall without
+// a single test noticing.
+// Every room on the plan is laid out the same way round -- the door is in z1
+// and the occupant faces it across the desk -- so one set of offsets off z1
+// and z2 fits all four, on both floors.
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+[['command'], ['crco'], ['headwealth'], ['headdigital']].forEach(([id]) => {
+  const z = Z[id], w = z.x2 - z.x1;
+  const cx = SEATS[id] ? SEATS[id][0][0] : (z.x1 + z.x2) / 2;
+  // The two heads are not agents, so no seating loop gives them a desk.
+  if (!SEATS[id]){
+    const sz = z.z1 + 4.2;
+    const d = benchDesk(1, false); d.position.set(cx, 0, sz - 0.6); room.add(d);
+    const mn = monitor(); mn.position.set(cx, 0.78, sz - 1.0); room.add(mn);
+    const ch = taskChair(); ch.position.set(cx, 0, sz + 0.7); room.add(ch);
+    const f = figure(newLook(id.length), true);
+    f.position.set(cx, 0, sz + 0.55); room.add(f);
+    extras.push({grp:f, phase:Math.random()*6.28,
+      armL:f.getObjectByName('armL'), armR:f.getObjectByName('armR')});
+  }
   const gc = taskChair(); gc.scale.setScalar(0.9);
-  gc.position.set(cx, 0, -1.0); gc.rotation.y = Math.PI; room.add(gc);
-  room.add(brick(2.4, 0.62, 0.5, C.walnut, cx, 0.31, 5.2, {rough:0.7}));
-  const pt = pottedTree(1.5); pt.position.set(cx + 2.3, 0, 4.3); room.add(pt);
-  room.add(brick(3.2, 0.02, 2.4, 0x8C6A4A, cx, 0.075, 1.4, {rough:1}));
+  gc.position.set(cx, 0, z.z1 + 2.5); gc.rotation.y = Math.PI; room.add(gc);
+  room.add(brick(Math.min(2.4, w - 0.8), 0.62, 0.5, C.walnut,
+                 cx, 0.31, z.z2 - 0.8, {rough:0.7}));
+  // the plant goes in whichever corner has room for it, never through a wall
+  const pt = pottedTree(1.5);
+  pt.position.set(clamp(cx + 2.3, z.x1 + 0.7, z.x2 - 0.7), 0, z.z2 - 1.7);
+  room.add(pt);
+  room.add(brick(Math.min(3.2, w - 0.8), 0.02, 2.4, 0x8C6A4A,
+                 cx, 0.075, (z.z1 + z.z2) / 2, {rough:1}));
 });
 
 // ── tokenization desk ─────────────────────────────────────────────────────
 {
-  const bc = bookcase(3.8); bc.position.set(17.6, 0, 9.6); room.add(bc);
-  const pl = planter(2.4); pl.position.set(19.3, 0, 13.0);
+  const bc = bookcase(3.4); bc.position.set(17.2, 0, 9.6); room.add(bc);
+  const pl = planter(2.4); pl.position.set(18.8, 0, 13.0);
   pl.rotation.y = Math.PI/2; room.add(pl);
-  room.add(brick(4.2, 0.02, 2.8, 0xBFB7AA, 17.6, 0.075, 13.4, {rough:1}));
+  room.add(brick(3.8, 0.02, 2.8, 0xBFB7AA, 17.1, 0.075, 13.4, {rough:1}));
 }
 
 // greenery and planters through the circulation
-// Planting down both circulation bands. Troughs sit between the door
-// openings rather than across them, so nobody has to walk through a shrub.
-[[-19.5,-5],[-12.5,-5],[-6.5,-5],[0,-5],[5.5,-5],[11,-5],[15.5,-5],[21,-5],
- [-21,7.6],[-13,7.6],[-4.5,7.6],[0.5,7.6],[6.5,7.6],[14,7.6],[20,7.6]].forEach(([x,z]) => {
-  const p = planter(2.6); p.position.set(x,0,z);
+// Planting down both circulation bands, as [centre x, z, length].
+//
+// Troughs are meant to sit between the door openings rather than across them,
+// and several of them did not: a planter is not a wall, so none of the wall
+// tests ever looked at one, and the band at z=-5 had a 2.6m trough standing
+// squarely in the Quality Control doorway. Each entry is now checked against
+// every opening the wall generator cuts, which is why the lengths differ —
+// a short gap gets a short trough rather than a long one that overlaps.
+const TROUGHS = [
+  [-21.2,-5,2.6], [-13.3,-5,2.6], [-10.2,-5,2.6], [-5.25,-5,1.6], [-1,-5,1.2],
+  [6.55,-5,1.2], [10.5,-5,1.2], [15.2,-5,2.6], [22.45,-5,0.9],
+  [-21.6,7.6,2], [-15.5,7.6,2.6], [-11.5,7.6,2.6], [-4.5,7.6,2.6],
+  [-1.7,7.6,2], [7,7.6,2], [18.8,7.6,0.8],
+];
+TROUGHS.forEach(([x,z,len]) => {
+  const p = planter(len); p.position.set(x,0,z);
   if (Math.abs(z) > 6) p.rotation.y = 0;
   room.add(p);
 });
@@ -2655,13 +2824,13 @@ const tt = roundTable(); tt.position.set(21.4,0,12.6); room.add(tt);
 [[-22,-14.6],[-11,-14.6],[2.6,-14.6],[14,-14.6],[22,-14.6],
  [-22,-8.6],[-10.8,-8.6],[2.6,-8.6],[12.2,-8.6],
  [-22,4.8],[-14,4.8],[-22,-2.4],
- [-15,15],[-1.8,15],[-1.8,9.8],[6.2,15],[14.2,15],[6.2,9.8],
- [-0.6,7.9]].forEach(([x,z])=>{
+ [-15,15],[-1.8,15],[-1.8,9.8],[6.2,15],[6.2,9.8],
+ [-1.6,7.9]].forEach(([x,z])=>{
   const t = pottedTree(rnd(1.35,2.05)); t.position.set(x,0,z); room.add(t); });
 // A planted trough on the end of each bench run, so the desks sit in
 // something rather than on an empty floor.
 [[-19.4,-12.6],[1.8,-12.6],[11.2,-12.6],[20.6,-12.6],
- [-20.6,1.4],[14.2,14.6],[8.2,11.0]].forEach(([x,z])=>{
+ [-20.6,1.4],[11.4,14.6],[7.6,11.0]].forEach(([x,z])=>{
   const p = planter(1.9); p.position.set(x,0,z); p.rotation.y = Math.PI/2;
   room.add(p); });
 
@@ -2965,7 +3134,6 @@ WALKERS.forEach((path, i) => {
   [-11.2,15.3, -11.2,14.2],    // café, round table two
   [ 1.2,14.4,  3.0,14.4],      // reception benches, across the low table
   [ 4.8,14.4,  3.0,14.4],
-  [21.4,11.5, 21.4,12.6],      // the terrace table
 ].forEach(([x,z,tx,tz],i)=>{
     const f = figure(newLook(i+5), true); f.position.set(x,0,z);
     f.rotation.y = Math.atan2(-(tx-x), -(tz-z)); room.add(f);

@@ -523,3 +523,151 @@ def test_the_pages_own_javascript_parses(page, tmp_path):
                            capture_output=True, text=True)
         assert r.returncode == 0, (
             f"inline script block {n} does not parse:\n{r.stderr}")
+
+
+# ------------------------------------------------------------- the board room
+# Four people settle the firm's hardest question -- is this tokenized building
+# worth what the sponsor says, and may a client be put into it -- and until now
+# they had nowhere to settle it together. The Committee Room is the chair's own
+# office: a desk and two guest chairs. These checks hold the board room to the
+# two things that make it a board room rather than a fifth office: everyone the
+# chart sends to it has a seat, and the valuation is on the wall where all of
+# them can read it from their own chair.
+def test_the_board_room_is_on_the_executive_floor(zones):
+    assert "board" in zones, "there is no board room in the plan"
+    b = zones["board"]
+    assert b["row"] == 2, (
+        "the board room is not on the executive floor, so the officers who "
+        "use it have to leave their own floor to reach it")
+    assert b["label"] == "BOARD ROOM"
+    assert b["kind"] == "cabin", (
+        "the board room must be a glazed private room, not a bank of desks")
+
+
+def test_everyone_who_takes_the_final_decision_has_their_own_office(zones):
+    """The board room is extra. Nobody gives up their own room for it."""
+    missing = []
+    for p in org.board_members():
+        if p.office is None or p.office not in zones:
+            missing.append(p.id)
+        elif zones[p.office]["kind"] != "cabin":
+            missing.append(f"{p.id} (sits in a {zones[p.office]['kind']} room)")
+    assert not missing, f"no private office for: {missing}"
+
+
+def test_the_board_table_seats_everyone_the_chart_sends_to_it(page, zones):
+    m = re.search(r"const BOARD_SEATS = \[(.*?)\];", page, re.S)
+    assert m, "the board table's seats are not declared as data a test can read"
+    pts = [(float(a), float(b)) for a, b in
+           re.findall(r"\[(-?[\d.]+),\s*(-?[\d.]+)\]", m.group(1))]
+    members = org.board_members()
+    assert len(pts) >= len(members), (
+        f"{len(pts)} chairs at the table for {len(members)} people the chart "
+        f"sends to it")
+    b = zones["board"]
+    for x, z in pts:
+        assert b["x1"] + 0.4 <= x <= b["x2"] - 0.4, f"a chair at x={x} is in a wall"
+        assert b["z1"] + 0.4 <= z <= b["z2"] - 0.4, f"a chair at z={z} is in a wall"
+
+
+def test_the_valuation_is_on_the_wall_and_not_merely_described(page, zones):
+    """The room exists so the numbers are visible while the decision is made.
+
+    The panels run along the west partition, so they are placed by z. They are
+    on that wall and not the north one because the camera sits off the +x/+z
+    corner: a north-wall screen faces away from every viewer the page has.
+    """
+    assert re.search(r"const BOARD_SCREEN_X = B\.x1", page), (
+        "the screen wall's position is written out instead of taken from the "
+        "room, so moving the room would leave the screens behind")
+    m = re.search(r"const BOARD_SCREENS = \[(.*?)\];", page, re.S)
+    assert m, "the valuation screens are not declared as data a test can read"
+    scr = [(float(a), float(b)) for a, b in
+           re.findall(r"\[(-?[\d.]+),\s*(-?[\d.]+)", m.group(1))]
+    assert len(scr) >= 3, "a board room with fewer than three panels on the wall"
+    b = zones["board"]
+    for cz, w in scr:
+        assert b["z1"] + 0.2 <= cz - w / 2 and cz + w / 2 <= b["z2"] - 0.2, (
+            f"a panel spanning z {cz - w / 2}..{cz + w / 2} leaves the room "
+            f"{b['z1']}..{b['z2']}")
+
+
+def test_every_board_chair_can_see_the_screens_without_turning_round(page, zones):
+    """A chair pressed against the screen wall is a chair nobody would sit in."""
+    wall_x = zones["board"]["x1"]
+    m = re.search(r"const BOARD_SEATS = \[(.*?)\];", page, re.S)
+    pts = [(float(a), float(b)) for a, b in
+           re.findall(r"\[(-?[\d.]+),\s*(-?[\d.]+)\]", m.group(1))]
+    for x, z in pts:
+        assert x - wall_x > 1.5, (
+            f"a chair at x={x} is up against the screen wall at x={wall_x}")
+
+
+# --------------------------------------------- decoration vs the doorways
+def _doorways(zones):
+    """(wall z, x) for every opening the wall generator actually cuts."""
+    out = []
+    for z in zones.values():
+        rd = ROWDOOR[z["row"]]
+        out.append((rd["wall"], z["door"]))
+        if z["row"] == 2 and z["kind"] == "cabin":
+            far = z["z2"] if rd["wall"] == z["z1"] else z["z1"]
+            out.append((far, z["door"]))
+    out.append((PLATE[3], 3.0))            # the entrance in the south wall
+    return out
+
+
+def test_no_corridor_trough_stands_in_a_doorway(page, zones):
+    """The same bug as the living wall, repeated fifteen times down a corridor.
+
+    A planter is not a wall, so none of the wall tests ever looked at one.
+    Every door the generator cuts is derived here, and a trough that overlaps
+    one in x while standing within reach of it in z is blocking that door.
+    """
+    m = re.search(r"const TROUGHS = \[(.*?)\];", page, re.S)
+    assert m, "the corridor planters are not declared as data a test can read"
+    troughs = [(float(a), float(b), float(c)) for a, b, c in
+               re.findall(r"\[(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+)\]", m.group(1))]
+    assert troughs, "no troughs parsed"
+    doors = _doorways(zones)
+    blocked = []
+    for tx, tz, tlen in troughs:
+        a, b = tx - tlen / 2, tx + tlen / 2
+        for wz, dx in doors:
+            if abs(tz - wz) > 2.2:
+                continue
+            lo, hi = dx - DOOR_W / 2, dx + DOOR_W / 2
+            if a < hi and b > lo:
+                blocked.append(
+                    f"trough x {a:.2f}..{b:.2f} at z={tz} blocks the door at "
+                    f"x {lo:.2f}..{hi:.2f} in the wall at z={wz}")
+    assert not blocked, "planters in doorways:\n  " + "\n  ".join(blocked)
+
+
+def test_the_circulation_core_does_not_straddle_a_wall(page, zones):
+    """Lifts and stairs are 9m of geometry standing at the plan's origin.
+
+    They are placed by `position.set` inside a group, so neither the wall
+    tests nor the brick audit ever saw them, and the straight stair spent a
+    long time half in the Risk office and half in the CIO's. Any room boundary
+    that moves past them now fails here rather than cutting a staircase in two.
+    """
+    m = re.search(r"const CORE_PIECES = \[(.*?)\];", page, re.S)
+    assert m, "the core is not declared as data a test can read"
+    pieces = [tuple(float(v) for v in p) for p in
+              re.findall(r"\[(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+)\]",
+                         m.group(1))]
+    assert pieces, "no core pieces parsed"
+    bad = []
+    for cx, cz, w, d in pieces:
+        x1, x2, z1, z2 = cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2
+        home = [k for k, z in zones.items()
+                if z["x1"] < cx < z["x2"] and z["z1"] < cz < z["z2"]]
+        assert home, f"a core piece at ({cx},{cz}) stands outside every room"
+        z = zones[home[0]]
+        for edge, ok in (("west", x1 >= z["x1"] - 0.02), ("east", x2 <= z["x2"] + 0.02),
+                         ("near", z1 >= z["z1"] - 0.02), ("far", z2 <= z["z2"] + 0.02)):
+            if not ok:
+                bad.append(f"the core piece at ({cx},{cz}) crosses the {edge} "
+                           f"wall of {home[0]}")
+    assert not bad, "the core cuts through walls:\n  " + "\n  ".join(bad)
