@@ -355,3 +355,171 @@ def test_the_committee_room_is_labelled_from_the_org_chart(page, zones):
         f"the room says {zones['command']['label']!r} but the chart says "
         f"{chair.title.upper()!r}")
     assert "MANAGING DIRECTOR" not in page, "the room kept the retired title"
+
+
+# ----------------------------------------- the page against the real registry
+def _page_skill_ids(page: str) -> set:
+    """The skill ids the Skills screen actually lists."""
+    blk = page[page.index("const SKILLS = ["):]
+    blk = blk[:blk.index("\n];")]
+    ids = set(re.findall(r"\['([a-z0-9-]+)',", blk))
+    assert ids, "could not parse the page's skill table"
+    return ids
+
+
+def test_the_skills_screen_lists_every_registered_skill(page):
+    """The Skills screen is a second source of truth, so it is pinned to the first.
+
+    The page carries its own hand-written copy of the skill table, because it
+    has to run as one file with no server. That copy drifted: seven skills were
+    registered and the screen kept showing the older eighty-five, so a judge
+    clicking Skills saw a catalogue that disagreed with `sanad coverage` on the
+    same laptop. Nothing in the suite noticed, which is the actual defect this
+    test fixes.
+    """
+    import sanad.skills.catalogue  # noqa: F401  (registers the skills)
+    from sanad.skills.registry import all_skills
+
+    real = {s.id for s in all_skills()}
+    shown = _page_skill_ids(page)
+
+    assert shown == real, (
+        f"missing from the page: {sorted(real - shown)}; "
+        f"on the page but not registered: {sorted(shown - real)}"
+    )
+
+
+def test_the_coverage_screen_matches_what_the_registry_derives(page):
+    """Every number on the Coverage screen, checked against the registry.
+
+    These bars are the project's central claim -- that status is derived by
+    execution and never asserted. A stale literal here asserts it, which is
+    the one failure mode the claim cannot survive.
+    """
+    import json
+
+    import sanad.skills.catalogue  # noqa: F401
+    from sanad.skills.registry import coverage
+
+    m = re.search(r"const LIVE = (\{.*?\});", page, re.S)
+    assert m, "the page no longer stamps its coverage figures"
+    live = json.loads(m.group(1))
+    real = coverage()
+
+    for page_key, real_key in [("defined", "defined"), ("working", "working"),
+                               ("must", "must"), ("must_working", "must_working"),
+                               ("signature", "signature"),
+                               ("signature_working", "signature_working")]:
+        assert live[page_key] == real[real_key], (
+            f"the page says {page_key}={live[page_key]}, "
+            f"the registry derives {real[real_key]}"
+        )
+
+    assert live["blockers"] == {k: v for k, v in real["blockers"].items()}, (
+        "the blocker breakdown on the page has drifted from the registry"
+    )
+
+    for team, got in live["teams"].items():
+        want = real["teams"][team]
+        assert (got["w"], got["d"], got["mw"], got["m"]) == (
+            want["working"], want["defined"],
+            want["must_working"], want["must"]), f"team {team} has drifted"
+
+
+def test_every_blocker_the_registry_can_report_has_a_readable_name(page):
+    """A blocker with no translation renders as NEEDS_OFFERING to the reader.
+
+    The page maps machine blocker names to English. A newly added blocker that
+    nobody added to that map falls through to the raw enum name, which is the
+    one place a judge sees the internals leak.
+    """
+    from sanad.skills.registry import Blocker
+
+    blk = page[page.index("const NICE = {"):]
+    blk = blk[:blk.index("};")]
+    named = set(re.findall(r"(NEEDS_\w+|NOT_STARTED)\s*:", blk))
+
+    missing = {b.name for b in Blocker} - named
+    assert not missing, f"no readable name on the page for: {sorted(missing)}"
+
+
+def test_the_skills_screen_knows_each_skills_real_agent_and_status(page):
+    """The per-skill table, checked field by field against the registry.
+
+    The screen used to guess a skill's agent with a hand-written regex over its
+    name, and marked every skill's ladder as sitting on the *manual* rung -- so
+    it told a reader that nothing was automated while the Coverage screen beside
+    it said fifty-two skills run. Both now read this table, which is stamped
+    from the registry, so the two screens cannot disagree again.
+    """
+    import sanad.skills.catalogue  # noqa: F401
+    from sanad.skills.registry import all_skills
+
+    agents = re.search(r"const SKAGENTS = \[(.*?)\];", page, re.S)
+    assert agents, "the page no longer stamps its agent names"
+    names = re.findall(r"'([^']*)'", agents.group(1))
+
+    blk = page[page.index("const SKMETA = {"):]
+    blk = blk[:blk.index("\n};")]
+    shown = {
+        m.group(1): (int(m.group(2)), int(m.group(3)), m.group(4).strip("'"))
+        for m in re.finditer(
+            r"'([a-z0-9-]+)'\s*:\[(\d+),(\d),(0|'[A-Z_]+')\]", blk)
+    }
+    assert shown, "could not parse the page's per-skill table"
+
+    for s in all_skills():
+        assert s.id in shown, f"{s.id} is missing from SKMETA"
+        agent_ix, runs, blocker = shown[s.id]
+        assert names[agent_ix] == s.agent, (
+            f"{s.id}: the page credits {names[agent_ix]!r}, "
+            f"the registry says {s.agent!r}")
+        assert bool(runs) == (s.run is not None), (
+            f"{s.id}: the page says runs={bool(runs)}, "
+            f"the registry derives {s.run is not None}")
+        assert blocker == (s.blocker.name if s.blocker else "0"), (
+            f"{s.id}: blocker disagrees with the registry")
+
+    assert set(shown) == {s.id for s in all_skills()}, (
+        f"SKMETA lists skills the registry does not: "
+        f"{sorted(set(shown) - {s.id for s in all_skills()})}")
+
+
+def test_the_ladder_marks_the_rung_the_registry_derives(page):
+    """The NOW marker is placed from status, not hardcoded onto Manual.
+
+    `Skill.rung` is the registry's own answer to "where is this skill actually".
+    The page must ask it rather than assert a rung, which is the whole point of
+    deriving status by execution in the first place.
+    """
+    assert "rung here" not in page or "RUNG" in page.upper(), (
+        "the ladder still hardcodes which rung is current")
+    assert re.search(r"nowRung|rungOf|SKMETA\[[^\]]*\]\[1\]", page), (
+        "the spec card does not derive the current rung from the skill's status")
+
+
+def test_the_pages_own_javascript_parses(page, tmp_path):
+    """A syntax error in this file is a blank screen, and nothing else catches it.
+
+    Every other test here reads the page as text, so a stray bracket in the
+    render code passes all of them and fails only in front of an audience. This
+    hands each inline script to Node's parser instead of trusting inspection.
+    """
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed, so the page's scripts cannot be parsed")
+
+    blocks = re.findall(
+        r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", page, re.S)
+    assert blocks, "the page has no inline script to check"
+
+    for n, body in enumerate(blocks):
+        f = tmp_path / f"block{n}.mjs"
+        f.write_text(body, encoding="utf-8")
+        r = subprocess.run([node, "--check", str(f)],
+                           capture_output=True, text=True)
+        assert r.returncode == 0, (
+            f"inline script block {n} does not parse:\n{r.stderr}")

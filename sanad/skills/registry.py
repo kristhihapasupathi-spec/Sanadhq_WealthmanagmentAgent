@@ -1,4 +1,8 @@
-"""The skill registry — all 85 skills, and which of them actually run.
+"""The skill registry — every defined skill, and which of them actually run.
+
+The count is deliberately not written here. It has moved four times, and a
+number in a docstring is a second source of truth that nothing checks; ask
+`sanad coverage`, whose figures are derived from this registry on every run.
 
 A skill's status is **derived, never asserted**. A skill counts as WORKING only if it
 has an implementation bound to it here and that implementation executes against its
