@@ -240,3 +240,62 @@ def test_the_same_call_for_a_developer_gives_the_leverage_spread(store):
 def test_a_named_supported_question_is_the_one_answered(store):
     view = answer(store, "dib", "bank-capital-change")
     assert "risk-weighted asset growth" in view.sentence()
+
+
+# ------------------------------------------- newer evidence must not erase an answer
+# Reading Emirates NBD's Q3 2026 statements moved its latest balance-sheet date
+# to 30 September 2026. Those condensed statements state no capital ratios and
+# no CBUAE floors, so a router that only ever looked at the latest date started
+# refusing a question the FY2025 deck answers in full. Adding evidence removed
+# an answer. The rule now: answer at the most recent date the evidence fully
+# supports, and say so -- naming the later date and why it was passed over.
+
+LATER = "AT-2026-09-30"
+Q3 = "enbd-q3-2026-financial-statements.pdf"
+
+
+def _enbd_later_balance_sheet_only(s):
+    pages = dict(PAGES)
+    pages[5] = "Total assets 1,112,406,000"
+    s.add(_f("total_assets", "1112406000", "AED_000", 5, LATER, "enbd", Q3,
+             "Total assets 1,112,406,000"), pages)
+    return s
+
+
+@pytest.fixture
+def store_with_later_partial_date():
+    s = SqliteEvidenceStore(":memory:")
+    return _enbd_later_balance_sheet_only(_aldar(_enbd(_dib(s))))
+
+
+def test_a_later_incomplete_date_does_not_erase_the_headroom_answer(
+        store_with_later_partial_date):
+    view = answer(store_with_later_partial_date, "enbd", "bank-capital-headroom")
+    assert view.period == THIS
+    assert view.binds == "car"
+
+
+def test_the_answer_names_the_later_date_it_passed_over(
+        store_with_later_partial_date):
+    view = answer(store_with_later_partial_date, "enbd", "bank-capital-headroom")
+    said = view.sentence()
+    assert "most recent date with complete disclosure" in said
+    assert LATER in said
+
+
+def test_an_answer_at_the_latest_date_carries_no_such_note(store):
+    said = answer(store, "enbd", "bank-capital-headroom").sentence()
+    assert "most recent date with complete disclosure" not in said
+
+
+def test_the_later_date_still_refuses_when_nothing_earlier_is_complete():
+    s = SqliteEvidenceStore(":memory:")
+    _enbd_later_balance_sheet_only(s)
+    with pytest.raises(RoutingError, match="cbuae_minimum"):
+        answer(s, "enbd", "bank-capital-headroom")
+
+
+def test_two_dates_with_only_one_full_stack_refuses_a_change_and_says_why(
+        store_with_later_partial_date):
+    with pytest.raises(RoutingError, match="two balance sheet dates"):
+        answer(store_with_later_partial_date, "enbd", "bank-capital-change")

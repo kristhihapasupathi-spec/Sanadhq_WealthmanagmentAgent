@@ -95,6 +95,18 @@ def _pages(citations: List[Citation]) -> str:
 
 
 # ------------------------------------------------------------------ the views
+def _not_current(period: str, passed_over: List[str]) -> str:
+    """The clause that stops an older answer passing for a current one."""
+    if not passed_over:
+        return ""
+    later = ", ".join(passed_over)
+    return (
+        f"; {period} is the most recent date with complete disclosure, "
+        f"because no filing for the later dates in evidence ({later}) "
+        f"states every figure this needs"
+    )
+
+
 @dataclass
 class CapitalView:
     """Published ratios rebuilt from components, with the printed ones beside them."""
@@ -107,6 +119,7 @@ class CapitalView:
     inputs: List[Citation] = field(default_factory=list)
     reported_car: Optional[Decimal] = None
     agrees: Optional[bool] = None
+    passed_over: List[str] = field(default_factory=list)
 
     @property
     def derived_values(self) -> List[Decimal]:
@@ -128,7 +141,7 @@ class CapitalView:
         if self.reported_car is not None:
             verdict = "agreeing with" if self.agrees else "NOT agreeing with"
             said += f", {verdict} the {self.reported_car}% the bank publishes"
-        return said + "."
+        return said + _not_current(self.period, self.passed_over) + "."
 
 
 @dataclass
@@ -143,6 +156,7 @@ class HeadroomView:
     binding_room: Decimal
     inputs: List[Citation] = field(default_factory=list)
     tier1_derived: bool = False
+    passed_over: List[str] = field(default_factory=list)
 
     @property
     def derived_values(self) -> List[Decimal]:
@@ -161,7 +175,8 @@ class HeadroomView:
             f"{self.subject.upper()} is constrained by its {label} ratio at "
             f"{self.period}: {h.ratio}% against a {h.minimum}% CBUAE minimum, "
             f"{abs(h.points)} points {state} the floor, from "
-            f"{len(self.inputs)} cited figures ({_pages(self.inputs)})."
+            f"{len(self.inputs)} cited figures ({_pages(self.inputs)})"
+            f"{_not_current(self.period, self.passed_over)}."
         )
 
 

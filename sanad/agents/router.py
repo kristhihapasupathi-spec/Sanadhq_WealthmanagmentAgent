@@ -141,22 +141,47 @@ def _corporate_leverage(store, subject: str) -> LeverageSpread:
     return LeverageSpread(subject=subject, findings=findings)
 
 
-def _bank_rebuild(store, subject: str):
-    period = _latest(store, subject, "AT-")
-    if period is None:
+def _at_most_recent_complete(store, subject: str, attempt_at: Callable):
+    """The answer at the most recent balance-sheet date that fully supports it.
+
+    Latest-date-only was the old rule, and reading Emirates NBD's Q3 2026
+    statements showed what it costs: those condensed statements carry no
+    capital ratios and no CBUAE floors, so the newer date made the FY2025
+    answer unreachable. Adding evidence removed an answer.
+
+    Each date is tried, newest first. An answer from an older date carries the
+    dates it passed over, so its sentence says the answer is not current and
+    why -- an unlabelled old answer would be worse than the refusal it replaces.
+    If no date works, the refusal from the newest one is raised, because that
+    names what the most current filing is missing.
+    """
+    dates = _periods(store, subject, "AT-")
+    if not dates:
         raise MissingEvidence(
             f"cannot answer for {subject}: no balance sheet date is in evidence."
         )
-    return BankAnalyst(store, subject).capital_from_components(period)
+    passed_over: List[str] = []
+    newest_refusal = None
+    for period in dates:
+        try:
+            view = attempt_at(period)
+        except UNAVAILABLE as exc:
+            newest_refusal = newest_refusal or exc
+            passed_over.append(period)
+            continue
+        view.passed_over = passed_over
+        return view
+    raise newest_refusal
+
+
+def _bank_rebuild(store, subject: str):
+    analyst = BankAnalyst(store, subject)
+    return _at_most_recent_complete(store, subject, analyst.capital_from_components)
 
 
 def _bank_headroom(store, subject: str):
-    period = _latest(store, subject, "AT-")
-    if period is None:
-        raise MissingEvidence(
-            f"cannot answer for {subject}: no balance sheet date is in evidence."
-        )
-    return BankAnalyst(store, subject).capital_headroom(period)
+    analyst = BankAnalyst(store, subject)
+    return _at_most_recent_complete(store, subject, analyst.capital_headroom)
 
 
 def _bank_change(store, subject: str):
@@ -181,7 +206,12 @@ def _bank_change(store, subject: str):
                 return analyst.capital_change(opening, closing)
             except UNAVAILABLE as exc:
                 first_refusal = first_refusal or exc
-    raise first_refusal
+    raise MissingEvidence(
+        f"cannot explain a change for {subject}: that needs a full capital "
+        f"stack at two balance sheet dates, and no two of the {len(dates)} "
+        f"dates in evidence ({', '.join(dates)}) both carry one. "
+        f"The newest gap: {first_refusal}"
+    )
 
 
 # ---------------------------------------------------------------- the catalogue

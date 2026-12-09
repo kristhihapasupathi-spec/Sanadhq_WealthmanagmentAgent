@@ -219,9 +219,19 @@ def _show_leverage(view):
         print()
 
 
+def _show_not_current(view):
+    """Say so, loudly, when the answer is not at the newest date in evidence."""
+    later = getattr(view, "passed_over", None)
+    if later:
+        print(f"  NOTE: not the newest date. Later dates are in evidence "
+              f"({', '.join(later)}), but no filing for them states every figure this needs;")
+        print(f"        {view.period} is the most recent date with complete disclosure.")
+
+
 def _show_capital(view):
     print(f"{view.subject.upper()} -- capital adequacy at {view.period}, "
           f"rebuilt from its own components")
+    _show_not_current(view)
     print()
     print(f"  {'common equity tier 1':24} {view.ratios.cet1_ratio:>7}%")
     print(f"  {'tier 1':24} {view.ratios.tier1_ratio:>7}%")
@@ -239,6 +249,7 @@ def _show_capital(view):
 
 def _show_headroom(view):
     print(f"{view.subject.upper()} -- room above the CBUAE floors at {view.period}")
+    _show_not_current(view)
     print()
     labels = {"cet1": "common equity tier 1", "tier1": "tier 1",
               "car": "total capital"}
