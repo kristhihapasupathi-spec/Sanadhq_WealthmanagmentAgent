@@ -173,7 +173,7 @@ def test_blockers_point_at_real_dependencies():
     assert set(counts) <= {b.name for b in Blocker}
     # the biggest blockers should be the honest ones: filings and the model
     assert counts.get("NEEDS_LLM", 0) >= 10
-    assert counts.get("NEEDS_STORE", 0) >= 5
+    assert counts.get("NEEDS_STORE", 0) <= 2  # the forecast log was the big one; it is built
 
 
 def test_no_skill_is_blocked_as_not_started_without_a_note_or_plan():

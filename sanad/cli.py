@@ -667,6 +667,59 @@ def cmd_org(a):
         print(f"  {a_} vs {b_:13} -> {who.title}")
 
 
+def cmd_forecast(a):
+    """Freeze a forecast before the outcome, list the log, or score it."""
+    from datetime import date
+
+    from sanad.agents.forecasts import (
+        ForecastError, ForecastStore, NotYetKnown, forecast_from_trend,
+    )
+    from sanad.agents.store import SqliteEvidenceStore
+
+    evidence = SqliteEvidenceStore(a.db)
+    log = ForecastStore(a.log)
+
+    if a.action == "freeze":
+        if not (a.subject and a.key):
+            print("freeze needs a subject and a key, e.g. "
+                  "sanad forecast freeze aldar revenue")
+            return 2
+        try:
+            fc = forecast_from_trend(evidence, a.subject, a.key,
+                                     made_at=date.today().isoformat())
+            fc = log.freeze(fc, evidence)
+        except (ForecastError, NotYetKnown) as exc:
+            print(f"refused: {exc}")
+            return 1
+        print(f"FROZEN #{fc.id}  {fc.subject.upper()} {fc.key} {fc.target_period}"
+              f" = {fc.value.quantize(Decimal('0.01'))} {fc.unit}")
+        print(f"  committed {fc.made_at}; basis: {fc.basis}")
+        print("  this row can never be edited or deleted; a revision is a new row.")
+        return 0
+
+    rows = log.all()
+    if not rows:
+        print("no forecasts frozen yet")
+        return 0
+    scored = 0
+    for fc in rows:
+        head = (f"#{fc.id:<3} {fc.subject.upper():6} {fc.key:28} {fc.target_period}"
+                f"  {fc.value.quantize(Decimal('0.01')):>14} {fc.unit:7}"
+                f"  frozen {fc.made_at}")
+        try:
+            sc = log.score(fc, evidence)
+        except NotYetKnown:
+            print(f"{head}  pending: outcome not yet reported")
+            continue
+        scored += 1
+        side = "high" if sc.error.miss > 0 else "low"
+        print(f"{head}  actual {sc.actual.value} (p{sc.actual.page}), "
+              f"{sc.error.pct}% too {side}")
+    print()
+    print(f"{len(rows)} frozen, {scored} scored, {len(rows) - scored} pending.")
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="sanad")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -740,6 +793,14 @@ def main(argv=None):
     sc.add_argument("--show", type=int, default=12,
                     help="how many planned pages to print per document")
     sc.set_defaults(func=cmd_scout)
+
+    fo = sub.add_parser("forecast", help="freeze a forecast before the outcome, then score it")
+    fo.add_argument("action", choices=["freeze", "list"])
+    fo.add_argument("subject", nargs="?")
+    fo.add_argument("key", nargs="?")
+    fo.add_argument("--db", default="data/evidence/sanad.db")
+    fo.add_argument("--log", default="data/evidence/forecasts.db")
+    fo.set_defaults(func=cmd_forecast)
 
     bg = sub.add_parser("budget", help="show where the page quota went")
     bg.add_argument("--limit", type=int, default=100)

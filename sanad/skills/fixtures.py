@@ -422,3 +422,31 @@ def client_file():
     store.save_ips(replace(f["profile"], max_stress_loss=Decimal("0.10")),
                    signed_off_on=date(2026, 11, 1))
     return store
+
+
+def forecast_desk() -> dict:
+    """An invented issuer's revenue for three years, the third read late.
+
+    Two years are in evidence when the forecast is frozen; the third arrives
+    afterwards, which is the order a real forecast desk lives in. Everything is
+    in memory, so running the skill registry writes nothing to disk.
+    """
+    from sanad.agents.evidence import Fact
+    from sanad.agents.forecasts import ForecastStore
+    from sanad.agents.store import SqliteEvidenceStore
+
+    pages = {10: "Revenue 1,000 for 2023. Revenue 1,100 for 2024.",
+             11: "Revenue 1,155 for 2025."}
+
+    def rev(period, value, page, quote):
+        return Fact(key="revenue", value=Decimal(value), unit="AED_MN",
+                    period=period, doc="acme-annual-report.pdf", page=page,
+                    quote=quote, agent="filings-reader", subject="acme")
+
+    evidence = SqliteEvidenceStore(":memory:")
+    evidence.add(rev("FY2023", "1000", 10, "Revenue 1,000"), pages)
+    evidence.add(rev("FY2024", "1100", 10, "Revenue 1,100"), pages)
+    return {"evidence": evidence, "log": ForecastStore(":memory:"),
+            "pages": pages, "late_actual": rev("FY2025", "1155", 11, "Revenue 1,155"),
+            "made_at": "2025-03-01", "revised_at": "2025-09-01",
+            "backtest_at": "2025-06-30"}

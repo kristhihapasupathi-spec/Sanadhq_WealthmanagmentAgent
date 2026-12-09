@@ -630,20 +630,74 @@ S("ev-ebitda-peers", "research", "Valuer", "S", False,
 S("sum-of-parts", "research", "Valuer", "L", False,
   "Valuing a conglomerate as one business", blocker=B.NEEDS_TEMPLATE)
 
+
+# ── forecast desk ──────────────────────────────────────────────────────────
+def _fc_setup(f=None):
+    from sanad.agents.forecasts import forecast_from_trend
+    f = f or fx.forecast_desk()
+    fc = forecast_from_trend(f["evidence"], "acme", "revenue", made_at=f["made_at"])
+    return f, fc
+
+def _fundamental_forecast(f=None):
+    _, fc = _fc_setup(f)
+    return {"target": fc.target_period, "value": fc.value, "basis": fc.basis}
+
+def _freeze_forecast(f=None):
+    import sqlite3
+    f, fc = _fc_setup(f)
+    frozen = f["log"].freeze(fc, f["evidence"])
+    try:
+        f["log"]._db.execute("UPDATE forecasts SET value = '0'")
+    except sqlite3.DatabaseError:
+        return {"frozen_id": frozen.id, "edit_refused": True}
+    raise AssertionError("a frozen forecast was editable")
+
+def _score_forecast(f=None):
+    f, fc = _fc_setup(f)
+    frozen = f["log"].freeze(fc, f["evidence"])
+    f["evidence"].add(f["late_actual"], f["pages"])
+    s = f["log"].score(frozen, f["evidence"])
+    return {"miss": s.error.miss, "pct": s.error.pct, "actual_page": s.actual.page}
+
+def _backtest(f=None):
+    from dataclasses import replace
+    f, fc = _fc_setup(f)
+    f["log"].freeze(fc, f["evidence"])
+    f["log"].freeze(replace(fc, value=fc.value - 30, made_at=f["revised_at"],
+                            basis="revised"), f["evidence"])
+    f["evidence"].add(f["late_actual"], f["pages"])
+    r = f["log"].track_record("forecaster", f["evidence"], as_at=f["backtest_at"])
+    return {"visible": r.scored, "mean_abs_pct": r.mean_abs_pct}
+
+def _scenario_builder(f=None):
+    from sanad.calc.forecast import scenarios
+    _, fc = _fc_setup(f)
+    r = scenarios(fc.value, D("0.05"))
+    return {"low": r.low, "base": r.base, "high": r.high}
+
+def _track_record(f=None):
+    f, fc = _fc_setup(f)
+    f["log"].freeze(fc, f["evidence"])
+    f["evidence"].add(f["late_actual"], f["pages"])
+    r = f["log"].track_record("forecaster", f["evidence"])
+    return {"scored": r.scored, "pending": r.pending, "mean_abs_pct": r.mean_abs_pct}
+
 # ═════════════════════════════════════════════════════ FORECAST DESK (6)
 S("fundamental-forecast", "forecast", "Forecaster", "M", False,
-  "A forecast tab nobody revisits", blocker=B.NEEDS_STORE)
+  "A forecast tab nobody revisits", run=_fundamental_forecast,
+  note="A naive trend from two cited years: the honest baseline later methods must beat.")
 S("freeze-forecast", "forecast", "Forecaster", "M", True,
-  "Quietly editing a forecast after the fact", blocker=B.NEEDS_STORE,
-  note="The append-only guard is built and tested; it needs the live database.")
+  "Quietly editing a forecast after the fact", run=_freeze_forecast,
+  note="SQLite triggers refuse UPDATE and DELETE; a revision is a new row.")
 S("score-forecast", "forecast", "Forecaster", "M", True,
-  "Never checking whether you were right", blocker=B.NEEDS_STORE)
+  "Never checking whether you were right", run=_score_forecast,
+  note="Scored only against a cited actual; unreported outcomes stay pending.")
 S("point-in-time-backtest", "forecast", "Forecaster", "M", False,
-  "A backtest that peeks at the future", blocker=B.NEEDS_STORE)
+  "A backtest that peeks at the future", run=_backtest)
 S("scenario-builder", "forecast", "Forecaster", "S", False,
-  "One number instead of a range", blocker=B.NOT_STARTED)
+  "One number instead of a range", run=_scenario_builder)
 S("track-record", "forecast", "Forecaster", "S", False,
-  "No record of which agent forecasts well", blocker=B.NEEDS_STORE)
+  "No record of which agent forecasts well", run=_track_record)
 
 # ═══════════════════════════════════════════ MARKET, FUNDS & SHARIA (10)
 S("sharia-multi-method", "market", "Market, Funds & Sharia Checker", "M", True,
