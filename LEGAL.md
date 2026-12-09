@@ -80,6 +80,27 @@ If a real client is ever onboarded, UAE Federal Decree-Law No. 45 of 2021 on
 personal data protection applies and this section needs rewriting by someone
 qualified.
 
+### The data boundary
+
+The championship rules require an entry to protect personal, confidential and
+organisational data and prevent leakage. The model is reached by sending text
+off this machine, so SANAD draws one hard line:
+
+- **Public filings may go to the model.** Only the Filings Reader sends text,
+  and it sends pages of published statements — already public.
+- **The client file may not.** Policies and suitability records live in a local
+  SQLite file (`data/clients/`), which is gitignored. The client module cannot
+  import the model gateway, and the module that sends text cannot import the
+  client module.
+- **All arithmetic and every suitability rule run locally** in `sanad.calc`,
+  with no model call on that path.
+
+This is enforced by `tests/test_data_boundary.py`, not by intention. Any new
+module that reaches the model fails that test until someone decides, in review,
+that client data cannot reach it. Future client-facing model skills (e.g.
+explaining a breach) must send a de-identified profile — risk band, horizon,
+constraints — never a name, reference or holding value tied to a person.
+
 ## The competition
 
 The Create AI Agents Championship terms require entries to be original and not

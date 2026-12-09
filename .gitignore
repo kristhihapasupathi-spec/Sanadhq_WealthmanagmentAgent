@@ -12,3 +12,7 @@ data/filings/
 
 # Extracted page text, rebuilt from the PDFs on demand.
 data/cache/
+
+# The client file: investment policies and suitability records. Personal data
+# under UAE PDPL; it stays on the machine that holds it and is never committed.
+data/clients/
