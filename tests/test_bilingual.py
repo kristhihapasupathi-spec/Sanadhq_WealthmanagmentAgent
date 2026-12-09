@@ -8,14 +8,17 @@ where they do not, so the cases below are not invented: they are the shapes
 that actually turned up, written down so they cannot come back.
 """
 
+import re
 from decimal import Decimal
 
 import pytest
 
 from sanad.agents.bilingual import (
     Discrepancy,
+    Review,
     compare_pages,
     digits_of,
+    patterns,
     separator_twin,
     to_decimal,
 )
@@ -150,3 +153,53 @@ def test_a_finding_carries_the_words_around_it():
 
 def test_an_empty_page_pair_is_not_a_finding():
     assert compare_pages("", "", page=1) == []
+
+
+# ------------------------------------------- the headline must be derived
+# The pattern headline is the sentence a reader is actually shown, and it
+# asserted two things the first real pair disproved. Against Emirates NBD's
+# Q3 2026 statements it said all 156 findings ran Arabic-full-stop to
+# English-comma, when one ran the other way (Arabic 3,5 against English 3.5),
+# and that each was "out by a factor of 1,000", when that same finding was
+# recorded by this module as a factor of 10.
+#
+# Neither error was visible on a fixture, because a fixture has one direction
+# and one ratio. A headline that states more than the findings support is the
+# one failure mode this project cannot afford, so it is derived here instead.
+
+def _sep(arabic, english, page, ratio):
+    return Discrepancy(kind="separator", page=page, arabic=arabic,
+                       english=english, ratio=ratio)
+
+
+def test_the_headline_does_not_claim_one_direction_when_there_are_two():
+    review = Review(pages=2, discrepancies=[
+        _sep("13.168", "13,168", 5, Decimal(1000)),
+        _sep("1.088", "1,088", 6, Decimal(1000)),
+        _sep("3,5", "3.5", 10, Decimal(10)),        # the other way round
+    ])
+    head = patterns(review)[0].headline
+    assert "3" in head, "the headline should still say how many were found"
+    assert not re.search(r"writes 3 figures with a full stop", head), (
+        "the headline claims every finding runs one way when one runs the other")
+
+
+def test_the_headline_does_not_claim_one_ratio_when_the_findings_carry_two():
+    review = Review(pages=2, discrepancies=[
+        _sep("13.168", "13,168", 5, Decimal(1000)),
+        _sep("3,5", "3.5", 10, Decimal(10)),
+    ])
+    head = patterns(review)[0].headline
+    assert not re.search(r"each is out by a factor of 1,000", head), (
+        "the headline asserts a single ratio the findings do not support")
+
+
+def test_the_headline_says_the_digits_agree_so_no_value_differs():
+    """The honest finding: punctuation differs, the number does not."""
+    review = Review(pages=1, discrepancies=[
+        _sep("13.168", "13,168", 5, Decimal(1000)),
+    ])
+    head = patterns(review)[0].headline.lower()
+    assert "no value" in head or "digits agree" in head, (
+        "a reader cannot tell from this headline whether a figure is actually "
+        f"misstated: {head!r}")

@@ -65,6 +65,51 @@ DEBT_TERMS: Sequence[str] = (
     "hedg",
 )
 
+# The same vocabulary in Arabic.
+#
+# This list is not decoration and it is not a nice-to-have. Every term above
+# is English, so before this existed every page of an Arabic filing scored
+# zero: no terms matched, the intersection rule returned 0, and the planner
+# never selected a single Arabic page. The Reader was therefore never sent
+# one, and `bilingual-cross-check` -- the signature skill, the one claim a
+# UAE reader cares about most -- could pass its fixture forever while being
+# structurally incapable of running on a real pair. It had not run on one.
+# Emirates NBD's Arabic and English Q3 statements sat side by side on disk
+# and only the English half was ever in the evidence store.
+#
+# The terms were read off that filing and counted in it, not taken from a
+# dictionary: `الشق الأول` is here because Emirates NBD writes Tier 1 that
+# way sixteen times, while `الشريحة الأولى` -- the textbook translation --
+# appears nowhere in it. Stems again, so `مقترضة` catches the inflections.
+# Arabic filings number in Western digits, so `_FIGURE` needs no change.
+DEBT_TERMS_AR: Sequence[str] = (
+    "صكوك",            # sukuk
+    "سندات",           # bonds / notes
+    "ديون",            # debts
+    "قروض",            # loans
+    "مقترضة",          # borrowed
+    "مطلوبات",         # liabilities
+    "الشق الأول",      # Tier 1
+    "كفاية رأس المال",  # capital adequacy
+    "رأس المال",       # capital
+    "حقوق الملكية",    # equity
+    "وما يعادله",      # and equivalents (cash and cash equivalents)
+    "التدفقات النقدية",  # cash flows
+    "تحوط",            # hedging
+    "استحقاق",         # maturity
+    "فائدة",           # interest
+    "تمويل",           # financing
+    "دائمة",           # perpetual
+    "ودائع",           # deposits
+    "مستحق",           # due / payable
+    "انخفاض القيمة",   # impairment
+    "مخصص",            # provision
+    "أدوات",           # instruments
+)
+
+# One list, so neither language can be scored by a rule the other is not.
+ALL_TERMS: Sequence[str] = tuple(DEBT_TERMS) + tuple(DEBT_TERMS_AR)
+
 # A figure is a number with a decimal point, a thousands separator, a percent
 # or a multiple suffix. A bare small integer is a page number, not a figure.
 _FIGURE = re.compile(r"\d[\d,]*\.\d+|\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?\s*(?:%|x\b)")
@@ -88,7 +133,7 @@ class Candidate:
 def score_page(text: str, page: int = 0) -> Candidate:
     """Rank one page's worth as a source of debt facts."""
     low = " ".join(text.split()).lower()
-    hits = [t for t in DEBT_TERMS if t in low]
+    hits = [t for t in ALL_TERMS if t in low]
     figures = len(_FIGURE.findall(low))
 
     # The intersection rule: either half alone is not a table.

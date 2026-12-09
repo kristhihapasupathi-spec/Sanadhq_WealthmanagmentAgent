@@ -224,6 +224,55 @@ class Pattern:
     headline: str
 
 
+def _plural(n: int, one: str, many: str) -> str:
+    return one if n == 1 else many
+
+
+def _separator_headline(hits: List[Discrepancy]) -> str:
+    """Describe the separator findings from the findings themselves.
+
+    This sentence used to be written out: it said every finding ran Arabic
+    full stop to English comma, and that each was out by a factor of 1,000.
+    The first real pair broke both halves. Emirates NBD's Arabic Q3 2026
+    statements write 155 figures that way and one the other way round --
+    Arabic 3,5 against English 3.5 -- and that one is out by a factor of 10,
+    which this module had already recorded on the finding and the sentence
+    ignored. A fixture could never have caught it, because a fixture has one
+    direction and one ratio.
+
+    It also never said the thing a reader most needs. A separator finding is
+    raised only where the digits already agree, so nothing here is a figure
+    stated at a different value. The risk is in how the figure reads, not in
+    what it says, and saying so is the difference between a real finding and
+    a false alarm repeated 156 times.
+    """
+    ar_stop = sum(1 for d in hits if "." in d.arabic and "," not in d.arabic)
+    other = len(hits) - ar_stop
+    ratios = sorted({d.ratio for d in hits if d.ratio is not None})
+
+    if other and ar_stop:
+        where = (f"{ar_stop} where the Arabic uses a full stop against the "
+                 f"English comma, and {other} the other way round")
+    elif other:
+        where = f"all {other} where the English uses a full stop against the Arabic comma"
+    else:
+        where = (f"all {ar_stop} where the Arabic uses a full stop against the "
+                 f"English comma")
+
+    if len(ratios) == 1:
+        risk = f"Read literally each is out by a factor of {ratios[0]:,.0f}."
+    elif ratios:
+        spread = ", ".join(f"{r:,.0f}" for r in ratios)
+        risk = (f"Read literally they are out by factors of {spread}.")
+    else:
+        risk = ""
+
+    n = len(hits)
+    return (f"{n} {_plural(n, 'figure is', 'figures are')} punctuated "
+            f"differently in the two versions: {where}. The digits agree in "
+            f"every case, so no value differs between them. {risk}").strip()
+
+
 def patterns(review: "Review", min_run: int = 5) -> List[Pattern]:
     """Group a review's findings into faults rather than instances."""
     out: List[Pattern] = []
@@ -233,9 +282,7 @@ def patterns(review: "Review", min_run: int = 5) -> List[Pattern]:
             continue
         pages = sorted({d.page for d in hits})
         if kind == "separator":
-            head = (f"The Arabic version writes {len(hits)} figures with a "
-                    f"full stop where the English uses a thousands comma. "
-                    f"Read literally each is out by a factor of 1,000.")
+            head = _separator_headline(hits)
         else:
             head = (f"{len(hits)} page(s) name a different period in the two "
                     f"versions.")

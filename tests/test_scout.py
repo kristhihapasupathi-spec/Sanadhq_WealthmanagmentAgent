@@ -104,3 +104,49 @@ def test_a_candidate_sorts_by_score_descending():
 def test_it_refuses_a_negative_budget():
     with pytest.raises(ValueError):
         plan_investigation({1: DEBT_PAGE}, budget=-1)
+
+
+# ------------------------------------------------------------ Arabic filings
+# The Scout was English-only, and that was not a cosmetic gap. SANAD's
+# signature claim is that it cross-checks the Arabic and English versions of
+# the same filing against each other. Every term in DEBT_TERMS was English, so
+# every page of an Arabic filing scored zero, the planner selected none of
+# them, and the Reader was never sent one. The cross-check could pass its
+# fixture forever and never once run on a real pair -- which is exactly what
+# had happened: Emirates NBD's Arabic and English Q3 statements both sat on
+# disk, and only the English half was ever in the store.
+#
+# The Arabic strings below are taken from that filing, not from a dictionary.
+
+AR_DEBT_PAGE = (
+    "ديون صادرة وصكوك مستحقة وأموال مقترضة أخرى. "
+    "سندات متوسطة الأجل 45,120 مليون درهم. "
+    "الشق الأول من رأس المال 7,346 مليون درهم. "
+    "إجمالي المطلوبات 612,480 مليون درهم."
+)
+AR_PROSE_PAGE = (
+    "نحن ملتزمون بخدمة عملائنا وبالمساهمة في المجتمعات التي نعمل بها، "
+    "ونفخر بفريقنا وبالقيم التي نتبناها في عملنا اليومي."
+)
+
+
+def test_an_arabic_debt_page_is_worth_reading():
+    """The defect this fixes: it scored zero, so it was never read."""
+    assert score_page(AR_DEBT_PAGE).score > 0
+
+
+def test_an_arabic_debt_page_outscores_arabic_prose():
+    assert score_page(AR_DEBT_PAGE).score > score_page(AR_PROSE_PAGE).score
+
+
+def test_the_scout_says_which_arabic_terms_it_matched():
+    """Same contract as the English path: a ranking has to state its reasons."""
+    hit = score_page(AR_DEBT_PAGE)
+    assert hit.terms, "an Arabic page was scored without naming a single term"
+
+
+def test_an_arabic_filing_yields_a_plan_the_reader_can_act_on():
+    """A bilingual pair is only cross-checkable if both halves get planned."""
+    pages = {1: AR_PROSE_PAGE, 2: AR_DEBT_PAGE, 3: AR_PROSE_PAGE}
+    plan = plan_investigation(pages, budget=5)
+    assert plan.pages == [2], f"expected the Arabic debt page, got {plan.pages}"
