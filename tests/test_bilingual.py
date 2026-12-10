@@ -203,3 +203,12 @@ def test_the_headline_says_the_digits_agree_so_no_value_differs():
     assert "no value" in head or "digits agree" in head, (
         "a reader cannot tell from this headline whether a figure is actually "
         f"misstated: {head!r}")
+
+
+def test_a_ratio_reads_as_a_plain_number_not_scientific_notation():
+    from decimal import Decimal
+    from sanad.agents.bilingual import Discrepancy
+    d = Discrepancy(kind="separator", page=5, arabic="13.168", english="13,168",
+                    ratio=Decimal("1E+3"))
+    assert "a factor of 1,000" in d.line()
+    assert "E+" not in d.line()

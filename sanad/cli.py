@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-import argparse, json, sys
+import argparse
+import sys, json, sys
 from datetime import date
 from decimal import Decimal
 
@@ -720,6 +721,50 @@ def cmd_forecast(a):
     return 0
 
 
+def _bilingual_pair(subject: str):
+    """An Arabic and English edition of one filing, found by filename."""
+    folder = Path("data/filings") / subject
+    if not folder.is_dir():
+        return None
+    for ar in sorted(folder.glob("*_arabic.pdf")):
+        en = ar.with_name(ar.name.replace("_arabic.pdf", "_english.pdf"))
+        if en.exists():
+            return ar, en
+    return None
+
+
+def cmd_brief(a):
+    """Every desk's view of one company, on one page."""
+    from datetime import date
+
+    from sanad.agents.brief import build_brief, render_text
+    from sanad.agents.budget import Budget
+    from sanad.agents.forecasts import ForecastStore
+    from sanad.agents.store import SqliteEvidenceStore
+
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")   # Arabic and dashes on Windows
+    except (AttributeError, ValueError):
+        pass
+    store = SqliteEvidenceStore(a.db)
+    review = None
+    pair = _bilingual_pair(a.subject) if not a.no_bilingual else None
+    if pair:
+        from sanad.agents.bilingual import compare_documents
+        from sanad.agents.pdfpages import read_pages
+        review = compare_documents(read_pages(str(pair[0])), read_pages(str(pair[1])))
+    try:
+        brief = build_brief(
+            store, a.subject, as_at=date.today().isoformat(),
+            forecasts=ForecastStore(a.log) if Path(a.log).exists() else None,
+            ledger=Budget(100, a.ledger).ledger(), bilingual=review)
+    except ValueError as exc:
+        print(f"refused: {exc}")
+        return 1
+    print(render_text(brief))
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="sanad")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -793,6 +838,15 @@ def main(argv=None):
     sc.add_argument("--show", type=int, default=12,
                     help="how many planned pages to print per document")
     sc.set_defaults(func=cmd_scout)
+
+    br = sub.add_parser("brief", help="every desk's view of one company, on one page")
+    br.add_argument("subject")
+    br.add_argument("--db", default="data/evidence/sanad.db")
+    br.add_argument("--log", default="data/evidence/forecasts.db")
+    br.add_argument("--ledger", default=str(DEFAULT_LEDGER))
+    br.add_argument("--no-bilingual", action="store_true",
+                    help="skip the Arabic/English cross-check")
+    br.set_defaults(func=cmd_brief)
 
     fo = sub.add_parser("forecast", help="freeze a forecast before the outcome, then score it")
     fo.add_argument("action", choices=["freeze", "list"])

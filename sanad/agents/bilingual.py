@@ -92,7 +92,7 @@ class Discrepancy:
         if self.kind == "separator":
             return (f"{where}: Arabic writes {self.arabic}, English writes "
                     f"{self.english} — same digits, different separator"
-                    + (f", a factor of {self.ratio}" if self.ratio else ""))
+                    + (f", a factor of {self.ratio.normalize():,f}" if self.ratio else ""))
         if self.kind == "period":
             return (f"{where}: the Arabic names {self.arabic} where the "
                     f"English names {self.english}")
