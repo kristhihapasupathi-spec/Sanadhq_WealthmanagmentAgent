@@ -279,3 +279,124 @@ def render_text(b: Brief) -> str:
 
     w("\n" + DISCLAIMER)
     return "\n".join(out)
+
+
+# ------------------------------------------------------------ html rendering
+_CSS = """
+:root{--navy:#0E2747;--navy2:#173A66;--soft:#E9EEF5;--gold:#C9A24A;--golds:#F7EFD9;
+--ink:#13213A;--muted:#56637A;--line:#DCE3EC;--ok:#1E7A50;--stop:#A33A2B;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#EDEFF2;color:var(--ink);
+font:14.5px/1.5 Inter,system-ui,"Segoe UI",sans-serif;padding:28px 16px}
+.sheet{max-width:980px;margin:0 auto;background:#fff;box-shadow:0 18px 50px rgba(14,39,71,.18)}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;margin:0}
+.mast{background:linear-gradient(100deg,var(--navy),var(--navy2));color:#fff;padding:26px 34px 22px;
+border-bottom:4px solid var(--gold);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.mast h1{font-size:30px;letter-spacing:.02em}.mast .k{color:var(--gold);font-weight:600;font-size:12px;
+letter-spacing:.14em;text-transform:uppercase}.mast .d{color:#B9C7DB;font-size:13px;text-align:right}
+main{padding:24px 34px 30px;display:grid;gap:22px}
+h2{font-size:15px;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;
+border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+.head{border:1.5px solid var(--gold);background:#FFFDF7;border-radius:10px;padding:16px 18px;font-size:16px}
+.pill{display:inline-block;font:600 12px Montserrat,system-ui,sans-serif;padding:4px 12px;border-radius:999px;margin-top:10px}
+.ok{background:var(--gold);color:var(--navy)}.stop{background:#F6E2DE;color:var(--stop)}
+.pend{background:var(--soft);color:var(--muted)}
+ul{margin:0;padding-left:18px;display:grid;gap:8px}li small{display:block;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.muted{color:var(--muted)}.ex{font-size:12.5px;color:var(--muted);border-left:3px solid var(--gold);padding-left:10px;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:12px 34px;font-size:12px;color:var(--muted)}
+@media(max-width:700px){.two{grid-template-columns:1fr}main,.mast,footer{padding-left:18px;padding-right:18px}.mast .d{text-align:left}}
+"""
+
+
+def render_html(b: Brief) -> str:
+    from html import escape as e
+
+    parts: List[str] = []
+    p = parts.append
+    p("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+      "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+      f"<title>SANAD brief: {e(b.subject.upper())}</title>"
+      "<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap'>"
+      f"<style>{_CSS}</style></head><body><div class='sheet'>")
+    p(f"<header class='mast'><div><div class='k'>SANAD · Results-day brief</div>"
+      f"<h1>{e(b.subject.upper())}</h1></div>"
+      f"<div class='d'>As at {e(b.as_at)}<br>Latest balance sheet {e(b.latest_balance_sheet or 'none')}"
+      f" · latest year {e(b.latest_year or 'none')}</div></header><main>")
+
+    p("<section><h2>Headline</h2>")
+    if b.headline:
+        cls = "ok" if b.headline.gate == "ALLOWED" else "stop"
+        p(f"<div class='head'>{e(b.headline.sentence)}<br>"
+          f"<span class='pill {cls}'>Publish gate: {e(b.headline.gate.lower())}</span></div>")
+        for a in b.answers[1:]:
+            p(f"<p class='ex'>{e(a.sentence)} (gate: {e(a.gate.lower())})</p>")
+    else:
+        p("<div class='head'>The evidence does not yet support any analysis.</div>")
+    p("</section>")
+
+    gaps = [r for r in b.refusals if not r.never_read]
+    unfit = [r for r in b.refusals if r.never_read]
+    p("<section><h2>What the evidence cannot answer</h2>")
+    if gaps:
+        p("<ul>" + "".join(f"<li>{e(r.question)}<small>{e(_first_sentence(r.text))}</small></li>"
+                           for r in gaps) + "</ul>")
+    else:
+        p("<p class='muted'>Nothing within reach: no analysis is missing only part of its evidence.</p>")
+    if unfit:
+        p("<p class='muted' style='margin-top:10px'>Not attempted, because none of the figures "
+          "they need has been read for this company: " +
+          "; ".join(e(r.question) for r in unfit) + "</p>")
+    p("</section>")
+
+    if b.bilingual:
+        p("<section><h2>Arabic / English cross-check</h2>")
+        p(f"<p><strong>{b.bilingual.pages}</strong> pages compared; "
+          f"<strong>{b.bilingual.serious}</strong> findings worth a person's time.</p>")
+        for h in b.bilingual.headlines:
+            p(f"<p>{e(h)}</p>")
+        for x in b.bilingual.examples:
+            p(f"<p class='ex'>{e(x)}</p>")
+        p("</section>")
+
+    p("<section><h2>Forecasts</h2>")
+    if b.forecasts:
+        p("<table><tr><th>Figure</th><th>Year</th><th>Forecast</th><th>Frozen</th><th>Outcome</th></tr>")
+        for f in b.forecasts:
+            if f.status == "scored":
+                out = (f"<span class='pill ok'>{f.pct}% too {e(f.too)}</span> "
+                       f"actual {e(str(f.actual))} (p{f.page})")
+            else:
+                out = "<span class='pill pend'>pending</span>"
+            p(f"<tr><td>{e(f.key)}</td><td>{e(f.target_period)}</td>"
+              f"<td>{_q(f.value)} {e(f.unit)}</td><td>{e(f.made_at)}</td><td>{out}</td></tr>")
+        p("</table>")
+    else:
+        p("<p class='muted'>None frozen for this company.</p>")
+    p("</section>")
+
+    p("<div class='two'><section><h2>Disagreements</h2>")
+    if b.disagreements:
+        p("<ul>" + "".join(
+            f"<li>{e(d.key)} ({e(d.period)}): {e(', '.join(str(a) for a in d.amounts))}"
+            f"<small>{'escalated to the Investment Committee' if d.escalated else 'settled by rule: ' + e(d.rule)}</small></li>"
+            for d in b.disagreements) + "</ul>")
+    else:
+        p("<p class='muted'>None: figures read from different documents agree.</p>")
+    p("</section><section><h2>Cost</h2>")
+    if b.pages_spent is None:
+        p("<p class='muted'>Ledger not supplied.</p>")
+    else:
+        p(f"<p><strong>{b.pages_spent}</strong> model page(s) spent reading this company's "
+          f"documents. Every analysis on this page ran locally, at no model cost.</p>")
+    p("</section></div>")
+
+    p("<section><h2>Read</h2><table><tr><th>Document</th><th>Facts</th><th>Pages</th></tr>")
+    for d in b.documents:
+        p(f"<tr><td>{e(d.doc)}</td><td>{d.facts}</td>"
+          f"<td>{e(', '.join(str(x) for x in d.pages))}</td></tr>")
+    p("</table></section></main>")
+    p(f"<footer>{e(DISCLAIMER)}</footer></div></body></html>")
+    return "".join(parts)

@@ -129,3 +129,14 @@ def test_never_read_refusals_collapse_to_one_line_in_the_text(store):
     text = render_text(build_brief(store, SUBJECT, as_at="2026-12-10"))
     assert "NOT ATTEMPTED" in text
     assert "total_debt" not in text
+
+
+def test_the_html_brief_carries_the_same_sections_and_escapes_text(store):
+    from sanad.agents.brief import render_html
+    page = render_html(build_brief(store, SUBJECT, as_at="2026-12-10"))
+    assert page.lstrip().lower().startswith("<!doctype html>")
+    for heading in ("Headline", "What the evidence cannot answer", "Forecasts",
+                    "Disagreements", "Read", "Cost"):
+        assert heading in page
+    assert "not investment advice" in page
+    assert "<script" not in page.lower()

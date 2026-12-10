@@ -762,6 +762,11 @@ def cmd_brief(a):
         print(f"refused: {exc}")
         return 1
     print(render_text(brief))
+    if a.html:
+        from sanad.agents.brief import render_html
+        Path(a.html).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.html).write_text(render_html(brief), encoding="utf-8")
+        print(f"\nwrote {a.html}")
     return 0
 
 
@@ -846,6 +851,7 @@ def main(argv=None):
     br.add_argument("--ledger", default=str(DEFAULT_LEDGER))
     br.add_argument("--no-bilingual", action="store_true",
                     help="skip the Arabic/English cross-check")
+    br.add_argument("--html", help="also write the brief as a page, e.g. briefs/enbd.html")
     br.set_defaults(func=cmd_brief)
 
     fo = sub.add_parser("forecast", help="freeze a forecast before the outcome, then score it")

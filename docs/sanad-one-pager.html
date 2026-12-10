@@ -1,0 +1,329 @@
+<title>SANAD One-Pager</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap">
+<style>
+/* Layout: an A4-style sheet. Navy masthead with a skyline and a gold sweep, a white two-column body
+   (story left, evidence rail right), and a navy skyline footer. Deliberately one light look: it is a printed brochure. */
+:root{
+  --navy:#0E2747; --navy-2:#173A66; --navy-soft:#E9EEF5; --gold:#C9A24A; --gold-deep:#9C7A2C; --gold-soft:#F7EFD9;
+  --ink:#13213A; --muted:#56637A; --line:#DCE3EC; --sheet:#FFFFFF; --desk:#EDEFF2; --ok:#1E7A50; --stop:#A33A2B;
+  --f-head:"Montserrat",system-ui,"Segoe UI",sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ar:"IBM Plex Sans Arabic","Geeza Pro","Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 44px}
+.sheet{max-width:1060px;margin:0 auto;background:var(--sheet);box-shadow:0 18px 50px rgba(14,39,71,.18),0 2px 6px rgba(14,39,71,.08);overflow:hidden}
+h1,h2,h3{margin:0;font-family:var(--f-head);text-wrap:balance;line-height:1.2}
+p{margin:0}
+.num{font-family:var(--f-head);font-variant-numeric:tabular-nums}
+svg.i{width:22px;height:22px;flex:none;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i .g{stroke:var(--gold-deep)}
+
+/* masthead */
+.mast{position:relative;background:linear-gradient(100deg,var(--navy) 0%,var(--navy) 42%,var(--navy-2) 100%);color:#fff;overflow:hidden}
+.mast-in{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr 1fr;gap:20px;padding:36px 40px 70px}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand h1{font-size:52px;font-weight:800;letter-spacing:.02em}
+.brand .bar{width:2px;height:44px;background:var(--gold)}
+.brand .ar{font-family:var(--f-ar);font-size:44px;font-weight:700;color:#fff}
+.tag{margin-top:14px;font-size:19px;line-height:1.4;max-width:30ch;color:#fff;font-weight:500}
+.meaning{margin-top:12px;font-size:12.5px;color:#B9C7DB;max-width:56ch;line-height:1.55}
+.skyline{position:absolute;right:0;bottom:30px;width:62%;max-width:640px;height:auto;z-index:1;opacity:.95}
+.cat{position:absolute;right:40px;bottom:58px;z-index:3;display:flex;gap:12px;align-items:center;background:rgba(9,27,52,.82);border:1px solid rgba(201,162,74,.75);border-radius:10px;padding:12px 16px;max-width:300px}
+.cat svg.i{stroke:var(--gold);width:30px;height:30px}
+.cat b{display:block;font-family:var(--f-head);font-size:14.5px}
+.cat span{font-size:12px;color:#C8D3E3;line-height:1.4}
+.sweep{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px;z-index:2;display:block}
+
+/* body */
+.body{display:grid;grid-template-columns:1.6fr 1fr}
+.main{padding:24px 28px 30px 40px;display:flex;flex-direction:column;gap:24px;min-width:0}
+.rail{margin:18px 28px 0 0;border:1px solid var(--line);border-radius:8px;background:#FBFCFE;padding:20px 20px 22px;display:flex;flex-direction:column;gap:22px;min-width:0;align-self:start}
+.h{display:flex;align-items:center;gap:10px}
+.h h2{font-size:20px;font-weight:700;color:var(--navy)}
+.h h3{font-size:16px;font-weight:700;color:var(--navy)}
+section{display:flex;flex-direction:column;gap:12px}
+.rule{border-top:1px solid var(--line)}
+
+.problem{display:grid;grid-template-columns:repeat(3,1fr)}
+.problem div{padding:2px 14px;border-left:1px solid var(--line);font-size:13px;color:var(--muted)}
+.problem div:first-child{border-left:0;padding-left:0}
+.problem b{display:block;font-family:var(--f-head);color:var(--ink);font-size:13.5px;margin-bottom:4px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.step{border:1px solid var(--line);border-radius:8px;padding:14px 10px 12px;text-align:center;background:#fff;box-shadow:0 1px 3px rgba(14,39,71,.06);min-width:0}
+.step .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--f-head);font-size:12px;font-weight:700}
+.step b{display:block;font-family:var(--f-head);font-size:13px;margin:8px 0 5px;color:var(--ink)}
+.step p{font-size:11.8px;color:var(--muted);line-height:1.4}
+.step.model{background:linear-gradient(180deg,#F8EBC6,#F1DDA4);border-color:var(--gold)}
+.step.model .n{background:var(--gold-deep)}
+.callout{display:flex;align-items:center;gap:14px;border:1.5px solid var(--gold);border-radius:10px;padding:11px 16px;background:#FFFDF7}
+.callout svg.i{width:30px;height:30px}
+.callout b{font-family:var(--f-head);font-size:14.5px;color:var(--navy);display:block}
+.callout span{font-size:12.5px;color:var(--muted)}
+
+.motto{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+
+/* example */
+.example{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.example .q{display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--navy-soft);font-size:13.5px;font-weight:500}
+.example .q svg.i{width:18px;height:18px}
+.example .a{padding:13px 16px;display:flex;flex-direction:column;gap:9px}
+.claim{font-size:15px;line-height:1.5}
+.claim strong{font-family:var(--f-head);color:var(--navy)}
+.cite{font-size:12px;color:var(--muted);border-left:3px solid var(--gold);padding:2px 0 2px 10px;overflow-wrap:anywhere}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-head);font-weight:600;font-size:12px;padding:6px 14px;border-radius:999px}
+.pill.ok{background:var(--gold);color:var(--navy)}
+.pill.stop{background:#F6E2DE;color:var(--stop)}
+.pill.n{background:var(--navy-soft);color:var(--muted);font-weight:500;font-family:var(--f-body)}
+
+/* feature cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{display:flex;gap:12px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;min-width:0}
+.card svg.i{width:28px;height:28px;margin-top:2px}
+.card b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:3px;color:var(--ink)}
+.card p{font-size:12.4px;color:var(--muted);line-height:1.45}
+
+/* rail */
+.stats{display:grid;grid-template-columns:1fr 1fr}
+.stat{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.stat:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+.stat:nth-last-child(-n+2){border-bottom:0}
+.stat .k{font-family:var(--f-head);font-size:12px;font-weight:700;color:var(--ink)}
+.stat .v{font-family:var(--f-head);font-size:28px;font-weight:700;color:var(--navy);line-height:1.15;margin:2px 0}
+.stat .l{font-size:11.8px;color:var(--muted);line-height:1.35}
+.desks{display:flex;flex-direction:column;gap:11px}
+.desk{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px;font-weight:600}
+.desk .n{font-family:var(--f-head);font-size:12px;color:var(--muted)}
+.track{grid-column:1/-1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--navy-2));border-radius:3px}
+.note{display:flex;gap:10px;font-size:12.3px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.note svg.i{width:20px;height:20px}
+.who{display:flex;flex-direction:column}
+.who div{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:12.8px;color:var(--muted)}
+.who div:last-child{border-bottom:0}
+.who svg.i{width:24px;height:24px}
+.who b{color:var(--ink)}
+
+/* footer */
+.foot{position:relative;margin-top:26px;background:linear-gradient(100deg,var(--navy-2),var(--navy));color:#fff;overflow:hidden}
+.foot .top{display:block;width:100%;height:40px}
+.foot-in{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;padding:8px 40px 26px}
+.foot .line{font-family:var(--f-head);font-size:18px;font-weight:600}
+.foot .line span{color:var(--gold)}
+.foot small{display:block;font-size:11.5px;color:#B9C7DB;margin-top:6px}
+.foot .sk{position:absolute;right:0;bottom:0;width:46%;max-width:470px;height:auto;z-index:1;opacity:.35}
+
+@media (max-width:900px){
+  .body{grid-template-columns:1fr}
+  .rail{margin:0 28px 0 40px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .mast-in{grid-template-columns:1fr;padding-bottom:150px}
+  .skyline{width:90%}
+}
+@media (max-width:620px){
+  .mast-in{padding:26px 18px 160px}
+  .brand h1{font-size:40px}.brand .ar{font-size:34px}.brand .bar{height:34px}
+  .cat{left:18px;right:18px;bottom:52px;max-width:none}
+  .main{padding:20px 18px 24px}
+  .rail{margin:0 18px}
+  .problem{grid-template-columns:1fr;gap:12px}
+  .problem div{border-left:0;padding:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr}
+  .foot-in{padding:8px 18px 22px}
+}
+</style>
+
+<div class="sheet">
+  <header class="mast">
+    <svg class="skyline" viewBox="0 0 640 260" aria-hidden="true">
+      <defs>
+        <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E7FAE"/><stop offset="1" stop-color="#22426E"/></linearGradient>
+        <linearGradient id="bld2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA9CC"/><stop offset="1" stop-color="#3A5B88"/></linearGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173A66" stop-opacity="0"/><stop offset="1" stop-color="#E7C77A" stop-opacity=".35"/></linearGradient>
+      </defs>
+      <rect x="0" y="120" width="640" height="140" fill="url(#sky)"/>
+      <g fill="url(#bld)">
+        <rect x="20" y="190" width="34" height="70"/><rect x="58" y="170" width="26" height="90"/><rect x="88" y="200" width="40" height="60"/>
+        <rect x="132" y="150" width="30" height="110"/><rect x="166" y="178" width="36" height="82"/><rect x="206" y="128" width="28" height="132"/>
+        <rect x="238" y="160" width="40" height="100"/><rect x="350" y="140" width="30" height="120"/><rect x="384" y="112" width="34" height="148"/>
+        <rect x="422" y="168" width="44" height="92"/><rect x="470" y="132" width="26" height="128"/><rect x="500" y="182" width="40" height="78"/>
+        <rect x="544" y="150" width="30" height="110"/><rect x="578" y="196" width="50" height="64"/>
+      </g>
+      <g fill="url(#bld2)">
+        <polygon points="300,6 303,40 307,74 313,110 320,150 326,200 330,260 270,260 274,200 280,150 287,110 293,74 297,40"/>
+        <polygon points="214,128 220,108 226,128"/><polygon points="392,112 401,86 410,112"/>
+        <path d="M470 132 Q483 104 496 132 Z"/>
+      </g>
+      <g fill="#F4E2AE" opacity=".55">
+        <rect x="140" y="170" width="3" height="3"/><rect x="150" y="190" width="3" height="3"/><rect x="214" y="150" width="3" height="3"/>
+        <rect x="222" y="176" width="3" height="3"/><rect x="392" y="140" width="3" height="3"/><rect x="404" y="168" width="3" height="3"/>
+        <rect x="296" y="120" width="3" height="3"/><rect x="302" y="170" width="3" height="3"/><rect x="552" y="176" width="3" height="3"/>
+        <rect x="478" y="160" width="3" height="3"/><rect x="66" y="196" width="3" height="3"/><rect x="430" y="190" width="3" height="3"/>
+      </g>
+    </svg>
+    <div class="mast-in">
+      <div>
+        <div class="brand"><h1>SANAD</h1><span class="bar"></span><span class="ar" lang="ar" dir="rtl">سند</span></div>
+        <p class="tag">A team of AI agents that analyses UAE-listed companies, and shows the page behind every number.</p>
+        <p class="meaning"><i>Sanad</i> is the chain of transmission that authenticates a report, and also a bond or sukuk instrument. Both meanings are the product: every figure carries its chain back to a cited page of a filing.</p>
+      </div>
+    </div>
+    <div class="cat">
+      <svg class="i" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+      <div><b>Best Business AI Agent</b><span>Create AI Agents Championship · Dubai Chamber of Digital Economy</span></div>
+    </div>
+    <svg class="sweep" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40 C 250 6, 600 2, 1000 30 L1000 56 L0 56 Z" fill="#FFFFFF"/>
+      <path d="M0 40 C 250 6, 600 2, 1000 30" stroke="#C9A24A" stroke-width="3" fill="none"/>
+    </svg>
+  </header>
+
+  <div class="body">
+    <div class="main">
+      <section>
+        <div class="h">
+          <svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path class="g" d="M16 13v7"/></svg>
+          <h2>The Problem</h2>
+        </div>
+        <div class="rule"></div>
+        <div class="problem">
+          <div><b>Slow, manual reading</b>Analysing one issuer's debt, leases, sukuk and capital means days in annual reports and investor decks.</div>
+          <div><b>Numbers lose their source</b>Figures get retyped into spreadsheets, and nobody can say which page they came from.</div>
+          <div><b>AI that always answers</b>General chat tools invent a number when the filing does not state one. In finance, that is the dangerous failure.</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="h">
+          <svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M14 3l5 5h-5z"/><circle class="g" cx="16.5" cy="16.5" r="3.5"/><path class="g" d="M19 19l2.5 2.5"/></svg>
+          <h2>Agents read and argue. Code does the maths. A gate decides what is published.</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><b>Scout</b><p>Ranks a filing's pages in English and Arabic before any quota is spent.</p></div>
+          <div class="step model"><span class="n">2</span><b>Filings Reader</b><p>Extracts facts; every fact must quote the page it came from.</p></div>
+          <div class="step"><span class="n">3</span><b>Evidence Store</b><p>Refuses any fact whose quote is not on the cited page.</p></div>
+          <div class="step"><span class="n">4</span><b>Analysts</b><p>All arithmetic in exact decimal code, never by the model.</p></div>
+          <div class="step"><span class="n">5</span><b>Quality &amp; Gate</b><p>A risk officer the investment side cannot overrule blocks unsupported claims.</p></div>
+        </div>
+        <div class="callout">
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14"/><path class="g" d="M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>
+          <div><b>Only step 2 uses an AI model</b><span>Everything else, including every calculation and the publishing decision, runs locally in code that can be audited.</span></div>
+        </div>
+      </section>
+
+      <div class="motto">
+        <svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path class="g" d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        Read. Cite. Calculate. Challenge. Publish.
+      </div>
+
+      <section>
+        <div class="h">
+          <svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path class="g" d="M15.5 15.5L21 21"/></svg>
+          <h2>Real answers, from Emirates NBD's own filing</h2>
+        </div>
+        <div class="example">
+          <div class="q"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg>Which regulatory floor actually constrains this bank?</div>
+          <div class="a">
+            <p class="claim">The <strong>total capital ratio</strong> binds: <strong class="num">16.6%</strong> against the <strong class="num">14.57%</strong> CBUAE minimum, <strong class="num">2.03 points</strong> of room, about <strong class="num">AED 16.8bn</strong> of capital above the floor.</p>
+            <p class="cite">p23 · "CET-1: 11.07%, T1: 12.57% &amp; CAR: 14.57%" · 7 cited figures · as at 31 Dec 2025, the latest date with complete disclosure</p>
+            <div class="pills">
+              <span class="pill ok"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px;stroke:var(--navy)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Publish gate: allowed</span>
+              <span class="pill n">The comfortable CET1 line has 3.33 points; reading it gives the wrong answer.</span>
+            </div>
+          </div>
+        </div>
+        <div class="example">
+          <div class="q"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg>How leveraged is this bank, as net debt to EBITDA?</div>
+          <div class="a">
+            <p class="claim">Refused. That ratio needs <strong>total debt</strong> and <strong>EBITDA</strong>, which a bank does not report, so they will not be assumed. SANAD offers the capital-headroom analysis instead.</p>
+            <div class="pills"><span class="pill stop"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px;stroke:var(--stop)"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>Refused, with the missing figures named</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="h">
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.9l6.6-.8z"/></svg>
+          <h2>What no general AI tool does</h2>
+        </div>
+        <div class="cards">
+          <div class="card"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h7M7.5 5v2c0 3-1.5 5-3.5 6M6 9c1 2 3 3.5 5 4"/><path class="g" d="M13 20l4-10 4 10M14.5 16.5h5"/></svg><div><b>Arabic and English, cross-checked</b><p>Both editions compared figure by figure. On Emirates NBD's Q3 2026 statements: 156 punctuation differences, no value that differs.</p></div></div>
+          <div class="card"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="g" d="M8 12.5l2.7 2.7L16 9.8"/></svg><div><b>Refusing scores as a success</b><p>The graded question set rewards a correct refusal. 12 of 16 questions should be refused, and are.</p></div></div>
+          <div class="card"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path class="g" d="M12 14v3"/></svg><div><b>Forecasts frozen before the outcome</b><p>A saved forecast can never be edited. Four FY2026 forecasts were frozen on 9 Dec 2026, to be scored against the published results.</p></div></div>
+          <div class="card"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path class="g" d="M9 21v-6h6v6"/></svg><div><b>Built for UAE finance</b><p>Sukuk and hybrid notes on three defensible bases, headroom above Central Bank floors, Sharia screening by several methods side by side.</p></div></div>
+          <div class="card"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path class="g" d="M9 12h6M12 9v6"/></svg><div><b>Client data never reaches the model</b><p>Only public filings are sent to the model. Client policies and suitability records stay on the machine, enforced by an automated test.</p></div></div>
+          <div class="card"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path class="g" d="M9 2h6"/></svg><div><b>A cost cap in code</b><p>Model use is metered per page against a hard limit, so every analysis can say what it cost.</p></div></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="rail">
+      <section>
+        <div class="h"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Built and Verified</h3></div>
+        <div class="stats">
+          <div class="stat"><div class="k">Cited facts</div><div class="v">1,624</div><div class="l">each with document, page and quote</div></div>
+          <div class="stat"><div class="k">Graded questions</div><div class="v">16/16</div><div class="l">4 answered, 12 correctly refused</div></div>
+          <div class="stat"><div class="k">Skills running</div><div class="v">58/92</div><div class="l">each proven against test data</div></div>
+          <div class="stat"><div class="k">Automated tests</div><div class="v">592</div><div class="l">all passing</div></div>
+          <div class="stat"><div class="k">Issuers read</div><div class="v">3</div><div class="l">Aldar, Dubai Islamic Bank, Emirates NBD</div></div>
+          <div class="stat"><div class="k">Model budget</div><div class="v">45/100</div><div class="l">pages used of the authorised cap</div></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="h"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path class="g" d="M12 8v4M5 16v-4h14v4"/></svg><h3>The Agent Organisation</h3></div>
+        <div class="desks">
+          <div class="desk"><span>Quality Control</span><span class="n">5/5</span><span class="track"><i style="width:100%"></i></span></div>
+          <div class="desk"><span>Forecast Desk</span><span class="n">6/6</span><span class="track"><i style="width:100%"></i></span></div>
+          <div class="desk"><span>Market, Funds &amp; Sharia</span><span class="n">8/10</span><span class="track"><i style="width:80%"></i></span></div>
+          <div class="desk"><span>Command</span><span class="n">5/7</span><span class="track"><i style="width:71.4%"></i></span></div>
+          <div class="desk"><span>Research Lab</span><span class="n">18/31</span><span class="track"><i style="width:58.1%"></i></span></div>
+          <div class="desk"><span>Wealth Management</span><span class="n">7/13</span><span class="track"><i style="width:53.8%"></i></span></div>
+          <div class="desk"><span>Filings Room</span><span class="n">5/10</span><span class="track"><i style="width:50%"></i></span></div>
+          <div class="desk"><span>Tokenization Desk</span><span class="n">4/10</span><span class="track"><i style="width:40%"></i></span></div>
+        </div>
+        <div class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="g" d="M12 11v5M12 8v.01"/></svg><p>Skills running per desk. The Chief Risk &amp; Compliance Officer does not report to the Chief Investment Officer, so the publishing veto cannot be overruled by the side whose work it blocks.</p></div>
+      </section>
+
+      <section>
+        <div class="h"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle class="g" cx="17" cy="9" r="2.5"/><path class="g" d="M16.5 14.5A5 5 0 0 1 22 19"/></svg><h3>Who It Is For</h3></div>
+        <div class="who">
+          <div><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path class="g" d="M7 10v8M12 10v8M17 10v8"/></svg><p><b>Bank credit and sukuk analysts.</b> Debt, maturity walls and covenants for UAE issuers, every figure traceable.</p></div>
+          <div><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><circle class="g" cx="12" cy="12" r="9"/></svg><p><b>Wealth managers and family offices.</b> Versioned client policies, suitability records, Sharia screening, hidden concentration inside funds.</p></div>
+          <div><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path class="g" d="M8 8h8M8 12h8M8 16h5"/></svg><p><b>Auditors and compliance teams.</b> Arabic against English, line by line.</p></div>
+          <div><svg class="i" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path class="g" d="M15 7h6v6"/></svg><p><b>Bank treasury and risk.</b> Which regulatory floor binds, and by how much.</p></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <svg class="top" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 L1000 0 L1000 8 C 700 40, 300 36, 0 14 Z" fill="#FFFFFF"/>
+      <path d="M0 14 C 300 36, 700 40, 1000 8" stroke="#C9A24A" stroke-width="3" fill="none"/>
+    </svg>
+    <svg class="sk" viewBox="0 0 470 130" aria-hidden="true">
+      <g fill="#8FA9CC">
+        <rect x="10" y="80" width="30" height="50"/><rect x="44" y="64" width="24" height="66"/><rect x="72" y="90" width="34" height="40"/>
+        <rect x="110" y="52" width="26" height="78"/><rect x="140" y="74" width="34" height="56"/><rect x="250" y="58" width="28" height="72"/>
+        <rect x="282" y="40" width="30" height="90"/><rect x="316" y="76" width="40" height="54"/><rect x="360" y="60" width="26" height="70"/><rect x="390" y="88" width="70" height="42"/>
+        <polygon points="212,2 215,30 219,60 224,95 228,130 196,130 200,95 205,60 209,30"/>
+      </g>
+    </svg>
+    <div class="foot-in">
+      <div>
+        <p class="line">Every number, <span>traced to its page.</span></p>
+        <small>Status as at 10 December 2026. Figures are from SANAD's own test and evidence runs.</small>
+      </div>
+      <small>Analysis from published filings; not investment advice.</small>
+    </div>
+  </footer>
+</div>
