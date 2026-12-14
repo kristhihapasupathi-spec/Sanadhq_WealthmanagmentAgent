@@ -28,6 +28,7 @@ from sanad.agents.bilingual import Review, patterns
 from sanad.agents.coordinator import publish_gate, route_challenge
 from sanad.agents.forecasts import NotYetKnown
 from sanad.agents.router import offers
+from sanad.labels import day, figure, plain, when
 
 # A figure's key as a refusal names it: lower-case words joined by underscores.
 _KEY = re.compile(r"\b[a-z0-9]+(?:_[a-z0-9]+)+\b")
@@ -210,7 +211,7 @@ def _first_sentence(text: str) -> str:
 def render_text(b: Brief) -> str:
     out: List[str] = []
     w = out.append
-    w(f"RESULTS-DAY BRIEF  {b.subject.upper()}  as at {b.as_at}")
+    w(f"RESULTS-DAY BRIEF  {b.subject.upper()}  as at {day(b.as_at)}")
     w("=" * 72)
 
     w("\nHEADLINE")
@@ -232,7 +233,7 @@ def render_text(b: Brief) -> str:
         w("  Nothing within reach: no analysis is missing only part of its evidence.")
     for r in gaps:
         w(f"  - {r.question}")
-        w(f"      {_first_sentence(r.text)}")
+        w(f"      {plain(_first_sentence(r.text))}")
     if unfit:
         w("\nNOT ATTEMPTED")
         w("  None of the figures these need has been read for this company at any date:")
@@ -251,7 +252,7 @@ def render_text(b: Brief) -> str:
     if not b.forecasts:
         w("  None frozen for this company.")
     for f in b.forecasts:
-        head = f"  {f.key} {f.target_period}: {_q(f.value)} {f.unit}, frozen {f.made_at}"
+        head = f"  {figure(f.key)} {when(f.target_period)}: {_q(f.value)} {f.unit}, frozen {day(f.made_at)}"
         if f.status == "scored":
             w(f"{head} -> actual {f.actual} (p{f.page}), {f.pct}% too {f.too}")
         else:
@@ -263,13 +264,13 @@ def render_text(b: Brief) -> str:
     for d in b.disagreements:
         amounts = ", ".join(str(a) for a in d.amounts)
         state = "escalated to the Investment Committee" if d.escalated else f"settled by rule: {d.rule}"
-        w(f"  - {d.key} ({d.period}): {amounts}; {state}")
+        w(f"  - {figure(d.key)} ({when(d.period)}): {amounts}; {state}")
 
     w("\nREAD")
     for d in b.documents:
         pages = ", ".join(str(p) for p in d.pages[:12]) + (" ..." if len(d.pages) > 12 else "")
         w(f"  {d.doc}: {d.facts} facts from page(s) {pages}")
-    w(f"  latest balance-sheet date {b.latest_balance_sheet or 'none'}; latest year {b.latest_year or 'none'}")
+    w(f"  latest balance-sheet date {when(b.latest_balance_sheet) if b.latest_balance_sheet else 'none'}; latest year {b.latest_year or 'none'}")
 
     w("\nCOST")
     if b.pages_spent is None:
@@ -323,7 +324,7 @@ def render_html(b: Brief) -> str:
       f"<style>{_CSS}</style></head><body><div class='sheet'>")
     p(f"<header class='mast'><div><div class='k'>SANAD · Results-day brief</div>"
       f"<h1>{e(b.subject.upper())}</h1></div>"
-      f"<div class='d'>As at {e(b.as_at)}<br>Latest balance sheet {e(b.latest_balance_sheet or 'none')}"
+      f"<div class='d'>As at {e(day(b.as_at))}<br>Latest balance sheet {e(when(b.latest_balance_sheet) if b.latest_balance_sheet else 'none')}"
       f" · latest year {e(b.latest_year or 'none')}</div></header><main>")
 
     p("<section><h2>Headline</h2>")
@@ -341,7 +342,7 @@ def render_html(b: Brief) -> str:
     unfit = [r for r in b.refusals if r.never_read]
     p("<section><h2>What the evidence cannot answer</h2>")
     if gaps:
-        p("<ul>" + "".join(f"<li>{e(r.question)}<small>{e(_first_sentence(r.text))}</small></li>"
+        p("<ul>" + "".join(f"<li>{e(r.question)}<small>{e(plain(_first_sentence(r.text)))}</small></li>"
                            for r in gaps) + "</ul>")
     else:
         p("<p class='muted'>Nothing within reach: no analysis is missing only part of its evidence.</p>")
@@ -370,8 +371,8 @@ def render_html(b: Brief) -> str:
                        f"actual {e(str(f.actual))} (p{f.page})")
             else:
                 out = "<span class='pill pend'>pending</span>"
-            p(f"<tr><td>{e(f.key)}</td><td>{e(f.target_period)}</td>"
-              f"<td>{_q(f.value)} {e(f.unit)}</td><td>{e(f.made_at)}</td><td>{out}</td></tr>")
+            p(f"<tr><td>{e(figure(f.key))}</td><td>{e(when(f.target_period))}</td>"
+              f"<td>{_q(f.value)} {e(f.unit)}</td><td>{e(day(f.made_at))}</td><td>{out}</td></tr>")
         p("</table>")
     else:
         p("<p class='muted'>None frozen for this company.</p>")
@@ -380,7 +381,7 @@ def render_html(b: Brief) -> str:
     p("<div class='two'><section><h2>Disagreements</h2>")
     if b.disagreements:
         p("<ul>" + "".join(
-            f"<li>{e(d.key)} ({e(d.period)}): {e(', '.join(str(a) for a in d.amounts))}"
+            f"<li>{e(figure(d.key))} ({e(when(d.period))}): {e(', '.join(str(a) for a in d.amounts))}"
             f"<small>{'escalated to the Investment Committee' if d.escalated else 'settled by rule: ' + e(d.rule)}</small></li>"
             for d in b.disagreements) + "</ul>")
     else:

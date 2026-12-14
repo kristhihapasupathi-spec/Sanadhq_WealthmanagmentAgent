@@ -94,14 +94,17 @@ def _pages(citations: List[Citation]) -> str:
     )
 
 
+from sanad.labels import when
+
+
 # ------------------------------------------------------------------ the views
 def _not_current(period: str, passed_over: List[str]) -> str:
     """The clause that stops an older answer passing for a current one."""
     if not passed_over:
         return ""
-    later = ", ".join(passed_over)
+    later = ", ".join(when(p) for p in passed_over)
     return (
-        f"; {period} is the most recent date with complete disclosure, "
+        f"; {when(period)} is the most recent date with complete disclosure, "
         f"because no filing for the later dates in evidence ({later}) "
         f"states every figure this needs"
     )
@@ -135,7 +138,7 @@ class CapitalView:
     def sentence(self) -> str:
         said = (
             f"{self.subject.upper()} capital adequacy ratio is "
-            f"{self.ratios.car}% at {self.period}, rebuilt from "
+            f"{self.ratios.car}% at {when(self.period)}, rebuilt from "
             f"{len(self.inputs)} cited figures ({_pages(self.inputs)})"
         )
         if self.reported_car is not None:
@@ -173,7 +176,7 @@ class HeadroomView:
         state = "below" if h.breached else "above"
         return (
             f"{self.subject.upper()} is constrained by its {label} ratio at "
-            f"{self.period}: {h.ratio}% against a {h.minimum}% CBUAE minimum, "
+            f"{when(self.period)}: {h.ratio}% against a {h.minimum}% CBUAE minimum, "
             f"{abs(h.points)} points {state} the floor, from "
             f"{len(self.inputs)} cited figures ({_pages(self.inputs)})"
             f"{_not_current(self.period, self.passed_over)}."
@@ -209,7 +212,7 @@ class ChangeView:
         return (
             f"{self.subject.upper()} total capital ratio moved from "
             f"{self.change.opening_ratio}% to {self.change.closing_ratio}% "
-            f"between {self.opening_period} and {self.closing_period}, "
+            f"between {when(self.opening_period)} and {when(self.closing_period)}, "
             f"{self.change.capital_effect} points from capital and "
             f"{self.change.rwa_effect} points from risk-weighted assets, so "
             f"the driver is {self.change.driver}, from "

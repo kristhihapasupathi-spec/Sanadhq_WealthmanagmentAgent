@@ -280,7 +280,7 @@ def test_the_answer_names_the_later_date_it_passed_over(
     view = answer(store_with_later_partial_date, "enbd", "bank-capital-headroom")
     said = view.sentence()
     assert "most recent date with complete disclosure" in said
-    assert LATER in said
+    assert "30 Sep 2026" in said
 
 
 def test_an_answer_at_the_latest_date_carries_no_such_note(store):

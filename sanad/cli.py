@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+
+from sanad.labels import day, plain, when
 import sys, json, sys
 from datetime import date
 from decimal import Decimal
@@ -225,12 +227,12 @@ def _show_not_current(view):
     later = getattr(view, "passed_over", None)
     if later:
         print(f"  NOTE: not the newest date. Later dates are in evidence "
-              f"({', '.join(later)}), but no filing for them states every figure this needs;")
-        print(f"        {view.period} is the most recent date with complete disclosure.")
+              f"({', '.join(when(x) for x in later)}), but no filing for them states every figure this needs;")
+        print(f"        {when(view.period)} is the most recent date with complete disclosure.")
 
 
 def _show_capital(view):
-    print(f"{view.subject.upper()} -- capital adequacy at {view.period}, "
+    print(f"{view.subject.upper()} -- capital adequacy at {when(view.period)}, "
           f"rebuilt from its own components")
     _show_not_current(view)
     print()
@@ -249,7 +251,7 @@ def _show_capital(view):
 
 
 def _show_headroom(view):
-    print(f"{view.subject.upper()} -- room above the CBUAE floors at {view.period}")
+    print(f"{view.subject.upper()} -- room above the CBUAE floors at {when(view.period)}")
     _show_not_current(view)
     print()
     labels = {"cet1": "common equity tier 1", "tier1": "tier 1",
@@ -276,7 +278,7 @@ def _show_headroom(view):
 def _show_change(view):
     c = view.change
     print(f"{view.subject.upper()} -- why the total capital ratio moved, "
-          f"{view.opening_period} to {view.closing_period}")
+          f"{when(view.opening_period)} to {when(view.closing_period)}")
     print()
     print(f"  {'opening':24} {c.opening_ratio:>7}%")
     print(f"  {'closing':24} {c.closing_ratio:>7}%")
@@ -343,7 +345,7 @@ def cmd_analyse(a):
     try:
         view = answer(store, a.subject, a.analysis)
     except RoutingError as e:
-        print(e)
+        print(plain(str(e)))
         print()
         print(f"  {NOT_ADVICE}.")
         return 1
@@ -692,9 +694,9 @@ def cmd_forecast(a):
         except (ForecastError, NotYetKnown) as exc:
             print(f"refused: {exc}")
             return 1
-        print(f"FROZEN #{fc.id}  {fc.subject.upper()} {fc.key} {fc.target_period}"
+        print(f"FROZEN #{fc.id}  {fc.subject.upper()} {fc.key} {when(fc.target_period)}"
               f" = {fc.value.quantize(Decimal('0.01'))} {fc.unit}")
-        print(f"  committed {fc.made_at}; basis: {fc.basis}")
+        print(f"  committed {day(fc.made_at)}; basis: {fc.basis}")
         print("  this row can never be edited or deleted; a revision is a new row.")
         return 0
 
@@ -704,9 +706,9 @@ def cmd_forecast(a):
         return 0
     scored = 0
     for fc in rows:
-        head = (f"#{fc.id:<3} {fc.subject.upper():6} {fc.key:28} {fc.target_period}"
+        head = (f"#{fc.id:<3} {fc.subject.upper():6} {fc.key:28} {when(fc.target_period)}"
                 f"  {fc.value.quantize(Decimal('0.01')):>14} {fc.unit:7}"
-                f"  frozen {fc.made_at}")
+                f"  frozen {day(fc.made_at)}")
         try:
             sc = log.score(fc, evidence)
         except NotYetKnown:
