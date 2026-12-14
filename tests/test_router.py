@@ -299,3 +299,22 @@ def test_two_dates_with_only_one_full_stack_refuses_a_change_and_says_why(
         store_with_later_partial_date):
     with pytest.raises(RoutingError, match="two balance sheet dates"):
         answer(store_with_later_partial_date, "enbd", "bank-capital-change")
+
+
+# ------------------------------------------ opening balances are not report dates
+# A statement of changes in equity opens with "balance at 1 January 2026". The
+# reader rightly records that as AT-2026-01-01, but it is the same moment as
+# the 31 December before it, and no UAE issuer reports at 1 January. Treated
+# as a date of its own it became "the newest gap" in refusals and would send a
+# gap-filling search after figures for a date nobody publishes.
+
+def test_an_opening_balance_date_is_not_offered_as_a_reporting_date():
+    from sanad.agents.router import _periods
+    s = SqliteEvidenceStore(":memory:")
+    pages = dict(PAGES)
+    pages[7] = "Balance at 1 January 2026 36,897,720"
+    s.add(_f("total_cet1_capital", "36897720", "AED_000", 7, "AT-2026-01-01",
+             "dib", AR, "Balance at 1 January 2026 36,897,720"), pages)
+    _dib(s)
+    assert "AT-2026-01-01" not in _periods(s, "dib", "AT-")
+    assert _periods(s, "dib", "AT-")[0] == THIS

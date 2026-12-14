@@ -104,8 +104,19 @@ def _periods(store, subject: str, prefix: str) -> List[str]:
     seen = {
         f.period for f in store.all()
         if f.subject == subject and f.period.startswith(prefix)
+        and not _is_opening_balance(f.period)
     }
     return sorted(seen, reverse=True)
+
+
+def _is_opening_balance(period: str) -> bool:
+    """`AT-YYYY-01-01`: an opening balance, the same moment as the prior 31 Dec.
+
+    Statements of changes in equity open with "balance at 1 January"; the
+    reader records that faithfully, but no UAE issuer reports at 1 January,
+    so it is never offered as a date of its own.
+    """
+    return period.startswith("AT-") and period.endswith("-01-01")
 
 
 def _latest(store, subject: str, prefix: str) -> Optional[str]:
