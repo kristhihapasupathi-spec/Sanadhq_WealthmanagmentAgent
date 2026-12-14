@@ -772,6 +772,97 @@ def cmd_brief(a):
     return 0
 
 
+def _filings_for(subject: str):
+    """The PDFs on disk for a subject, English edition preferred over its Arabic twin."""
+    folder = Path("data/filings") / subject
+    if not folder.is_dir():
+        return []
+    out = []
+    for pdf in sorted(folder.glob("*.pdf")):
+        twin = pdf.with_name(pdf.name.replace("_arabic.pdf", "_english.pdf"))
+        if pdf.name.endswith("_arabic.pdf") and twin.exists():
+            continue
+        out.append(pdf)
+    return out
+
+
+def cmd_fill(a):
+    """Turn a refusal into a reading plan, and read it only when told to."""
+    from datetime import date
+
+    from sanad.agents.budget import Budget
+    from sanad.agents.gaps import missing_from, plan_fill
+    from sanad.agents.pdfpages import read_pages
+    from sanad.agents.router import offers
+    from sanad.agents.store import SqliteEvidenceStore
+    from sanad.labels import figure
+
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+    store = SqliteEvidenceStore(a.db)
+    budget = Budget(a.budget, a.ledger)
+    refused = [o for o in offers(store, a.subject) if not o.available]
+    if a.analysis:
+        refused = [o for o in refused if o.analysis.id == a.analysis]
+        if not refused:
+            print(f"{a.analysis} is not refused for {a.subject}: nothing to fill.")
+            return 0
+    if not refused:
+        print(f"Every analysis is already answerable for {a.subject}.")
+        return 0
+
+    pdfs = _filings_for(a.subject)
+    docs = {pdf.name: read_pages(str(pdf)) for pdf in pdfs}
+    already_read = {(f.doc, f.page) for f in store.all() if f.subject == a.subject}
+    print(f"GAP PLANS  {a.subject.upper()}  -- searched {len(docs)} filing(s) on disk, "
+          f"no model used. Page budget left: {budget.remaining()}.\n")
+    chosen = None
+    for o in refused:
+        missing = missing_from(o.refusal)
+        if not missing:
+            continue
+        plan = plan_fill(missing, docs, budget_left=budget.remaining(),
+                         max_pages=a.max_pages, already_read=already_read)
+        print(f"{o.analysis.id}: {o.analysis.question}")
+        print(f"  missing: {', '.join(figure(k) + ' (' + when(p) + ')' for k, p in missing)}")
+        for pk in plan.picks:
+            print(f"  read   : {pk.doc} page {pk.page}  -> {', '.join(figure(k) for k in pk.keys)}")
+        for pk in plan.leads:
+            print(f"  lead   : {pk.doc} page {pk.page} mentions {', '.join(figure(k) for k in pk.keys)}")
+        if plan.uncovered:
+            print(f"  not on any page on disk: {', '.join(figure(k) for k in plan.uncovered)}")
+        if plan.note:
+            print(f"  note   : {plan.note}")
+        print(f"  cost   : {plan.cost} model page(s)\n")
+        if a.analysis:
+            chosen = plan
+
+    if not a.go:
+        print("Nothing has been read. To spend the pages, run again with "
+              "--analysis <id> --go")
+        return 0
+    if chosen is None or not chosen.picks:
+        print("--go needs --analysis naming one plan that proposes pages.")
+        return 1
+
+    by_doc = {}
+    for pk in chosen.picks:
+        by_doc.setdefault(pk.doc, []).append(pk.page)
+    stamp = date.today().isoformat()
+    for i, (doc, pages) in enumerate(by_doc.items()):
+        pdf = next(x for x in pdfs if x.name == doc)
+        out = f"data/runs/fill-{a.subject}-{stamp}-{i}.json"
+        code = main(["read", str(pdf), "--pages", ",".join(str(n) for n in pages),
+                     "--out", out, "--budget", str(a.budget), "--ledger", a.ledger])
+        if code:
+            return code
+        main(["ingest", out, "--db", a.db])
+    print("\nAfter reading:")
+    return main(["analyse", a.subject, "--db", a.db, "--analysis", a.analysis])
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="sanad")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -855,6 +946,16 @@ def main(argv=None):
                     help="skip the Arabic/English cross-check")
     br.add_argument("--html", help="also write the brief as a page, e.g. briefs/enbd.html")
     br.set_defaults(func=cmd_brief)
+
+    fl = sub.add_parser("fill", help="turn a refusal into a reading plan; read only with --go")
+    fl.add_argument("subject")
+    fl.add_argument("--analysis", help="the refused question to fill, e.g. bank-capital-headroom")
+    fl.add_argument("--max-pages", type=int, default=3)
+    fl.add_argument("--go", action="store_true", help="spend the pages and re-answer")
+    fl.add_argument("--db", default="data/evidence/sanad.db")
+    fl.add_argument("--budget", type=int, default=100)
+    fl.add_argument("--ledger", default=str(DEFAULT_LEDGER))
+    fl.set_defaults(func=cmd_fill)
 
     fo = sub.add_parser("forecast", help="freeze a forecast before the outcome, then score it")
     fo.add_argument("action", choices=["freeze", "list"])
