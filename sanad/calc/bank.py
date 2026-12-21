@@ -252,3 +252,32 @@ def decompose_ratio_change(opening_capital: Decimal, opening_rwa: Decimal,
     return RatioChange(opening_ratio=opening, closing_ratio=closing,
                        capital_effect=capital_effect, rwa_effect=rwa_effect,
                        driver=driver)
+
+
+# ----------------------------------------------------------- how far it can move
+@dataclass(frozen=True)
+class BreakPoint:
+    """How far one side of a ratio can move, alone, before it meets its floor."""
+
+    ratio: Decimal
+    minimum: Decimal
+    rwa_growth_pct: Decimal      # growth in risk-weighted assets, capital unchanged
+    capital_fall_pct: Decimal    # fall in capital, risk-weighted assets unchanged
+
+
+def break_point(ratio: Decimal, minimum: Decimal) -> BreakPoint:
+    """The move that takes a ratio exactly to its floor.
+
+    ratio = capital / RWA, so with capital held still RWA can grow by
+    ratio/minimum - 1, and with RWA held still capital can fall by
+    1 - minimum/ratio. A ratio already at or under its floor has no such
+    distance, and reporting a negative one as "room" would mislead.
+    """
+    ratio, minimum = _required(ratio, "a ratio"), _required(minimum, "a minimum")
+    if ratio <= minimum:
+        raise BankError(f"{ratio}% is already at or below the {minimum}% floor")
+    return BreakPoint(
+        ratio=ratio, minimum=minimum,
+        rwa_growth_pct=round_to((ratio / minimum - 1) * 100, 1),
+        capital_fall_pct=round_to((1 - minimum / ratio) * 100, 1),
+    )

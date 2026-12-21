@@ -772,6 +772,52 @@ def cmd_brief(a):
     return 0
 
 
+def office_payload(db="data/evidence/sanad.db", log="data/evidence/forecasts.db",
+                   ledger=DEFAULT_LEDGER):
+    """Everything the office screen shows, read fresh. No model call."""
+    from sanad import office
+    from sanad.agents.bilingual import compare_documents
+    from sanad.agents.budget import Budget
+    from sanad.agents.forecasts import ForecastStore
+    from sanad.agents.pdfpages import read_pages
+    from sanad.agents.store import SqliteEvidenceStore
+
+    store = SqliteEvidenceStore(db)
+    reviews = {}
+    for subject in {f.subject for f in store.all() if f.subject}:
+        pair = _bilingual_pair(subject)
+        if pair:
+            reviews[subject] = compare_documents(read_pages(str(pair[0])),
+                                                 read_pages(str(pair[1])))
+    return office.build(store, bilingual=reviews,
+                        forecasts=ForecastStore(log) if Path(log).exists() else None,
+                        ledger=Budget(100, ledger).ledger())
+
+
+def cmd_office(a):
+    """Write the current real results into the office screen."""
+    import re as _re
+
+    from sanad import office
+
+    if not Path(a.db).exists():
+        print(f"refused: no evidence store at {a.db}")
+        return 1
+    page = Path(a.page)
+    payload = office_payload(a.db, a.log, a.ledger)
+    raw = page.read_bytes().decode("utf-8")
+    html = office.stamp(raw.replace("\r\n", "\n"), payload)
+    html = _re.sub(r"const FACTS_IN_STORE = \d+;",
+                   f"const FACTS_IN_STORE = {payload['facts']};", html)
+    # Keep the page's own line endings, so a refresh changes only the data.
+    page.write_bytes((html.replace("\n", "\r\n") if "\r\n" in raw
+                      else html).encode("utf-8"))
+    print(f"wrote {page}: {payload['facts']} facts, "
+          f"{sum(len(c['answers']) for c in payload['companies'])} answers, "
+          f"{len(payload['companies'])} companies. No model call was made.")
+    return 0
+
+
 def _filings_for(subject: str):
     """The PDFs on disk for a subject, English edition preferred over its Arabic twin."""
     folder = Path("data/filings") / subject
@@ -964,6 +1010,13 @@ def main(argv=None):
     fo.add_argument("--db", default="data/evidence/sanad.db")
     fo.add_argument("--log", default="data/evidence/forecasts.db")
     fo.set_defaults(func=cmd_forecast)
+
+    of = sub.add_parser("office", help="write the current real results into the office screen")
+    of.add_argument("--page", default="office/SANAD-HQ.html")
+    of.add_argument("--db", default="data/evidence/sanad.db")
+    of.add_argument("--log", default="data/evidence/forecasts.db")
+    of.add_argument("--ledger", default=str(DEFAULT_LEDGER))
+    of.set_defaults(func=cmd_office)
 
     bg = sub.add_parser("budget", help="show where the page quota went")
     bg.add_argument("--limit", type=int, default=100)

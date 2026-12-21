@@ -576,6 +576,73 @@ ol.steps li{margin-bottom:5px}
   .live-pill{display:none}
   .view-scroll{padding:var(--s3) var(--s2) 110px}
 }
+
+/* ══════════════════════════════════ real answers ══════════════════════════════ */
+#answer{position:absolute;left:var(--s2);top:56px;z-index:22;width:min(430px,calc(100% - 32px));
+  max-height:calc(100% - 200px);overflow:auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r3);box-shadow:0 18px 60px rgba(0,0,0,.5);padding:var(--s2) 20px 18px}
+#answer[hidden]{display:none}
+.an-top{display:flex;align-items:center;gap:var(--s1);color:var(--text-3);font-size:12px}
+.an-top .icon-btn{margin-left:auto}
+.big{font-size:32px;font-weight:700;letter-spacing:-.8px;line-height:1.15;margin-top:2px}
+.bigwhat{color:var(--text-2);font-size:13px;margin-bottom:10px}
+.said{font-size:13px;color:var(--text-2);margin:0 0 12px;line-height:1.6;overflow-wrap:anywhere}
+.mark{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.mark.good{background:rgba(39,201,154,.15);color:var(--accent)}
+.mark.bad{background:rgba(242,86,106,.16);color:#FF8A99}
+.mark.warnc{background:rgba(240,179,58,.16);color:var(--warn)}
+.mark.quiet{background:rgba(167,180,202,.13);color:var(--text-2)}
+.lab{font-size:11px;font-weight:600;color:var(--text-3);margin:16px 0 7px}
+.weak{border:1px solid rgba(240,179,58,.4);background:rgba(240,179,58,.07);border-radius:var(--r2);
+  padding:12px 14px;font-size:13px;line-height:1.55;color:var(--text-2)}
+.weak b{display:block;color:var(--text)}
+.weak p{margin:0}
+.weak p + b{margin-top:9px}
+.fig{display:flex;gap:10px;width:100%;text-align:left;padding:9px 11px;border-radius:var(--r1);
+  background:var(--surface-2);font-size:12.5px;margin-bottom:5px;transition:background .15s}
+.fig:hover{background:var(--surface-3)}
+.fig b{margin-left:auto;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig small{display:block;color:var(--text-3);font-size:11px}
+.quote{border-left:3px solid var(--accent);background:var(--surface-2);padding:12px 14px;margin:14px 0;
+  border-radius:0 var(--r1) var(--r1) 0;font-size:14px;overflow-wrap:anywhere}
+.linkbtn{color:var(--accent);font-weight:600;font-size:13px;text-decoration:none}
+.linkbtn:hover{text-decoration:underline}
+.acts{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:14px}
+.pick{display:flex;gap:var(--s1);flex-wrap:wrap;margin-bottom:var(--s3)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s2);align-items:start}
+.line{padding:9px 0;border-top:1px solid var(--line-soft);font-size:13px;color:var(--text-2);line-height:1.5;
+  overflow-wrap:anywhere}
+.line:first-of-type{border-top:0}
+.line b{color:var(--text);display:block}
+.line .mark{float:right;margin-left:10px}
+.rule{display:grid;grid-template-columns:44px minmax(130px,190px) minmax(0,1fr) auto;gap:var(--s2);
+  padding:12px 0;border-top:1px solid var(--line-soft);font-size:13px;align-items:center}
+.rule:first-child{border-top:0}
+.rule .code{color:var(--text-3)}
+.rule .det{color:var(--text-2)}
+@media(max-width:760px){.rule{grid-template-columns:36px 1fr auto}.rule .det{grid-column:2/-1}}
+#why{width:100%;min-height:74px;background:var(--surface-2);color:var(--text);border:1px solid var(--line);
+  border-radius:var(--r1);padding:10px 12px;font:inherit;font-size:13px;margin-top:6px;resize:vertical}
+#whyErr{color:#FF8A99;font-size:12.5px;min-height:19px}
+#demoBtn{background:var(--accent);color:#06281D;font-weight:600;font-size:12.5px;padding:7px 14px;
+  border-radius:var(--r1);white-space:nowrap}
+#demoBtn.on{background:var(--danger);color:#fff}
+#caption{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:120;max-width:min(760px,92vw);
+  background:#080D19;color:#fff;border:1px solid var(--accent);border-radius:var(--r2);padding:12px 20px;
+  font-size:16px;font-weight:500;text-align:center;box-shadow:0 14px 50px rgba(0,0,0,.6)}
+#caption[hidden]{display:none}
+body.demo #saqr{display:none}
+/* the suggestions float over the office; on a page of text they would cover it */
+body.alt #saqr-prompts{display:none}
+.agent-card .nm,.agent-card .ro{display:block}
+#officeStat{max-width:max(120px,calc(100% - 480px))}
+@media(max-width:900px){
+  #top{gap:var(--s1);padding:0 12px}
+  #nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+  #nav button{white-space:nowrap}
+  .live-pill{display:none}
+}
+@media(max-width:620px){.brand{display:none}}
 </style>
 </head>
 <body>
@@ -585,12 +652,15 @@ ol.steps li{margin-bottom:5px}
     <div class="brand">SANAD <span>HQ</span></div>
     <nav id="nav">
       <button data-v="Office" aria-selected="true">Office</button>
+      <button data-v="Companies">Companies</button>
+      <button data-v="Client">Client</button>
       <button data-v="Graph">Org Graph</button>
       <button data-v="Skills">Skills</button>
       <button data-v="Coverage">Coverage</button>
     </nav>
     <div class="top-right">
-      <div class="live-pill"><span class="pulse"></span><span id="count">10 agents · 0 running</span></div>
+      <div class="live-pill"><span class="pulse"></span><span id="count"></span></div>
+      <button id="demoBtn">▶ Demo</button>
       <div id="drawerBtns">
         <button class="icon-btn" id="tglLeft" title="Agent panel" aria-label="Agent panel">☰</button>
         <button class="icon-btn" id="tglRight" title="Tasks and activity" aria-label="Tasks and activity">▤</button>
@@ -667,12 +737,28 @@ ol.steps li{margin-bottom:5px}
       <div class="card"><h4>What blocks the remaining skills</h4><div id="covCos"></div></div>
     </div></div>
 
+    <div class="view" id="vCompanies"><div class="view-scroll">
+      <div class="vh"><h1>Companies</h1><small id="coMeta"></small></div>
+      <p class="lede">What SANAD has read, what it can answer, and where each answer is weakest.
+        Analysis of published filings, not investment advice.</p>
+      <div class="pick" id="coPick"></div><div id="coBody"></div>
+    </div></div>
+
+    <div class="view" id="vClient"><div class="view-scroll">
+      <div class="vh"><h1>Client limits</h1><small id="clMeta"></small></div>
+      <p class="lede">An invented client with invented holdings. SANAD accepts no real client data.
+        A limit it cannot test is marked unknown, never kept.</p>
+      <div id="clBody"></div>
+    </div></div>
+
+    <div id="answer" role="region" aria-label="Answer" aria-live="polite" hidden></div>
+
     <!-- ─────────────── Saqr ─────────────── -->
     <div id="saqr">
       <div id="saqr-prompts"></div>
       <div id="saqr-bar">
         <div id="orb"></div>
-        <input id="ask" placeholder="Ask Saqr — analyse a fund, stress-test a portfolio, or review a risk…"
+        <input id="ask" placeholder="Ask Saqr about Aldar, Dubai Islamic Bank or Emirates NBD…"
                aria-label="Ask Saqr">
         <button id="mic" title="Voice input" aria-label="Voice input">🎙</button>
       </div>
@@ -682,21 +768,702 @@ ol.steps li{margin-bottom:5px}
   <!-- ─────────────── right: tasks + activity ─────────────── -->
   <aside class="pane" id="right">
     <div class="block" style="flex:0 0 auto">
-      <div class="block-head"><span class="ico">▤</span><h3>Task board · today</h3>
+      <div class="block-head"><span class="ico">▤</span><h3>Your decisions</h3>
+        <button class="linkbtn" id="logBtn" style="font-size:11px">Log</button>
         <span class="tail" id="taskCount"></span></div>
       <div class="block-body" id="tasks" style="max-height:46vh"></div>
     </div>
     <div class="block" style="flex:1 1 auto">
-      <div class="block-head"><span class="ico">⟋</span><h3>Live activity</h3>
-        <span class="tail">scripted</span></div>
+      <div class="block-head"><span class="ico">⟋</span><h3>Activity</h3>
+        <span class="tail">replay of saved work</span></div>
       <div class="block-body" id="feed"></div>
     </div>
   </aside>
 </div>
 
+<div id="caption" role="status" hidden></div>
 <div id="scrim"><div id="modal" role="dialog" aria-modal="true"></div></div>
 
 <script>
+/* SANAD-DATA:START written by `sanad office`, do not edit */
+const SANAD = {
+ "built": "21 Dec 2026",
+ "facts": 1624,
+ "pages": {
+  "spent": 45,
+  "limit": 100
+ },
+ "companies": [
+  {
+   "id": "aldar",
+   "name": "Aldar",
+   "latest": "31 Dec 2025",
+   "answers": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "value": {
+      "big": "0.98x",
+      "what": "net debt to EBITDA"
+     },
+     "sentence": "ALDAR net debt to EBITDA is 0.98x on the accounting basis, from 4 cited figures; the hybrid notes' treatment moves it from 0.49x to 0.98x, on a choice the company discloses but the headline does not.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "It rests on a choice",
+       "detail": "The answer is 0.49x or 0.98x depending on how the hybrid notes are treated. Both are defensible, so neither should be quoted alone."
+      },
+      {
+       "title": "Its source is not audited accounts",
+       "detail": "At least one figure comes from a management presentation, which ranks below audited statements."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "total debt",
+       "value": "25,187 AED mn",
+       "when": "31 Dec 2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 13,
+       "quote": "Debt1 25,187 16,386",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=13"
+      },
+      {
+       "label": "subordinated hybrid notes",
+       "value": "5.5 AED bn",
+       "when": "31 Dec 2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 13,
+       "quote": "Subordinated Hybrid Notes 5.5",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=13"
+      },
+      {
+       "label": "free unrestricted cash",
+       "value": "14.2 AED bn",
+       "when": "31 Dec 2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 13,
+       "quote": "cash 3 14.2",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=13"
+      },
+      {
+       "label": "EBITDA",
+       "value": "11.2 AED bn",
+       "when": "FY2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 5,
+       "quote": "EBITDA 2.4 11.2 36%",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=5"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for Aldar: no agent has read CET1 capital (31 Dec 2025), Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025), credit risk-weighted assets (31 Dec 2025), market risk-weighted assets (31 Dec 2025), operational risk-weighted assets (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for Aldar: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for Aldar: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (31 Dec 2025, 31 Dec 2024, 31 Dec 2023, 31 Dec 2022) both carry one. The newest gap: cannot answer for Aldar: no agent has read CET1 capital (31 Dec 2024), Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
+     "neverRead": true
+    }
+   ],
+   "forecasts": [
+    {
+     "label": "revenue",
+     "when": "FY2026",
+     "value": "49,728.55 AED mn",
+     "made": "9 Dec 2026",
+     "result": "Waiting for results"
+    },
+    {
+     "label": "EBITDA",
+     "when": "FY2026",
+     "value": "16,359.18 AED mn",
+     "made": "9 Dec 2026",
+     "result": "Waiting for results"
+    },
+    {
+     "label": "net profit after tax",
+     "when": "FY2026",
+     "value": "11,998.70 AED mn",
+     "made": "9 Dec 2026",
+     "result": "Waiting for results"
+    }
+   ],
+   "documents": [
+    {
+     "doc": "aldar-annual-report-2023-full.pdf",
+     "facts": 308,
+     "pages": [
+      96,
+      154,
+      161,
+      216,
+      217,
+      219,
+      223,
+      229
+     ]
+    },
+    {
+     "doc": "aldar-fy2025-earnings-call.pdf",
+     "facts": 21,
+     "pages": [
+      7,
+      8,
+      19
+     ]
+    },
+    {
+     "doc": "aldar-fy2025-results-presentation.pdf",
+     "facts": 162,
+     "pages": [
+      5,
+      8,
+      13,
+      21,
+      22
+     ]
+    },
+    {
+     "doc": "aldar-q4fy25-press-release.pdf",
+     "facts": 65,
+     "pages": [
+      1,
+      7
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 17
+  },
+  {
+   "id": "dib",
+   "name": "Dubai Islamic Bank",
+   "latest": "31 Dec 2025",
+   "answers": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "value": {
+      "big": "15.51%",
+      "what": "total capital ratio, rebuilt"
+     },
+     "sentence": "DIB capital adequacy ratio is 15.51% at 31 Dec 2025, rebuilt from 6 cited figures (dib-annual-report-2025.pdf page 204), agreeing with the 15.5% the bank publishes.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "It rests on one page",
+       "detail": "All 6 figures come from page 204 of one document, so one misprint there would carry through."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "CET1 capital",
+       "value": "36,897,720 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Total CET 1 Capital 36,897,720 34,035,967",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "Additional Tier 1 capital",
+       "value": "7,346,000 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Total Additional Tier 1 Capital 7,346,000 10,100,750",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "Tier 2 capital",
+       "value": "2,106,086 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Total Tier 2 Capital 2,106,086 2,925,424",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "credit risk-weighted assets",
+       "value": "272,839,586 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Credit risk 272,839,586 234,033,891",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "market risk-weighted assets",
+       "value": "3,204,327 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Market risk 3,204,327 2,110,429",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "operational risk-weighted assets",
+       "value": "22,863,353 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Operational risk 22,863,353 21,063,244",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      }
+     ]
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "value": {
+      "big": "18.30% → 15.51%",
+      "what": "total capital ratio"
+     },
+     "sentence": "DIB total capital ratio moved from 18.30% to 15.51% between 31 Dec 2024 and 31 Dec 2025, -0.28 points from capital and -2.51 points from risk-weighted assets, so the driver is risk-weighted asset growth, from 12 cited figures (dib-annual-report-2025.pdf page 204).",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "It rests on one page",
+       "detail": "All 12 figures come from page 204 of one document, so one misprint there would carry through."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "CET1 capital",
+       "value": "34,035,967 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Total CET 1 Capital 36,897,720 34,035,967",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "Additional Tier 1 capital",
+       "value": "10,100,750 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Total Additional Tier 1 Capital 7,346,000 10,100,750",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "Tier 2 capital",
+       "value": "2,925,424 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Total Tier 2 Capital 2,106,086 2,925,424",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "credit risk-weighted assets",
+       "value": "234,033,891 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Credit risk 272,839,586 234,033,891",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "market risk-weighted assets",
+       "value": "2,110,429 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Market risk 3,204,327 2,110,429",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "operational risk-weighted assets",
+       "value": "21,063,244 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Operational risk 22,863,353 21,063,244",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "CET1 capital",
+       "value": "36,897,720 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Total CET 1 Capital 36,897,720 34,035,967",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "Additional Tier 1 capital",
+       "value": "7,346,000 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Total Additional Tier 1 Capital 7,346,000 10,100,750",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "Tier 2 capital",
+       "value": "2,106,086 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Total Tier 2 Capital 2,106,086 2,925,424",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "credit risk-weighted assets",
+       "value": "272,839,586 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Credit risk 272,839,586 234,033,891",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "market risk-weighted assets",
+       "value": "3,204,327 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Market risk 3,204,327 2,110,429",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "operational risk-weighted assets",
+       "value": "22,863,353 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Operational risk 22,863,353 21,063,244",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "text": "cannot answer for Dubai Islamic Bank: no agent has read total debt (31 Dec 2025), subordinated hybrid notes (31 Dec 2025), free unrestricted cash (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for Dubai Islamic Bank: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
+     "neverRead": true
+    }
+   ],
+   "forecasts": [
+    {
+     "label": "net profit",
+     "when": "FY2026",
+     "value": "7,465,698.52 AED '000",
+     "made": "9 Dec 2026",
+     "result": "Waiting for results"
+    }
+   ],
+   "documents": [
+    {
+     "doc": "dib-annual-report-2025.pdf",
+     "facts": 398,
+     "pages": [
+      127,
+      140,
+      142,
+      143,
+      179,
+      182,
+      195,
+      204
+     ]
+    },
+    {
+     "doc": "dib-q2-2025-earnings-presentation.pdf",
+     "facts": 155,
+     "pages": [
+      12,
+      16,
+      17,
+      32,
+      34
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 13
+  },
+  {
+   "id": "enbd",
+   "name": "Emirates NBD",
+   "latest": "30 Sep 2026",
+   "answers": [
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "value": {
+      "big": "2.03 points",
+      "what": "above the regulator's minimum"
+     },
+     "sentence": "ENBD is constrained by its total capital ratio at 31 Dec 2025: 16.6% against a 14.57% CBUAE minimum, 2.03 points above the floor, from 7 cited figures (enbd-fy2025-investor-presentation.pdf page 23); 31 Dec 2025 is the most recent date with complete disclosure, because no filing for the later dates in evidence (30 Sep 2026) states every figure this needs.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "It is not current",
+       "detail": "It is as at 31 Dec 2025. Later dates are in evidence (30 Sep 2026), but no filing read for them states every figure this needs."
+      },
+      {
+       "title": "Its source is not audited accounts",
+       "detail": "At least one figure comes from a management presentation, which ranks below audited statements."
+      },
+      {
+       "title": "It rests on one page",
+       "detail": "All 7 figures come from page 23 of one document, so one misprint there would carry through."
+      }
+     ],
+     "break": "Risk-weighted assets could grow about 13.9% with capital unchanged, or capital could fall about 12.2% with risk-weighted assets unchanged, before the 16.6% ratio reaches the 14.57% minimum.",
+     "hasLimit": true,
+     "inputs": [
+      {
+       "label": "CBUAE minimum CET1 ratio",
+       "value": "11.07%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "CET-1: 11.07%, T1: 12.57% & CAR: 14.57%",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      },
+      {
+       "label": "CBUAE minimum Tier 1 ratio",
+       "value": "12.57%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "CET-1: 11.07%, T1: 12.57% & CAR: 14.57%",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      },
+      {
+       "label": "CBUAE minimum total capital ratio",
+       "value": "14.57%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "CET-1: 11.07%, T1: 12.57% & CAR: 14.57%",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      },
+      {
+       "label": "CET1 ratio",
+       "value": "14.4%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "Healthy Common Equity Tier 1 (CET-1) ratio at 14.4% supporting strong",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      },
+      {
+       "label": "total capital adequacy ratio",
+       "value": "16.6%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "17.1 17.0 17.0 16.9 16.6",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      },
+      {
+       "label": "AT1 ratio",
+       "value": "1.1%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "1.3 1.2 1.2 1.1 1.1",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      },
+      {
+       "label": "total risk-weighted assets",
+       "value": "828 AED bn",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "174 177 186 188 189690 726 772 818 828",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "text": "cannot answer for Emirates NBD: no agent has read total debt (30 Sep 2026), subordinated hybrid notes (30 Sep 2026), free unrestricted cash (30 Sep 2026).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for Emirates NBD: no agent has read CET1 capital (30 Sep 2026), Additional Tier 1 capital (30 Sep 2026), Tier 2 capital (30 Sep 2026), credit risk-weighted assets (30 Sep 2026), market risk-weighted assets (30 Sep 2026), operational risk-weighted assets (30 Sep 2026).",
+     "neverRead": false
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for Emirates NBD: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (30 Sep 2026, 31 Dec 2025, 30 Sep 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for Emirates NBD: no agent has read CET1 capital (31 Dec 2025), Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025).",
+     "neverRead": true
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "emirates_nbd_financial_statements_q3_2026_arabic.pdf",
+     "facts": 200,
+     "pages": [
+      4,
+      7,
+      10,
+      17,
+      18
+     ]
+    },
+    {
+     "doc": "emirates_nbd_financial_statements_q3_2026_english.pdf",
+     "facts": 206,
+     "pages": [
+      4,
+      7,
+      10,
+      17,
+      18
+     ]
+    },
+    {
+     "doc": "enbd-fy2025-investor-presentation.pdf",
+     "facts": 109,
+     "pages": [
+      22,
+      23,
+      24,
+      26,
+      35
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": {
+    "pages": 35,
+    "serious": 156,
+    "headlines": [
+     "156 figures are punctuated differently in the two versions: 155 where the Arabic uses a full stop against the English comma, and 1 the other way round. The digits agree in every case, so no value differs between them. Read literally they are out by factors of 10, 1,000."
+    ]
+   },
+   "pagesSpent": 15
+  }
+ ],
+ "client": {
+  "ref": "FATIMA",
+  "fictional": true,
+  "asAt": "30 Sep 2026",
+  "version": 1,
+  "signed": "1 Oct 2025",
+  "rules": [
+   {
+    "code": "R1",
+    "name": "Sharia",
+    "status": "Kept",
+    "detail": "All holdings pass the chosen methodology"
+   },
+   {
+    "code": "R2",
+    "name": "Liquidity",
+    "status": "Kept",
+    "detail": "Outflows are covered"
+   },
+   {
+    "code": "R3",
+    "name": "Stress loss",
+    "status": "Unknown",
+    "detail": "No stress result, or no limit set"
+   },
+   {
+    "code": "R4",
+    "name": "Concentration",
+    "status": "Broken",
+    "detail": "Above the 30% limit: DEV_A 35.5% — hidden through funds: DEV_A"
+   },
+   {
+    "code": "R5",
+    "name": "Refinancing exposure",
+    "status": "Broken",
+    "detail": "19.4% refinancing within 24 months, limit 15.0%"
+   },
+   {
+    "code": "R6",
+    "name": "Foreign ownership",
+    "status": "Note",
+    "detail": "Limits do not apply to this client"
+   },
+   {
+    "code": "R7",
+    "name": "Horizon match",
+    "status": "Kept",
+    "detail": "Near-term needs are covered"
+   },
+   {
+    "code": "R8",
+    "name": "Return gap",
+    "status": "Unknown",
+    "detail": "No expected or required return"
+   },
+   {
+    "code": "R9",
+    "name": "IPS review",
+    "status": "Watch",
+    "detail": "Review due within a month"
+   },
+   {
+    "code": "R10",
+    "name": "Permitted instruments",
+    "status": "Kept",
+    "detail": "All instruments permitted"
+   },
+   {
+    "code": "R11",
+    "name": "Duration vs horizon",
+    "status": "Unknown",
+    "detail": "No duration, or no horizon set"
+   },
+   {
+    "code": "R12",
+    "name": "Income coverage",
+    "status": "Kept",
+    "detail": "Withdrawals are covered"
+   }
+  ]
+ }
+};
+/* SANAD-DATA:END */
 const TEAMS = [
   {id:'filings', name:'Filings Room', c:'--filings',  x:50,  y:18, w:210, h:150,
    tools:['ADX disclosures','DFM disclosures','XBRL parser','Arabic/English check','Document store'],
@@ -1204,28 +1971,52 @@ function highlightTag(name){
 }
 
 // ═══════════════════════════════════════════════════ task board
-const TASKS = [
-  {id:1, title:'Aldar Q3 — debt wall', team:'research', state:'running', pri:'normal',
-   detail:'Maturity wall and +200bp stress for the Q3 disclosure.'},
-  {id:2, title:'ADIB capital ratios', team:'research', state:'running', pri:'normal',
-   detail:'CET1, Tier 1 and total capital against risk-weighted assets.'},
-];
-let nextTaskId = 3;
+const $id = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+// One task per real answer, and one per broken rule on the fictional client's
+// policy. Decisions are kept in this browser only. The key carries the answer
+// itself, so a decision never carries over to an answer that later changed.
+const DECISIONS_AT = 'sanad-decisions-v1';
+let DECISIONS = [];
+try {
+  const kept = JSON.parse(localStorage.getItem(DECISIONS_AT) || '[]');
+  if (Array.isArray(kept)) DECISIONS = kept;
+} catch (e) { DECISIONS = []; }
+let decisionsSaved = true;
+const taskKey = (c, a) => `${c.id}|${a.id}|${a.sentence}`;
+/** The latest decision on a task; earlier ones stay in the log. */
+const decisionFor = key => DECISIONS.filter(d => d.key === key).pop();
+function decide(t, verdict, reason){
+  DECISIONS.push({key:t.key, title:t.title, verdict, reason, at:new Date().toLocaleString('en-GB')});
+  try { localStorage.setItem(DECISIONS_AT, JSON.stringify(DECISIONS)); }
+  catch (e) { decisionsSaved = false; }
+}
+const TASKS = [];
+SANAD.client.rules.filter(r => r.status === 'Broken').forEach(r => TASKS.push({
+  key:`client|${r.code}|${r.detail}`, title:`Client ${SANAD.client.ref}: ${r.name} limit broken`,
+  team:'wealth', pri:'high', detail:r.detail, client:true}));
+SANAD.companies.forEach(c => c.answers.forEach(a => TASKS.push({
+  key:taskKey(c, a), title:`${c.name}: ${a.value.big} ${a.value.what}`,
+  team:'research', pri:'normal', detail:a.sentence, c, a})));
+TASKS.forEach((t, n) => { t.id = n + 1; t.state = decisionFor(t.key) ? 'done' : 'review'; });
 
 function drawTasks(){
   const el = document.getElementById('tasks');
   const open = TASKS.filter(t => t.state !== 'done').length;
   document.getElementById('taskCount').textContent = `${open} open`;
-  el.innerHTML = TASKS.slice(-7).reverse().map(t => {
+  el.innerHTML = [...TASKS].sort((a, b) => (a.state === 'done') - (b.state === 'done')).map(t => {
     const pri = t.state === 'done' ? 'done' : t.pri;
     const label = t.state === 'running' ? 'in progress'
-                : t.state === 'done' ? 'done' : 'waiting for you';
+                : t.state === 'done' ? 'decided' : 'waiting for you';
     const action = (t.state === 'review' || t.state === 'approve')
       ? `<button class="btn-review" data-review="${t.id}">${t.state==='approve'?'Approve':'Review'}</button>`
       : `<span class="go">›</span>`;
     return `<div class="task${t.state==='done'?' done':''}" data-task="${t.id}" tabindex="0">
       <span class="pri ${pri}"></span>
-      <span><span class="ttl">${t.title}</span>
+      <span><span class="ttl">${esc(t.title)}</span>
         <span class="meta">${teamById(t.team)?.name || t.team}<span class="sep">·</span>${label}</span></span>
       ${action}</div>`;
   }).join('');
@@ -1239,49 +2030,63 @@ function drawTasks(){
   });
 }
 
-function openTask(id){
-  const t = TASKS.find(x => x.id === id); if (!t) return;
-  openModal({
-    title: t.title,
-    sub: `${teamById(t.team)?.name || t.team} · ${t.state}`,
-    rows: [['Status', t.state === 'running' ? 'In progress' :
-                      t.state === 'done' ? 'Done' : 'Waiting for your review'],
-           ['Team', teamById(t.team)?.name || t.team],
-           ['What it covers', t.detail || '—']],
-    note: 'Task records are scripted in this prototype. The real board is driven by the agent runner.',
-    actions: t.state === 'running' || t.state === 'done' ? [] :
-      [{label:'Open review', primary:true, fn:() => openReview(id)}]
-  });
-}
+function openTask(id){ openReview(id); }
 
 function openReview(id){
   const t = TASKS.find(x => x.id === id); if (!t) return;
+  const d = decisionFor(t.key);
+  const finish = (verdict, needsReason) => {
+    const reason = $id('why').value.trim();
+    if (needsReason && reason.length < 10){
+      $id('whyErr').textContent = 'Write a short reason first (at least 10 characters).';
+      $id('why').focus(); return;
+    }
+    decide(t, verdict, reason);
+    t.state = 'done'; drawTasks(); closeModal();
+    pushEvent({who:'You', t:esc(`${verdict}: ${t.title}`), room:t.team});
+    if (!$id('answer').hidden && t.c) showAnswer(t.c, t.a);
+    if ($id('vCompanies').classList.contains('on')) drawCompanies();
+  };
   openModal({
-    title: `Review — ${t.title}`,
-    sub: 'Nothing reaches a client until a person approves it here',
-    rows: [['Raised by', teamById(t.team)?.name || t.team],
-           ['Needs', t.state === 'approve' ? 'Approval before it is sent' : 'A decision on the finding'],
-           ['Evidence', 'Every figure traces back to a filing page in the real system.']],
-    note: 'This is the approval gate from the build plan. Approving here only updates the board.',
-    actions: [
-      {label:'Send back', fn:() => { closeModal(); }},
-      {label: t.state === 'approve' ? 'Approve' : 'Mark reviewed', primary:true, fn:() => {
-        t.state = 'done'; drawTasks(); closeModal();
-        pushEvent({who:'You', t:`${t.state === 'done' ? 'Approved' : 'Reviewed'}: ${t.title}`,
-                   room:t.team});
-      }}
-    ]
+    title: esc(t.title),
+    sub: t.client ? 'Fictional client' : 'Your decision on a real answer',
+    rows: [['SANAD says', esc(t.detail)],
+           ...(t.a ? [['Weakest link', esc(t.a.weak[0] ? t.a.weak[0].detail : 'None found')],
+                      ['Publish gate', t.a.gate === 'ALLOWED' ? 'Allowed' : 'Blocked']] : []),
+           ...(d ? [['Last decision', esc(`${cap(d.verdict)}, ${d.at}${d.reason ? '. Reason: ' + d.reason : ''}`)]] : [])],
+    html: `<label class="lab" for="why" style="display:block">Reason (required to overrule SANAD)</label>
+      <textarea id="why" placeholder="What did SANAD miss?"></textarea><div id="whyErr" role="alert"></div>`,
+    note: decisionsSaved ? 'Decisions are saved in this browser on this computer.'
+                         : 'This browser is blocking storage, so decisions will be lost when the page closes.',
+    actions: t.client
+      ? [{label:'Overrule', fn:() => finish('overruled', true)},
+         {label:'Accept finding', primary:true, fn:() => finish('accepted', false)}]
+      : t.a.gate === 'ALLOWED'
+        ? [{label:'Send back', fn:() => finish('sent back', true)},
+           {label:'Approve', primary:true, fn:() => finish('approved', false)}]
+        : [{label:'Approve anyway', fn:() => finish('overruled the gate', true)},
+           {label:'Send back', primary:true, fn:() => finish('sent back', false)}]
   });
 }
 
+function openLog(){
+  openModal({
+    title: 'Decision log', sub: 'Every decision made in this browser, newest first',
+    html: [...DECISIONS].reverse().map(d => `<div class="line"><b>${esc(cap(d.verdict))}: ${esc(d.title)}</b>${esc(d.at)}${d.reason ? `<br>Reason: ${esc(d.reason)}` : ''}</div>`).join('')
+      || '<p class="said">No decisions yet.</p>'
+  });
+}
+$id('logBtn').onclick = openLog;
+
 // ═══════════════════════════════════════════════════ modal
-function openModal({title, sub, rows = [], note = '', actions = []}){
+function openModal({title, sub, rows = [], html = '', note = '', actions = []}){
   const m = document.getElementById('modal');
   m.innerHTML = `
     <div class="modal-head"><div><h3>${title}</h3><p>${sub || ''}</p></div>
       <button class="icon-btn" style="margin-left:auto" id="mClose" aria-label="Close">✕</button></div>
     <div class="modal-body">
       <dl>${rows.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      ${html}
       ${note ? `<p style="margin:16px 0 0;font-size:12px;color:var(--text-3);line-height:1.6">${note}</p>` : ''}
     </div>
     <div class="modal-foot">
@@ -1298,7 +2103,7 @@ document.getElementById('scrim').onclick = e => { if (e.target.id === 'scrim') c
 // ═══════════════════════════════════════════════════ activity feed
 const feed = document.getElementById('feed');
 function pushEvent(ev){
-  const time = new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const time = ev.saved ? 'replay' : new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   const d = document.createElement('div');
   d.className = 'ev' + (ev.challenge ? ' alert' : '');
   d.innerHTML = `<span class="t">${time}</span>
@@ -1309,31 +2114,16 @@ function pushEvent(ev){
 
 // ═══════════════════════════════════════════════════ Saqr
 const PROMPTS = [
-  'Stress-test Union Properties at +300bp',
-  'Which portfolios turned red this week?',
-  "Show Aldar's debt wall",
-  'Screen ADIB under every Sharia method',
+  'How leveraged is Aldar?',
+  'How much capital room does Emirates NBD have?',
+  "Do DIB's published capital ratios add up?",
+  'Show the client limits',
 ];
 document.getElementById('saqr-prompts').innerHTML =
-  PROMPTS.map(p => `<button data-p="${p}">${p}</button>`).join('');
+  PROMPTS.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('');
 document.querySelectorAll('#saqr-prompts button').forEach(b =>
-  b.onclick = () => { const i = document.getElementById('ask'); i.value = b.dataset.p; i.focus(); });
+  b.onclick = () => askSaqr(b.dataset.p));
 
-function askSaqr(q){
-  if (!q.trim()) return;
-  pushEvent({who:'You → Saqr', t:q});
-  const team = /debt|sukuk|stress|refinanc|wall/i.test(q) ? 'research'
-             : /sharia|fund|liquid|screen/i.test(q)      ? 'market'
-             : /portfolio|client|red|rule/i.test(q)      ? 'wealth'
-             : 'command';
-  const t = teamById(team);
-  setTimeout(() => {
-    pushEvent({who:'Saqr', t:`assigning to ${t.agents[0].n}…`, room:'command'});
-    const ev = {room:team, who:t.agents[0].n, t:`Saqr assigned: ${q}`, facts:0};
-    if (window.office3dEvent) window.office3dEvent(ev);
-    pulseGraph(ev);
-  }, 650);
-}
 const askEl = document.getElementById('ask');
 askEl.addEventListener('keydown', e => {
   if (e.key === 'Enter'){ askSaqr(askEl.value); askEl.value = ''; }
@@ -1353,7 +2143,8 @@ document.getElementById('tglRight').onclick = () =>
   document.getElementById('right').classList.toggle('open');
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  closeModal();
+  if (document.body.classList.contains('demo')) stopDemo();
+  if ($id('scrim').classList.contains('on')) closeModal(); else closeAnswer();
   document.querySelectorAll('.pane.open').forEach(p => p.classList.remove('open'));
 });
 // ===================================================================== org graph
@@ -1651,54 +2442,303 @@ function go(v,skill){
   if(v==='Graph') drawGraph();
   if(v==='Skills') drawSkills(skill);
   if(v==='Coverage') drawCoverage();
+  if(v==='Companies') drawCompanies();
+  if(v==='Client') drawClient();
+  if(v!=='Office' && v!=='Graph') closeAnswer();
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 addEventListener('resize',()=>{ if(document.getElementById('vGraph').classList.contains('on')) drawGraph(); });
 
 
-// ═══════════════════════════════════════════════════ scripted event stream
-const SCRIPT=[
-  {room:'filings',  who:'Filings Reader', t:'New disclosure detected — Union Properties Q3', facts:0},
-  {room:'filings',  who:'Filings Reader', t:'Extracting figures · Arabic and English cross-check', facts:34},
-  {room:'research', who:'Business Health Checker', t:'Net profit up 22%, operating cash flow down', facts:12},
-  {room:'research', who:'Debt & Sukuk Detective', t:'Sukuk maturing in 15 months found (p.48)', facts:9},
-  {room:'research', who:'Debt & Sukuk Detective', t:'Stress test +200bp — interest cover breaks', facts:6,
-   task:{title:'Refinancing risk — needs review', team:'research', state:'review', pri:'high',
-         detail:'Interest cover falls below 2.0x at +200bp. Decide whether to flag the holding.'}},
-  {room:'quality',  who:'Fact Checker', t:'CHALLENGE — valuation disputes the debt finding', facts:0, challenge:1},
-  {room:'research', who:'Valuer', t:'NAV rerun with a higher refinancing cost', facts:7},
-  {room:'quality',  who:'Fact Checker', t:'Interest cover recomputed independently · verified', facts:4},
-  {room:'market',   who:'Market, Funds & Sharia Checker', t:'Fails the total-assets method once leases count', facts:5},
-  {room:'forecast', who:'Forecaster', t:'Next-quarter interest cover forecast frozen', facts:3},
-  {room:'client',   who:'Client Interviewer', t:'Fatima — IPS review due in 30 days (rule R9 amber)', facts:2},
-  {room:'client',   who:'Report Writer', t:'Fatima — 2 rules red · weekly report drafted', facts:0,
-   task:{title:"Fatima's weekly report", team:'client', state:'approve', pri:'high',
-         detail:'Draft report citing two red rules. Needs advisor approval before it is sent.'}},
-  {room:'command',  who:'Coordinator — Saqr', t:'Investigation closed · published to the Brain', facts:0},
-];
+// ═══════════════════════════════════════════════════ real answers
+// Everything said about a company below comes from the SANAD data block, which
+// `python -m sanad.cli office` writes from the evidence store. The page only
+// chooses which saved answer fits a question; it never makes a figure.
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const companyById = id => SANAD.companies.find(c => c.id === id);
+
+const ASKS = {
+  'corporate-leverage':    c => `How leveraged is ${c}?`,
+  'bank-capital-rebuild':  c => `Do ${c}'s published capital ratios add up?`,
+  'bank-capital-headroom': c => `How much capital room does ${c} have?`,
+  'bank-capital-change':   c => `Why did ${c}'s capital ratio move?`,
+};
+const askFor = (c, id) => (ASKS[id] || (() => id))(c.name);
+
+let lastCompany = null;
+
+function findCompany(q){
+  const s = q.toLowerCase();
+  if (/aldar/.test(s)) return companyById('aldar');
+  if (/emirates nbd|\benbd\b|\bnbd\b/.test(s)) return companyById('enbd');
+  if (/dubai islamic|\bdib\b/.test(s)) return companyById('dib');
+  return null;
+}
+
+/** Which saved answer a question is asking for. Returns {kind, ...}. */
+function understand(q){
+  const s = q.toLowerCase();
+  if (/client|portfolio|fatima|suitab|\brules?\b|\blimits\b/.test(s)) return {kind:'client'};
+  const named = findCompany(q);
+  // A company SANAD has not read must never be answered with one it has.
+  if (!named && /emaar|adib|\bfab\b|first abu dhabi|\badcb\b|mashreq|\bdewa\b|\btaqa\b|salik|etisalat|e&|union properties|adnoc|damac/.test(s))
+    return {kind:'unread'};
+  const c = named || lastCompany;
+  if (/\bbuy\b|\bsell\b|\binvest\b|recommend|price|valu(e|ation)|worth|sharia|halal|maturit|\bwall\b|stress|dividend|news/.test(s))
+    return {kind:'unsupported', c};
+  if (!c) return {kind:'which'};
+  if (/forecast|predict|next year/.test(s)) return {kind:'company', c};
+  if (/arabic|english|language|translation/.test(s)) return {kind:'company', c};
+  if (/missing|can.?t|cannot|\bgaps?\b/.test(s)) return {kind:'company', c};
+  let id = null;
+  if (/\bwhy\b|move|chang|fell|fall|drop|\brise\b|\brose\b/.test(s) && !/weak|wrong/.test(s)) id = 'bank-capital-change';
+  else if (/room|headroom|minimum|floor|safe|regulator/.test(s)) id = 'bank-capital-headroom';
+  else if (/leverag|debt|ebitda|borrow/.test(s)) id = 'corporate-leverage';
+  else if (/capital|ratio|add up|rebuild/.test(s)) id = 'bank-capital-rebuild';
+  else if (/weak|wrong|doubt|trust|proof|source/.test(s)) id = (c.answers[0] || {}).id;
+  return id ? {kind:'analysis', c, id} : {kind:'unclear', c};
+}
+
+/** The steps behind one saved answer, for the feed and the 3D room. */
+function stepsFor(c, a){
+  const docs = [...new Set(a.inputs.map(i => i.doc))];
+  const pages = [...new Set(a.inputs.map(i => i.page))].sort((x, y) => x - y);
+  const lead = a.id === 'corporate-leverage' ? 'Debt & Sukuk Detective' : 'Business Health Checker';
+  const ok = a.gate === 'ALLOWED';
+  const steps = [
+    {room:'command', who:'Coordinator — Saqr', t:askFor(c, a.id)},
+    {room:'cio', who:'Chief Investment Officer', t:`${c.pagesSpent} pages already read for ${c.name}, no new reading needed`},
+    {room:'filings', who:'Filings Reader', t:`${a.inputs.length} cited figures from ${docs.length} filing${docs.length > 1 ? 's' : ''}, page${pages.length > 1 ? 's' : ''} ${pages.join(', ')}`, facts:1},
+    {room:'research', who:lead, t:`${a.value.big} ${a.value.what}`, facts:1},
+  ];
+  if (a.weak[0]) steps.push({room:'quality', who:'Fact Checker', t:`Weakest link: ${a.weak[0].title.toLowerCase()}`, challenge:1});
+  steps.push({room:'crco', who:'Chief Risk & Compliance Officer',
+              t:ok ? 'Publish gate: allowed' : 'Publish gate: BLOCKED', challenge:ok ? 0 : 1});
+  return steps;
+}
+
+function emit(ev){
+  pushEvent({...ev, saved:true});
+  if (window.office3dEvent) window.office3dEvent(ev);
+  pulseGraph(ev);
+}
+
+// Only the newest run may draw: a second question, Stop or Close cancels the first.
+let runNo = 0, busyUntil = 0;
+async function playSteps(steps, pace){
+  const me = ++runNo;
+  for (const s of steps){
+    if (me !== runNo) return false;
+    busyUntil = Date.now() + 6000;
+    emit(s);
+    await wait(pace);
+  }
+  return me === runNo;
+}
+
+function figureButtons(a){
+  return a.inputs.map((i, n) => `<button class="fig" data-proof="${n}">
+    <span>${esc(cap(i.label))}<small>${esc(i.when)} · page ${i.page}</small></span><b>${esc(i.value)}</b></button>`).join('');
+}
+
+function weakHtml(a){
+  return `<div class="weak">${a.weak.map(w => `<b>${esc(w.title)}</b><p>${esc(w.detail)}</p>`).join('')
+    || '<p>No weakness of the kinds SANAD checks for was found.</p>'}</div>
+    <div class="lab">How far it can move</div><p class="said">${esc(a.break)}</p>`;
+}
+
+function answerHtml(c, a){
+  const d = decisionFor(taskKey(c, a));
+  return `<div class="big">${esc(a.value.big)}</div><div class="bigwhat">${esc(a.value.what)}</div>
+    <p class="said">${esc(a.sentence)}</p>
+    <span class="mark ${a.gate === 'ALLOWED' ? 'good' : 'bad'}">Publish gate: ${a.gate === 'ALLOWED' ? 'allowed' : 'blocked'}</span>
+    ${d ? `<span class="mark ${d.verdict === 'approved' ? 'good' : 'warnc'}">Your decision: ${esc(d.verdict)}</span>` : ''}
+    <div class="lab">Weakest link</div>${weakHtml(a)}
+    <div class="lab">Click a figure to see its proof</div>${figureButtons(a)}`;
+}
+
+function wireFigures(root, c, a){
+  root.querySelectorAll('[data-proof]').forEach(b => b.onclick = () => showProof(c, a.inputs[+b.dataset.proof]));
+}
+
+function card(title, html){
+  const el = $id('answer');
+  el.innerHTML = `<div class="an-top"><span>${esc(title)}</span>
+    <button class="icon-btn" id="anClose" aria-label="Close answer">✕</button></div>${html}`;
+  el.hidden = false; el.scrollTop = 0;
+  $id('anClose').onclick = closeAnswer;
+  return el;
+}
+function closeAnswer(){ runNo++; $id('answer').hidden = true; }
+
+function showAnswer(c, a){
+  lastCompany = c;
+  busyUntil = Date.now() + 6000;
+  const el = card(`${c.name} · saved answer, ${SANAD.built}`, answerHtml(c, a) +
+    `<div class="acts"><button class="btn primary" id="anReview">Approve or send back</button>
+     <button class="btn ghost" id="anCompany">Everything on ${esc(c.name)}</button></div>`);
+  wireFigures(el, c, a);
+  $id('anReview').onclick = () => { const t = TASKS.find(x => x.key === taskKey(c, a)); if (t) openReview(t.id); };
+  $id('anCompany').onclick = () => openCompany(c.id);
+}
+
+function suggest(c){
+  const list = c ? c.answers.map(a => askFor(c, a.id))
+                 : SANAD.companies.flatMap(x => x.answers.map(a => askFor(x, a.id)));
+  return `<div class="lab">What I can answer</div>` + list.map(q =>
+    `<button class="fig" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+}
+function say(title, text, c){
+  const el = card(title, `<p class="said" style="margin-top:8px">${esc(text)}</p>${suggest(c)}`);
+  el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => askSaqr(b.dataset.q));
+}
+
+function showProof(c, i){
+  openModal({
+    title: `${esc(cap(i.label))}: ${esc(i.value)}`, sub: `${esc(c.name)} · ${esc(i.when)}`,
+    rows: [['Filing', esc(i.doc)], ['Page', i.page]],
+    html: `<div class="lab">Exact words on the page</div><div class="quote">${esc(i.quote)}</div>
+      <a class="linkbtn" href="${esc(i.href)}" target="_blank" rel="noopener">Open the filing at page ${i.page}</a>`,
+    note: 'The figure was kept only because these words were found on that page. The filing opens from this computer.'
+  });
+}
+
+const NAMES_READ = SANAD.companies.map(c => c.name).join(', ');
+async function askSaqr(q){
+  q = q.trim(); if (!q) return;
+  pushEvent({who:'You', t:esc(q)});
+  const u = understand(q);
+  if (u.kind === 'client') return go('Client');
+  if (u.kind === 'company') return openCompany(u.c.id);
+  runNo++;
+  if (u.kind === 'which') return say('Which company?', `I have read filings for ${NAMES_READ}. Name one of them.`);
+  if (u.kind === 'unread') return say('Not read yet', `I have not read any filing for that company, so I will not answer. I have read ${NAMES_READ}.`);
+  if (u.kind === 'unsupported') return say('I cannot answer that', 'I do not have a cited answer to that question, and I do not give buy, sell or price advice.', u.c);
+  if (u.kind === 'unclear') return say('I am not sure what you mean', `Here is what I can answer about ${u.c.name}.`, u.c);
+
+  lastCompany = u.c;
+  if (!$id('vOffice').classList.contains('on') && !$id('vGraph').classList.contains('on')) go('Office');
+  card(u.c.name, `<p class="said" style="margin-top:8px">Replaying the saved work on this question…</p>`);
+  const a = u.c.answers.find(x => x.id === u.id);
+  if (a){
+    if (await playSteps(stepsFor(u.c, a), 800)) showAnswer(u.c, a);
+    return;
+  }
+  const r = u.c.refusals.find(x => x.id === u.id);
+  if (await playSteps([
+    {room:'command', who:'Coordinator — Saqr', t:askFor(u.c, u.id)},
+    {room:'filings', who:'Filings Reader', t:'Looking for the figures this needs'},
+    {room:'quality', who:'Fact Checker', t:'Refused: the figures are not in evidence', challenge:1}], 800))
+    say(`${u.c.name} · refused`, r ? cap(r.text) : 'The evidence does not support an answer.', u.c);
+}
+
+// ═══════════════════════════════════════════════════ company page
+let selCompany = SANAD.companies[0].id;
+function openCompany(id){ selCompany = id; lastCompany = companyById(id); go('Companies'); }
+function drawCompanies(){
+  const c = companyById(selCompany), el = $id('coBody');
+  $id('coPick').innerHTML = SANAD.companies.map(x =>
+    `<button class="chip${x.id === c.id ? ' on' : ''}" data-co="${x.id}">${esc(x.name)}</button>`).join('');
+  $id('coPick').querySelectorAll('[data-co]').forEach(b => b.onclick = () => openCompany(b.dataset.co));
+  $id('coMeta').textContent = `latest balance sheet ${c.latest} · ${c.pagesSpent} pages read`;
+  const gaps = c.refusals.filter(r => !r.neverRead), unfit = c.refusals.filter(r => r.neverRead);
+  el.innerHTML = `<div class="cols">
+    ${c.answers.map((a, n) => `<div class="card" data-an="${n}"><h4>${esc(askFor(c, a.id))}</h4>${answerHtml(c, a)}</div>`).join('')}
+    <div>
+      <div class="card"><h4>What the filings do not answer</h4>
+        ${gaps.map(r => `<div class="line"><b>${esc(askFor(c, r.id))}</b>${esc(cap(r.text))}</div>`).join('')}
+        ${unfit.map(r => `<div class="line"><b>${esc(askFor(c, r.id))}</b>None of the figures this needs has been read.</div>`).join('')}</div>
+      <div class="card"><h4>Forecasts frozen before the results</h4>
+        ${c.forecasts.map(f => `<div class="line"><span class="mark quiet">${esc(f.result)}</span><b>${esc(cap(f.label))} ${esc(f.when)}</b>${esc(f.value)}, frozen ${esc(f.made)}</div>`).join('')
+          || '<div class="line">None frozen for this company.</div>'}</div>
+      ${c.bilingual ? `<div class="card"><h4>Arabic and English check</h4>
+        <div class="line"><b>${c.bilingual.pages} pages compared</b>${c.bilingual.headlines.map(esc).join(' ')}</div></div>` : ''}
+      <div class="card"><h4>Filings read</h4>
+        ${c.documents.map(d => `<div class="line"><b>${esc(d.doc)}</b>${d.facts} facts from pages ${d.pages.join(', ')}</div>`).join('')}
+        <div class="line">${c.disagreements ? `${c.disagreements} disagreements between documents.` : 'No disagreements between documents.'}</div></div>
+    </div></div>`;
+  c.answers.forEach((a, n) => wireFigures(el.querySelector(`[data-an="${n}"]`), c, a));
+}
+
+// ═══════════════════════════════════════════════════ client limits
+function drawClient(){
+  const c = SANAD.client, n = s => c.rules.filter(r => r.status === s).length;
+  const tone = {Kept:'good', Broken:'bad', Watch:'warnc', Note:'quiet', Unknown:'quiet'};
+  $id('clMeta').textContent = `policy version ${c.version}, signed ${c.signed} · tested ${c.asAt}`;
+  $id('clBody').innerHTML = `<div class="metrics" style="padding:0 0 var(--s3);max-width:640px;grid-template-columns:repeat(4,1fr)">
+      <div class="metric"><b>${n('Kept')}</b><span>Kept</span></div>
+      <div class="metric"><b>${n('Broken')}</b><span>Broken</span></div>
+      <div class="metric"><b>${n('Watch') + n('Note')}</b><span>Watch or note</span></div>
+      <div class="metric"><b>${n('Unknown')}</b><span>Unknown</span></div></div>
+    <div class="card">${c.rules.map(r => `<div class="rule"><span class="code">${esc(r.code)}</span>
+      <b>${esc(r.name)}</b><span class="det">${esc(r.detail)}</span>
+      <span class="mark ${tone[r.status]}">${esc(r.status)}</span></div>`).join('')}</div>`;
+}
+
+// ═══════════════════════════════════════════════════ demo mode
+let demoRun = 0;
+function stopDemo(){
+  demoRun++; runNo++;
+  document.body.classList.remove('demo');
+  $id('caption').hidden = true;
+  $id('demoBtn').classList.remove('on'); $id('demoBtn').textContent = '▶ Demo';
+}
+async function startDemo(){
+  const me = ++demoRun, on = () => me === demoRun;
+  const c = companyById('enbd') || SANAD.companies[0], a = c.answers[0];
+  const show = async (text, ms) => {
+    $id('caption').textContent = text; $id('caption').hidden = false;
+    await wait(ms); return on();
+  };
+  closeModal(); $id('answer').hidden = true;
+  document.body.classList.add('demo');
+  $id('demoBtn').classList.add('on'); $id('demoBtn').textContent = '■ Stop demo';
+  go('Office');
+  if (!await show(`One question: ${askFor(c, a.id)}`, 3500)) return;
+  $id('caption').textContent = 'Each desk does its part. This is a replay of saved, real work.';
+  if (!await playSteps(stepsFor(c, a), 2100) || !on()) return;
+  showAnswer(c, a);
+  if (!await show(`The answer: ${a.value.big} ${a.value.what}.`, 5000)) return;
+  $id('answer').querySelector('.weak')?.scrollIntoView({behavior:'smooth', block:'center'});
+  if (!await show('SANAD then names the weakest link in its own answer.', 6500)) return;
+  $id('answer').querySelector('[data-proof]')?.scrollIntoView({behavior:'smooth', block:'center'});
+  if (!await show('Every figure has a source.', 2500)) return;
+  showProof(c, a.inputs.find(i => /minimum total capital/i.test(i.label)) || a.inputs[0]);
+  if (!await show('The filing, the page, and the exact words on it.', 6000)) return;
+  closeModal();
+  const no = c.refusals.find(r => !r.neverRead) || c.refusals[0];
+  if (no){
+    say(`${c.name} · refused`, cap(no.text), c);
+    if (!await show('When the evidence is missing, it refuses and says what is missing.', 6500)) return;
+  }
+  closeAnswer();
+  const t = TASKS.find(x => x.key === taskKey(c, a));
+  if (t) openReview(t.id);
+  if (!await show('A person decides. Sending work back needs a written reason.', 5500)) return;
+  closeModal(); openCompany(c.id);
+  if (!await show('AI reads, code calculates, people decide.', 5500)) return;
+  stopDemo();
+}
+$id('demoBtn').onclick = () => document.body.classList.contains('demo') ? stopDemo() : startDemo();
+
+// ═══════════════════════════════════════════════════ the idle room
+// With nobody asking, the room walks through the saved answers in turn. These
+// steps used to be invented, about a real company; now each one is on file.
+const IDLE = SANAD.companies.flatMap(c => c.answers.flatMap(a => stepsFor(c, a)));
 
 // Stamped from data/evidence/sanad.db, not invented. This was a hardcoded
 // 4182 while the store held 1218, so the page's headline number was the one
 // figure in the building that no page citation backed. A test now fails if
 // this drifts from the real count.
 const FACTS_IN_STORE = 1624;
-let step = 0, facts = FACTS_IN_STORE;
+let step = 0;
+const facts = FACTS_IN_STORE;
 function tick(){
-  const e = SCRIPT[step % SCRIPT.length];
-  pushEvent(e);
-  if (window.office3dEvent) window.office3dEvent(e);
-  pulseGraph(e);
-  if (e.facts){
-    facts += e.facts;
-    const n = document.getElementById('facts');
-    if (n) n.textContent = facts.toLocaleString();
-  }
-  if (e.task && !TASKS.some(t => t.title === e.task.title))
-    TASKS.push(Object.assign({id: nextTaskId++}, e.task)), drawTasks();
-  document.getElementById('count').textContent =
-    `10 agents · ${2 + Math.floor(Math.random()*4)} running`;
-  step++;
+  if (Date.now() < busyUntil || document.body.classList.contains('demo')) return;
+  emit(IDLE[step++ % IDLE.length]);
 }
+$id('count').textContent =
+  `${TEAMS.reduce((n, t) => n + t.agents.length, 0)} agents · results of ${SANAD.built}`;
 
 // ═══════════════════════════════════════════════════ boot
 const n0 = document.getElementById('facts');
