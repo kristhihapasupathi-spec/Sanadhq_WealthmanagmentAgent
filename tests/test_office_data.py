@@ -105,3 +105,41 @@ def test_stamping_changes_only_the_data_block():
     out = office.stamp(html, {"x": "</script>"})
     assert out.startswith("<a>") and out.endswith("<b>")
     assert "</script>" not in out and office.read_stamp(out) == {"x": "</script>"}
+
+
+# ---------------------------------------------------------------- the charts
+def _charts(data):
+    return [ch for c in data["companies"] for a in c["answers"] for ch in a["charts"]] \
+        + data["client"]["charts"]
+
+
+def test_every_bar_is_as_long_as_the_number_printed_beside_it(data):
+    """A bar and its label come from one figure, so neither can drift."""
+    say = lambda s: float(s.rstrip("%x").replace(",", ""))
+    assert _charts(data)
+    for ch in _charts(data):
+        pieces = ch.get("parts") or [p for r in ch["rows"] for p in r.get("parts", [r])]
+        for p in pieces:
+            assert say(p["say"]) == pytest.approx(p["value"]), (ch["title"], p)
+        for r in ch.get("rows", []):
+            if r.get("mark"):
+                assert say(r["mark"]["say"]) == pytest.approx(r["mark"]["value"])
+
+
+def test_the_pieces_of_a_whole_add_up_to_it(data):
+    for ch in _charts(data):
+        if ch["kind"] == "parts":
+            assert sum(p["value"] for p in ch["parts"]) == pytest.approx(100, abs=0.2), ch["title"]
+        if ch["kind"] == "steps":
+            first, *moves, last = ch["rows"]
+            assert first["value"] + sum(m["value"] for m in moves) == pytest.approx(last["value"], abs=0.011)
+
+
+def test_the_client_charts_agree_with_the_rules_beside_them(data):
+    rules = {r["code"]: r for r in data["client"]["rules"]}
+    charts = {c["title"]: c for c in data["client"]["charts"]}
+    issuers = next(c for t, c in charts.items() if t.startswith("Exposure"))["rows"]
+    over = [r for r in issuers if sum(p["value"] for p in r["parts"]) > r["mark"]["value"]]
+    assert over and all(f"{r['label']} {r['total']}" in rules["R4"]["detail"] for r in over)
+    refi = next(c for t, c in charts.items() if t.startswith("Debt that"))["rows"][0]
+    assert refi["total"] in rules["R5"]["detail"] and refi["mark"]["say"] in rules["R5"]["detail"]

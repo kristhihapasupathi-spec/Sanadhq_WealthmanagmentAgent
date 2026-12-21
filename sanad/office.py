@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import quote as urlquote
@@ -19,6 +20,7 @@ from urllib.parse import quote as urlquote
 from sanad.agents import weakest
 from sanad.agents.brief import build_brief
 from sanad.agents.router import offers
+from sanad.calc.money import D, round_to
 from sanad.labels import day, figure, plain, when
 
 START = "/* SANAD-DATA:START written by `sanad office`, do not edit */"
@@ -55,6 +57,71 @@ def _value(view) -> Dict[str, str]:
     return {"big": f"{view.ratios.car}%", "what": "total capital ratio, rebuilt"}
 
 
+HYBRID_SAID = {"as_debt": "Notes counted as debt", "equity_credit_50": "Half counted as debt",
+               "excluded": "Notes left out"}
+
+
+def _part(name: str, value, say: str) -> dict:
+    """One bar, or one piece of one. `say` is what a reader sees; `value` only sets the length."""
+    return {"name": name, "value": float(value), "say": say}
+
+
+def _row(label: str, *parts: dict, total: str = "", mark: Optional[dict] = None) -> dict:
+    return {"label": label, "parts": list(parts), "total": total or parts[0]["say"], "mark": mark}
+
+
+def _share(part, whole) -> Decimal:
+    return round_to(D(part) / D(whole) * 100, 1)
+
+
+def _charts(view) -> List[dict]:
+    """The same answer as pictures. Every length comes from the calculation or a cited figure."""
+    if hasattr(view, "headline"):
+        bn = {"AED_MN": Decimal(1000), "AED_BN": Decimal(1)}
+        sized = [(c, round_to(D(c.value) / bn[c.unit], 1)) for c in view.inputs if c.unit in bn]
+        return [
+            {"kind": "bars", "title": "One choice moves the answer",
+             "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
+             "rows": [_row(HYBRID_SAID[k], _part("Net debt to EBITDA", f.value, f"{f.value}x"))
+                      for k, f in view.findings.items() if f.value is not None]},
+            {"kind": "bars", "title": "What goes into it", "note": "AED billion, as cited below.",
+             "rows": [_row(cap(figure(c.key)), _part(when(c.period), v, f"{v}")) for c, v in sized]},
+        ]
+    if hasattr(view, "binding_room"):
+        names = {"cet1": "CET1", "tier1": "Tier 1", "car": "Total capital"}
+        return [{"kind": "bars", "title": "Room above the regulator's minimum",
+                 "note": "Each bar is the bank's ratio. The line is the lowest it is allowed to be.",
+                 "markName": "CBUAE minimum",
+                 "rows": [_row(names[k], _part("Ratio", h.ratio, f"{h.ratio}%"),
+                               mark={"value": float(h.minimum), "say": f"{h.minimum}%"})
+                          for k in names if k in view.room for h in [view.room[k]]]}]
+    if hasattr(view, "change"):
+        c = view.change
+        def step(label, value, start):
+            return {"label": label, "from": float(start), "value": float(value), "say": f"{value:+}"}
+        return [{"kind": "steps", "title": "What moved the ratio",
+                 "note": "Total capital ratio, in percentage points.",
+                 "rows": [
+                     {"label": when(view.opening_period), "from": 0.0, "value": float(c.opening_ratio),
+                      "say": f"{c.opening_ratio}%", "whole": True},
+                     step("Capital", c.capital_effect, c.opening_ratio),
+                     step("Risk-weighted assets", c.rwa_effect, c.opening_ratio + c.capital_effect),
+                     {"label": when(view.closing_period), "from": 0.0, "value": float(c.closing_ratio),
+                      "say": f"{c.closing_ratio}%", "whole": True}]}]
+    s, r = view.stack, view.rwa
+    def split(title, note, whole, parts):
+        return {"kind": "parts", "title": title, "note": note,
+                "parts": [_part(n, _share(v, whole), f"{_share(v, whole)}%") for n, v in parts]}
+    return [split("What the capital is made of", "Share of total capital.", s.total,
+                  [("CET1", s.cet1), ("Additional Tier 1", s.at1), ("Tier 2", s.tier2)]),
+            split("Where the risk sits", "Share of risk-weighted assets.", r.total,
+                  [("Credit", r.credit), ("Operational", r.operational), ("Market", r.market)])]
+
+
+def cap(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
 def _refusal(text: str, subject: str) -> str:
     """What is missing, naming the company the way the rest of the page does."""
     said = plain(text.split(". Read pages")[0]).rstrip(".") + "."
@@ -73,7 +140,7 @@ def _company(store, subject: str, as_at: str, forecasts, ledger, bilingual,
         link, told = weakest.find(o.view), gates[o.analysis.id]
         answers.append({
             "id": o.analysis.id, "question": o.analysis.question,
-            "value": _value(o.view), "sentence": told.sentence,
+            "value": _value(o.view), "charts": _charts(o.view), "sentence": told.sentence,
             "gate": told.gate, "gateReasons": told.gate_reasons,
             "weak": [{"title": w.title, "detail": w.detail} for w in link.weaknesses],
             "break": link.break_text, "hasLimit": link.has_limit,
@@ -107,6 +174,43 @@ def _company(store, subject: str, as_at: str, forecasts, ledger, bilingual,
     }
 
 
+def _client_charts(f: dict, profile, rules: dict) -> List[dict]:
+    """What the invented client holds, and how near each measured limit it sits."""
+    from sanad.calc.portfolio import look_through
+
+    pf = f["portfolio"]
+    seen = look_through(pf, f["funds"], f["as_at"])
+    total = seen.total_value
+    pct = lambda v: f"{_share(v, total)}%"
+    kinds = {"share": "Shares", "sukuk": "Sukuk", "etf": "Funds"}
+    held = {}
+    for h in pf.holdings:
+        held[kinds[h.kind]] = held.get(kinds[h.kind], Decimal(0)) + h.value
+    held["Cash"] = pf.cash
+    top = profile.single_issuer_limit * 100
+    refi, cash = rules["R5"].figures, rules["R2"].figures
+    as_pct = lambda v: round_to(v * 100, 1)
+    return [
+        {"kind": "parts", "title": "What the client holds", "note": "Share of the whole portfolio.",
+         "parts": [_part(n, _share(v, total), pct(v)) for n, v in held.items()]},
+        {"kind": "bars", "title": "Exposure to each company, looking inside the fund",
+         "note": "Share of the portfolio held directly, and through the fund.",
+         "markName": f"Limit {top:.0f}%",
+         "rows": [_row(e.issuer, _part("Held directly", _share(e.direct, total), pct(e.direct)),
+                       _part("Through a fund", _share(e.via_funds, total), pct(e.via_funds)),
+                       total=pct(e.total), mark={"value": float(top), "say": f"{top:.0f}%"})
+                  for e in seen.ranked()]},
+        {"kind": "bars", "title": "Debt that must be refinanced within 24 months",
+         "note": "Share of the portfolio.", "markName": f"Limit {as_pct(refi['limit'])}%",
+         "rows": [_row("Refinancing", _part("Exposure", as_pct(refi["exposure"]), f"{as_pct(refi['exposure'])}%"),
+                       mark={"value": float(as_pct(refi["limit"])), "say": f"{as_pct(refi['limit'])}%"})]},
+        {"kind": "bars", "title": "Money ready against money needed",
+         "note": "Cash and holdings that can be sold within 30 days, against planned spending and the reserve.",
+         "rows": [_row("Ready", _part("Amount", cash["liquid"], f"{cash['liquid']:,.0f}")),
+                  _row("Needed", _part("Amount", cash["needed"], f"{cash['needed']:,.0f}"))]},
+    ]
+
+
 def _client() -> dict:
     """The invented persona, judged against the policy in force on the test date."""
     from sanad.calc.rules import run_rules
@@ -117,12 +221,14 @@ def _client() -> dict:
     # The policy in force on the test date. The newest one was signed later, and
     # judging an earlier test against it would rewrite what was agreed.
     ips = [v for v in file.ips_history(ref) if v.signed_off_on <= f["as_at"]][-1]
+    results = run_rules(ips.profile, fx.evidence_for(f))
     return {
+        "charts": _client_charts(f, ips.profile, {r.code: r for r in results}),
         "ref": ref, "fictional": True, "asAt": day(f["as_at"].isoformat()),
         "version": ips.version, "signed": day(ips.signed_off_on.isoformat()),
         "rules": [{"code": r.code, "name": r.name,
                    "status": STATUS[r.status.value], "detail": r.detail}
-                  for r in run_rules(ips.profile, fx.evidence_for(f))],
+                  for r in results],
     }
 
 
