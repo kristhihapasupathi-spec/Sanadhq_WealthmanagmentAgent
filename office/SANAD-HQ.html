@@ -684,7 +684,8 @@ body{background:#03060E}
 #vOffice::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px 6px rgba(3,6,14,.6)}
 .deptTag{cursor:pointer;font-size:9.5px;padding:3px 8px}
 .deptTag:hover{border-color:var(--accent);color:#fff}
-#brainTag3d{cursor:pointer;pointer-events:auto}
+#brainTag3d{cursor:pointer;pointer-events:auto;z-index:8}
+@media(max-width:620px){#camHint .wide{display:none}}
 #camHint{top:62px;bottom:auto}
 .nameTag:not(.mini){z-index:6}
 
@@ -721,6 +722,17 @@ body{background:#03060E}
 .cols.charts{margin-bottom:var(--s3)}
 @media(max-width:620px){.cells{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:620px){#vOffice #officeStat{display:none}}
+#roomBar{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:4px;
+  padding:5px;border-radius:999px;background:rgba(7,11,20,.9);border:1px solid var(--edge);backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,.5);animation:roomIn .35s ease}
+#roomBar[hidden]{display:none}
+@keyframes roomIn{from{opacity:0;transform:translate(-50%,-10px)}}
+#roomBar button{background:transparent;border:1px solid transparent;color:#E9DFC6;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer;white-space:nowrap}
+#roomBar button:hover,#roomBar button.on{border-color:var(--accent);color:var(--gold-2)}
+#roomBar div{min-width:200px;text-align:center;line-height:1.25;padding:0 6px}
+#roomBar b{display:block;font-size:12.5px;font-weight:600;letter-spacing:.09em;color:var(--gold-2)}
+#roomBar span{font-size:10.5px;color:var(--text-3)}
+@media(max-width:620px){#roomBar{top:112px;max-width:96vw}#roomBar div{min-width:0;flex:1}#roomBar .wide,#roomBar span{display:none}#roomBar button{padding:7px 9px}}
 #officeHud button,#officeStat,.deptTag,.nameTag,#brainTag3d,#camHint{background:rgba(7,11,20,.88);border-color:var(--edge);color:#E9DFC6}
 #officeHud button:hover{border-color:var(--accent);color:var(--gold-2)}
 #brainTag3d em{color:#B9AF99}
@@ -789,12 +801,20 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
       <div id="officeHud">
         <button id="dayNight">☀ Day</button>
         <button id="resetView">⌂ Reset view</button>
+        <button id="roomsBtn">▦ Rooms</button>
         <button id="camBtn">⟳ Orbit</button>
         <button id="labelsBtn">◉ Labels</button>
         <button id="pauseBtn">⏸ Pause</button>
       </div>
       <div id="loading3d">Loading the office…</div>
-      <div id="camHint">Drag to orbit · shift-drag or right-drag to pan · scroll to zoom</div>
+      <div id="camHint">Drag to orbit · shift-drag or right-drag to pan · scroll to zoom<span class="wide"> · click a room to step in</span></div>
+      <div id="roomBar" hidden>
+        <button id="roomPrev" aria-label="Previous room">◀</button>
+        <div><b id="roomName"></b><span id="roomNo"></span></div>
+        <button id="roomNext" aria-label="Next room">▶</button>
+        <button id="roomTour">⟳ Tour</button>
+        <button id="roomOut" aria-label="Back to the whole building">⤢<span class="wide"> Whole building</span></button>
+      </div>
       <div id="plane" hidden>
         <svg id="links"></svg><div class="ring a"></div><div class="ring b"></div>
         <div id="brain"><div class="core"></div></div>
@@ -3631,9 +3651,14 @@ function fly(dt){
   const k = flight.t * flight.t * (3 - 2 * flight.t), v = flight.a.map((a, i) => a + (flight.b[i] - a) * k);
   camTarget.set(v[0], v[1], v[2]); userZoom = v[3]; camPol = v[4]; camAz = v[5]; if (flight.t >= 1) flight = null;
 }
-function resetView(){ autoCam = false; const b = document.getElementById('camBtn'); if (b) b.classList.add('off'); flyTo(HOME.tx, HOME.tz, 1, HOME.pol); }
+function resetView(){ leaveRoom(); autoCam = false; const b = document.getElementById('camBtn'); if (b) b.classList.add('off'); flyTo(HOME.tx, HOME.tz, 1, HOME.pol); }
 /** Step into a room: the camera goes close enough to see what is on the desk. */
-function visit(id, panel){ const z = Z[id]; flyTo((z.x1 + z.x2) / 2, (z.z1 + z.z2) / 2, Math.max(.2, Math.min(.42, Math.max(z.x2 - z.x1, z.z2 - z.z1) / 36)), .72); if (panel) openPanel(panel); }
+function visit(id, panel){ const z = Z[id]; flyTo((z.x1 + z.x2) / 2, (z.z1 + z.z2) / 2, roomZoom(z), .66); enterRoom(id); if (panel) openPanel(panel); }
+/** How far back to stand so the room fills the view, whatever the window's shape. */
+function roomZoom(z){
+  const v = camera.fov * Math.PI / 180, h = 2 * Math.atan(Math.tan(v / 2) * aspect);
+  return Math.max(.06, Math.hypot(z.x2 - z.x1, z.z2 - z.z1) * .36 / Math.tan(Math.min(v, h) / 2) / fitDist());
+}
 
 const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance'});
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -3682,7 +3707,7 @@ const Z = {
   // without ever crossing the research floor. The two heads who sit at the
   // board table have their offices here, each beside the desk it runs: a head
   // who hides upstairs stops hearing what the desk is finding.
-  bikes:    {x1:-23, z1:9,    x2:-16, z2:16,   label:'BIKE STORE',      floor:'concrete', row:3, door:-19, kind:'work'},
+  majlis:   {x1:-23, z1:9,    x2:-16, z2:16,   label:'CLIENT MAJLIS',   floor:'wood', row:3, door:-19, kind:'work'},
   cafe:     {x1:-16, z1:9,    x2:-1,  z2:16,   label:'CAFÉ',            floor:'concrete', row:3, door:-8,  kind:'work'},
   lobby:    {x1:-1,  z1:9,    x2:7,   z2:16,   label:'RECEPTION',       floor:'concrete', row:3, door:3,   kind:'work'},
   wealth:   {x1:7,   z1:9,    x2:12,  z2:16,   label:'WEALTH MANAGEMENT', floor:'wood', row:3, door:9.5,  kind:'work'},
@@ -3700,7 +3725,7 @@ const CORRIDOR = [[-23,-6.5,23,-3.5],[-23,6,23,9]];   // two circulation bands
 // Floors: oak where people work, dark walnut where they are received, stone
 // where they arrive and walk.
 const FLOORS = {filings:M.walnutFloor, cio:M.walnutFloor, board:M.walnutFloor, command:M.walnutFloor, crco:M.walnutFloor, headwealth:M.walnutFloor, headdigital:M.walnutFloor,
-  bikes:M.paving, cafe:M.stone, lobby:M.stone};
+  majlis:M.walnutFloor, cafe:M.stone, lobby:M.stone};
 Object.entries(Z).forEach(([id, z]) => room.add(B(FLOORS[id] || M.oak, z.x2 - z.x1, .06, z.z2 - z.z1, (z.x1 + z.x2) / 2, .03, (z.z1 + z.z2) / 2)));
 CORRIDOR.forEach(([x1, z1, x2, z2]) => { room.add(B(M.stone, x2 - x1, .06, z2 - z1, 0, .03, (z1 + z2) / 2));
   for (const s of [z1 + .5, z2 - .5]) room.add(B(M.brass, W - .4, .064, .05, 0, .032, s)); });
@@ -3788,24 +3813,22 @@ const clutter = () => G(S(M.black, .42, .015, .13, 0, .79, .12, 0, .006), S(M.bl
 function wallScreen(w, h, kind, hue, k = 1.1){ return G(S(M.black, w+.06, h+.06, .06, 0, 0, 0, 0, .02), mesh(new THREE.PlaneGeometry(w, h), screenMat(kind, hue, k), 0, 0, .035), B(M.led, w*.96, .015, .015, 0, -h/2-.06, -.02)); }
 function table(w, d, m = M.walnut){ return G(S(m, w, .07, d, 0, .75, 0, 0, .03), B(M.brass, w-.08, .015, d-.08, 0, .705, 0), S(M.black, .16, .7, d*.6, -w*.3, .36, 0, 0, .03), S(M.black, .16, .7, d*.6, w*.3, .36, 0, 0, .03)); }
 
-// ── the core: lifts, straight stair, spiral stair ───────────────────────────
+// ── the core: the lifts ───────────────────────────
 // Each piece's footprint as [centre x, z, width, depth], so a test can hold the
 // rooms around it. Move a piece below and this list has to move with it.
 const CORE_PIECES = [
   [-0.2, -1.4, 1.8, 2.2],      // lift shaft, west
   [2.0, -1.4, 1.8, 2.2],       // lift shaft, east
-  [5.62, 1.6, 2.44, 3.9],      // the straight stair with its handrail
-  [6.4, -1.2, 3.1, 3.1],       // the spiral
 ];
 for (const x of [-.2, 2]){
   room.add(B(M.marbleDark, 1.8, WH, 2.2, x, WH/2, -1.4), B(M.cap, 1.84, .1, 2.24, x, WH+.05, -1.4), B(M.brass, 1.3, 2.2, .04, x, 1.13, -.29), B(M.black, .02, 2.2, .05, x, 1.13, -.285), B(M.led, 1.4, .025, .03, x, 2.3, -.28), B(M.lamp, .06, .1, .02, x+.78, 1.2, -.285)); }
-{ const st = new THREE.Group();
-  for (let i=0;i<12;i++) st.add(S(M.wood, 2.2, .07, .36, 0, .16+i*.17, -i*.32, 0, .015), B(M.led, 2, .012, .02, 0, .12+i*.17, -i*.32+.13));
-  for (const s of [-1,1]){ const r = B(M.brass, .05, .05, 4.1, s*1.16, 2.0, -1.78); r.rotation.x = .488; st.add(r); const u = B(M.black, .07, .22, 4.1, s*1.08, .98, -1.8); u.rotation.x = .488; st.add(u);
-    for (let i=0;i<12;i+=2) st.add(Y(M.brass, .012, .012, .9, s*1.16, .62+i*.17, -i*.32, 6)); } put(st, 5.6, 3.4);
-  const sp = G(Y(M.brass, .1, .1, 3.3, 0, 1.65, 0, 16));
-  for (let i=0;i<16;i++){ const a = i*.38, s = S(M.wood, 1.25, .06, .42, Math.cos(a)*.76, .16+i*.185, Math.sin(a)*.76, -a, .015); sp.add(s, Y(M.brass, .012, .012, .9, Math.cos(a)*1.36, .6+i*.185, Math.sin(a)*1.36, 6)); }
-  put(sp, 6.4, -1.2); put(planter(2), 6.4, -3.05); }
+// The CIO's office: a wall of market screens and a table to argue at.
+[4.9, 7.1].forEach((x, i) => put(wallScreen(2.0, 1.15, i ? 'line' : 'candle', i ? '#e6c25a' : '#46d6a8'), x, -3.42, 0, 1.75));
+put(G(B(M.marbleDark, 4.6, .9, .5, 0, .45, 0), S(M.walnut, 4.7, .05, .56, 0, .92, 0, 0, .02), B(M.led, 4.4, .02, .02, 0, .86, .26)), 6, -3.1);
+put(library(3.4, 2.3, .8), 3.42, 3.5, Math.PI/2);
+put(rug(3.4, 2.6, '#4a3424', '#c9a227', 1), 6.2, 3.1); put(table(2.2, 1.1), 6.2, 3.1);
+for (const x of [5.65, 6.75]){ put(chair(), x, 3.95); put(chair(), x, 2.25, Math.PI); }
+
 
 // ═══════════════════════════════════════════════════════ people
 // Dressed the way a Dubai office is: suits, shirts, kanduras and abayas.
@@ -3999,10 +4022,18 @@ put(library(5.6, 2.3, .55), -12.6, 9.36); for (let i=0;i<5;i++) put(G(Y(M.leathe
 [[-4.0,13.4],[-11.2,14.2]].forEach(([x,z]) => { put(rug(3.4, 3.4, '#8a6b4a', '#f0dcb0', 1), x, z); put(G(Y(M.marble,.6,.6,.04,0,.75,0,36), Y(M.brass,.04,.04,.72,0,.37,0,10), Y(M.brass,.3,.32,.03,0,.02,0,24), mug(.2,.77,.1), mug(-.2,.77,-.1), vase(0,.77,0)), x, z); for (let i=0;i<4;i++){ const a = i*Math.PI/2; put(diner(cloth(0x4F6B58)), x+Math.cos(a)*1.1, z+Math.sin(a)*1.1, faceTowards(Math.cos(a), Math.sin(a), 0, 0)); } });
 put(sofa(3, cloth(0x4F6B58), M.sand), -7.4, 15.2, Math.PI); put(lowTable(.45), -7.4, 13.9); put(pottedTree(1.9, 1), -15.3, 15.2); put(pottedTree(1.8, 0), -1.7, 15.2); put(pottedTree(1.7, 2), -1.7, 9.8); put(art(1.5, 1.1, 3), -4.2, 9.16, 0, 1.75);
 
-// Bike store
-for (let i=0;i<6;i++){ const f = cloth([0x7C2F2B,0x23415E,0xD9CDB5,0x2B4A3A,0x2B2A2C,0xA67C35][i]), g = new THREE.Group(), T2 = memo('wheel', () => new THREE.TorusGeometry(.33,.022,8,28));
-  for (const x of [-.52,.52]) g.add(mesh(T2, M.black, x, .4, 0)); const tube = (x1,y1,x2,y2,m=f) => { const l = Math.hypot(x2-x1,y2-y1), o = Y(m,.018,.018,l,(x1+x2)/2,(y1+y2)/2,0,8); o.rotation.z = Math.atan2(y2-y1,x2-x1)-Math.PI/2; g.add(o); };
-  tube(-.52,.4,-.18,.85); tube(-.18,.85,.4,.88); tube(-.05,.42,.4,.88); tube(-.05,.42,-.18,.85); tube(-.52,.4,-.05,.42); tube(.52,.4,.4,.98); g.add(S(M.leather,.24,.05,.12,-.2,.92,0,0,.02), B(M.black,.04,.03,.44,.4,1,0)); put(g, -21.4+(i%3)*2, 11.6+Math.floor(i/3)*2.6, .25, .02); }
+// Client Majlis: where a family sits with its adviser. Low sofas on three
+// sides of a rug, Arabic coffee on the table, and their portfolio on the wall.
+{ const cx = -19.5, cz = 12.9, keepSeed = _seed;   // the guests draw on the random sequence; hand it back untouched
+  put(rug(4.6, 4.2, '#5a3b2a', '#e3b04b', 1), cx, cz);
+  put(sofa(3.6, cloth(0x6B2E2A), M.sand), -22.35, cz, Math.PI/2); put(sofa(3.6, cloth(0x6B2E2A), M.sand), -16.65, cz, -Math.PI/2);
+  put(sofa(3.2, cloth(0x6B2E2A), M.sand), cx, 15.35, Math.PI);
+  put(G(Y(M.walnut, .7, .7, .05, 0, .42, 0, 36), Y(M.brass, .5, .5, .38, 0, .2, 0, 28),
+        Y(M.brass, .09, .12, .26, 0, .58, 0, 18), Y(M.brass, .05, .09, .1, 0, .76, 0, 14), Y(M.brass, .015, .03, .2, .13, .64, 0, 8),   // the dallah
+        ...[0, 1, 2, 3].map(i => Y(M.cream, .035, .028, .05, Math.cos(i * 1.57 + .8) * .38, .47, Math.sin(i * 1.57 + .8) * .38, 12))), cx, cz);
+  put(wallScreen(1.9, 1.05, 'bars', '#e3b04b'), -21.2, 9.2, 0, 1.75); put(art(1.2, 1, 2), -17.2, 9.16, 0, 1.75);
+  put(pottedTree(1.8, 1), -22.4, 9.8); put(pottedTree(1.7, 0), -16.6, 9.8); put(pottedTree(1.6, 2), -22.4, 15.4); put(pottedTree(1.6, 2), -16.6, 15.4);
+  sitter(-22.2, cz + .5, -Math.PI/2, 3); sitter(-16.8, cz - .4, Math.PI/2, 6); _seed = keepSeed; }
 
 // Reception
 put(S(M.marbleDark, 6, 2.5, .14, 0, 1.25, 0, 0, .03), 3, 10.35); { const t = drawn(1024, 256, (g,w,h) => { g.clearRect(0,0,w,h); g.fillStyle = '#ffd68a'; g.font = '600 170px Cinzel,Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SANAD', w/2, h/2+8); }); const p = mesh(new THREE.PlaneGeometry(3.6,.9), new THREE.MeshBasicMaterial({map:t, transparent:true, color:new THREE.Color(1.7,1.7,1.7)}), 3, 1.85, 10.44); p.userData.live = true; p.layers.set(1); scene.add(p); room.add(B(M.led, 5.6, .02, .03, 3, .1, 10.45)); }
@@ -4074,7 +4105,7 @@ for (let i=0;i<64;i++){ const t = i/64*6.283+srndr(-.06,.06), r = srndr(62,150),
   const lightRoom_ = (x1,z1,x2,z2,base,strength) => { g.save(); g.beginPath(); g.rect(X(x1),Q(z1),(x2-x1)*k,(z2-z1)*k); g.clip(); g.fillStyle = `rgba(255,214,160,${base})`; g.fillRect(X(x1),Q(z1),(x2-x1)*k,(z2-z1)*k);
     const nx = Math.max(1,Math.round((x2-x1)/3.4)), nz = Math.max(1,Math.round((z2-z1)/3.4)); for (let i=0;i<nx;i++) for (let j=0;j<nz;j++) pool(x1+(x2-x1)*(i+.5)/nx, z1+(z2-z1)*(j+.5)/nz, 2.7, SOFT, strength);
     for (const [a,b,c,d] of [[x1,z1,1,0],[x2,z1,-1,0],[x1,z1,0,1],[x1,z2,0,-1]]){ const q = g.createLinearGradient(X(a),Q(b),X(a+c*1.5),Q(b+d*1.5)); q.addColorStop(0,`rgba(${WARM},.3)`); q.addColorStop(1,`rgba(${WARM},0)`); g.fillStyle = q; g.fillRect(X(x1),Q(z1),(x2-x1)*k,(z2-z1)*k); } g.restore(); };
-  Object.entries(Z).forEach(([id,z]) => lightRoom_(z.x1,z.z1,z.x2,z.z2, id==='bikes' ? .5 : .4, .42)); CORRIDOR.forEach(([a,b,c,d]) => lightRoom_(a,b,c,d,.36,.3));
+  Object.entries(Z).forEach(([id,z]) => lightRoom_(z.x1,z.z1,z.x2,z.z2, id==='majlis' ? .46 : .4, .42)); CORRIDOR.forEach(([a,b,c,d]) => lightRoom_(a,b,c,d,.36,.3));
   // outside: the building's own glow, the approach, the lamps, the uplit trees
   g.save(); g.beginPath(); g.rect(0,0,2048,1536); g.rect(X(-23.1),Q(-16.1),46.2*k,32.2*k); g.clip('evenodd'); g.fillStyle = 'rgba(120,140,180,.07)'; g.fillRect(0,0,2048,1536);
   for (let x=-22;x<=22;x+=2.2) for (const z of [16.6,-16.6]) pool(x,z,3.6,WARM,.3); for (let z=-15;z<=15;z+=2.2) for (const x of [23.6,-23.6]) pool(x,z,3.6,WARM,.3); pool(3,19,8,SOFT,.6);
@@ -4296,12 +4327,12 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('pointerdown', e => {
   drag = (e.button === 2 || e.button === 1 || e.shiftKey) ? 'pan' : 'orbit';
   lx = e.clientX; ly = e.clientY;
-  autoCam = false; camBtn.classList.add('off'); flight = null; downAt = [e.clientX, e.clientY];
+  autoCam = false; camBtn.classList.add('off'); flight = null; downAt = [e.clientX, e.clientY]; roomDrift = false; stopTour();
   dropHint();
 });
 addEventListener('pointerup', () => { drag = null; });
 // A click that was not a drag: step into the room under the pointer.
-const ROOM_PANEL = {board:'command', headwealth:'wealth', headdigital:'tokenization', bikes:null, cafe:null, lobby:null};
+const ROOM_PANEL = {board:'command', headwealth:'wealth', headdigital:'tokenization', majlis:'wealth', cafe:null, lobby:null};
 canvas.addEventListener('pointerup', e => {
   if (!downAt || e.button || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;
   const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster();
@@ -4332,8 +4363,71 @@ canvas.addEventListener('wheel', e => {
   // Proportional zoom, so each notch feels the same at any distance. Clamped
   // either side of the fitted overview: in close enough to read a desk,
   // out only a little past the whole building.
-  userZoom = Math.min(1.5, Math.max(0.12, userZoom * (1 + Math.sign(e.deltaY) * 0.08)));
+  userZoom = Math.min(1.5, Math.max(0.05, userZoom * (1 + Math.sign(e.deltaY) * 0.08)));
+  roomDrift = false; stopTour(); if (inRoom && userZoom > .7) leaveRoom();
 }, {passive:false});
+
+// ═══════════════════════════════════════════════════════ rooms, close up
+// Every room can be stepped into in turn. Inside, the camera drifts slowly
+// round it, so the desks and the people at them are seen from more than one side.
+const ROOM_ORDER = ['filings', 'research', 'forecast', 'market', 'quality', 'command', 'crco', 'cio', 'board',
+  'majlis', 'cafe', 'lobby', 'wealth', 'headwealth', 'tokenization', 'headdigital'].filter(k => Z[k]);
+let inRoom = null, roomDrift = false, tourIn = 0;
+const roomBar = document.getElementById('roomBar'), tourBtn = document.getElementById('roomTour');
+function enterRoom(id){
+  inRoom = id; roomDrift = true; roomBar.hidden = false;
+  document.getElementById('roomName').textContent = Z[id].label;
+  document.getElementById('roomNo').textContent = `Room ${ROOM_ORDER.indexOf(id) + 1} of ${ROOM_ORDER.length}`;
+}
+function leaveRoom(){ inRoom = null; roomDrift = false; roomBar.hidden = true; stopTour(); }
+function stopTour(){ tourIn = 0; tourBtn.classList.remove('on'); tourBtn.textContent = '⟳ Tour'; }
+function stepRoom(k){ const i = ROOM_ORDER.indexOf(inRoom); visit(ROOM_ORDER[(i + k + ROOM_ORDER.length) % ROOM_ORDER.length]); }
+document.getElementById('roomsBtn').onclick = () => visit(inRoom || ROOM_ORDER[0]);
+document.getElementById('roomPrev').onclick = () => { stopTour(); stepRoom(-1); };
+document.getElementById('roomNext').onclick = () => { stopTour(); stepRoom(1); };
+document.getElementById('roomOut').onclick = resetView;
+tourBtn.onclick = () => { if (tourIn){ stopTour(); return; } tourIn = 7; tourBtn.classList.add('on'); tourBtn.textContent = '⏸ Stop tour'; };
+addEventListener('keydown', e => {
+  if (!inRoom || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || $id('vOffice').hidden) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ stopTour(); stepRoom(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); }
+  if (e.key === 'Escape') resetView();
+});
+function roomTick(dt, elapsed){
+  if (inRoom && roomDrift && !flight && !drag) camAz += elapsed * .07;
+  if (tourIn && !flight && (tourIn -= elapsed) <= 0){ tourIn = 7; stepRoom(1); }
+}
+
+// ═══════════════════════════════════════════════════════ ambient life
+// Decoration only. Nothing here posts a result, writes the activity log or
+// claims any work was done: it keeps the building looking occupied.
+// An aircraft crossing the far sky, its lights blinking.
+const aircraft = (() => {
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array([1, .25, .2, 1, 1, 1]), 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({size:3, sizeAttenuation:false, vertexColors:true, transparent:true, depthWrite:false, fog:false}));
+  pts.frustumCulled = false; scene.add(pts); let x = -160;
+  return (dt, now) => {
+    x += dt * 9; if (x > 160) x = -160; const p = geo.attributes.position.array;
+    p.set([x, 34, -70 - x * .25, x + 1.2, 34, -70.3 - x * .25]); geo.attributes.position.needsUpdate = true;
+    pts.material.opacity = (now % 1400) < 160 ? 1 : .35;
+  };
+})();
+let strollIn = 3, typeIn = 1;
+function ambientTick(dt, now){
+  aircraft(dt, now);
+  if (!dt) return;
+  const all = Object.values(people);
+  if ((typeIn -= dt) <= 0){            // someone at a desk starts typing
+    typeIn = .8 + Math.random() * 1.2;
+    const p = all[Math.floor(Math.random() * all.length)]; if (p && !p.trip) p.busy = Math.max(p.busy, 1.6 + Math.random() * 2);
+  }
+  if ((strollIn -= dt) <= 0 && !document.body.classList.contains('demo')){   // someone walks a note to the committee table
+    strollIn = 5 + Math.random() * 6;
+    const free = all.filter(p => !p.trip && ROUTES[p.team] && ROUTES[p.team].length);
+    const p = free[Math.floor(Math.random() * free.length)];
+    if (p) p.trip = {path:ROUTES[p.team].map(([x, z]) => new THREE.Vector3(x, 0, z)).concat([TABLE.clone()]), leg:0, t:0, phase:'out', wait:0};
+  }
+}
 
 // ═══════════════════════════════════════════════════════ loop
 let lastW = 0, lastH = 0;
@@ -4438,6 +4532,7 @@ function frame(now){
 
   if (autoCam) camAz += dt*0.035;
   fly(elapsed);
+  roomTick(dt, elapsed);
   placeCamera();
 
   for (const [name,p] of Object.entries(people)){
@@ -4520,6 +4615,7 @@ function frame(now){
   // breath so the panel does not look switched off.
   brainGlow.material.opacity = 0.05 + Math.sin(now/1400)*0.015 + brainPulse*0.40;
   if (brainPulse>0) brainPulse -= dt;
+  ambientTick(dt, now);
 
   const w = canvas.clientWidth, h = canvas.clientHeight;
   labelPass(w, h);
