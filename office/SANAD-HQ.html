@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SANAD HQ</title>
+<title>SANAD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -722,6 +722,52 @@ body{background:#03060E}
 .cols.charts{margin-bottom:var(--s3)}
 @media(max-width:620px){.cells{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:620px){#vOffice #officeStat{display:none}}
+/* How it works: one saved answer, played as a relay between the agents */
+body.story #officeHud,body.story #roomBar,body.story #camHint,body.story #officeStat,body.story #saqr,
+body.story #labels3d>:not(.stTag){display:none!important}
+#story{position:absolute;top:14px;right:14px;bottom:14px;width:360px;z-index:8;overflow:auto;padding:16px 16px 12px;border-radius:14px;
+  background:rgba(7,11,20,.92);border:1px solid var(--edge);backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:12.5px;color:var(--text-2)}
+#story[hidden]{display:none}
+.st-head b{display:block;font-size:15px;letter-spacing:.06em;color:var(--gold-2)}
+.st-head span{display:block;font-size:11px;color:var(--text-3);margin-top:2px}
+#stPick{width:100%;margin:10px 0;padding:7px 8px;border-radius:8px;background:#0E1525;color:var(--text);border:1px solid var(--line-soft);font-size:12px}
+#stIntro{font-size:12.5px;line-height:1.5;color:var(--text-2);margin:0 0 10px}
+#stIntro b{color:var(--text)}#stIntro .all{display:block;margin-top:4px;font-size:11px;color:var(--text-3)}
+.src{display:inline-block;margin:0 0 8px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.02em}
+.src.real{background:rgba(10,172,35,.16);color:#7EE08F}.src.invented{background:rgba(226,77,139,.16);color:#F6A9C9}
+.src.test{background:rgba(51,140,237,.18);color:#9CC8F7}.src.planned{background:rgba(255,255,255,.08);color:var(--text-3)}
+#stCast{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+#stCast span{padding:3px 8px;border-radius:999px;border:1px solid var(--line-soft);font-size:11px;color:var(--text-3)}
+#stCast span.on{border-color:var(--accent);color:var(--gold-2);background:rgba(227,176,75,.1)}#stCast span.done{color:var(--text-2);border-color:#2E5A36}
+#stSteps{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:3px}
+#stSteps li{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:7px;color:var(--text-3);font-size:12px}
+#stSteps li i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;border:1px solid var(--line-soft)}
+#stSteps li.done{color:var(--text-2)}#stSteps li.done i{background:#0B7A1B;border-color:#0B7A1B;color:#fff}
+#stSteps li.on{background:rgba(227,176,75,.12);color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}#stSteps li.on i{border-color:var(--accent);color:var(--gold-2)}
+#stNow{font-size:13px;color:var(--text);font-weight:600;margin:4px 0 8px}
+#stWork{min-height:120px;padding:10px 12px;border-radius:10px;background:#0A1222;border:1px solid var(--line-soft)}
+#stWork .ln{margin:0 0 8px;line-height:1.45;animation:stIn .5s ease}
+#stWork .ln b{color:var(--text)}#stWork q{display:block;margin-top:2px;font:11px/1.4 ui-monospace,Consolas,monospace;color:#B9A27A;quotes:none}
+#stWork .big{font-size:24px;font-weight:700;color:var(--gold-2);line-height:1.1}
+#stWork .gate{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:600;font-size:11.5px}
+#stWork .gate.ok{background:#0B7A1B;color:#fff}#stWork .gate.no{background:#C23334;color:#fff}
+#stWork .chart{margin:8px 0 0}#stWork .astable{display:none}
+@keyframes stIn{from{opacity:0;transform:translateY(4px)}}
+.st-file{margin-top:10px}.st-file h5{margin:0 0 6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+#stFile{margin:0;padding:10px 12px 10px 28px;border-radius:10px;background:linear-gradient(160deg,#2A2112,#17120A);border:1px solid #6B5326;color:#EADBB8;font-size:12px;line-height:1.5}
+#stFile li{animation:stIn .5s ease}#stFile li::marker{color:var(--accent)}
+.st-ctl{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.st-ctl button,#stWork .st-go{background:transparent;border:1px solid var(--edge);color:#E9DFC6;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}
+.st-ctl button:hover,#stWork .st-go:hover{border-color:var(--accent);color:var(--gold-2)}
+#stCap{display:none;position:absolute;left:calc((100% - 390px) / 2);bottom:28px;transform:translateX(-50%);z-index:8;max-width:min(640px,calc(100% - 420px));
+  padding:10px 18px;border-radius:12px;background:rgba(3,5,10,.82);color:#F4EEDF;font-size:14.5px;line-height:1.45;text-align:center;
+  border:1px solid rgba(227,176,75,.35);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#stCap[hidden]{display:none}#stCap b{color:var(--gold-2)}
+.stTag{position:absolute;left:0;top:0;padding:4px 10px;border-radius:999px;background:rgba(7,11,20,.92);border:1px solid var(--accent);
+  color:var(--gold-2);font-size:11.5px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.stTag.client{border-color:#E24D8B;color:#F6C2D8}
+#right.flash{box-shadow:inset 0 0 0 2px var(--accent);transition:box-shadow .3s}
+@media(max-width:900px){#story{top:auto;left:8px;right:8px;width:auto;max-height:46%}#stCap{left:50%;bottom:calc(46% + 16px);max-width:92%;font-size:13px}}
 #roomBar{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:4px;
   padding:5px;border-radius:999px;background:rgba(7,11,20,.9);border:1px solid var(--edge);backdrop-filter:blur(10px);
   box-shadow:0 10px 30px rgba(0,0,0,.5);animation:roomIn .35s ease}
@@ -770,9 +816,10 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 <div id="app">
 
   <header id="top">
-    <div class="brand"><svg id="rosette" viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"></svg><b>SANAD <span>HQ</span></b></div>
+    <div class="brand"><svg id="rosette" viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"></svg><b>SANAD</b></div>
     <nav id="nav">
       <button data-v="Office" aria-selected="true">Office</button>
+      <button data-v="Story">How it works</button>
       <button data-v="Companies">Companies</button>
       <button data-v="Client">Client</button>
       <button data-v="Graph">Org Graph</button>
@@ -808,6 +855,17 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
       </div>
       <div id="loading3d">Loading the office…</div>
       <div id="camHint">Drag to orbit · shift-drag or right-drag to pan · scroll to zoom<span class="wide"> · click a room to step in</span></div>
+      <aside id="story" hidden aria-live="polite">
+        <div class="st-head"><b>How SANAD works</b><span id="stNote"></span></div>
+        <select id="stPick" aria-label="Which scenario to play"></select>
+        <div id="stIntro"></div>
+        <div id="stCast" aria-label="The agents in this scenario"></div>
+        <ol id="stSteps"></ol>
+        <div id="stNow"></div>
+        <div id="stWork"></div>
+        <div class="st-file"><h5>Case file</h5><ul id="stFile"></ul></div>
+        <div class="st-ctl"><button id="stPlay">⏸ Pause</button><button id="stNext">Next step ⏭</button><button id="stAgain">↺ Start again</button></div>
+      </aside>
       <div id="roomBar" hidden>
         <button id="roomPrev" aria-label="Previous room">◀</button>
         <div><b id="roomName"></b><span id="roomNo"></span></div>
@@ -916,7 +974,7 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 <script>
 /* SANAD-DATA:START written by `sanad office`, do not edit */
 const SANAD = {
- "built": "21 Dec 2026",
+ "built": "23 Dec 2026",
  "facts": 1624,
  "pages": {
   "spent": 45,
@@ -1977,6 +2035,195 @@ const SANAD = {
     "detail": "Withdrawals are covered"
    }
   ]
+ },
+ "cases": {
+  "token-disclosure-check": {
+   "ok": true,
+   "testInputs": true,
+   "value": {
+    "token": "TOK-PROP-001",
+    "claimed": 130000000.0,
+    "filed": 100000000.0,
+    "supported": false,
+    "verdict": "not supported by the filing"
+   }
+  },
+  "token-liquidity-claim": {
+   "ok": true,
+   "testInputs": true,
+   "value": {
+    "advertised_days": 1,
+    "observed_days": 95,
+    "used": 95,
+    "verified": true,
+    "overstated_by": 94
+   }
+  },
+  "token-fee-stack": {
+   "ok": true,
+   "testInputs": true,
+   "value": {
+    "gross": 0.08,
+    "fees": {
+     "platform": 0.015,
+     "management": 0.0125,
+     "custody": 0.005
+    },
+    "drag": 0.0325,
+    "net": 0.0475
+   }
+  },
+  "token-suitability-check": {
+   "ok": true,
+   "testInputs": true,
+   "value": {
+    "breaches": [
+     {
+      "kind": "instrument",
+      "detail": "token is not in the permitted list (cash, etf, share, sukuk)",
+      "policy": "Permitted instruments, as signed on the IPS",
+      "verified": true
+     },
+     {
+      "kind": "return",
+      "detail": "net 4.75% after 3.25% of fees, against a required 6% (gross was 8%)",
+      "policy": "Required return",
+      "verified": true
+     },
+     {
+      "kind": "liquidity",
+      "detail": "95 days to exit against a 30-day limit",
+      "policy": "Maximum days to exit",
+      "verified": true
+     },
+     {
+      "kind": "concentration",
+      "detail": "40% of the portfolio in DEV_A against a 30% single-issuer limit",
+      "policy": "Single-issuer limit",
+      "verified": true
+     }
+    ],
+    "count": 4
+   }
+  },
+  "bank-valuation": {
+   "ok": true,
+   "testInputs": true,
+   "value": {
+    "justified_pb": 1.4390243902439024,
+    "roe": 0.148,
+    "cost_of_equity": 0.112
+   }
+  },
+  "sharia-multi-method": {
+   "ok": true,
+   "testInputs": true,
+   "value": {
+    "company": "Developer A",
+    "results": [
+     {
+      "company": "Developer A",
+      "methodology": "Market-cap basis (AAOIFI-style)",
+      "leases_counted": false,
+      "verdict": "pass",
+      "tests": [
+       {
+        "name": "debt / market_cap",
+        "ratio": 0.2948717948717949,
+        "threshold": 0.3,
+        "passed": true
+       }
+      ],
+      "notes": [
+       "Within 3.0pp of the threshold — early warning"
+      ]
+     },
+     {
+      "company": "Developer A",
+      "methodology": "Market-cap basis (AAOIFI-style)",
+      "leases_counted": true,
+      "verdict": "fail",
+      "tests": [
+       {
+        "name": "debt / market_cap",
+        "ratio": 0.3525641025641026,
+        "threshold": 0.3,
+        "passed": false
+       }
+      ],
+      "notes": [
+       "Lease liabilities counted as debt"
+      ]
+     },
+     {
+      "company": "Developer A",
+      "methodology": "Total-assets basis (index-provider style)",
+      "leases_counted": false,
+      "verdict": "pass",
+      "tests": [
+       {
+        "name": "debt / total_assets",
+        "ratio": 0.24468085106382978,
+        "threshold": 0.33,
+        "passed": true
+       }
+      ],
+      "notes": []
+     },
+     {
+      "company": "Developer A",
+      "methodology": "Total-assets basis (index-provider style)",
+      "leases_counted": true,
+      "verdict": "pass",
+      "tests": [
+       {
+        "name": "debt / total_assets",
+        "ratio": 0.2925531914893617,
+        "threshold": 0.33,
+        "passed": true
+       }
+      ],
+      "notes": [
+       "Lease liabilities counted as debt"
+      ]
+     },
+     {
+      "company": "Developer A",
+      "methodology": "Averaged market-cap basis",
+      "leases_counted": false,
+      "verdict": "pass",
+      "tests": [
+       {
+        "name": "debt / avg_market_cap_36m",
+        "ratio": 0.3194444444444444,
+        "threshold": 0.33,
+        "passed": true
+       }
+      ],
+      "notes": [
+       "Within 3.0pp of the threshold — early warning"
+      ]
+     },
+     {
+      "company": "Developer A",
+      "methodology": "Averaged market-cap basis",
+      "leases_counted": true,
+      "verdict": "fail",
+      "tests": [
+       {
+        "name": "debt / avg_market_cap_36m",
+        "ratio": 0.3819444444444444,
+        "threshold": 0.33,
+        "passed": false
+       }
+      ],
+      "notes": [
+       "Lease liabilities counted as debt"
+      ]
+     }
+    ]
+   }
+  }
  }
 };
 /* SANAD-DATA:END */
@@ -2952,9 +3199,13 @@ function drawCoverage(){
 function go(v,skill){
   if (innerWidth <= 1080) document.querySelectorAll('.pane.open').forEach(p=>p.classList.remove('open'));
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  // "How it works" is the office itself, playing one saved answer as a film
+  const story = v === 'Story'; if (story) v = 'Office';
   document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
   document.getElementById('v'+v).classList.add('on');
   document.body.classList.toggle('alt', v!=='Office');
+  document.body.classList.toggle('story', story);
+  if (window.officeStory) story ? window.officeStory.start() : window.officeStory.stop();
   if(v==='Graph') drawGraph();
   if(v==='Skills') drawSkills(skill);
   if(v==='Coverage') drawCoverage();
@@ -4245,7 +4496,7 @@ brainTag.onclick = openStore;
 let brainPulse = 0;
 window.office3dEvent = function(ev){
   const p = people[ev.who];
-  if (p){
+  if (p && !document.body.classList.contains('story')){
     p.busy = 2.8;
     const t = tags[ev.who];
     if (t){ t.classList.add('working'); setTimeout(()=>t.classList.remove('working'),2800); }
@@ -4421,13 +4672,239 @@ function ambientTick(dt, now){
     typeIn = .8 + Math.random() * 1.2;
     const p = all[Math.floor(Math.random() * all.length)]; if (p && !p.trip) p.busy = Math.max(p.busy, 1.6 + Math.random() * 2);
   }
-  if ((strollIn -= dt) <= 0 && !document.body.classList.contains('demo')){   // someone walks a note to the committee table
+  if ((strollIn -= dt) <= 0 && !document.body.classList.contains('demo') && !document.body.classList.contains('story')){   // someone walks a note to the committee table
     strollIn = 5 + Math.random() * 6;
     const free = all.filter(p => !p.trip && ROUTES[p.team] && ROUTES[p.team].length);
     const p = free[Math.floor(Math.random() * free.length)];
     if (p) p.trip = {path:ROUTES[p.team].map(([x, z]) => new THREE.Vector3(x, 0, z)).concat([TABLE.clone()]), leg:0, t:0, phase:'out', wait:0};
   }
 }
+
+// ═══════════════════════════════════════════════════════ how it works: the relay
+// One saved answer, played as a film. The agent who finished a step carries
+// the case file to the next room and hands it over; the panel shows the work
+// that desk did, word for word from the saved run. Nothing here is generated:
+// every line comes from the SANAD data block, and the page says it is a replay.
+const story = (() => {
+  const el = id => document.getElementById(id);
+  const ui = {box:el('story'), pick:el('stPick'), intro:el('stIntro'), cast:el('stCast'), steps:el('stSteps'), now:el('stNow'), work:el('stWork'), file:el('stFile'), cap:{innerHTML:'', hidden:true}, play:el('stPlay')};
+  const goldFile = new THREE.Group(); goldFile.visible = false; scene.add(goldFile);
+  goldFile.add(B(std(0xC99A3A, .45, .6), .36, .035, .26, 0, 0, 0), B(std(0xF3E6C6, .9, 0), .32, .012, .22, .015, .024, 0), B(std(0x8A1F2A, .6, 0), .05, .04, .27, -.15, .005, 0));
+  // the people at the board table who are not on the floor plan: the client and her adviser
+  const extrasAtBoard = new THREE.Group(); extrasAtBoard.visible = false; room.add(extrasAtBoard);
+  const seatAt = (look, x, z) => { const g = figure(look, true, true); g.position.set(x, 0, z); g.rotation.y = faceTowards(x, z, 19.2, 1.25); extrasAtBoard.add(g); return g; };
+  const client = seatAt({style:'abaya', skin:lin(0xC98F66), hair:lin(0x1B1410), top:lin(0x15161A), leg:lin(0x15161A)}, 19.2, 2.6);
+  const adviser = seatAt({style:'suit', skin:lin(0xD29B72), hair:lin(0x2C1C12), top:lin(0x3A4351), leg:lin(0x20242C)}, 19.2, -0.1);
+  const tags = [0, 1].map(i => { const d = document.createElement('div'); d.className = 'stTag' + (i ? ' client' : ''); d.style.opacity = 0; document.getElementById('labels3d').append(d); return d; });
+
+  // walking routes: out of one room by its own door, along the corridor, in by the next room's door
+  // walking routes: out of one room by its own door, along the corridors, in by the next room's door
+  const MDR = Z.command, A2 = ROWDOOR[2];
+  const outOf = id => {
+    if (id === 'command') return [[-4.6, 1.6], [-4.6, -2.2], [MDR.door, A2.aisle], [MDR.door, A2.corr]];
+    const r = routeFrom(id), z = Z[id], c = ROWDOOR[z.row].corr; return r.slice(0, r.findIndex(([x, q]) => x === z.door && q === c) + 1); };
+  // the client floor reaches the corridor upstairs through the committee room, as every route does
+  const UP = [[MDR.door, ROWDOOR[3].corr], [MDR.door, MDR.z2 - .9], [-3.8, MDR.z2 - .9], [-3.8, -1.9], [MDR.door, A2.aisle], [MDR.door, A2.corr]];
+  const INTO_BOARD = [[Z.board.door, A2.corr], [Z.board.door, A2.aisle], [22.7, -1.3], [22.7, 1.25]];
+  const floorOf = id => id === 'command' ? 2 : Z[id].row === 3 ? 3 : 2;
+  const route = (a, b, to) => {
+    let pts = [];
+    if (a !== b){ const from = outOf(a), into = b === 'board' ? INTO_BOARD : outOf(b).reverse();
+      pts = [...from, ...(floorOf(a) === floorOf(b) ? [] : floorOf(a) === 3 ? UP : [...UP].reverse()), ...into]; }
+    if (to && b !== 'board') pts.push([to.home.x + .55, to.home.z + .85]);      // stand just behind their chair
+    return pts.map(([x, z]) => new THREE.Vector3(x, 0, z)); };
+  const deskOf = p => new THREE.Vector3(p.home.x - .3, .8, p.home.z - .5);
+  const BOARD_TABLE = new THREE.Vector3(21.2, .81, 1.25);
+
+  // ── four scenarios: between them every agent in the building appears ──────
+  // Each step says where its content comes from: a filing SANAD read, the
+  // invented client, a skill's own test case, or something not built yet.
+  const SRC = {real:'From the filings SANAD read', invented:'Invented client', test:'Test case: the skill run on its own test inputs, not a real company', planned:'Not working yet'};
+  const roomOf = who => people[who].team;
+  const beat = (who, title, src, lines, file, more) => ({who, room:roomOf(who), title, src, lines, file, ...more});
+  const decide = what => `<b>Your decision.</b> ${what}<br><button class="st-go" onclick="document.getElementById('right').classList.add('open','flash');setTimeout(()=>document.getElementById('right').classList.remove('flash'),2500)">Open your decisions →</button>`;
+  const pc = (v, d = 1) => `${(v * 100).toFixed(d)}%`;
+  const listOf = text => text.replace(/^.*has read /, '').replace(/\.$/, '').split(/(?<=\)), /);
+  const figs = a => a.inputs.map(i => `<b>${esc(cap(i.label))}</b> ${esc(i.value)} · ${esc(i.when)} · page ${i.page}<q>“${esc(i.quote)}”</q>`);
+
+  function scenarioCompany(){
+    const c = companyById('aldar'), a = c.answers.find(x => x.id === 'corporate-leverage'), ok = a.gate === 'ALLOWED';
+    return {name:'Scenario 4 · Before Aldar goes on the client list', src:'real',
+      intro:`An adviser wants to offer <b>Aldar</b> shares and sukuk to clients. First: <b>is its debt manageable?</b> (An example question; the figures are from Aldar's own filings.) SANAD reads them, works it out, seals a forecast, checks it, and a person decides.`,
+      steps:[
+        beat('Coordinator — Saqr', 'Take the question and route it', 'real', [`<b>Adviser asks</b><br>Before we offer Aldar to clients: is its debt manageable?`, `<b>Saqr turns it into what can be checked</b><br>${esc(askFor(c, a.id))}`, `Routed to the Filings Room. ${c.pagesSpent} pages of Aldar's filings are already read.`], 'Question: how leveraged is Aldar?'),
+        beat('Filings Reader', 'Read the filing', 'real', figs(a), `${a.inputs.length} figures read, each with its page and quote`),
+        beat('Debt & Sukuk Detective', 'Work out the answer', 'real', [`<div class="big">${esc(a.value.big)}</div>${esc(a.value.what)}`, esc(a.sentence), ...(a.charts[0] ? [chartHtml(a.charts[0])] : [])], `Answer: ${a.value.big} ${a.value.what}`),
+        beat('Forecaster', 'Seal a forecast before the results', 'real', [...c.forecasts.map(f => `<b>${esc(cap(f.label))} ${esc(f.when)}</b> ${esc(f.value)}<br>sealed ${esc(f.made)} · ${esc(f.result.toLowerCase())}`), 'Sealed forecasts cannot be edited. Each is scored when the results are published.'], `${c.forecasts.length} forecasts sealed, to be scored on the results`),
+        beat('Fact Checker', 'Check it and find the weak point', 'real', a.weak.map(w => `<b>${esc(w.title)}</b><br>${esc(w.detail)}`), `Weakest point: ${a.weak[0] ? a.weak[0].title.toLowerCase() : 'none'}`),
+        beat('Chief Risk & Compliance Officer', 'Decide if it may be published', 'real', [`<span class="gate ${ok ? 'ok' : 'no'}">${ok ? '✓ Publish gate: allowed' : '✕ Publish gate: blocked'}</span>`, `<b>How far it can move</b><br>${esc(a.break)}`], ok ? 'Publish gate: allowed' : 'Publish gate: blocked'),
+        beat('Chief Investment Officer', 'Sign off the cost', 'real', [`<b>${c.pagesSpent} pages</b> read for ${esc(c.name)}`, `<b>${SANAD.pages.spent} of ${SANAD.pages.limit}</b> pages of the whole budget used`], `Cost: ${c.pagesSpent} pages`),
+        {...beat('Chief Investment Officer', 'Put it to the committee', 'real', [`<b>Chief Investment Officer presents</b><br>${esc(a.sentence)}`, `<b>Risk &amp; Compliance</b><br>Gate ${ok ? 'allowed' : 'blocked'}; weakest point: ${esc((a.weak[0] || {title:'none'}).title.toLowerCase())}.`, decide('Approve it before Aldar goes on the list offered to clients, or send it back.')], 'Sent to you for a decision'), room:'board', board:true},
+      ]};
+  }
+  function scenarioBank(){
+    const c = companyById('dib'), rb = c.answers.find(x => x.id === 'bank-capital-rebuild'), ch = c.answers.find(x => x.id === 'bank-capital-change');
+    const r = c.refusals.find(x => x.id === 'bank-capital-headroom'), need = listOf(r.text), v = SANAD.cases['bank-valuation'].value;
+    const other = (companyById('enbd').answers.find(x => x.id === 'bank-capital-headroom') || {inputs:[]}).inputs.filter(i => /CBUAE minimum/.test(i.label));
+    const at1 = ch.inputs.filter(i => /Additional Tier 1/.test(i.label)), bn = s => `AED ${(parseFloat(s.replace(/,/g, '')) / 1e6).toFixed(2)} billion`;
+    return {name:'Scenario 3 · Is the profit on my bank sukuk safe?', src:'real',
+      intro:`A client holds <b>Dubai Islamic Bank's perpetual sukuk</b> (Additional Tier 1). The profit on these can be cancelled, and is restricted when a bank's capital falls into its regulatory buffers. So the client's question is a question about the bank's capital. (An example question; the figures are from the bank's own filings.)`,
+      steps:[
+        beat('Coordinator — Saqr', 'Take the client\'s question', 'real', [`<b>Client asks</b><br>Is the profit on my Dubai Islamic Bank perpetual sukuk safe?`, `<b>Saqr turns it into what can be checked</b><br>1. How strong is the bank's capital?<br>2. Why did it move?<br>3. How far is it above the regulator's minimum?`], 'Client question: is the profit on the perpetual sukuk safe?'),
+        beat('Filings Reader', 'Read the capital table', 'real', [...c.documents.map(d => `<b>${esc(d.doc)}</b><br>${d.facts} facts from pages ${d.pages.join(', ')}`), ...at1.map((i, k) => `<b>Additional Tier 1 capital</b>, ${k ? 'end of 2025' : 'a year earlier'}: ${bn(i.value)} · page ${i.page}`), 'This is the layer made of perpetual instruments like the client\'s.'], `Capital table read from page 204; Additional Tier 1 ${bn(at1[1].value)}`),
+        beat('Business Health Checker', 'Rebuild the ratio and explain the change', 'real', [`<div class="big">${esc(rb.value.big)}</div>${esc(rb.sentence)}`, `<div class="big">${esc(ch.value.big)}</div>${esc(ch.sentence)}`, ...(ch.charts[0] ? [chartHtml(ch.charts[0])] : [])], `Ratio ${rb.value.big}, and why it moved`),
+        beat('Valuer', 'What the bank\'s shares are worth', 'test', [`For clients who also hold the shares. On the skill's own test inputs:`, `<b>Return on equity</b> ${pc(v.roe)} · <b>cost of equity</b> ${pc(v.cost_of_equity)}`, `<div class="big">${v.justified_pb.toFixed(2)}x</div>justified price to book`, `Not yet run on Dubai Islamic Bank's own figures.`], 'Valuation: test case only, not yet on this bank'),
+        beat('Fact Checker', 'Question 3: how far above the minimum?', 'real', [`<b>Needs</b><br>${need.map(esc).join('<br>')}`, `<span class="gate no">✕ None of these is in anything read for this bank</span>`, `Emirates NBD's filing states its own minimums (${other.map(i => esc(i.value)).join(' / ')}). They belong to Emirates NBD, so they are not borrowed.`], 'Question 3: cannot be answered, nothing borrowed'),
+        beat('Chief Risk & Compliance Officer', 'Publish what is proven, and the refusal', 'real', [`<span class="gate ok">✓ ${esc(rb.value.big)} and why it moved: allowed</span>`, `<span class="gate no">✕ Distance from the minimum: refused</span><q>${esc(r.text)}</q>`], 'Two answers allowed, one refusal published'),
+        beat('Chief Investment Officer', 'Spend nothing on a guess', 'real', [`<b>0 pages</b> spent on the refused question`, `<b>${SANAD.pages.spent} of ${SANAD.pages.limit}</b> pages of the whole budget used`], 'Cost of the refusal: 0 pages'),
+        {...beat('Chief Investment Officer', 'Answer the client plainly', 'real', [`<b>What we can tell the client</b><br>The bank's total capital ratio is ${esc(rb.value.big)}, down from ${esc(ch.value.big.split(' ')[0])} a year earlier, and its Additional Tier 1 layer is ${bn(at1[1].value)}.`, `<b>What we cannot tell them yet</b><br>How close the bank is to the point where profit on the sukuk can be restricted: its minimums are in nothing read.`, decide('Send the client this answer with its limits, or first find the filing with the minimums.')], 'Sent to you for a decision'), room:'board', board:true},
+      ]};
+  }
+  function scenarioClient(){
+    const k = SANAD.client, by = s => k.rules.filter(r => r.status === s), seen = k.charts[1], dev = seen.rows[0];
+    const part = n => (dev.parts.find(x => x.name === n) || {say:'0%'}).say, sh = SANAD.cases['sharia-multi-method'].value;
+    const broken = by('Broken'), unknown = by('Unknown');
+    return {name:'Scenario 1 · Review a client\'s portfolio', src:'invented',
+      intro:`An <b>invented client</b> and her signed investment policy. SANAD looks inside her fund, screens for Sharia, tests all 12 of her limits, and meets her with the results.`,
+      steps:[
+        beat('Client Interviewer', 'Open the client file', 'invented', [`<b>Client ${esc(k.ref)}</b> (invented)<br>policy version ${esc(k.version)}, signed ${esc(k.signed)}`, chartHtml(k.charts[0])], `Client file: policy version ${k.version}`),
+        beat('Market, Funds & Sharia Checker', 'Look inside the fund', 'invented', [`<b>Held directly</b>: ${esc(dev.label)} ${esc(part('Held directly'))}`, `<b>Inside the fund</b>: another ${esc(part('Through a fund'))}`, `<b>True exposure: ${esc(dev.label)} ${esc(dev.total)}</b> against a ${esc(dev.mark.say)} limit`, chartHtml(seen)], `True exposure ${dev.label} ${dev.total}`),
+        beat('Market, Funds & Sharia Checker', 'Screen for Sharia, by more than one method', 'test', [`${esc(sh.company)}, on the skill's own test inputs:`, ...sh.results.map(x => `<span class="gate ${x.verdict === 'pass' ? 'ok' : 'no'}">${x.verdict === 'pass' ? '✓' : '✕'} ${esc(x.verdict)}</span> ${esc(x.methodology)}${x.leases_counted ? ', leases counted as debt' : ''}`), 'The methods disagree, so SANAD shows every verdict instead of picking one.'], 'Sharia: methods disagree on the test case'),
+        beat('Chief Risk & Compliance Officer', 'Test all 12 limits', 'invented', [`<b>${by('Kept').length} kept · ${broken.length} broken · ${by('Watch').length + by('Note').length} to watch or note · ${unknown.length} unknown</b>`, ...broken.map(r => `<span class="gate no">✕ ${esc(r.code)} ${esc(r.name)}</span><br>${esc(r.detail)}`), `<b>Not tested, so not passed</b><br>${unknown.map(r => `${esc(r.code)} ${esc(r.name)}`).join(' · ')}`], `${broken.length} limits broken, ${unknown.length} cannot be tested`),
+        beat('Report Writer', 'Write her report in Arabic and English', 'planned', ['Writes the client report in Arabic and English.', '<b>Not working yet:</b> it needs a language model. The facts it would use are the ones above.'], 'Client report: not written yet'),
+        {...beat('Report Writer', 'Meet the client', 'invented', [`<b>Head of Wealth, to the client</b><br>You hold ${esc(dev.label)} at ${esc(part('Held directly'))}; counting your fund it is ${esc(dev.total)}, over your ${esc(dev.mark.say)} limit.`, ...broken.slice(1).map(r => `<b>Risk &amp; Compliance</b><br>${esc(r.name)}: ${esc(r.detail)}`), decide('SANAD sets out the breaches; a person decides what to sell or accept.')], 'Sent to you for a decision'), room:'board', board:true, client:true},
+      ]};
+  }
+  function scenarioToken(){
+    const C = SANAD.cases, d = C['token-disclosure-check'].value, l = C['token-liquidity-claim'].value, f = C['token-fee-stack'].value, s = C['token-suitability-check'].value;
+    const k = SANAD.client, dev = k.charts[1].rows[0], aed = n => `AED ${(n / 1e6).toLocaleString('en-US')} million`;
+    const conc = s.breaches.find(b => b.kind === 'concentration');
+    return {name:'Scenario 2 · The same client is offered a property token', src:'test',
+      intro:`<b>Client ${esc(k.ref)}</b> (invented) is offered a <b>tokenised Dubai Marina tower</b> (a test case: the token is fictional). SANAD treats it like any other holding: it checks the claims against the filing, takes off the fees, uses the measured exit, looks through to <b>who built it</b>, and tests it against the policy she signed.`,
+      steps:[
+        beat('Client Interviewer', 'Take the offer to the client file', 'test', [`<b>Offer</b><br>${esc(d.token)}, a tokenised residential tower, Dubai Marina (fictional)`, `<b>Proposed</b><br>40% of her portfolio`, `<b>Her policy</b><br>version ${esc(k.version)}, signed ${esc(k.signed)}: shares, sukuk, funds and cash only · exit within 30 days · 6% return needed · 30% per issuer`], `Offer: ${d.token}, checked against policy version ${k.version}`),
+        beat('Token Verifier', 'Check its claims against what was filed', 'test', [`<b>Token says the tower is worth</b> ${aed(d.claimed)}`, `<b>The developer's audited balance sheet says</b> ${aed(d.filed)}`, `<span class="gate no">✕ ${esc(cap(d.verdict))}</span>`, `<b>Advertised exit</b> ${l.advertised_days} day · <b>measured</b> ${l.observed_days} days`, `<span class="gate no">✕ Exit overstated by ${l.overstated_by} days</span>`], `Value claim not supported; exit ${l.observed_days} days, not ${l.advertised_days}`),
+        beat('Wrapper Analyst', 'Take off the fees', 'test', [`<b>Headline return</b> ${pc(f.gross)}`, ...Object.entries(f.fees).map(([n, v]) => `− ${esc(cap(n))} fee ${pc(v, 2)}`), `<div class="big">${pc(f.net, 2)}</div>what she would keep, against the 6% she needs`], `Net ${pc(f.net, 2)} after fees`),
+        beat('Debt & Sukuk Detective', 'Look through to the builder', 'test', [`<b>Sponsor</b> DEV_A`, `A token on one tower is a bet on one developer. A new wrapper is not diversification.`, `<b>She already holds DEV_A at ${esc(dev.total)}</b>, counting her fund, against a ${esc(dev.mark.say)} limit.`, ...(conc ? [`<span class="gate no">✕ ${esc(conc.detail)}</span>`] : [])], `Sponsor is DEV_A: already ${dev.total} of her portfolio`),
+        beat('Chief Risk & Compliance Officer', 'Test it against her signed policy', 'test', [`<span class="gate no">✕ ${s.count} breaches of her policy</span>`, ...s.breaches.map(b => `<b>${esc(b.policy)}</b><br>${esc(b.detail)}`), 'SANAD lists breaches. It does not recommend: that is licensed advice.'], `${s.count} breaches of her signed policy`),
+        beat('Market, Funds & Sharia Checker', 'Is the token Sharia-compliant?', 'planned', ['A token does not inherit the ruling of the building it sits on; the wrapper has to be screened too.', '<b>Not working yet:</b> it needs the token\'s offering document, which this test case does not have.'], 'Sharia screen of the token: not done yet'),
+        {...beat('Chief Risk & Compliance Officer', 'Meet the client', 'test', [`<b>Head of Wealth, to the client</b><br>The token values the tower at ${aed(d.claimed)}; the developer's own accounts say ${aed(d.filed)}. It says you can sell in ${l.advertised_days} day; in practice it took ${l.observed_days}. After fees you would keep ${pc(f.net, 2)}, not ${pc(f.gross)}. And it is built by DEV_A, where you are already over your limit.`, decide('SANAD sets out the breaches; the client and her adviser decide.')], 'Sent to you for a decision'), room:'board', board:true, client:true},
+      ]};
+  }
+  let on = false, run = null, held = false;
+  const FILMS = [scenarioClient, scenarioToken, scenarioBank, scenarioCompany].map(f => f());
+  const everyone = TEAMS.flatMap(x => x.agents.map(g => g.n)).filter(n => people[n]);
+  const shown = new Set(FILMS.flatMap(f => f.steps.map(s => s.who)));
+  ui.pick.innerHTML = FILMS.map((f, i) => `<option value="${i}">${esc(f.name)}</option>`).join('');
+  el('stNote').textContent = `A replay of the saved run of ${SANAD.built}. Every line is copied from that run; nothing is generated here.`;
+
+  function home(p){ p.trip = null; p.grp.position.copy(p.home); p.grp.position.y = 0; p.grp.rotation.y = 0; p.sit.visible = true; p.stand.visible = false; p.busy = 0;
+    ['legL', 'legR', 'sArmL', 'sArmR'].forEach(k => { if (p[k]) p[k].rotation.x = 0; }); }
+  function begin(){
+    Object.values(people).forEach(home);
+    const film = FILMS[+ui.pick.value || 0];
+    run = {steps:film.steps, i:0, phase:'work', t:0, carrier:null};
+    ui.intro.innerHTML = `<span class="src ${film.src}">${esc(SRC[film.src])}</span><br>${film.intro}<span class="all">Across the four scenarios, ${everyone.filter(n => shown.has(n)).length} of the ${everyone.length} agents appear.</span>`;
+    const cast = [...new Set(film.steps.map(s => s.who))];
+    ui.cast.innerHTML = cast.map(n => `<span data-n="${esc(n)}">${esc(n)}</span>`).join('');
+    ui.steps.innerHTML = run.steps.map((s, i) => `<li><i>${i + 1}</i>${esc(s.title)}</li>`).join('') + `<li><i>✓</i>Your decision</li>`;
+    ui.file.innerHTML = ''; extrasAtBoard.visible = false; startWork();
+  }
+  const step = () => run.steps[run.i], person = s => people[s.who];
+  function show(){
+    const now = run.phase === 'end' ? '' : step().who, done = new Set(run.steps.slice(0, run.i).map(s => s.who));
+    [...ui.cast.children].forEach(c => { c.className = c.dataset.n === now ? 'on' : done.has(c.dataset.n) || run.phase === 'end' ? 'done' : ''; });
+    [...ui.steps.children].forEach((li, i) => { li.className = i < run.i || run.phase === 'end' ? 'done' : i === run.i ? 'on' : ''; });
+    if (run.phase === 'end') ui.steps.lastElementChild.className = 'on';
+  }
+  function startWork(){
+    const s = step(), p = person(s); run.phase = 'work'; run.t = 0; run.shown = 0;
+    run.len = s.board ? 4.5 * s.lines.length : Math.min(10, 3.5 + s.lines.length * 1.6);
+    if (!s.board){ p.busy = run.len; goldFile.position.copy(deskOf(p)); goldFile.rotation.set(0, .3, 0); }
+    goldFile.visible = true;
+    ui.now.textContent = `${s.who} · ${Z[s.room].label.toLowerCase().replace(/(^|\s)\S/g, m => m.toUpperCase())}`;
+    ui.work.innerHTML = `<span class="src ${s.src}">${esc(SRC[s.src])}</span>`; show();
+  }
+  function startWalk(){
+    const s = step(), next = run.steps[run.i + 1], p = person(s);
+    if (next.who === s.who && !next.board){ const li = document.createElement('li'); li.textContent = s.file; ui.file.append(li); run.i++; startWork(); return; }   // same agent, next task
+    run.phase = 'walk'; run.carrier = p; held = false;
+    const li = document.createElement('li'); li.textContent = s.file; ui.file.append(li);
+    const path = route(s.room, next.room, next.board ? null : person(next)), len = path.reduce((n, q, i) => n + (i ? q.distanceTo(path[i - 1]) : 0), 0);
+    p.trip = {path, leg:0, t:0, phase:'out', wait:0, fast:Math.max(1.9, len / 24)};      // no walk longer than about 8 seconds
+    if (next.board){ extrasAtBoard.visible = !!next.client; }
+    ui.cap.innerHTML = next.board ? `The <b>${esc(s.who)}</b> takes the case file to the <b>Board Room</b>.`
+      : `The <b>${esc(s.who)}</b> carries the case file to <b>${esc(next.who)}</b>.`;
+  }
+  function finish(){
+    run.phase = 'end'; show();
+    const li = document.createElement('li'); li.textContent = step().file; ui.file.append(li);
+    ui.cap.innerHTML = 'The case file is with <b>you</b>. Approve or reject it in <b>Your decisions</b>.';
+  }
+  function next(){
+    if (!run) return;
+    if (run.phase === 'hand'){ run.t = 99; return; }          // the tick finishes the handover next frame
+    if (run.phase === 'work'){ const s = step(); ui.work.innerHTML = `<span class="src ${s.src}">${esc(SRC[s.src])}</span>` + s.lines.map(l => `<div class="ln">${l}</div>`).join(''); run.shown = step().lines.length;
+      if (run.i + 1 < run.steps.length) startWalk(); else finish(); return; }
+    if (run.phase === 'walk'){ const s = step(), nx = run.steps[run.i + 1], p = run.carrier, T = p.trip;
+      if (T){ p.grp.position.copy(T.path[T.path.length - 1]); T.leg = T.path.length; T.t = 0; } arrive(); }
+  }
+  function arrive(){                // the carrier has reached the next desk: hand the file over
+    const p = run.carrier, T = p.trip; held = true; if (T){ T.wait = 1e9; }
+    run.i++; const s = step();
+    if (s.board){ goldFile.position.copy(BOARD_TABLE); }
+    else { goldFile.position.copy(deskOf(person(s))); ui.cap.innerHTML = `<b>${esc(run.steps[run.i - 1].who)}</b> hands the file to <b>${esc(s.who)}</b>.`; }
+    run.phase = 'hand'; run.t = 0;
+  }
+  const v3 = new THREE.Vector3(), aim = new THREE.Vector3();
+  function tagAt(d, pos, text){
+    v3.copy(pos).project(camera); const w = canvas.clientWidth, h = canvas.clientHeight;
+    const vis = v3.z < 1 && Math.abs(v3.x) < 1 && Math.abs(v3.y) < 1;
+    d.style.opacity = vis && text ? 1 : 0; if (text) d.textContent = text;
+    d.style.transform = `translate(-50%,-100%) translate(${(v3.x * .5 + .5) * w}px,${(-v3.y * .5 + .5) * h - 6}px)`;
+  }
+  return {
+    get on(){ return on; },
+    start(){ if (on) return; on = true; window.officePaused = true; ui.box.hidden = false; ui.cap.hidden = false; flight = null; autoCam = false; leaveRoom(); begin(); },
+    stop(){ if (!on) return; on = false; ui.box.hidden = true; ui.cap.hidden = true; goldFile.visible = false; extrasAtBoard.visible = false;
+      tags.forEach(d => d.style.opacity = 0); Object.values(people).forEach(home); run = null; if (paused) ui.play.click(); window.officePaused = paused; resetView(); },
+    restart: begin, next,
+    tick(dt){
+      if (!on || !run) return;
+      const s = step(), p = run.phase === 'walk' ? run.carrier : person(s);
+      run.t += dt;
+      if (run.phase === 'work'){
+        const n = Math.min(s.lines.length, Math.floor(run.t / (run.len / (s.lines.length + .5))) + 1);
+        while (run.shown < n){ const d = document.createElement('div'); d.className = 'ln'; d.innerHTML = s.lines[run.shown++]; ui.work.append(d); ui.work.scrollTop = 1e6; }
+        if (run.t >= run.len){ if (run.i + 1 < run.steps.length) startWalk(); else finish(); }
+      } else if (run.phase === 'walk'){
+        const T = p.trip;
+        if (T && T.phase === 'out' && T.wait > 0 && !held) arrive();
+        else { const r = p.grp.rotation.y; goldFile.position.set(p.grp.position.x - Math.sin(r) * .34, 1.02 + Math.abs(Math.sin(p.phase)) * .03, p.grp.position.z - Math.cos(r) * .34); goldFile.rotation.set(0, r, 0); }
+      } else if (run.phase === 'hand' && run.t > 1.4){
+        const c = run.carrier; if (c.trip && !s.board) c.trip.wait = .001;     // the carrier walks back to their own desk; at the board they stay
+        startWork();
+      }
+      // the camera keeps the file in the middle of the frame
+      aim.copy(goldFile.position); aim.y = 0;
+      if (innerWidth > 900){            // keep the subject in the open part of the frame, left of the panel
+        const half = camDist * Math.tan(camera.fov * Math.PI / 360) * aspect, d = half * (ui.box.offsetWidth + 28) / canvas.clientWidth;
+        aim.x += Math.sin(camAz) * d; aim.z -= Math.cos(camAz) * d; }
+      const k = 1 - Math.exp(-dt * 2.2), close = run.phase === 'walk' ? .2 : s.board ? .24 : .15;
+      if (dt){ camTarget.lerp(aim, k); userZoom += (close - userZoom) * k; camPol += (.7 - camPol) * k; camAz += dt * .05; }
+      const who = run.phase === 'walk' ? run.carrier : s.board ? null : person(s);
+      tagAt(tags[0], who ? v3.set(who.grp.position.x, 2.05, who.grp.position.z).clone() : v3.set(0, 0, 0).clone(), who ? (run.phase === 'walk' ? step().who : s.who) : (s.board ? '' : ''));
+      tagAt(tags[1], new THREE.Vector3(19.2, 1.9, 2.6), extrasAtBoard.visible && s.board && s.client ? 'Client (invented)' : '');
+    },
+  };
+})();
+function storyTick(dt){ story.tick(dt); }
+window.officeStory = story;
+document.getElementById('stNext').onclick = () => story.next();
+document.getElementById('stAgain').onclick = () => story.restart();
+document.getElementById('stPick').onchange = () => story.restart();
+document.getElementById('stPlay').onclick = () => { pauseBtn.click(); window.officePaused = true; document.getElementById('stPlay').textContent = paused ? '▶ Play' : '⏸ Pause'; };   // the activity feed stays still while the film plays
+if (document.body.classList.contains('story')) story.start();
 
 // ═══════════════════════════════════════════════════════ loop
 let lastW = 0, lastH = 0;
@@ -4533,6 +5010,7 @@ function frame(now){
   if (autoCam) camAz += dt*0.035;
   fly(elapsed);
   roomTick(dt, elapsed);
+  storyTick(dt);
   placeCamera();
 
   for (const [name,p] of Object.entries(people)){
@@ -4563,7 +5041,7 @@ function frame(now){
         pa.copy(T.leg===0 ? (T.phase==='out' ? p.home : T.path[0]) : T.path[T.leg-1]);
         pb.copy(T.path[T.leg]);
         const dist = pa.distanceTo(pb)||0.0001;
-        T.t += dt*3.0/dist;
+        T.t += dt*3.0*(T.fast||1)/dist;
         const k = Math.min(1,T.t);
         p.grp.position.lerpVectors(pa,pb,k);
         p.grp.position.y = Math.abs(Math.sin(p.phase))*0.03;

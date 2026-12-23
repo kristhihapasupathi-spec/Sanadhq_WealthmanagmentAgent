@@ -270,7 +270,7 @@ def test_labels_are_decluttered_rather_than_all_drawn_at_once(page):
 
 
 def test_the_page_still_carries_the_company_name(page):
-    assert "<title>SANAD HQ</title>" in page
+    assert "<title>SANAD</title>" in page
     assert not re.search(r"\bFIN\b", page), "the old name survives on the page"
 
 

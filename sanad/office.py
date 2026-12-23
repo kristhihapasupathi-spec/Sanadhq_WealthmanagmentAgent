@@ -232,6 +232,29 @@ def _client() -> dict:
     }
 
 
+# Skills whose only evidence so far is their own test case. The page shows what
+# they return on those inputs and says so: none of it is a real company or token.
+CASES = ("token-disclosure-check", "token-liquidity-claim", "token-fee-stack",
+         "token-suitability-check", "bank-valuation", "sharia-multi-method")
+
+
+def _plain(o):
+    import dataclasses
+    if isinstance(o, Decimal): return float(o)
+    if dataclasses.is_dataclass(o): return dataclasses.asdict(o)
+    return str(o)
+
+
+def _cases() -> dict:
+    from sanad.skills.runner import run_skill
+    out = {}
+    for name in CASES:
+        r = run_skill(name)
+        out[name] = {"ok": bool(r.ok and not r.blocked), "testInputs": True,
+                     "value": json.loads(json.dumps(r.value, default=_plain)) if r.ok else None}
+    return out
+
+
 def build(store, as_at: Optional[str] = None, forecasts=None, ledger=None,
           bilingual: Optional[dict] = None, limit: int = 100,
           filings: Path = Path("data/filings")) -> dict:
@@ -243,6 +266,7 @@ def build(store, as_at: Optional[str] = None, forecasts=None, ledger=None,
         "companies": [_company(store, s, as_at, forecasts, ledger,
                                (bilingual or {}).get(s), filings) for s in subjects],
         "client": _client(),
+        "cases": _cases(),
     }
 
 
