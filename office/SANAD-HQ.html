@@ -4455,6 +4455,7 @@ const lens = (() => {
       gl_FragColor = vec4(k < lo || k > hi ? A : Q, 1.0); }`, {t:V(last_.texture), px:v2()});
   const run = (m, to) => { quad.material = m; renderer.setRenderTarget(to); renderer.render(stage, cam); };
   const seen = new THREE.Matrix4(); let tier = 0, w = 0, h = 0, slow = 0, n = 0;
+  BLUR.q = [0, 0];      // set properly on the first resize; a page opened in a hidden frame has no size yet
   function size(cw, ch){ const dpr = [Math.min(devicePixelRatio || 1, 2), 1.25, 1, .8][tier]; renderer.setPixelRatio(Math.min(dpr, devicePixelRatio || 1)); renderer.setSize(cw, ch, false); w = canvas.width; h = canvas.height;
     main.setSize(w, h); last_.setSize(w, h); SMOOTH.uniforms.px.value.set(1/w, 1/h); const hw = Math.ceil(w/2), hh = Math.ceil(h/2), q = Math.ceil(w/4), r = Math.ceil(h/4); [depth, ao, ao2].forEach(t => t.setSize(hw, hh)); [b1, b2].forEach(t => t.setSize(q, r));
     AO.uniforms.px.value.set(1/hw, 1/hh); SOFTEN.uniforms.px.value.set(1/hw, 1/hh); BRIGHT.uniforms.px.value.set(1/w, 1/h); FINISH.uniforms.px.value.set(1/w, 1/h); BLUR.q = [1/q, 1/r]; }
