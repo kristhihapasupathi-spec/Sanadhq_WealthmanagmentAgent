@@ -40,10 +40,10 @@ def render() -> None:
             html('<div class="empty"><b>No agent matches</b>Clear the search or filter.</div>')
         for i in range(0, len(shown), 3):
             cols = st.columns(3)
-            for col, a in zip(cols, shown[i:i + 3]):
+            for j, (col, a) in enumerate(zip(cols, shown[i:i + 3])):
                 word, tone = _state(a, act)
                 brief = a.brief.split(". ")[0].rstrip(".") + "."
-                with col:
+                with col, st.container(border=True, key=f"card-ag-{i + j}"):
                     html(f'<div class="agent-card"><div class="n"><span class="swatch" '
                          f'style="background:{AGENT_COLOR.get(a.name, "#7C838A")}"></span>{escape(a.name)}</div>'
                          f'<div class="d">{escape(brief)}</div><span class="st {tone}">{word}</span> '

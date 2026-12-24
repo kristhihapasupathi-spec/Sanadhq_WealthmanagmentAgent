@@ -35,15 +35,17 @@ CSS = f"""
   --card:{CARD}; --emerald:{EMERALD}; --ink:{INK}; --muted:{MUTED}; --rule:{RULE};
   --ok:{OK}; --warn:{WARN}; --bad:{BAD}; --info:{INFO};
   --serif:'Cormorant Garamond', Georgia, serif; --sans:Inter, -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --nums:lining-nums tabular-nums;
   --shadow:0 1px 2px rgba(16,24,32,.05), 0 0.235rem 0.824rem rgba(16,24,32,.04);
 }}
 /* The root size follows the window, so the app reads the same on a laptop, a large monitor or a
    zoomed-out browser: every size below is in rem. */
-html {{font-size:clamp(16px, calc(0.95vw + 3px), 36px)}}
+/* Width and height both count, so a wide but short window is not blown up. */
+html {{font-size:clamp(16px, min(calc(0.75vw + 4px), calc(1.5vh + 4px)), 30px)}}
 [data-testid="stSidebar"] {{min-width:17rem !important; max-width:17rem !important; width:17rem !important}}
 .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button {{font-family:var(--sans)}}
 .stApp {{background:var(--ivory); color:var(--ink)}}
-.block-container {{max-width:68rem !important; padding-top:2.6rem; padding-bottom:5rem}}
+.block-container {{max-width:74rem !important; padding-top:2.6rem; padding-bottom:5rem}}
 #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"] {{display:none !important}}
 header[data-testid="stHeader"] {{background:transparent}}
 .stMarkdown p, .stMarkdown li {{font-size:1rem; line-height:1.6}}
@@ -73,7 +75,7 @@ a {{color:var(--emerald)}}
 .rail-foot b {{color:#C9CDD2 !important; font-weight:600}}
 
 /* ── page header ─────────────────────────────────────────────── */
-.page-title {{font-family:var(--serif); font-size:2.706rem; font-weight:600; color:var(--ink); line-height:1.08; margin:0 0 0.471rem}}
+.page-title {{font-variant-numeric:lining-nums; font-family:var(--serif); font-size:2.706rem; font-weight:600; color:var(--ink); line-height:1.08; margin:0 0 0.471rem}}
 .page-intro {{color:var(--muted); font-size:1.06rem; max-width:37.647rem; margin-bottom:1.647rem; line-height:1.55}}
 .section-h {{font-size:1.15rem; font-weight:600; color:var(--ink); margin:2rem 0 0.706rem}}
 .section-h small {{font-weight:400; color:var(--muted); font-size:.9rem; margin-left:0.471rem}}
@@ -83,7 +85,7 @@ a {{color:var(--emerald)}}
 .card h4 {{margin:0 0 0.353rem; font-size:1.12rem; font-weight:600; color:var(--ink)}}
 .card p {{margin:0; color:var(--muted); font-size:.97rem; line-height:1.55}}
 .hero {{background:var(--card); border-radius:0.941rem; padding:1.647rem 1.765rem; box-shadow:var(--shadow); margin-bottom:1.059rem}}
-.hero .big, .hero-in .big {{font-family:var(--serif); font-size:2rem; font-weight:600; line-height:1.15}}
+.hero .big, .hero-in .big {{font-variant-numeric:lining-nums; font-family:var(--serif); font-size:2rem; font-weight:600; line-height:1.15}}
 .hero .sub, .hero-in .sub {{color:var(--muted); margin-top:0.353rem; font-size:1rem}}
 /* Bordered containers are given a key starting "card"; Streamlit adds it as a class. */
 [class*="st-key-card"] {{border:0 !important; border-radius:0.824rem !important; background:var(--card) !important;
@@ -157,6 +159,13 @@ a {{color:var(--emerald)}}
 .tbl td {{padding:.7rem 1rem; border-bottom:1px solid var(--rule); vertical-align:top}}
 .tbl tr:last-child td {{border-bottom:0}}
 .tbl td.num {{text-align:right; font-variant-numeric:tabular-nums}}
+
+/* Long button labels wrap instead of being cut off. */
+.stButton button p, .stButton button div {{white-space:normal !important; overflow:visible !important; text-overflow:clip !important;
+  line-height:1.3}}
+/* Agent cards: the button sits inside the card. */
+[class*="st-key-card-ag"] {{padding:1.1rem 1.2rem !important; gap:.6rem}}
+[class*="st-key-card-ag"] .agent-card {{box-shadow:none; padding:0 0 .5rem; margin:0; border-radius:0}}
 
 /* ── controls ────────────────────────────────────────────────── */
 .stButton>button, .stDownloadButton>button, [data-testid="stFormSubmitButton"]>button {{border-radius:0.588rem; font-weight:600;
