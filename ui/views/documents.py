@@ -11,24 +11,13 @@ from ui.components import header, html, metric, section
 
 
 def render() -> None:
-    header("Documents", "Every filing SANAD has read, how much weight it carries when sources disagree, and every "
-                        "figure taken from it with the page and the quote. A figure is stored only if its quote "
-                        "is found on the page it cites.", crumbs=["Evidence"])
+    header("Documents", "Every filing SANAD has read, and every figure taken from it with its page and quote.")
     docs = data.documents()
     if not docs:
         html('<div class="empty"><b>No documents have been read</b>The evidence store is empty on this machine.</div>')
         return
-    facts_total = sum(d["facts"] for d in docs)
-    c = st.columns(4)
-    with c[0]:
-        metric("Documents", str(len(docs)), "Filings with at least one stored figure.")
-    with c[1]:
-        metric("Companies", str(len({d['subject'] for d in docs})), "Six UAE-listed, five US.")
-    with c[2]:
-        metric("Cited figures", f"{facts_total:,}", "Each with document, page and verified quote.")
-    with c[3]:
-        metric("AI pages read", str(data.pages_spent()), "Pages charged to the budget. Older figures were read "
-               "before the ledger began and carry no page charge.", sub=f"/ {data.PAGE_CAP}")
+    html(f'<div class="note" style="margin:-14px 0 18px">{len(docs)} filings · '
+         f'{len({d["subject"] for d in docs})} companies · {sum(d["facts"] for d in docs):,} cited figures</div>')
 
     tab_docs, tab_facts = st.tabs(["Library", "Figure search"])
     with tab_docs:
@@ -38,18 +27,15 @@ def render() -> None:
         stand = f3.selectbox("Standing", ["All"] + sorted({d["standing"] for d in docs}), key="doc-st")
         shown = [d for d in docs if (not q or q.lower() in d["doc"].lower())
                  and comp in ("All", d["company"]) and stand in ("All", d["standing"])]
-        st.dataframe([{"Document": d["doc"], "Company": d["company"], "Standing": d["standing"],
-                       "Rank": d["rank"], "Figures": d["facts"], "Pages cited": d["pages_cited"],
-                       "AI pages charged": d["pages_read"],
-                       "Periods": ", ".join(d["periods"][:4]) + (" …" if len(d["periods"]) > 4 else "")}
-                      for d in shown], use_container_width=True, hide_index=True,
-                     column_config={"Rank": st.column_config.NumberColumn(
-                         help="5 audited annual report · 4 interim · 3 presentation · 2 press release · "
-                              "1 transcript. A higher rank wins a disagreement; equal ranks go to a person.")})
+        st.dataframe([{"Company": d["company"], "Document": d["doc"], "Type": d["standing"],
+                       "Figures": d["facts"]} for d in shown], use_container_width=True, hide_index=True,
+                     column_config={"Type": st.column_config.TextColumn(
+                         help="Audited annual reports outrank interim statements, then presentations, press "
+                              "releases and call transcripts. Equal types that disagree go to a person.")})
         if not shown:
             html('<div class="empty"><b>No document matches</b>Clear the search or filters.</div>')
             return
-        section("Document detail")
+        section("Open a document")
         pick = st.selectbox("Open a document", [d["doc"] for d in shown], key="doc-pick",
                             label_visibility="collapsed")
         detail(next(d for d in shown if d["doc"] == pick))
@@ -79,7 +65,7 @@ def _fact_rows(facts):
 
 
 def detail(d: dict) -> None:
-    html(f'<div class="panel"><h4>{escape(d["doc"])}</h4><div class="kv" style="margin-top:8px">'
+    html(f'<div class="card"><h4>{escape(d["doc"])}</h4><div class="kv" style="margin-top:8px">'
          f'<div class="k">Company</div><div>{escape(d["company"])}</div>'
          f'<div class="k">Standing</div><div>{escape(d["standing"])} (rank {d["rank"]} of 5)</div>'
          f'<div class="k">Figures taken</div><div>{d["facts"]} from {d["pages_cited"]} pages</div>'

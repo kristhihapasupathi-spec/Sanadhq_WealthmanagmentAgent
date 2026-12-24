@@ -48,19 +48,25 @@ def status(word: str) -> str:
 
 
 def header(title: str, intro: str = "", crumbs: Iterable[str] = ()) -> None:
-    trail = '<span>/</span>'.join(escape(c) for c in ("SANAD", *crumbs, title))
-    html(f'<div class="crumbs">{trail}</div><div class="page-title">{escape(title)}</div>'
-         + (f'<div class="page-intro">{intro}</div>' if intro else "") + '<hr class="rule">')
+    # The rail already says where you are; the title and one line say what this page is for.
+    html(f'<div class="page-title">{escape(title)}</div>'
+         + (f'<div class="page-intro">{intro}</div>' if intro else ""))
 
 
-def section(title: str) -> None:
-    html(f'<div class="section-h">{escape(title)}</div>')
+def section(title: str, hint: str = "") -> None:
+    html(f'<div class="section-h">{escape(title)}' + (f'<small>{escape(hint)}</small>' if hint else "") + '</div>')
 
 
-def metric(label: str, value: str, definition: str, tone: str = "", sub: str = "") -> None:
+def tip(text: str) -> str:
+    return f'<i class="tip" title="{escape(text)}" aria-label="{escape(text)}" tabindex="0">i</i>'
+
+
+def metric(label: str, value: str, definition: str = "", tone: str = "", sub: str = "", note: str = "") -> None:
+    """A number, its name, and its definition one hover away."""
     sub_html = f" <small>{escape(sub)}</small>" if sub else ""
-    html(f'<div class="metric {tone}"><div class="l">{escape(label)}</div><div class="v">{escape(value)}{sub_html}</div>'
-         f'<div class="d">{escape(definition)}</div></div>')
+    html(f'<div class="metric {tone}"><div class="l">{escape(label)} {tip(definition) if definition else ""}</div>'
+         f'<div class="v">{escape(value)}{sub_html}</div>'
+         + (f'<div class="s">{escape(note)}</div>' if note else "") + '</div>')
 
 
 def empty(title: str, body: str) -> None:
@@ -112,43 +118,45 @@ def confirm_decision(item_id: str, title: str, option: str, kind: str, impact: s
 
 # ════════════════════════════════════════════════════════════════ a run
 def run_timeline(run, key: str) -> None:
-    """A goal's run: what each agent did, with what tool, why, and what came back."""
+    """A goal's run: the result first, the decision it needs, then how the agents got there."""
     r = run.to_dict() if hasattr(run, "to_dict") else run
     steps = r.get("steps", [])
-    total = sum(s.get("ms", 0) for s in steps)
-    html(f'<div class="panel"><div class="note">Goal</div><h4 style="font-size:19px">{escape(r["goal"])}</h4>'
-         f'<div style="margin-top:6px">{labels_for(r.get("labels", []))}<span class="note">{len(steps)} steps · '
-         f'{len({s["agent"] for s in steps})} agents · {total} ms of computation · started '
-         f'{escape(data.when(r.get("started", "")))}</span></div></div>')
-    expand = st.session_state.get("pref_expand", False)
-    rows = []
-    for s in steps:
-        color = AGENT_COLOR.get(s["agent"], "#7C838A")
-        det = ""
-        if s.get("detail"):
-            items = "".join(f"<li>{escape(str(d))}</li>" for d in s["detail"])
-            det = (f'<details{" open" if expand else ""}><summary>Tool output ({len(s["detail"])})</summary>'
-                   f'<ul>{items}</ul></details>')
-        rows.append(f'<div class="step"><span class="dot" style="background:{color}"></span><div class="top">'
-                    f'<span class="who" style="color:{color}">{escape(s["agent"])}</span>'
-                    f'<span class="act">{escape(s["action"])}</span><span class="meta">{status(s.get("status", "done"))}'
-                    f'<span class="code">{escape(s["tool"])}</span><span class="ms">{s.get("ms", 0)} ms</span></span></div>'
-                    f'<div class="why">{escape(s["why"])}</div><div class="res">{escape(s["result"])}</div>{det}</div>')
-    html('<div class="timeline">' + "".join(rows) + "</div>")
     outcome = r.get("outcome", "")
     tone = STATUS_TONE.get(outcome, "bad")
-    html(f'<div class="outcome {tone}"><div class="k">Result · {escape(outcome)}</div>'
+    agents_n = len({s["agent"] for s in steps})
+    html(f'<div class="outcome {tone}"><div class="k">{escape(outcome or "result")}</div>'
          f'<div class="v">{escape(r.get("result", ""))}</div>'
-         f'<div class="note" style="margin-top:6px">{escape(STATUS_MEANING.get(outcome, ""))}</div></div>')
+         f'<div class="note" style="margin-top:8px">{labels_for(r.get("labels", []))}'
+         f'{escape(STATUS_MEANING.get(outcome, ""))} {len(steps)} steps by {agents_n} agents.</div></div>')
     a = r.get("approval")
     if a and a.get("options") and a["options"] != ["Leave it unanswered"]:
-        html(f'<div class="panel"><h4>Awaiting your decision</h4><p>{escape(a["ask"])} '
-             f'This item is also in <b>Approvals</b>, with its evidence.</p></div>')
-        cols = st.columns(len(a["options"]) + 2)
+        html(f'<div class="note" style="margin:4px 0 8px"><b style="color:var(--ink)">Your decision.</b> '
+             f'{escape(a["ask"])}</div>')
+        cols = st.columns([1] * len(a["options"]) + [2])
         for i, opt in enumerate(a["options"]):
-            if cols[i].button(opt, key=f"{key}-opt-{i}", type="primary" if i == 0 else "secondary"):
+            if cols[i].button(opt, key=f"{key}-opt-{i}", type="primary" if i == 0 else "secondary",
+                              use_container_width=True):
                 confirm_decision(f"run:{r['goal']}", r["goal"], opt, "Run decision",
                                  "Recorded in the decision log with your name, role and reason. "
                                  "SANAD does not act on it by itself.")
-    st.download_button("Download this run as JSON", json.dumps(r, indent=1, default=str),
+
+    expand = st.session_state.get("pref_expand", False)
+    with st.expander(f"How SANAD got there · {len(steps)} steps", expanded=True):
+        rows = []
+        for s in steps:
+            color = AGENT_COLOR.get(s["agent"], "#7C838A")
+            det = ""
+            if s.get("detail"):
+                items = "".join(f"<li>{escape(str(d))}</li>" for d in s["detail"])
+                det = (f'<details{" open" if expand else ""}><summary>Show details ({len(s["detail"])})</summary>'
+                       f'<ul>{items}</ul></details>')
+            rows.append(f'<div class="step"><span class="dot" style="background:{color}"></span><div class="top">'
+                        f'<span class="who" style="color:{color}">{escape(s["agent"])}</span>'
+                        f'<span class="act">· {escape(s["action"])}</span><span class="meta">'
+                        f'{status(s.get("status", "done"))}</span></div>'
+                        f'<div class="res">{escape(s["result"])}</div>'
+                        f'<div class="why">{escape(s["why"])} <span class="code" title="Tool used">{escape(s["tool"])}</span></div>'
+                        f'{det}</div>')
+        html('<div class="timeline">' + "".join(rows) + "</div>")
+    st.download_button("Download this run", json.dumps(r, indent=1, default=str),
                        file_name=f"sanad-run-{key}.json", key=f"dl-{key}")

@@ -11,8 +11,7 @@ from ui.components import header, html, section
 
 
 def render() -> None:
-    header("Settings", "The configuration SANAD actually runs with. Governance limits are set in code and cannot "
-                       "be changed from this screen; that is deliberate.", crumbs=["System"])
+    header("Settings", "How SANAD is set up. Safety limits live in code and can't be changed here, on purpose.")
     c1, c2 = st.columns(2, gap="large")
     with c1:
         section("Platform configuration · read-only")
@@ -24,10 +23,10 @@ def render() -> None:
                 ("Decision log", "data/runs/decisions.jsonl"),
                 ("Currencies", "AED and USD; others are refused, never converted"),
                 ("Analyses", "Corporate leverage; bank capital rebuild, headroom and change")]
-        html('<div class="panel"><div class="kv">' + "".join(
+        html('<div class="card"><div class="kv">' + "".join(
             f'<div class="k">{escape(k)}</div><div>{escape(v)}</div>' for k, v in rows) + "</div></div>")
         section("Not implemented")
-        html('<div class="panel"><p>User accounts, sign-in, roles and permissions are not implemented in this '
+        html('<div class="card"><p>User accounts, sign-in, roles and permissions are not implemented in this '
              'build. Anyone with the demo link has the same access, and a reviewer name on a decision is '
              'self-declared. A deployment would take identity and roles from the firm\'s identity provider.</p></div>')
     with c2:
@@ -42,6 +41,6 @@ def render() -> None:
                                   index=roles.index(ss.get("role", "Compliance reviewer")))
         html('<div class="note">Preferences live only in this browser session and are cleared when it closes.</div>')
         section("About this build")
-        html(f'<div class="panel"><div class="kv"><div class="k">Version</div><div>'
+        html(f'<div class="card"><div class="kv"><div class="k">Version</div><div>'
              f'{escape(data.last_changed("app.py"))} (last change to the app)</div>'
              f'<div class="k">Rule</div><div>AI reads, code calculates, people decide.</div></div></div>')

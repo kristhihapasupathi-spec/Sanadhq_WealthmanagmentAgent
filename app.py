@@ -20,39 +20,33 @@ sys.path.insert(0, str(ROOT))
 st.set_page_config(page_title="SANAD · سند", page_icon="◆", layout="wide", initial_sidebar_state="auto")
 
 from ui import data, nav, theme  # noqa: E402
-from ui.views import activity, agents, approvals, documents, office, overview, safety, settings, tasks  # noqa: E402
+from ui.views import activity, agents, approvals, documents, overview, safety, settings, tasks  # noqa: E402
 
 theme.inject()
 
 pending = len(data.approvals())
 P = nav.PAGES
-P["overview"] = st.Page(overview.render, title="Overview", default=True)
-P["tasks"] = st.Page(tasks.render, title="Run a task", url_path="run")
-P["agents"] = st.Page(agents.render, title="Agents", url_path="agents")
-P["office"] = st.Page(office.render, title="Office replay", url_path="office")
-P["documents"] = st.Page(documents.render, title="Documents", url_path="documents")
-P["approvals"] = st.Page(approvals.render, title=f"Approvals · {pending}" if pending else "Approvals",
+P["overview"] = st.Page(overview.render, title="Overview", icon=":material/home:", default=True)
+P["tasks"] = st.Page(tasks.render, title="Run a task", icon=":material/play_circle:", url_path="run")
+P["agents"] = st.Page(agents.render, title="Agents", icon=":material/groups:", url_path="agents")
+P["documents"] = st.Page(documents.render, title="Documents", icon=":material/description:", url_path="documents")
+P["approvals"] = st.Page(approvals.render, title=f"Approvals · {pending}" if pending else "Approvals", icon=":material/task_alt:",
                          url_path="approvals")
-P["safety"] = st.Page(safety.render, title="Trust & Safety", url_path="trust")
-P["activity"] = st.Page(activity.render, title="Activity", url_path="activity")
-P["settings"] = st.Page(settings.render, title="Settings", url_path="settings")
+P["safety"] = st.Page(safety.render, title="Trust & Safety", icon=":material/verified_user:", url_path="trust")
+P["activity"] = st.Page(activity.render, title="Activity", icon=":material/history:", url_path="activity")
+P["settings"] = st.Page(settings.render, title="Settings", icon=":material/settings:", url_path="settings")
 
 with st.sidebar:
     st.markdown('<div class="brand"><span class="word">SANAD</span><span class="ar">سند</span>'
-                '<div class="tag">Evidence-first agents for UAE wealth managers</div></div>',
+                '<div class="tag">AI agents for UAE wealth managers</div></div>',
                 unsafe_allow_html=True)
 
-page = st.navigation({
-    "": [P["overview"]],
-    "Workspace": [P["tasks"], P["agents"], P["office"]],
-    "Evidence": [P["documents"]],
-    "Governance": [P["approvals"], P["safety"], P["activity"]],
-    "System": [P["settings"]],
-})
+# One flat, short menu: the most-used places first.
+page = st.navigation([P["overview"], P["approvals"], P["tasks"], P["agents"], P["documents"], P["activity"],
+                      P["safety"], P["settings"]])
 
 with st.sidebar:
     st.markdown(f'<div class="rail-foot rail-end"><b>AI reads, code calculates, people decide.</b><br>'
-                f'{data.pages_spent()} of {data.PAGE_CAP} AI pages used · {pending} awaiting a person<br>'
-                f'Client FATIMA and the tokenised tower are fictional.</div>', unsafe_allow_html=True)
+                f'Demo client and token are fictional.</div>', unsafe_allow_html=True)
 
 page.run()

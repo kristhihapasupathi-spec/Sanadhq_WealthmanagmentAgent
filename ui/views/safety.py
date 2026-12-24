@@ -44,30 +44,29 @@ POLICIES = [
 
 
 def render() -> None:
-    header("Trust & Safety", "AI reads, code calculates, people decide. Each control below is enforced in code and "
-                             "named by the test that enforces it, so none of it rests on our word.",
-           crumbs=["Governance"])
-    spent = data.pages_spent()
-    c = st.columns(4)
+    header("Trust & Safety", "AI reads, code calculates, people decide. Each rule below is enforced in code "
+                             "and checked by a named test.")
+    c = st.columns(3)
     with c[0]:
-        metric("Policies enforced", str(len(POLICIES)), "Each with enforcing code and a named test.")
+        metric("Safety rules", str(len(POLICIES)), "Each has enforcing code and a named test.")
     with c[1]:
-        metric("Answers withheld", str(data.blocked_runs()), "Runs the publish gate stopped, in the run log.",
+        metric("Answers withheld", str(data.blocked_runs()), "Runs the publish gate stopped.",
                "bad" if data.blocked_runs() else "ok")
     with c[2]:
         metric("Disputes with a person", str(data.escalated_conflicts()),
-               "Equal-standing disagreements the rules cannot settle.", "warn" if data.escalated_conflicts() else "ok")
-    with c[3]:
-        metric("AI pages used", str(spent), f"Hard cap {data.PAGE_CAP}. Cannot be raised from this interface.",
-               sub=f"/ {data.PAGE_CAP}")
-
-    t1, t2, t3, t4, t5 = st.tabs(["Policies", "Data access", "Human checkpoints", "Uncertainty & failure",
-                                  "Boundaries & testing"])
+               "Equal-standing sources that disagree; the rules cannot settle them.")
+    st.write("")
+    t1, t2, t3, t4, t5 = st.tabs(["Rules", "Who sees what", "When people decide", "When things go wrong",
+                                  "Real vs demo · tests"])
     with t1:
-        st.dataframe([{"Policy": n, "What it requires": d, "Enforcement": e, "Scope": s, "Authority": a,
-                       "Enforced in": f, "Tested by": t, "Last updated": data.last_changed(f)}
-                      for n, d, e, s, a, f, t in POLICIES], use_container_width=True, hide_index=True,
-                     column_config={"What it requires": st.column_config.TextColumn(width="large")})
+        for n, d, e, s_, a, f, t in POLICIES:
+            with st.expander(f"{n} — {e.lower()}"):
+                html(f'<p style="margin:0 0 10px">{escape(d)}</p><div class="kv">'
+                     f'<div class="k">Applies to</div><div>{escape(s_)}</div>'
+                     f'<div class="k">Owner</div><div>{escape(a)}</div>'
+                     f'<div class="k">Enforced in</div><div><span class="code">{escape(f)}</span></div>'
+                     f'<div class="k">Tested by</div><div><span class="code">{escape(t)}</span></div>'
+                     f'<div class="k">Last changed</div><div>{escape(data.last_changed(f))}</div></div>')
         html('<div class="note">Last updated is the date of the latest commit to the enforcing file. Audit: every '
              'run, page read and decision is in Activity.</div>')
 
@@ -121,7 +120,7 @@ def render() -> None:
                 html(f'<div class="row"><div class="t"><span class="label gold">{tag}</span></div>'
                      f'<div class="b">{escape(txt)}</div></div>')
             section("Security of the public demo")
-            html('<div class="panel"><p>Read-only on SANAD\'s evidence. It makes no AI calls, holds no API keys, '
+            html('<div class="card"><p>Read-only on SANAD\'s evidence. It makes no AI calls, holds no API keys, '
                  'accepts no uploads and stores no personal data. Changes to the fictional client or token live '
                  'only in the browser session. Decisions are appended to a local log file.</p></div>')
         with c2:

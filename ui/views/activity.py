@@ -12,24 +12,12 @@ from ui.components import header, html, metric, run_timeline, section
 
 
 def render() -> None:
-    header("Activity", "Every agent run, every page the AI model read, and every decision a person recorded, in one "
-                       "log. Nothing here is summarised away: open any run to see each step.", crumbs=["Governance"])
+    header("Activity", "Everything that happened: agent runs, AI page reads and people's decisions.")
     ev = data.events()
     if not ev:
         html('<div class="empty"><b>No activity recorded</b>Run a task, and it will appear here.</div>')
         return
     n = Counter(e["type"] for e in ev)
-    c = st.columns(4)
-    with c[0]:
-        metric("Agent runs", str(n.get("Agent run", 0)), "Goals the agents completed or refused.")
-    with c[1]:
-        metric("Policy events", str(n.get("Policy event", 0)), "Runs whose answer the publish gate withheld.",
-               "bad" if n.get("Policy event") else "")
-    with c[2]:
-        metric("AI page reads", str(n.get("AI page read", 0)), "Ledger entries; each charged before the call.")
-    with c[3]:
-        metric("Human decisions", str(n.get("Human decision", 0)), "Recorded with reviewer and reason.")
-
     f1, f2, f3, f4 = st.columns([2, 1, 1, 1])
     q = f1.text_input("Search the log", placeholder="Company, document, agent or outcome", key="act-q")
     types = f2.multiselect("Type", sorted(n), key="act-t", placeholder="All types")
@@ -56,10 +44,10 @@ def render() -> None:
     if not shown:
         html('<div class="empty"><b>No entry matches</b>Clear the search or filters.</div>')
         return
-    st.dataframe([{"When": data.when(e["at"]), "Type": e["type"], "Actor": e["actor"], "What": e["summary"],
-                   "Outcome": e["outcome"], "Detail": e["detail"][:160]} for e in shown],
+    st.dataframe([{"When": data.when(e["at"]), "What": e["summary"], "Type": e["type"],
+                   "Outcome": e["outcome"]} for e in shown],
                  use_container_width=True, hide_index=True, height=380)
-    st.download_button("Export filtered log (CSV)", _csv(shown), file_name="sanad-activity.csv", key="act-csv")
+    st.download_button("Export as CSV", _csv(shown), file_name="sanad-activity.csv", key="act-csv")
 
     runs = [e for e in shown if e["steps"]]
     if runs:
