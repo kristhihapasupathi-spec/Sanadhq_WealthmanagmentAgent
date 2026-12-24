@@ -1,0 +1,361 @@
+{
+ "dib/bank-capital-headroom": {
+  "source": "live",
+  "docs": [
+   "dib-annual-report-2025.pdf",
+   "dib-q2-2025-earnings-presentation.pdf"
+  ],
+  "missing": [
+   [
+    "cbuae_minimum_cet1_ratio",
+    "AT-2025-12-31"
+   ],
+   [
+    "cbuae_minimum_t1_ratio",
+    "AT-2025-12-31"
+   ],
+   [
+    "cbuae_minimum_car",
+    "AT-2025-12-31"
+   ]
+  ],
+  "picks": [],
+  "leads": [
+   {
+    "doc": "dib-annual-report-2025.pdf",
+    "page": 203,
+    "keys": [
+     "cbuae_minimum_car"
+    ]
+   }
+  ],
+  "uncovered": [
+   "cbuae_minimum_cet1_ratio",
+   "cbuae_minimum_t1_ratio"
+  ],
+  "note": "reading the pages that mention some of these could not complete the answer, because the rest are on no page on disk; nothing proposed",
+  "cost": 0,
+  "recorded_on": "2026-12-24"
+ },
+ "aldar/bank-capital-rebuild": {
+  "source": "live",
+  "docs": [
+   "aldar-annual-report-2023-full.pdf",
+   "aldar-fy2025-earnings-call.pdf",
+   "aldar-fy2025-results-presentation.pdf",
+   "aldar-q4fy25-press-release.pdf"
+  ],
+  "missing": [
+   [
+    "total_cet1_capital",
+    "AT-2025-12-31"
+   ],
+   [
+    "total_additional_tier1_capital",
+    "AT-2025-12-31"
+   ],
+   [
+    "total_tier2_capital",
+    "AT-2025-12-31"
+   ],
+   [
+    "rwa_credit_risk",
+    "AT-2025-12-31"
+   ],
+   [
+    "rwa_market_risk",
+    "AT-2025-12-31"
+   ],
+   [
+    "rwa_operational_risk",
+    "AT-2025-12-31"
+   ]
+  ],
+  "picks": [],
+  "leads": [
+   {
+    "doc": "aldar-fy2025-earnings-call.pdf",
+    "page": 1,
+    "keys": [
+     "total_additional_tier1_capital"
+    ]
+   }
+  ],
+  "uncovered": [
+   "total_cet1_capital",
+   "total_tier2_capital",
+   "rwa_credit_risk",
+   "rwa_market_risk",
+   "rwa_operational_risk"
+  ],
+  "note": "reading the pages that mention some of these could not complete the answer, because the rest are on no page on disk; nothing proposed",
+  "cost": 0,
+  "recorded_on": "2026-12-24"
+ },
+ "aldar/bank-capital-headroom": {
+  "source": "live",
+  "docs": [
+   "aldar-annual-report-2023-full.pdf",
+   "aldar-fy2025-earnings-call.pdf",
+   "aldar-fy2025-results-presentation.pdf",
+   "aldar-q4fy25-press-release.pdf"
+  ],
+  "missing": [
+   [
+    "cbuae_minimum_cet1_ratio",
+    "AT-2025-12-31"
+   ],
+   [
+    "cbuae_minimum_t1_ratio",
+    "AT-2025-12-31"
+   ],
+   [
+    "cbuae_minimum_car",
+    "AT-2025-12-31"
+   ]
+  ],
+  "picks": [],
+  "leads": [],
+  "uncovered": [
+   "cbuae_minimum_cet1_ratio",
+   "cbuae_minimum_t1_ratio",
+   "cbuae_minimum_car"
+  ],
+  "note": "no page in the filings on disk mentions these figures; they need a document that has not been downloaded",
+  "cost": 0,
+  "recorded_on": "2026-12-24"
+ },
+ "aldar/bank-capital-change": {
+  "source": "live",
+  "docs": [
+   "aldar-annual-report-2023-full.pdf",
+   "aldar-fy2025-earnings-call.pdf",
+   "aldar-fy2025-results-presentation.pdf",
+   "aldar-q4fy25-press-release.pdf"
+  ],
+  "missing": [
+   [
+    "total_cet1_capital",
+    "AT-2024-12-31"
+   ],
+   [
+    "total_additional_tier1_capital",
+    "AT-2024-12-31"
+   ],
+   [
+    "total_tier2_capital",
+    "AT-2024-12-31"
+   ],
+   [
+    "rwa_credit_risk",
+    "AT-2024-12-31"
+   ],
+   [
+    "rwa_market_risk",
+    "AT-2024-12-31"
+   ],
+   [
+    "rwa_operational_risk",
+    "AT-2024-12-31"
+   ]
+  ],
+  "picks": [],
+  "leads": [
+   {
+    "doc": "aldar-fy2025-earnings-call.pdf",
+    "page": 6,
+    "keys": [
+     "total_additional_tier1_capital"
+    ]
+   }
+  ],
+  "uncovered": [
+   "total_cet1_capital",
+   "total_tier2_capital",
+   "rwa_credit_risk",
+   "rwa_market_risk",
+   "rwa_operational_risk"
+  ],
+  "note": "reading the pages that mention some of these could not complete the answer, because the rest are on no page on disk; nothing proposed",
+  "cost": 0,
+  "recorded_on": "2026-12-24"
+ },
+ "dib/corporate-leverage": {
+  "source": "live",
+  "docs": [
+   "dib-annual-report-2025.pdf",
+   "dib-q2-2025-earnings-presentation.pdf"
+  ],
+  "missing": [
+   [
+    "total_debt",
+    "AT-2025-12-31"
+   ],
+   [
+    "outstanding_subordinated_hybrid_notes",
+    "AT-2025-12-31"
+   ],
+   [
+    "free_unrestricted_cash",
+    "AT-2025-12-31"
+   ]
+  ],
+  "picks": [],
+  "leads": [
+   {
+    "doc": "dib-annual-report-2025.pdf",
+    "page": 42,
+    "keys": [
+     "outstanding_subordinated_hybrid_notes"
+    ]
+   }
+  ],
+  "uncovered": [
+   "total_debt",
+   "free_unrestricted_cash"
+  ],
+  "note": "reading the pages that mention some of these could not complete the answer, because the rest are on no page on disk; nothing proposed",
+  "cost": 0,
+  "recorded_on": "2026-12-24"
+ },
+ "enbd/corporate-leverage": {
+  "source": "live",
+  "docs": [
+   "emirates_nbd_financial_statements_q3_2026_english.pdf",
+   "enbd-fy2025-investor-presentation.pdf"
+  ],
+  "missing": [
+   [
+    "total_debt",
+    "AT-2026-09-30"
+   ],
+   [
+    "outstanding_subordinated_hybrid_notes",
+    "AT-2026-09-30"
+   ],
+   [
+    "free_unrestricted_cash",
+    "AT-2026-09-30"
+   ]
+  ],
+  "picks": [],
+  "leads": [],
+  "uncovered": [
+   "total_debt",
+   "outstanding_subordinated_hybrid_notes",
+   "free_unrestricted_cash"
+  ],
+  "note": "no page in the filings on disk mentions these figures; they need a document that has not been downloaded",
+  "cost": 0,
+  "recorded_on": "2026-12-24"
+ },
+ "enbd/bank-capital-rebuild": {
+  "source": "live",
+  "docs": [
+   "emirates_nbd_financial_statements_q3_2026_english.pdf",
+   "enbd-fy2025-investor-presentation.pdf"
+  ],
+  "missing": [
+   [
+    "total_cet1_capital",
+    "AT-2026-09-30"
+   ],
+   [
+    "total_additional_tier1_capital",
+    "AT-2026-09-30"
+   ],
+   [
+    "total_tier2_capital",
+    "AT-2026-09-30"
+   ],
+   [
+    "rwa_credit_risk",
+    "AT-2026-09-30"
+   ],
+   [
+    "rwa_market_risk",
+    "AT-2026-09-30"
+   ],
+   [
+    "rwa_operational_risk",
+    "AT-2026-09-30"
+   ]
+  ],
+  "picks": [],
+  "leads": [
+   {
+    "doc": "emirates_nbd_financial_statements_q3_2026_english.pdf",
+    "page": 33,
+    "keys": [
+     "rwa_credit_risk"
+    ]
+   },
+   {
+    "doc": "enbd-fy2025-investor-presentation.pdf",
+    "page": 15,
+    "keys": [
+     "total_cet1_capital"
+    ]
+   },
+   {
+    "doc": "emirates_nbd_financial_statements_q3_2026_english.pdf",
+    "page": 8,
+    "keys": [
+     "total_additional_tier1_capital"
+    ]
+   }
+  ],
+  "uncovered": [
+   "total_tier2_capital",
+   "rwa_market_risk",
+   "rwa_operational_risk"
+  ],
+  "note": "reading the pages that mention some of these could not complete the answer, because the rest are on no page on disk; nothing proposed",
+  "cost": 0,
+  "recorded_on": "2026-12-24"
+ },
+ "enbd/bank-capital-change": {
+  "source": "live",
+  "docs": [
+   "emirates_nbd_financial_statements_q3_2026_english.pdf",
+   "enbd-fy2025-investor-presentation.pdf"
+  ],
+  "missing": [
+   [
+    "total_cet1_capital",
+    "AT-2025-12-31"
+   ],
+   [
+    "total_additional_tier1_capital",
+    "AT-2025-12-31"
+   ],
+   [
+    "total_tier2_capital",
+    "AT-2025-12-31"
+   ]
+  ],
+  "picks": [],
+  "leads": [
+   {
+    "doc": "enbd-fy2025-investor-presentation.pdf",
+    "page": 7,
+    "keys": [
+     "total_cet1_capital"
+    ]
+   },
+   {
+    "doc": "emirates_nbd_financial_statements_q3_2026_english.pdf",
+    "page": 8,
+    "keys": [
+     "total_additional_tier1_capital"
+    ]
+   }
+  ],
+  "uncovered": [
+   "total_tier2_capital"
+  ],
+  "note": "reading the pages that mention some of these could not complete the answer, because the rest are on no page on disk; nothing proposed",
+  "cost": 0,
+  "recorded_on": "2026-12-24"
+ }
+}

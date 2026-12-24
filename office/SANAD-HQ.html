@@ -974,7 +974,7 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 <script>
 /* SANAD-DATA:START written by `sanad office`, do not edit */
 const SANAD = {
- "built": "23 Dec 2026",
+ "built": "24 Dec 2026",
  "facts": 1624,
  "pages": {
   "spent": 45,
@@ -2223,6 +2223,29 @@ const SANAD = {
      }
     ]
    }
+  },
+  "ratio-pack": {
+   "ok": true,
+   "testInputs": false,
+   "value": {
+    "evidence": "data\\evidence\\sanad.db (1624 facts from live runs)",
+    "net_debt_aed": {
+     "as_debt": "10987000000.0",
+     "equity_credit_50": "8237000000.0",
+     "excluded": "5487000000.0"
+    },
+    "basis": {
+     "as_debt": "accounting basis",
+     "equity_credit_50": "rating-agency basis",
+     "excluded": "subordinated basis"
+    },
+    "cited_inputs": [
+     "total_debt (aldar-fy2025-results-presentation.pdf p13)",
+     "outstanding_subordinated_hybrid_notes (aldar-fy2025-results-presentation.pdf p13)",
+     "free_unrestricted_cash (aldar-fy2025-results-presentation.pdf p13)"
+    ],
+    "derived_not_quoted": true
+   }
   }
  }
 };
@@ -2531,7 +2554,7 @@ const SKILLS = [
 
 // Agent names and run status, stamped from the registry. A test re-derives
 // all three fields and fails if this table drifts.
-const SKAGENTS = ['Business Health Checker', 'Client Interviewer', 'Coordinator — Saqr', 'Debt & Sukuk Detective', 'Fact Checker', 'Filings Reader', 'Forecaster', 'Market, Funds & Sharia Checker', 'Report Writer', 'Token Verifier', 'Valuer', 'Wealth Manager'];
+const SKAGENTS = ['Business Health Checker', 'Client Interviewer', 'Coordinator — Saqr', 'Debt & Sukuk Detective', 'Fact Checker', 'Filings Reader', 'Forecaster', 'Market, Funds & Sharia Checker', 'Report Writer', 'Token Verifier', 'Valuer', 'Wrapper Analyst'];
 const SKMETA = {
  'doc-classifier'                :[5,0,'NEEDS_FILING'],
  'read-statement-pdf'            :[5,1,0],
@@ -2609,22 +2632,22 @@ const SKMETA = {
  'daily-briefing'                :[2,1,0],
  'voice-command'                 :[2,0,'NEEDS_VOICE'],
  'token-disclosure-check'        :[9,1,0],
- 'token-fee-stack'               :[9,1,0],
+ 'token-fee-stack'               :[11,1,0],
  'token-suitability-check'       :[9,1,0],
- 'token-liquidity-claim'         :[9,1,0],
+ 'token-liquidity-claim'         :[11,1,0],
  'offering-terms-reader'         :[9,0,'NEEDS_OFFERING'],
  'sponsor-credit-view'           :[9,0,'NEEDS_OFFERING'],
- 'redemption-path-check'         :[9,0,'NEEDS_OFFERING'],
+ 'redemption-path-check'         :[11,0,'NEEDS_OFFERING'],
  'sharia-token-screen'           :[9,0,'NEEDS_OFFERING'],
- 'token-vs-nav-drift'            :[9,0,'NEEDS_PRICES'],
+ 'token-vs-nav-drift'            :[11,0,'NEEDS_PRICES'],
  'platform-licence-check'        :[9,0,'NOT_STARTED'],
  'capital-adequacy-rebuild'      :[3,1,0],
  'regulatory-headroom'           :[3,1,0],
  'capital-ratio-attribution'     :[3,1,0],
  'route-question'                :[2,1,0],
- 'ips-version-history'           :[11,1,0],
- 'suitability-record'            :[11,1,0],
- 'review-due-list'               :[11,1,0],
+ 'ips-version-history'           :[1,1,0],
+ 'suitability-record'            :[1,1,0],
+ 'review-due-list'               :[1,1,0],
 };
 
 
@@ -4727,13 +4750,24 @@ const story = (() => {
   const listOf = text => text.replace(/^.*has read /, '').replace(/\.$/, '').split(/(?<=\)), /);
   const figs = a => a.inputs.map(i => `<b>${esc(cap(i.label))}</b> ${esc(i.value)} · ${esc(i.when)} · page ${i.page}<q>“${esc(i.quote)}”</q>`);
 
+  // Saqr's real routing: every analysis is attempted against what has been read.
+  const routed = c => [...c.answers.map(a => `<span class="gate ok">✓ ${esc(askFor(c, a.id))}</span>`),
+                       ...c.refusals.map(r => `<span class="gate no">✕ ${esc(askFor(c, r.id))}</span>`)].join('<br>');
+  function ratioStep(){
+    const r = SANAD.cases['ratio-pack'], v = r.value, src = r.testInputs ? 'test' : 'real';
+    const bn = x => `AED ${(parseFloat(x) / 1e9).toFixed(2)} billion`;
+    return beat('Business Health Checker', 'Net debt, three defensible ways', src, [
+      ...Object.keys(v.net_debt_aed).map(k => `<b>${esc(cap(v.basis[k]))}</b> ${bn(v.net_debt_aed[k])}`),
+      `The hybrid notes can count as debt, half debt, or not at all. All three are shown, because the headline picks one without saying so.`,
+      `<b>From</b><br>${v.cited_inputs.map(esc).join('<br>')}`], `Net debt: ${bn(v.net_debt_aed.excluded)} to ${bn(v.net_debt_aed.as_debt)}, by treatment`); }
   function scenarioCompany(){
     const c = companyById('aldar'), a = c.answers.find(x => x.id === 'corporate-leverage'), ok = a.gate === 'ALLOWED';
     return {name:'Scenario 4 · Before Aldar goes on the client list', src:'real',
       intro:`An adviser wants to offer <b>Aldar</b> shares and sukuk to clients. First: <b>is its debt manageable?</b> (An example question; the figures are from Aldar's own filings.) SANAD reads them, works it out, seals a forecast, checks it, and a person decides.`,
       steps:[
-        beat('Coordinator — Saqr', 'Take the question and route it', 'real', [`<b>Adviser asks</b><br>Before we offer Aldar to clients: is its debt manageable?`, `<b>Saqr turns it into what can be checked</b><br>${esc(askFor(c, a.id))}`, `Routed to the Filings Room. ${c.pagesSpent} pages of Aldar's filings are already read.`], 'Question: how leveraged is Aldar?'),
+        beat('Coordinator — Saqr', 'Take the question and route it', 'real', [`<b>Adviser asks</b> (an example)<br>Before we offer Aldar to clients: is its debt manageable?`, `<b>Saqr tries every analysis against what has been read</b><br>${routed(c)}`, `The leverage question can be answered. Routed to the Filings Room. ${c.pagesSpent} pages of Aldar's filings are already read.`], 'Question: how leveraged is Aldar?'),
         beat('Filings Reader', 'Read the filing', 'real', figs(a), `${a.inputs.length} figures read, each with its page and quote`),
+        ratioStep(),
         beat('Debt & Sukuk Detective', 'Work out the answer', 'real', [`<div class="big">${esc(a.value.big)}</div>${esc(a.value.what)}`, esc(a.sentence), ...(a.charts[0] ? [chartHtml(a.charts[0])] : [])], `Answer: ${a.value.big} ${a.value.what}`),
         beat('Forecaster', 'Seal a forecast before the results', 'real', [...c.forecasts.map(f => `<b>${esc(cap(f.label))} ${esc(f.when)}</b> ${esc(f.value)}<br>sealed ${esc(f.made)} · ${esc(f.result.toLowerCase())}`), 'Sealed forecasts cannot be edited. Each is scored when the results are published.'], `${c.forecasts.length} forecasts sealed, to be scored on the results`),
         beat('Fact Checker', 'Check it and find the weak point', 'real', a.weak.map(w => `<b>${esc(w.title)}</b><br>${esc(w.detail)}`), `Weakest point: ${a.weak[0] ? a.weak[0].title.toLowerCase() : 'none'}`),
@@ -4750,9 +4784,9 @@ const story = (() => {
     return {name:'Scenario 3 · Is the profit on my bank sukuk safe?', src:'real',
       intro:`A client holds <b>Dubai Islamic Bank's perpetual sukuk</b> (Additional Tier 1). The profit on these can be cancelled, and is restricted when a bank's capital falls into its regulatory buffers. So the client's question is a question about the bank's capital. (An example question; the figures are from the bank's own filings.)`,
       steps:[
-        beat('Coordinator — Saqr', 'Take the client\'s question', 'real', [`<b>Client asks</b><br>Is the profit on my Dubai Islamic Bank perpetual sukuk safe?`, `<b>Saqr turns it into what can be checked</b><br>1. How strong is the bank's capital?<br>2. Why did it move?<br>3. How far is it above the regulator's minimum?`], 'Client question: is the profit on the perpetual sukuk safe?'),
+        beat('Coordinator — Saqr', 'Take the client\'s question', 'real', [`<b>Client asks</b> (an example)<br>Is the profit on my Dubai Islamic Bank perpetual sukuk safe?`, `<b>Saqr tries every analysis against what has been read</b><br>${routed(c)}`, `Two can be answered from the filings. How much room the bank has above its minimum cannot, and nor can the leverage question: nobody has read the figures either needs for this bank.`], 'Client question: is the profit on the perpetual sukuk safe?'),
         beat('Filings Reader', 'Read the capital table', 'real', [...c.documents.map(d => `<b>${esc(d.doc)}</b><br>${d.facts} facts from pages ${d.pages.join(', ')}`), ...at1.map((i, k) => `<b>Additional Tier 1 capital</b>, ${k ? 'end of 2025' : 'a year earlier'}: ${bn(i.value)} · page ${i.page}`), 'This is the layer made of perpetual instruments like the client\'s.'], `Capital table read from page 204; Additional Tier 1 ${bn(at1[1].value)}`),
-        beat('Business Health Checker', 'Rebuild the ratio and explain the change', 'real', [`<div class="big">${esc(rb.value.big)}</div>${esc(rb.sentence)}`, `<div class="big">${esc(ch.value.big)}</div>${esc(ch.sentence)}`, ...(ch.charts[0] ? [chartHtml(ch.charts[0])] : [])], `Ratio ${rb.value.big}, and why it moved`),
+        beat('Debt & Sukuk Detective', 'Rebuild the ratio and explain the change', 'real', [`<div class="big">${esc(rb.value.big)}</div>${esc(rb.sentence)}`, `<div class="big">${esc(ch.value.big)}</div>${esc(ch.sentence)}`, ...(ch.charts[0] ? [chartHtml(ch.charts[0])] : [])], `Ratio ${rb.value.big}, and why it moved`),
         beat('Valuer', 'What the bank\'s shares are worth', 'test', [`For clients who also hold the shares. On the skill's own test inputs:`, `<b>Return on equity</b> ${pc(v.roe)} · <b>cost of equity</b> ${pc(v.cost_of_equity)}`, `<div class="big">${v.justified_pb.toFixed(2)}x</div>justified price to book`, `Not yet run on Dubai Islamic Bank's own figures.`], 'Valuation: test case only, not yet on this bank'),
         beat('Fact Checker', 'Question 3: how far above the minimum?', 'real', [`<b>Needs</b><br>${need.map(esc).join('<br>')}`, `<span class="gate no">✕ None of these is in anything read for this bank</span>`, `Emirates NBD's filing states its own minimums (${other.map(i => esc(i.value)).join(' / ')}). They belong to Emirates NBD, so they are not borrowed.`], 'Question 3: cannot be answered, nothing borrowed'),
         beat('Chief Risk & Compliance Officer', 'Publish what is proven, and the refusal', 'real', [`<span class="gate ok">✓ ${esc(rb.value.big)} and why it moved: allowed</span>`, `<span class="gate no">✕ Distance from the minimum: refused</span><q>${esc(r.text)}</q>`], 'Two answers allowed, one refusal published'),
@@ -4770,7 +4804,8 @@ const story = (() => {
         beat('Client Interviewer', 'Open the client file', 'invented', [`<b>Client ${esc(k.ref)}</b> (invented)<br>policy version ${esc(k.version)}, signed ${esc(k.signed)}`, chartHtml(k.charts[0])], `Client file: policy version ${k.version}`),
         beat('Market, Funds & Sharia Checker', 'Look inside the fund', 'invented', [`<b>Held directly</b>: ${esc(dev.label)} ${esc(part('Held directly'))}`, `<b>Inside the fund</b>: another ${esc(part('Through a fund'))}`, `<b>True exposure: ${esc(dev.label)} ${esc(dev.total)}</b> against a ${esc(dev.mark.say)} limit`, chartHtml(seen)], `True exposure ${dev.label} ${dev.total}`),
         beat('Market, Funds & Sharia Checker', 'Screen for Sharia, by more than one method', 'test', [`${esc(sh.company)}, on the skill's own test inputs:`, ...sh.results.map(x => `<span class="gate ${x.verdict === 'pass' ? 'ok' : 'no'}">${x.verdict === 'pass' ? '✓' : '✕'} ${esc(x.verdict)}</span> ${esc(x.methodology)}${x.leases_counted ? ', leases counted as debt' : ''}`), 'The methods disagree, so SANAD shows every verdict instead of picking one.'], 'Sharia: methods disagree on the test case'),
-        beat('Chief Risk & Compliance Officer', 'Test all 12 limits', 'invented', [`<b>${by('Kept').length} kept · ${broken.length} broken · ${by('Watch').length + by('Note').length} to watch or note · ${unknown.length} unknown</b>`, ...broken.map(r => `<span class="gate no">✕ ${esc(r.code)} ${esc(r.name)}</span><br>${esc(r.detail)}`), `<b>Not tested, so not passed</b><br>${unknown.map(r => `${esc(r.code)} ${esc(r.name)}`).join(' · ')}`], `${broken.length} limits broken, ${unknown.length} cannot be tested`),
+        beat('Client Interviewer', 'Test all 12 limits', 'invented', [`<b>${by('Kept').length} kept · ${broken.length} broken · ${by('Watch').length + by('Note').length} to watch or note · ${unknown.length} unknown</b>`, ...broken.map(r => `<span class="gate no">✕ ${esc(r.code)} ${esc(r.name)}</span><br>${esc(r.detail)}`), `<b>Not tested, so not passed</b><br>${unknown.map(r => `${esc(r.code)} ${esc(r.name)}`).join(' · ')}`], `${broken.length} limits broken, ${unknown.length} cannot be tested`),
+        beat('Chief Risk & Compliance Officer', 'Decide what may go to the client', 'invented', [`<span class="gate ok">✓ ${broken.length} breaches may be sent, each traced to a limit she signed</span>`, `<span class="gate no">✕ ${unknown.length} limits may not be reported as kept</span><br>They could not be tested, so they go out as <b>unknown</b>.`], 'Cleared to send: breaches, and the unknowns as unknown'),
         beat('Report Writer', 'Write her report in Arabic and English', 'planned', ['Writes the client report in Arabic and English.', '<b>Not working yet:</b> it needs a language model. The facts it would use are the ones above.'], 'Client report: not written yet'),
         {...beat('Report Writer', 'Meet the client', 'invented', [`<b>Head of Wealth, to the client</b><br>You hold ${esc(dev.label)} at ${esc(part('Held directly'))}; counting your fund it is ${esc(dev.total)}, over your ${esc(dev.mark.say)} limit.`, ...broken.slice(1).map(r => `<b>Risk &amp; Compliance</b><br>${esc(r.name)}: ${esc(r.detail)}`), decide('SANAD sets out the breaches; a person decides what to sell or accept.')], 'Sent to you for a decision'), room:'board', board:true, client:true},
       ]};
@@ -4778,16 +4813,15 @@ const story = (() => {
   function scenarioToken(){
     const C = SANAD.cases, d = C['token-disclosure-check'].value, l = C['token-liquidity-claim'].value, f = C['token-fee-stack'].value, s = C['token-suitability-check'].value;
     const k = SANAD.client, dev = k.charts[1].rows[0], aed = n => `AED ${(n / 1e6).toLocaleString('en-US')} million`;
-    const conc = s.breaches.find(b => b.kind === 'concentration');
     return {name:'Scenario 2 · The same client is offered a property token', src:'test',
       intro:`<b>Client ${esc(k.ref)}</b> (invented) is offered a <b>tokenised Dubai Marina tower</b> (a test case: the token is fictional). SANAD treats it like any other holding: it checks the claims against the filing, takes off the fees, uses the measured exit, looks through to <b>who built it</b>, and tests it against the policy she signed.`,
       steps:[
         beat('Client Interviewer', 'Take the offer to the client file', 'test', [`<b>Offer</b><br>${esc(d.token)}, a tokenised residential tower, Dubai Marina (fictional)`, `<b>Proposed</b><br>40% of her portfolio`, `<b>Her policy</b><br>version ${esc(k.version)}, signed ${esc(k.signed)}: shares, sukuk, funds and cash only · exit within 30 days · 6% return needed · 30% per issuer`], `Offer: ${d.token}, checked against policy version ${k.version}`),
-        beat('Token Verifier', 'Check its claims against what was filed', 'test', [`<b>Token says the tower is worth</b> ${aed(d.claimed)}`, `<b>The developer's audited balance sheet says</b> ${aed(d.filed)}`, `<span class="gate no">✕ ${esc(cap(d.verdict))}</span>`, `<b>Advertised exit</b> ${l.advertised_days} day · <b>measured</b> ${l.observed_days} days`, `<span class="gate no">✕ Exit overstated by ${l.overstated_by} days</span>`], `Value claim not supported; exit ${l.observed_days} days, not ${l.advertised_days}`),
-        beat('Wrapper Analyst', 'Take off the fees', 'test', [`<b>Headline return</b> ${pc(f.gross)}`, ...Object.entries(f.fees).map(([n, v]) => `− ${esc(cap(n))} fee ${pc(v, 2)}`), `<div class="big">${pc(f.net, 2)}</div>what she would keep, against the 6% she needs`], `Net ${pc(f.net, 2)} after fees`),
-        beat('Debt & Sukuk Detective', 'Look through to the builder', 'test', [`<b>Sponsor</b> DEV_A`, `A token on one tower is a bet on one developer. A new wrapper is not diversification.`, `<b>She already holds DEV_A at ${esc(dev.total)}</b>, counting her fund, against a ${esc(dev.mark.say)} limit.`, ...(conc ? [`<span class="gate no">✕ ${esc(conc.detail)}</span>`] : [])], `Sponsor is DEV_A: already ${dev.total} of her portfolio`),
-        beat('Chief Risk & Compliance Officer', 'Test it against her signed policy', 'test', [`<span class="gate no">✕ ${s.count} breaches of her policy</span>`, ...s.breaches.map(b => `<b>${esc(b.policy)}</b><br>${esc(b.detail)}`), 'SANAD lists breaches. It does not recommend: that is licensed advice.'], `${s.count} breaches of her signed policy`),
-        beat('Market, Funds & Sharia Checker', 'Is the token Sharia-compliant?', 'planned', ['A token does not inherit the ruling of the building it sits on; the wrapper has to be screened too.', '<b>Not working yet:</b> it needs the token\'s offering document, which this test case does not have.'], 'Sharia screen of the token: not done yet'),
+        beat('Token Verifier', 'Check its claims against what was filed', 'test', [`<b>Token says the tower is worth</b> ${aed(d.claimed)}`, `<b>The developer's audited balance sheet says</b> ${aed(d.filed)}`, `<span class="gate no">✕ ${esc(cap(d.verdict))}</span>`], `Value claim: ${d.verdict}`),
+        beat('Wrapper Analyst', 'Take off the fees, and measure the exit', 'test', [`<b>Headline return</b> ${pc(f.gross)}`, ...Object.entries(f.fees).map(([n, v]) => `− ${esc(cap(n))} fee ${pc(v, 2)}`), `<div class="big">${pc(f.net, 2)}</div>what she would keep, against the 6% she needs`, `<b>Advertised exit</b> ${l.advertised_days} day · <b>measured</b> ${l.observed_days} days`, `<span class="gate no">✕ Exit overstated by ${l.overstated_by} days</span>`], `Net ${pc(f.net, 2)} after fees; exit ${l.observed_days} days, not ${l.advertised_days}`),
+        beat('Token Verifier', 'Test it against her signed policy', 'test', [`<span class="gate no">✕ ${s.count} breaches of her policy</span>`, ...s.breaches.map(b => `<b>${esc(b.policy)}</b><br>${esc(b.detail)}`), `<b>Who built it</b><br>DEV_A, where she already holds ${esc(dev.total)} counting her fund. A token on one tower is a bet on one developer, not diversification.`], `${s.count} breaches; sponsor DEV_A, already ${dev.total} of her portfolio`),
+        beat('Token Verifier', 'Is the token Sharia-compliant?', 'planned', ['A token does not inherit the ruling of the building it sits on; the wrapper has to be screened too.', '<b>Not working yet:</b> it needs the token\'s offering document, which this test case does not have.'], 'Sharia screen of the token: not done yet'),
+        beat('Chief Risk & Compliance Officer', 'Decide what may go to the client', 'test', ['<span class="gate ok">✓ The breaches may be sent, each traced to her policy</span>', 'SANAD lists breaches. It does not recommend: that is licensed advice, and the adviser\'s to give.'], 'Cleared to send: the breaches, not a recommendation'),
         {...beat('Chief Risk & Compliance Officer', 'Meet the client', 'test', [`<b>Head of Wealth, to the client</b><br>The token values the tower at ${aed(d.claimed)}; the developer's own accounts say ${aed(d.filed)}. It says you can sell in ${l.advertised_days} day; in practice it took ${l.observed_days}. After fees you would keep ${pc(f.net, 2)}, not ${pc(f.gross)}. And it is built by DEV_A, where you are already over your limit.`, decide('SANAD sets out the breaches; the client and her adviser decide.')], 'Sent to you for a decision'), room:'board', board:true, client:true},
       ]};
   }

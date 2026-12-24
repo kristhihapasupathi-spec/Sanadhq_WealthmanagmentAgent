@@ -359,10 +359,13 @@ def cmd_analyse(a):
     for r in gate.reasons:
         print(f"    - {r[:150]}")
     print()
-    print(f"  {claim}")
+    # The gate blocks; it does not warn. A blocked claim is withheld, not
+    # printed beneath a label that says it should not have been.
+    print(f"  {claim}" if gate.allowed else
+          "  The claim is withheld until the reasons above are resolved.")
     print()
     print(f"  {NOT_ADVICE}.")
-    return 0
+    return 0 if gate.allowed else 2
 
 
 def cmd_client(a):
@@ -522,7 +525,9 @@ def cmd_conflicts(a):
         return 1
 
     conflicts = store.conflicts()
-    print(f"{store.count()} facts on {len(store.subjects())} subjects")
+    companies = len({s for s, _, _ in store.subjects()})
+    print(f"{store.count()} facts: {len(store.subjects())} distinct figures "
+          f"across {companies} companies")
     print(f"genuine disagreements: {len(conflicts)}")
     print()
     if not conflicts:
@@ -904,15 +909,66 @@ def cmd_fill(a):
                      "--out", out, "--budget", str(a.budget), "--ledger", a.ledger])
         if code:
             return code
-        main(["ingest", out, "--db", a.db])
+        code = main(["ingest", out, "--db", a.db])
+        if code:
+            print(f"the pages were read and paid for, but loading {out} failed; "
+                  f"nothing was analysed. Re-run `sanad ingest {out}`.")
+            return code
     print("\nAfter reading:")
     return main(["analyse", a.subject, "--db", a.db, "--analysis", a.analysis])
+
+
+def cmd_goal(a):
+    """One goal in: SANAD plans the steps, uses its tools and returns a result."""
+    from sanad import autopilot as ap
+    from sanad.agents.store import SqliteEvidenceStore
+
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+    if a.kind == "company":
+        if not a.subject:
+            print("name a company: sanad goal company aldar [--analysis id]")
+            return 1
+        run = ap.company_question(SqliteEvidenceStore(a.db), a.subject, a.analysis)
+    elif a.kind == "client":
+        run = ap.client_review()
+    elif a.kind == "token":
+        run = ap.token_check()
+    else:
+        n = ap.record_plans(SqliteEvidenceStore(a.db))
+        print(f"recorded {n} gap plans to {ap.PLANS}")
+        return 0
+    print(f"GOAL  {run.goal}")
+    for label in run.labels:
+        print(f"      {label}")
+    print()
+    for s in run.steps:
+        print(f"{s.n:2}. {s.agent} -- {s.action}  [{s.status}, {s.ms} ms]")
+        print(f"    why : {s.why}")
+        print(f"    tool: {s.tool}")
+        print(f"    got : {s.result}")
+        for d in s.detail[:8]:
+            print(f"          {d[:150]}")
+    print()
+    print(f"RESULT  {run.outcome.upper()}: {run.result}")
+    if run.approval:
+        print(f"YOUR DECISION  {run.approval['ask']}")
+    print(f"\nlogged to {ap.RUN_LOG}.  {NOT_ADVICE}.")
+    return 0
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="sanad")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("skills").set_defaults(func=cmd_list)
+    gl = sub.add_parser("goal", help="one goal in: plan, act through the agents, return a result")
+    gl.add_argument("kind", choices=["company", "client", "token", "record-plans"])
+    gl.add_argument("subject", nargs="?")
+    gl.add_argument("--analysis")
+    gl.add_argument("--db", default="data/evidence/sanad.db")
+    gl.set_defaults(func=cmd_goal)
     r = sub.add_parser("run"); r.add_argument("skill"); r.set_defaults(func=cmd_run)
     sub.add_parser("verify").set_defaults(func=cmd_verify)
     og = sub.add_parser("org", help="who reports to whom, and what backs it")

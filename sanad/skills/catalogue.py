@@ -443,41 +443,54 @@ def _daily_briefing(f=None):
     from sanad.agents.budget import Budget
     from sanad.agents.coordinator import evidence_sufficiency, stop_or_continue
 
+    from sanad.agents.budget import DEFAULT_LEDGER
+
     store, source = _leverage_store()
+    subject = "aldar"
     # Balance-sheet figures carry a date; EBITDA is a full-year figure. Asking
     # for both under one period would report EBITDA as missing when it is
-    # simply filed against the year.
+    # simply filed against the year. Both are asked of Aldar alone: another
+    # company's total debt does not answer a question about this one.
     at_date = ["total_debt", "free_unrestricted_cash",
                "outstanding_subordinated_hybrid_notes"]
     for_year = ["ebitda"]
-    stock = evidence_sufficiency(at_date, "AT-2025-12-31", store)
-    flow = evidence_sufficiency(for_year, "FY2025", store)
+    stock = evidence_sufficiency(at_date, "AT-2025-12-31", store, subject=subject)
+    flow = evidence_sufficiency(for_year, "FY2025", store, subject=subject)
     missing = stock.missing + flow.missing
     held = len(stock.present) + len(flow.present)
     needed = at_date + for_year
-    conflicts = store.conflicts()
+    conflicts = [c for c in store.conflicts() if c.subject == subject]
 
-    with tempfile.TemporaryDirectory() as tmp:
-        ledger = Path(tmp) / "ledger.jsonl"
-        budget = Budget(limit=100, path=ledger)
-        budget.charge(35, note="pages read so far")
-        # Read the ledger while it still exists: the temporary directory goes
-        # away at the end of this block, and a Budget re-reads its file.
+    # The real ledger when there is one, read and never charged. A fresh clone
+    # has none, and then the budget is said to be unknown rather than invented.
+    if Path(DEFAULT_LEDGER).exists():
+        budget = Budget(limit=100, path=DEFAULT_LEDGER)
         spend = budget.summary()
-        decision = stop_or_continue(budget, missing=missing,
-                                    facts_last_pass=12, pages_left=20)
+    else:
+        budget, spend = None, "unknown: no page ledger on this machine"
+
+    if missing:
+        recommendation = "read more"
+        why = (f"still missing {', '.join(missing)}. `sanad fill {subject}` "
+               f"plans which pages to read and what they would cost.")
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            b = budget or Budget(limit=100, path=Path(tmp) / "ledger.jsonl")
+            decision = stop_or_continue(b, missing=[], facts_last_pass=0, pages_left=0)
+        recommendation, why = "stop", decision.reason
 
     return {
+        "subject": subject,
         "evidence": source,
         "facts_held": store.count(),
-        "subjects_covered": len(store.subjects()),
+        "companies_covered": len({s for s, _, _ in store.subjects()}),
         "figures_needed": needed,
         "figures_missing": missing,
         "coverage": round(held / len(needed), 2),
         "unresolved_disagreements": len(conflicts),
         "budget": spend,
-        "recommendation": "stop" if decision.stop else "keep reading",
-        "why": decision.reason,
+        "recommendation": recommendation,
+        "why": why,
     }
 
 
@@ -832,7 +845,7 @@ S("token-disclosure-check", "tokenization", "Token Verifier", "M", True,
   "Nobody — the offering document is taken on trust", run=_token_backing_check,
   note="Containment, not equality: a filing printed to the nearest million "
        "states a band, and a claim outside that band is the finding.")
-S("token-fee-stack", "tokenization", "Token Verifier", "M", False,
+S("token-fee-stack", "tokenization", "Wrapper Analyst", "M", False,
   "A gross yield quoted as if it were net", run=_token_fee_stack,
   note="Adds up fees that sit in three places in the document. The gap "
        "between gross and net is often the whole investment case.")
@@ -840,7 +853,7 @@ S("token-suitability-check", "tokenization", "Token Verifier", "M", True,
   "A tokenized asset sold against an unread policy", run=_token_suitability,
   note="Reports breaches of the client's own signed policy and stops there. "
        "It does not recommend, because recommending is licensed activity.")
-S("token-liquidity-claim", "tokenization", "Token Verifier", "M", False,
+S("token-liquidity-claim", "tokenization", "Wrapper Analyst", "M", False,
   "An advertised exit nobody measured", run=_token_liquidity_claim,
   note="Observed days to exit override the brochure. Where nothing has been "
        "measured the output says so rather than repeating the claim.")
@@ -848,11 +861,11 @@ S("offering-terms-reader", "tokenization", "Token Verifier", "M", False,
   "Reading 80 pages of token terms", blocker=B.NEEDS_OFFERING)
 S("sponsor-credit-view", "tokenization", "Token Verifier", "M", False,
   "Buying the building and ignoring the builder", blocker=B.NEEDS_OFFERING)
-S("redemption-path-check", "tokenization", "Token Verifier", "S", False,
+S("redemption-path-check", "tokenization", "Wrapper Analyst", "S", False,
   "Discovering at exit that there is no exit", blocker=B.NEEDS_OFFERING)
 S("sharia-token-screen", "tokenization", "Token Verifier", "S", False,
   "Assuming the wrapper inherits the asset's ruling", blocker=B.NEEDS_OFFERING)
-S("token-vs-nav-drift", "tokenization", "Token Verifier", "S", False,
+S("token-vs-nav-drift", "tokenization", "Wrapper Analyst", "S", False,
   "A token trading away from the asset behind it", blocker=B.NEEDS_PRICES)
 S("platform-licence-check", "tokenization", "Token Verifier", "S", False,
   "Not knowing whether the platform is licensed", blocker=B.NOT_STARTED,
@@ -976,20 +989,20 @@ def _review_clock(f=None):
         "review_months": ips.profile.review_months,
     }
 
-S("ips-version-history", "wealth", "Wealth Manager", "M", True,
+S("ips-version-history", "wealth", "Client Interviewer", "M", True,
   "An investment policy statement edited in place in a Word document",
   run=_ips_versions,
   note="A changed limit writes a new version and leaves the old one intact. "
        "A policy edited in place destroys the only evidence of what the "
        "advice was measured against.")
-S("suitability-record", "wealth", "Wealth Manager", "M", True,
+S("suitability-record", "wealth", "Client Interviewer", "M", True,
   "A suitability file nobody can reconstruct after the fact",
   run=_suitability_record,
   note="Each run names the policy version it was judged against, so a "
        "decision can be reproduced years later. Records append; none is ever "
        "amended, and a run judged against a superseded policy is flagged by "
        "reading rather than by rewriting it.")
-S("review-due-list", "wealth", "Wealth Manager", "S", False,
+S("review-due-list", "wealth", "Client Interviewer", "S", False,
   "Noticing a review is overdue when the client asks", run=_review_clock,
   note="The review interval is in the policy, so the clock is derived from "
        "the file rather than kept in somebody's calendar.")

@@ -149,4 +149,6 @@ def test_the_test_cases_are_labelled_and_pass(data):
     """Agents with no real run yet are shown on their skill's own test inputs, said to be so."""
     assert set(data["cases"]) >= {"token-disclosure-check", "token-fee-stack", "token-suitability-check", "bank-valuation"}
     for name, case in data["cases"].items():
-        assert case["testInputs"] is True and case["ok"], name
+        assert case["ok"], name
+        live = "from live runs" in str((case["value"] or {}).get("evidence", ""))
+        assert case["testInputs"] is (not live), name

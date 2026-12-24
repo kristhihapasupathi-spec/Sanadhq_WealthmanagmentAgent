@@ -232,10 +232,11 @@ def _client() -> dict:
     }
 
 
-# Skills whose only evidence so far is their own test case. The page shows what
-# they return on those inputs and says so: none of it is a real company or token.
+# Skills shown in "How it works". Most have run only on their own test case, and
+# the page says so; one that ran on the real evidence store is marked as such.
 CASES = ("token-disclosure-check", "token-liquidity-claim", "token-fee-stack",
-         "token-suitability-check", "bank-valuation", "sharia-multi-method")
+         "token-suitability-check", "bank-valuation", "sharia-multi-method",
+         "ratio-pack")
 
 
 def _plain(o):
@@ -250,8 +251,11 @@ def _cases() -> dict:
     out = {}
     for name in CASES:
         r = run_skill(name)
-        out[name] = {"ok": bool(r.ok and not r.blocked), "testInputs": True,
-                     "value": json.loads(json.dumps(r.value, default=_plain)) if r.ok else None}
+        value = json.loads(json.dumps(r.value, default=_plain)) if r.ok else None
+        # A skill that ran on the live evidence store says so in its output.
+        live = isinstance(value, dict) and "from live runs" in str(value.get("evidence", ""))
+        out[name] = {"ok": bool(r.ok and not r.blocked), "testInputs": not live,
+                     "value": value}
     return out
 
 

@@ -280,6 +280,7 @@ def recompute(
     key: str,
     formula: Sequence[tuple],
     tolerance: Decimal = Decimal("0.001"),
+    subject: Optional[str] = None,
 ) -> Recomputation:
     """Derive a figure from cited components, and check it against any reported one.
 
@@ -288,7 +289,8 @@ def recompute(
     So the result is marked `derived`, carries the pages its components came from,
     and is never written back to the evidence store as a quoted fact.
     """
-    facts = {(f.key, f.period): f for f in store.all()}
+    facts = {(f.key, f.period): f for f in store.all()
+             if subject is None or f.subject == subject}
     missing = [k for k, _ in formula if (k, period) not in facts]
     if missing:
         return Recomputation(
@@ -330,14 +332,17 @@ class Sufficiency:
 
 
 def evidence_sufficiency(
-    required: Sequence[str], period: str, store: _Store
+    required: Sequence[str], period: str, store: _Store,
+    subject: Optional[str] = None,
 ) -> Sufficiency:
     """Whether the evidence on hand can answer the question at all.
 
     An agent that answers anyway, from whatever it happens to hold, is the failure
     mode this exists to prevent.
     """
-    held = {(f.key, f.period) for f in store.all()}
+    # `subject` keeps one company's figures from answering for another's.
+    held = {(f.key, f.period) for f in store.all()
+            if subject is None or f.subject == subject}
     present = [k for k in required if (k, period) in held]
     missing = [k for k in required if (k, period) not in held]
     return Sufficiency(
@@ -383,13 +388,32 @@ def publish_gate(
             f"no agent read it from a filing"
         )
 
+    # Only this company's disputes can undermine a claim about it. Without the
+    # filter, one open dispute about any issuer blocked every answer about all
+    # of them.
+    claimed = _candidate_figures(claim)
     for c in store.conflicts():
+        if subject is not None and c.subject != subject:
+            continue
         amounts = ", ".join(str(a) for a in c.amounts)
         agents = ", ".join(sorted({f.agent for f in c.facts}))
-        reasons.append(
-            f"agents disagree on {c.key} ({c.period}): {amounts} "
-            f"-- from {agents}. Route the challenge before publishing."
-        )
+        r = route_challenge(c)
+        if r.escalated:
+            reasons.append(
+                f"agents disagree on {c.key} ({c.period}): {amounts} "
+                f"-- from {agents}, in documents of equal standing. A person "
+                f"must choose before this is published."
+            )
+            continue
+        # Settled by document authority. The dispute no longer blocks, but a
+        # claim may not use the figure that lost.
+        used = [v for v in claimed
+                if _is_supported(v, r.losers) and not _is_supported(v, [r.winner])]
+        if used:
+            reasons.append(
+                f"the claim uses {', '.join(str(v) for v in used)} for {c.key} "
+                f"({c.period}), the figure that lost: {r.reason}"
+            )
 
     return Verdict(allowed=not reasons, reasons=reasons)
 
