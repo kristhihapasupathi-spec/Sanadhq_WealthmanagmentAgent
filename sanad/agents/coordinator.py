@@ -50,8 +50,12 @@ _PATTERNS: Sequence[tuple] = (
     (re.compile(r"transcript|earnings[-_ ]?call"), Authority.TRANSCRIPT),
     (re.compile(r"press[-_ ]?release"), Authority.PRESS_RELEASE),
     (re.compile(r"presentation|slides"), Authority.PRESENTATION),
-    (re.compile(r"interim|half[-_ ]?year|\bh1\b|\bq[1-3]\b"), Authority.INTERIM),
-    (re.compile(r"financial[-_ ]?statements|consolidated"), Authority.ANNUAL_REPORT),
+    # Separators in file names include "_", which \b treats as part of a word,
+    # so "statements_q3_2026" needs explicit boundaries to read as interim.
+    (re.compile(r"interim|half[-_ ]?year|(?<![a-z0-9])(?:h1|q[1-3])(?![a-z0-9])"), Authority.INTERIM),
+    # A US 10-K is the audited annual report; "fs" is a financial-statements file.
+    (re.compile(r"financial[-_ ]?statements|consolidated|(?<![a-z0-9])10[-_ ]?k(?![a-z0-9])"
+                r"|(?<![a-z0-9])fs(?![a-z0-9])"), Authority.ANNUAL_REPORT),
 )
 
 

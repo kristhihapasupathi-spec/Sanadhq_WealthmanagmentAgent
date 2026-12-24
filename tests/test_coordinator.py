@@ -323,3 +323,19 @@ def test_a_real_figure_standing_beside_a_citation_count_is_still_checked():
     found = unsupported_numbers(
         "From 6 cited figures, impairments were 7,431,992.", store)
     assert found == [Decimal("7431992")]
+
+
+def test_a_us_10k_and_an_fs_file_rank_as_audited_annual_reports():
+    assert authority("apple-10k-fy2025.pdf") == Authority.ANNUAL_REPORT
+    assert authority("gfh-fs-2025.pdf") == Authority.ANNUAL_REPORT
+
+
+def test_quarter_and_half_year_markers_count_with_underscore_separators():
+    # "\b" treats "_" as a word character, which once ranked Q3 statements as audited.
+    assert authority("emirates_nbd_financial_statements_q3_2026_english.pdf") == Authority.INTERIM
+    assert authority("cbd-fs-h1-2026.pdf") == Authority.INTERIM
+
+
+def test_fs_and_10k_are_not_matched_inside_other_words():
+    assert authority("offsets.pdf") == Authority.UNKNOWN
+    assert authority("110k-units.pdf") == Authority.UNKNOWN
