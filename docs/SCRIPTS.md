@@ -17,7 +17,7 @@ Practise to the clock. Spoken pace is about 130 words a minute.
 | 0:35–0:58 | Switch to **Dubai Islamic Bank**, choose the *room above the regulator's floors* question, run it. | "Now a question it can't answer. Instead of guessing, it names the three figures nobody has read, finds no page that would complete the answer, and the CIO declines to spend money on a reading that can't finish. A correct refusal." |
 | 0:58–1:30 | **Review a client's portfolio.** Run it, then change one holding and run again. | "Goal two: a client review. FATIMA is invented. Her policy has twelve limits. Five are kept, two broken, two to watch, and three are unknown because the data isn't there, never assumed kept. I change one holding and the agents recompute everything." |
 | 1:30–1:50 | **Check a tokenised property.** Run it. | "Goal three: a tokenised tower offered to her. The token claims 130 million, while the developer's audited accounts say 100. The exit it advertises takes one day; the measured exit took 95. Four breaches, before it reaches her." |
-| 1:50–2:00 | Tab ③, the 16/16 score | "Sixteen graded questions: four right answers and twelve right refusals. AI reads, code calculates, people decide." |
+| 1:50–2:00 | Tab ③, the 22/22 score | "Twenty-two graded questions: nine right answers and thirteen right refusals. AI reads, code calculates, people decide." |
 
 ---
 
@@ -34,7 +34,7 @@ Practise to the clock. Spoken pace is about 130 words a minute.
 "Here it answers a question about Aldar from four cited figures… here it refuses a question about Dubai Islamic Bank and says exactly what's missing… here it checks a client's whole portfolio against twelve limits… and here it catches a tokenised property claiming more than the audited accounts support."
 
 **4. Why trust it (3:10–4:00)**
-"Three things make it trustworthy. One: no figure is published unless it is in evidence or declared as derived from evidence. We test that by altering a single digit, and the gate blocks it. Two: client data never reaches the model; a test fails the build if any code that can call the model can also open the client store. Three: it refuses. Of our sixteen graded questions, twelve should be refused, and SANAD refuses all twelve. A system that answered everything would have scored four."
+"Three things make it trustworthy. One: no figure is published unless it is in evidence or declared as derived from evidence. We test that by altering a single digit, and the gate blocks it. Two: client data never reaches the model; a test fails the build if any code that can call the model can also open the client store. Three: it refuses. Of our twenty-two graded questions, thirteen should be refused, and SANAD refuses all thirteen. A system that answered everything would have scored nine."
 
 **5. What we learned on real filings (4:00–4:40)**
 "We ran it on real filings from Aldar, Dubai Islamic Bank and Emirates NBD. That exposed real failures. The model divided by a thousand on its own, and a model must never do arithmetic. Twenty-six 'conflicts' turned out to be two different banks. A press release rounding to one decimal was flagged as a contradiction. We fixed each one and locked it in with a test. We now have 656 tests, all passing."

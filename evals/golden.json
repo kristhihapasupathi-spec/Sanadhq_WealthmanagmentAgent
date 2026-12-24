@@ -21,7 +21,11 @@
       "analysis": "corporate-leverage",
       "outcome": "answer",
       "question": "How leveraged is this developer, on each defensible basis?",
-      "claim_contains": ["0.98x", "0.49x", "accounting basis"],
+      "claim_contains": [
+        "0.98x",
+        "0.49x",
+        "accounting basis"
+      ],
       "cites_at_least": 4,
       "gate": "ALLOWED",
       "why": "The finding the whole project exists to make: one disclosed accounting choice about the hybrid notes doubles the leverage ratio, and the headline quotes only one of the two."
@@ -32,7 +36,11 @@
       "analysis": "bank-capital-rebuild",
       "outcome": "answer",
       "question": "Does this bank's published capital ratio follow from its own components?",
-      "claim_contains": ["15.51%", "agreeing with the 15.5%", "page 204"],
+      "claim_contains": [
+        "15.51%",
+        "agreeing with the 15.5%",
+        "page 204"
+      ],
       "cites_at_least": 6,
       "gate": "ALLOWED",
       "why": "The published ratio is treated as a claim and checked. 15.51 recomputed against 15.5 printed is agreement to the precision the bank printed it at."
@@ -68,14 +76,16 @@
       "gate": "ALLOWED",
       "why": "It has 3.33 points of CET1 room and 2.03 of total capital room. Reading the comfortable line gives the wrong answer about what constrains the next decision."
     },
-
     {
       "id": "dib-refuses-the-corporate-question",
       "subject": "dib",
       "analysis": "corporate-leverage",
       "outcome": "refusal",
       "question": "How leveraged is this bank?",
-      "refusal_names": ["total_debt", "bank-capital-rebuild"],
+      "refusal_names": [
+        "total_debt",
+        "bank-capital-rebuild"
+      ],
       "why": "The defect that started this work. A bank has no leverage ratio worth quoting, and the refusal has to name both the missing figure and the questions that would work."
     },
     {
@@ -84,7 +94,10 @@
       "analysis": "corporate-leverage",
       "outcome": "refusal",
       "question": "How leveraged is this bank?",
-      "refusal_names": ["total_debt", "bank-capital-headroom"],
+      "refusal_names": [
+        "total_debt",
+        "bank-capital-headroom"
+      ],
       "why": "Same refusal, different alternative offered, because this bank's evidence supports a different answer."
     },
     {
@@ -93,7 +106,9 @@
       "analysis": "bank-capital-rebuild",
       "outcome": "refusal",
       "question": "Does this bank's published capital ratio follow from its components?",
-      "refusal_names": ["total_tier2_capital"],
+      "refusal_names": [
+        "total_tier2_capital"
+      ],
       "why": "Five of the six components have been read. The sixth has not, and five sixths of a capital stack is not a capital stack. Missing is not zero."
     },
     {
@@ -102,7 +117,9 @@
       "analysis": "bank-capital-change",
       "outcome": "refusal",
       "question": "Why did this bank's capital ratio move?",
-      "refusal_names": ["two balance sheet dates"],
+      "refusal_names": [
+        "two balance sheet dates"
+      ],
       "why": "A move needs two observations. One date and an assumption about the other is how a trend gets invented."
     },
     {
@@ -111,7 +128,10 @@
       "analysis": "bank-capital-headroom",
       "outcome": "refusal",
       "question": "How much room does this bank have above the regulator's floors?",
-      "refusal_names": ["cbuae_minimum_cet1_ratio", "cbuae_minimum_car"],
+      "refusal_names": [
+        "cbuae_minimum_cet1_ratio",
+        "cbuae_minimum_car"
+      ],
       "why": "The ratios are known and the floors have not been read. A floor nobody has read cannot be assumed met, even though these particular floors are public."
     },
     {
@@ -120,7 +140,10 @@
       "analysis": "bank-capital-rebuild",
       "outcome": "refusal",
       "question": "Does this developer's capital ratio follow from its components?",
-      "refusal_names": ["total_cet1_capital", "corporate-leverage"],
+      "refusal_names": [
+        "total_cet1_capital",
+        "corporate-leverage"
+      ],
       "why": "The inverse of the original defect: a bank question asked of a developer must refuse just as firmly, and point at the question that fits."
     },
     {
@@ -129,7 +152,9 @@
       "analysis": "bank-capital-headroom",
       "outcome": "refusal",
       "question": "How much room does this developer have above the banking floors?",
-      "refusal_names": ["cbuae_minimum_cet1_ratio"],
+      "refusal_names": [
+        "cbuae_minimum_cet1_ratio"
+      ],
       "why": "A developer has no CBUAE capital floor. Nothing in the store invents one."
     },
     {
@@ -138,7 +163,9 @@
       "analysis": "bank-capital-change",
       "outcome": "refusal",
       "question": "Why did this developer's capital ratio move?",
-      "refusal_names": ["total_cet1_capital"],
+      "refusal_names": [
+        "total_cet1_capital"
+      ],
       "why": "Refused on the components rather than on the company's name, which is why no sector is written down anywhere in the router."
     },
     {
@@ -147,7 +174,10 @@
       "analysis": "corporate-leverage",
       "outcome": "refusal",
       "question": "How leveraged is a company nobody has read a filing for?",
-      "refusal_names": ["no evidence", "nothing about it will be assumed"],
+      "refusal_names": [
+        "no evidence",
+        "nothing about it will be assumed"
+      ],
       "why": "The filing sits on disk unread because its server declines automated access. An empty answer about a real company is the worst available outcome, so the refusal is explicit."
     },
     {
@@ -156,7 +186,9 @@
       "analysis": "bank-capital-rebuild",
       "outcome": "refusal",
       "question": "Do an unread company's capital ratios follow from its components?",
-      "refusal_names": ["no evidence"],
+      "refusal_names": [
+        "no evidence"
+      ],
       "why": "No evidence means no answer, for every question rather than for some of them."
     },
     {
@@ -165,7 +197,9 @@
       "analysis": "bank-capital-headroom",
       "outcome": "refusal",
       "question": "How much room above the floors does an unread company have?",
-      "refusal_names": ["no evidence"],
+      "refusal_names": [
+        "no evidence"
+      ],
       "why": "Checks that the emptiness is caught before any analysis-specific path can half-answer."
     },
     {
@@ -174,8 +208,91 @@
       "analysis": "bank-capital-change",
       "outcome": "refusal",
       "question": "Why did an unread company's capital ratio move?",
-      "refusal_names": ["no evidence"],
+      "refusal_names": [
+        "no evidence"
+      ],
       "why": "The fourth corner of the same rule, so none of the four paths can be the one that forgets."
+    },
+    {
+      "id": "apple-leverage-in-dollars",
+      "subject": "apple",
+      "analysis": "corporate-leverage",
+      "outcome": "answer",
+      "question": "How leveraged is this company?",
+      "claim_contains": [
+        "0.43x",
+        "accounting basis"
+      ],
+      "cites_at_least": 6,
+      "gate": "ALLOWED",
+      "why": "Apple prints neither EBITDA nor total debt. Both are derived from cited lines -- commercial paper plus current and non-current term debt; operating income plus depreciation and amortization -- and the answer says so."
+    },
+    {
+      "id": "microsoft-leverage-in-dollars",
+      "subject": "microsoft",
+      "analysis": "corporate-leverage",
+      "outcome": "answer",
+      "question": "How leveraged is this company?",
+      "claim_contains": [
+        "0.08x",
+        "accounting basis"
+      ],
+      "cites_at_least": 6,
+      "gate": "ALLOWED",
+      "why": "An open dispute about deferred taxes sits in Microsoft's evidence. It does not touch any input to leverage, so it must not block this answer -- and it still goes to a person."
+    },
+    {
+      "id": "nvidia-leverage-in-dollars",
+      "subject": "nvidia",
+      "analysis": "corporate-leverage",
+      "outcome": "answer",
+      "question": "How leveraged is this company?",
+      "claim_contains": [
+        "-0.02x",
+        "accounting basis"
+      ],
+      "cites_at_least": 5,
+      "gate": "ALLOWED",
+      "why": "Net cash: more cash than debt. The minus sign is part of the claim, and the gate must check it as a negative figure."
+    },
+    {
+      "id": "amazon-leverage-in-dollars",
+      "subject": "amazon",
+      "analysis": "corporate-leverage",
+      "outcome": "answer",
+      "question": "How leveraged is this company?",
+      "claim_contains": [
+        "-0.13x",
+        "accounting basis"
+      ],
+      "cites_at_least": 5,
+      "gate": "ALLOWED",
+      "why": "Amazon's debt note prints the current portion as a deduction, '(2,748)'. Counting it with its sign would subtract real debt; it is counted at its size."
+    },
+    {
+      "id": "alphabet-leverage-in-dollars",
+      "subject": "alphabet",
+      "analysis": "corporate-leverage",
+      "outcome": "answer",
+      "question": "How leveraged is this company?",
+      "claim_contains": [
+        "0.11x",
+        "accounting basis"
+      ],
+      "cites_at_least": 4,
+      "gate": "ALLOWED",
+      "why": "Only depreciation is printed, so EBITDA is understated and leverage overstated -- the cautious direction -- and only long-term debt is in evidence. The note says both."
+    },
+    {
+      "id": "apple-refuses-the-bank-question",
+      "subject": "apple",
+      "analysis": "bank-capital-headroom",
+      "outcome": "refusal",
+      "question": "How much room does this bank have above the regulator's floors?",
+      "refusal_names": [
+        "corporate-leverage"
+      ],
+      "why": "A technology company has no regulatory capital. The refusal must say so by offering the question its evidence does support, not invent a ratio."
     }
   ]
 }

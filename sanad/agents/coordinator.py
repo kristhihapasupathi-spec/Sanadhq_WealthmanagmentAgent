@@ -26,6 +26,7 @@ from typing import List, Optional, Protocol, Sequence
 from sanad.agents.evidence import (
     SCALES,
     Conflict,
+    units_of,
     Fact,
     implied_range,
     normalised,
@@ -200,6 +201,13 @@ def _candidate_figures(text: str) -> List[Decimal]:
             value = Decimal(raw.replace(",", ""))
         except InvalidOperation:
             continue
+        # "-0.16x" asserts a negative figure. Without the sign the claim was
+        # checked as 0.16, which blocked a true net-cash answer and would have
+        # let a flipped sign through. Only a minus that starts a token counts:
+        # the hyphen in "2-3" or "AT-2025" is not a sign.
+        if (m.start() > 0 and text[m.start() - 1] == "-"
+                and (m.start() < 2 or not text[m.start() - 2].isalnum())):
+            value = -value
         is_bare_integer = "," not in raw and "." not in raw
         if is_bare_integer and Decimal(1900) <= value <= Decimal(2100):
             continue
@@ -226,16 +234,18 @@ def _is_supported(value: Decimal, facts: Sequence[Fact]) -> bool:
     makes a claim more precise than its evidence unsupported -- you may round
     11,575 to "11.6 billion", but you may not turn "18 billion" into 17.9.
 
-    The claim's unit is not stated in prose, so each AED scale is tried.
+    The claim's unit is not stated in prose, so each scale of the evidence's
+    own currency is tried -- never another currency.
     """
     for f in facts:
         if f.value == value:
             return True
         dimension, _ = normalised(f)
-        if dimension != "AED":
+        money_units = units_of(dimension)
+        if not money_units:
             continue
         fact_low, fact_high = implied_range(f)
-        for unit in _AED_UNITS:
+        for unit in money_units:
             claimed = Fact(
                 key=f.key, value=value, unit=unit, period=f.period, doc=f.doc,
                 page=f.page, quote=f.quote, agent=f.agent, subject=f.subject,
@@ -364,6 +374,7 @@ def publish_gate(
     store: _Store,
     subject: Optional[str] = None,
     derived: Sequence[Decimal] = (),
+    inputs: Optional[Sequence] = None,
 ) -> Verdict:
     """Block a claim that asserts an unread figure, or rests on a live dispute.
 
@@ -391,9 +402,16 @@ def publish_gate(
     # Only this company's disputes can undermine a claim about it. Without the
     # filter, one open dispute about any issuer blocked every answer about all
     # of them.
+    # And when the claim names the figures it rests on, only disputes about
+    # those figures can undermine it: a quarrel over deferred taxes says
+    # nothing about a leverage ratio that never used them. Without inputs the
+    # old, stricter rule holds -- any open dispute about the company blocks.
+    used_keys = None if inputs is None else {i.key for i in inputs}
     claimed = _candidate_figures(claim)
     for c in store.conflicts():
         if subject is not None and c.subject != subject:
+            continue
+        if used_keys is not None and c.key not in used_keys:
             continue
         amounts = ", ".join(str(a) for a in c.amounts)
         agents = ", ".join(sorted({f.agent for f in c.facts}))

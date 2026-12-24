@@ -67,6 +67,13 @@ def round_to(value: Number, places: int = 2) -> Decimal:
     return D(value).quantize(quant, rounding=ROUND_HALF_UP)
 
 
+def add(*amounts: Number) -> Decimal:
+    """The sum of figures already in the same unit. Used to derive a figure a
+    filing does not print (EBITDA from its parts) -- the derivation is declared
+    by the caller, the arithmetic happens here."""
+    return sum((D(a) for a in amounts), Decimal(0))
+
+
 def safe_div(numerator: Number, denominator: Number) -> Decimal | None:
     """Divide, or return None when the denominator is zero or missing.
 

@@ -75,7 +75,25 @@ SCALES: Dict[str, Decimal] = {
     "AED_MN": Decimal(10) ** 6,
     "AED_BN": Decimal(10) ** 9,
     "AED_TN": Decimal(10) ** 12,
+    # Dollars, for global holdings. Scaled within the currency, never converted:
+    # an exchange rate is a market price, not something a filing asserts.
+    "USD": Decimal(1),
+    "USD_000": Decimal(10) ** 3,
+    "USD_MN": Decimal(10) ** 6,
+    "USD_BN": Decimal(10) ** 9,
+    "USD_TN": Decimal(10) ** 12,
 }
+
+
+def currency_of(unit: str):
+    """The currency a money unit is in, or None for a ratio, percentage or count."""
+    u = unit.strip().upper()
+    return u.split("_")[0] if u in SCALES else None
+
+
+def units_of(currency: str):
+    """Every scale a currency can be printed in, e.g. USD, USD_MN, USD_BN."""
+    return tuple(u for u in SCALES if currency_of(u) == currency)
 
 
 def normalised(fact: "Fact") -> tuple:
@@ -87,7 +105,7 @@ def normalised(fact: "Fact") -> tuple:
     """
     unit = fact.unit.strip().upper()
     if unit in SCALES:
-        return ("AED", fact.value * SCALES[unit])
+        return (currency_of(unit), fact.value * SCALES[unit])
     return (unit, fact.value)
 
 

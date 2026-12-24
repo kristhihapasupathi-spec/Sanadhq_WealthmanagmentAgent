@@ -88,7 +88,7 @@ class TrackRecord:
 
 def _base(value: Decimal, unit: str) -> tuple:
     u = unit.strip().upper()
-    return ("AED", value * SCALES[u]) if u in SCALES else (u, value)
+    return (u.split("_")[0], value * SCALES[u]) if u in SCALES else (u, value)
 
 
 class ForecastStore:

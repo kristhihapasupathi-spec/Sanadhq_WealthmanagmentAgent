@@ -975,9 +975,9 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 /* SANAD-DATA:START written by `sanad office`, do not edit */
 const SANAD = {
  "built": "24 Dec 2026",
- "facts": 1624,
+ "facts": 2558,
  "pages": {
-  "spent": 45,
+  "spent": 61,
   "limit": 100
  },
  "companies": [
@@ -1238,6 +1238,407 @@ const SANAD = {
    "disagreements": 0,
    "bilingual": null,
    "pagesSpent": 17
+  },
+  {
+   "id": "alphabet",
+   "name": "ALPHABET",
+   "latest": "31 Dec 2025",
+   "answers": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "value": {
+      "big": "0.11x",
+      "what": "net debt to EBITDA"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "One choice moves the answer",
+       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
+       "rows": [
+        {
+         "label": "Notes counted as debt",
+         "parts": [
+          {
+           "name": "Net debt to EBITDA",
+           "value": 0.11,
+           "say": "0.11x"
+          }
+         ],
+         "total": "0.11x",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "What goes into it",
+       "note": "AED billion, as cited below.",
+       "rows": []
+      }
+     ],
+     "sentence": "ALPHABET net debt to EBITDA is 0.11x on the accounting basis, from 4 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Its source is not audited accounts",
+       "detail": "At least one figure comes from an unrecognised document, which ranks below audited statements."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "long term debt",
+       "value": "46,547 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Long-term debt 10,883 46,547",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "cash and cash equivalents",
+       "value": "30,708 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Cash and cash equivalents $ 23,466 $ 30,708",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "income from operations",
+       "value": "129,039 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 50,
+       "quote": "Income from operations 84,293 112,390 129,039",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
+      },
+      {
+       "label": "depreciation of property and equipment",
+       "value": "21,136 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 53,
+       "quote": "Depreciation of property and equipment 11,946 15,311 21,136",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=53"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for ALPHABET: no agent has read CET1 capital (31 Dec 2025), Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025), credit risk-weighted assets (31 Dec 2025), market risk-weighted assets (31 Dec 2025), operational risk-weighted assets (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for ALPHABET: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for ALPHABET: that needs a full capital stack at two balance sheet dates, and no two of the 2 dates in evidence (31 Dec 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for ALPHABET: no agent has read CET1 capital (31 Dec 2024), Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
+     "neverRead": true
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "alphabet-10k-2025.pdf",
+     "facts": 154,
+     "pages": [
+      49,
+      50,
+      53
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 3
+  },
+  {
+   "id": "amazon",
+   "name": "AMAZON",
+   "latest": "31 Dec 2025",
+   "answers": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "value": {
+      "big": "-0.13x",
+      "what": "net debt to EBITDA"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "One choice moves the answer",
+       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
+       "rows": [
+        {
+         "label": "Notes counted as debt",
+         "parts": [
+          {
+           "name": "Net debt to EBITDA",
+           "value": -0.13,
+           "say": "-0.13x"
+          }
+         ],
+         "total": "-0.13x",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "What goes into it",
+       "note": "AED billion, as cited below.",
+       "rows": []
+      }
+     ],
+     "sentence": "AMAZON net debt to EBITDA is -0.13x on the accounting basis, from 5 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "current portion of long term debt",
+       "value": "-2,748 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 69,
+       "quote": "Less: current portion of long-term debt (5,017) (2,748)",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=69"
+      },
+      {
+       "label": "long term debt",
+       "value": "65,648 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Long-term debt 52,623 65,648",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "cash and cash equivalents",
+       "value": "86,810 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Cash and cash equivalents $ 78,779 $ 86,810",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "operating income",
+       "value": "79,975 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 48,
+       "quote": "Operating income 36,852 68,593 79,975",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=48"
+      },
+      {
+       "label": "depreciation and amortization",
+       "value": "65,756 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 47,
+       "quote": "operating lease assets, and other 48,663 52,795 65,756",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for AMAZON: no agent has read CET1 capital (31 Dec 2025), Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025), credit risk-weighted assets (31 Dec 2025), market risk-weighted assets (31 Dec 2025), operational risk-weighted assets (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for AMAZON: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for AMAZON: that needs a full capital stack at two balance sheet dates, and no two of the 3 dates in evidence (31 Dec 2025, 31 Dec 2024, 31 Dec 2023) both carry one. The newest gap: cannot answer for AMAZON: no agent has read CET1 capital (31 Dec 2024), Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
+     "neverRead": true
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "amazon-annual-report-2025.pdf",
+     "facts": 187,
+     "pages": [
+      47,
+      48,
+      50,
+      69
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 4
+  },
+  {
+   "id": "apple",
+   "name": "APPLE",
+   "latest": "",
+   "answers": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "value": {
+      "big": "0.43x",
+      "what": "net debt to EBITDA"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "One choice moves the answer",
+       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
+       "rows": [
+        {
+         "label": "Notes counted as debt",
+         "parts": [
+          {
+           "name": "Net debt to EBITDA",
+           "value": 0.43,
+           "say": "0.43x"
+          }
+         ],
+         "total": "0.43x",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "What goes into it",
+       "note": "AED billion, as cited below.",
+       "rows": []
+      }
+     ],
+     "sentence": "APPLE net debt to EBITDA is 0.43x on the accounting basis, from 6 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Its source is not audited accounts",
+       "detail": "At least one figure comes from an unrecognised document, which ranks below audited statements."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "commercial paper",
+       "value": "7,979 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Commercial paper 7,979 9,967",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "term debt current",
+       "value": "12,350 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Term debt 12,350 10,912",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "term debt non current",
+       "value": "78,328 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Term debt 78,328 85,750",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "cash and cash equivalents",
+       "value": "35,934 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Cash and cash equivalents $ 35,934 $ 29,943",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "operating income",
+       "value": "133,050 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 32,
+       "quote": "Operating income 133,050 123,216 114,301",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
+      },
+      {
+       "label": "depreciation and amortization",
+       "value": "11,698 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 36,
+       "quote": "Depreciation and amortization 11,698 11,445 11,519",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=36"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for APPLE: no balance sheet date is in evidence.",
+     "neverRead": false
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for APPLE: no balance sheet date is in evidence.",
+     "neverRead": false
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for APPLE: that needs two balance sheet dates in evidence and there are none.",
+     "neverRead": false
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "apple-10k-fy2025.pdf",
+     "facts": 164,
+     "pages": [
+      32,
+      34,
+      36
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 3
   },
   {
    "id": "dib",
@@ -1534,7 +1935,7 @@ const SANAD = {
     {
      "id": "corporate-leverage",
      "question": "How leveraged is this company, on each defensible basis?",
-     "text": "cannot answer for Dubai Islamic Bank: no agent has read total debt (31 Dec 2025), subordinated hybrid notes (31 Dec 2025), free unrestricted cash (31 Dec 2025).",
+     "text": "cannot answer for Dubai Islamic Bank: no agent has read total debt for 31 Dec 2025.",
      "neverRead": true
     },
     {
@@ -1741,7 +2142,7 @@ const SANAD = {
     {
      "id": "corporate-leverage",
      "question": "How leveraged is this company, on each defensible basis?",
-     "text": "cannot answer for Emirates NBD: no agent has read total debt (30 Sep 2026), subordinated hybrid notes (30 Sep 2026), free unrestricted cash (30 Sep 2026).",
+     "text": "cannot answer for Emirates NBD: no agent has read total debt, free unrestricted cash for 30 Sep 2026.",
      "neverRead": true
     },
     {
@@ -1802,6 +2203,280 @@ const SANAD = {
     ]
    },
    "pagesSpent": 15
+  },
+  {
+   "id": "microsoft",
+   "name": "MICROSOFT",
+   "latest": "30 Jun 2025",
+   "answers": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "value": {
+      "big": "0.08x",
+      "what": "net debt to EBITDA"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "One choice moves the answer",
+       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
+       "rows": [
+        {
+         "label": "Notes counted as debt",
+         "parts": [
+          {
+           "name": "Net debt to EBITDA",
+           "value": 0.08,
+           "say": "0.08x"
+          }
+         ],
+         "total": "0.08x",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "What goes into it",
+       "note": "AED billion, as cited below.",
+       "rows": []
+      }
+     ],
+     "sentence": "MICROSOFT net debt to EBITDA is 0.08x on the accounting basis, from 6 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Its source is not audited accounts",
+       "detail": "At least one figure comes from an unrecognised document, which ranks below audited statements."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "short term debt",
+       "value": "0 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 51,
+       "quote": "Short-term debt 0 6,693",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=51"
+      },
+      {
+       "label": "current portion of long term debt",
+       "value": "2,999 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 51,
+       "quote": "Current portion of long-term debt 2,999 2,249",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=51"
+      },
+      {
+       "label": "long term debt",
+       "value": "40,152 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 51,
+       "quote": "Long-term debt 40,152 42,688",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=51"
+      },
+      {
+       "label": "cash and cash equivalents",
+       "value": "30,242 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 51,
+       "quote": "Cash and cash equivalents $ 30,242 $ 18,315",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=51"
+      },
+      {
+       "label": "operating income",
+       "value": "128,528 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 49,
+       "quote": "Operating income 128,528 109,433 88,523",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=49"
+      },
+      {
+       "label": "depreciation amortization and other",
+       "value": "34,153 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 52,
+       "quote": "Depreciation, amortization, and other 34,153 22,287 13,861",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=52"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for MICROSOFT: no agent has read CET1 capital (30 Jun 2025), Additional Tier 1 capital (30 Jun 2025), Tier 2 capital (30 Jun 2025), credit risk-weighted assets (30 Jun 2025), market risk-weighted assets (30 Jun 2025), operational risk-weighted assets (30 Jun 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for MICROSOFT: no agent has read CBUAE minimum CET1 ratio (30 Jun 2025), CBUAE minimum Tier 1 ratio (30 Jun 2025), CBUAE minimum total capital ratio (30 Jun 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for MICROSOFT: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (30 Jun 2025, 30 Jun 2024, 30 Jun 2023, 30 Jun 2022) both carry one. The newest gap: cannot answer for MICROSOFT: no agent has read CET1 capital (30 Jun 2024), Additional Tier 1 capital (30 Jun 2024), Tier 2 capital (30 Jun 2024), credit risk-weighted assets (30 Jun 2024), market risk-weighted assets (30 Jun 2024), operational risk-weighted assets (30 Jun 2024).",
+     "neverRead": true
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "microsoft-10k-fy2025.pdf",
+     "facts": 225,
+     "pages": [
+      49,
+      51,
+      52
+     ]
+    }
+   ],
+   "disagreements": 2,
+   "bilingual": null,
+   "pagesSpent": 3
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "latest": "25 Jan 2026",
+   "answers": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "value": {
+      "big": "-0.02x",
+      "what": "net debt to EBITDA"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "One choice moves the answer",
+       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
+       "rows": [
+        {
+         "label": "Notes counted as debt",
+         "parts": [
+          {
+           "name": "Net debt to EBITDA",
+           "value": -0.02,
+           "say": "-0.02x"
+          }
+         ],
+         "total": "-0.02x",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "What goes into it",
+       "note": "AED billion, as cited below.",
+       "rows": []
+      }
+     ],
+     "sentence": "NVIDIA net debt to EBITDA is -0.02x on the accounting basis, from 5 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "short term debt",
+       "value": "999 USD_MN",
+       "when": "25 Jan 2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Short-term debt 999 —",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "long term debt",
+       "value": "7,469 USD_MN",
+       "when": "25 Jan 2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Long-term debt 7,469 8,463",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "cash and cash equivalents",
+       "value": "10,605 USD_MN",
+       "when": "25 Jan 2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Cash and cash equivalents $ 10,605 $ 8,589",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "operating income",
+       "value": "130,387 USD_MN",
+       "when": "FY2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 139,
+       "quote": "Operating income 130,387 81,453 32,972",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=139"
+      },
+      {
+       "label": "depreciation and amortization",
+       "value": "2,843 USD_MN",
+       "when": "FY2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 143,
+       "quote": "Depreciation and amortization 2,843 1,864 1,508",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=143"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for NVIDIA: no agent has read CET1 capital (25 Jan 2026), Additional Tier 1 capital (25 Jan 2026), Tier 2 capital (25 Jan 2026), credit risk-weighted assets (25 Jan 2026), market risk-weighted assets (25 Jan 2026), operational risk-weighted assets (25 Jan 2026).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for NVIDIA: no agent has read CBUAE minimum CET1 ratio (25 Jan 2026), CBUAE minimum Tier 1 ratio (25 Jan 2026), CBUAE minimum total capital ratio (25 Jan 2026).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for NVIDIA: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (25 Jan 2026, 26 Jan 2025, 28 Jan 2024, 29 Jan 2023) both carry one. The newest gap: cannot answer for NVIDIA: no agent has read CET1 capital (26 Jan 2025), Additional Tier 1 capital (26 Jan 2025), Tier 2 capital (26 Jan 2025), credit risk-weighted assets (26 Jan 2025), market risk-weighted assets (26 Jan 2025), operational risk-weighted assets (26 Jan 2025).",
+     "neverRead": true
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "nvidia-annual-report-fy2026.pdf",
+     "facts": 204,
+     "pages": [
+      139,
+      141,
+      143
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 3
   }
  ],
  "client": {
@@ -2228,7 +2903,7 @@ const SANAD = {
    "ok": true,
    "testInputs": false,
    "value": {
-    "evidence": "data\\evidence\\sanad.db (1624 facts from live runs)",
+    "evidence": "data\\evidence\\sanad.db (2558 facts from live runs)",
     "net_debt_aed": {
      "as_debt": "10987000000.0",
      "equity_credit_50": "8237000000.0",
@@ -3578,7 +4253,7 @@ const IDLE = SANAD.companies.flatMap(c => c.answers.flatMap(a => stepsFor(c, a))
 // 4182 while the store held 1218, so the page's headline number was the one
 // figure in the building that no page citation backed. A test now fails if
 // this drifts from the real count.
-const FACTS_IN_STORE = 1624;
+const FACTS_IN_STORE = 2558;
 let step = 0;
 const facts = FACTS_IN_STORE;
 function tick(){

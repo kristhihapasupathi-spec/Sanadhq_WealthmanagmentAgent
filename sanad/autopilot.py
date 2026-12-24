@@ -36,7 +36,8 @@ from typing import Callable, Dict, List, Optional
 
 from sanad.labels import figure, when
 
-NAMES = {"aldar": "Aldar", "dib": "Dubai Islamic Bank", "enbd": "Emirates NBD"}
+NAMES = {"aldar": "Aldar", "dib": "Dubai Islamic Bank", "enbd": "Emirates NBD",
+         "apple": "Apple", "microsoft": "Microsoft", "nvidia": "NVIDIA", "amazon": "Amazon", "alphabet": "Alphabet"}
 RUN_LOG = Path("data/runs/autopilot.jsonl")
 PLANS = Path("data/evidence/fill-plans.json")
 FILINGS = Path("data/filings")
@@ -250,7 +251,8 @@ def _answer(run, store, subject, chosen, record):
                     [f"{w.title}: {w.detail}" for w in link.weaknesses] +
                     ([link.break_text] if link.break_text else [])))
     gate = publish_gate(view.sentence(), store, subject=subject,
-                        derived=getattr(view, "derived_values", ()))
+                        derived=getattr(view, "derived_values", ()),
+                        inputs=getattr(view, "inputs", None))
     run.do("Chief Risk & Compliance Officer", "Decide whether it may be published", "publish-gate",
            "A claim may leave only if every figure in it was read or derived from figures that were.",
            lambda: (None, "Allowed" if gate.allowed else "Blocked",

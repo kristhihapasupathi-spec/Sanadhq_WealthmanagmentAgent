@@ -18,7 +18,7 @@ missing.
    - *Client review:* change the fictional client's holdings or limits and run it again.
    - *Token check:* change the tokenised tower's terms and run it again.
 2. **② Execution logs:** every page the AI model has read, against its 100-page cap, and every goal run.
-3. **③ Testing evidence:** run the 16 graded questions live (16/16).
+3. **③ Testing evidence:** run the 22 graded questions live (22/22).
 4. **④ Evidence store:** every figure SANAD may use, with its document, page and quote.
 5. **⑤ Safety & limits** · **⑥ Office view:** a visual replay of four scenarios.
 
@@ -34,7 +34,7 @@ missing.
 
 ## What is real, simulated and not built
 
-- **Real:** filings of Aldar Properties, Dubai Islamic Bank and Emirates NBD. 45 pages read by the AI model; 1,624 cited facts.
+- **Real:** filings of Aldar Properties, Dubai Islamic Bank and Emirates NBD, and the latest annual reports of Apple, Microsoft, NVIDIA, Amazon and Alphabet. 61 pages read by the AI model; 2,558 cited facts.
 - **Simulated (labelled wherever it appears):** the client FATIMA and the tokenised tower TOK-PROP-001. No real person's data is held.
 - **Recorded on the public demo:** the AI model's reading. It runs on the operator's machine with a person's approval; the demo shows its log.
 - **Not built:** 34 of 92 skills, each listed with its blocker. Examples: the Arabic/English Report Writer, and reading token offering documents.
@@ -53,8 +53,8 @@ missing.
 
 ```bash
 python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt pytest
-.venv/Scripts/python -m pytest -q                 # 656 tests
-.venv/Scripts/python -m sanad eval                # 16 graded questions
+.venv/Scripts/python -m pytest -q                 # 670 tests
+.venv/Scripts/python -m sanad eval                # 22 graded questions
 .venv/Scripts/python -m sanad goal company aldar  # one goal, every step printed
 .venv/Scripts/python -m streamlit run app.py      # the judges' interface
 ```

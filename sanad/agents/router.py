@@ -136,6 +136,8 @@ LEVERAGE_NEEDS = ("total_debt", "outstanding_subordinated_hybrid_notes",
 def _corporate_leverage(store, subject: str) -> LeverageSpread:
     debt_period = _latest(store, subject, "AT-")
     ebitda_period = _latest(store, subject, "FY")
+    if debt_period is None and ebitda_period is not None:
+        debt_period = ebitda_period
     if debt_period is None or ebitda_period is None:
         absent = ("no balance sheet date" if debt_period is None
                   else "no earnings period")
@@ -146,9 +148,20 @@ def _corporate_leverage(store, subject: str) -> LeverageSpread:
             f"{', '.join(LEVERAGE_NEEDS)}, and {absent} is in evidence for "
             f"{subject}. These figures will not be assumed."
         )
-    findings = Analyst(store, subject).leverage_across_bases(
-        debt_period=debt_period, ebitda_period=ebitda_period,
-    )
+    analyst = Analyst(store, subject)
+    try:
+        findings = analyst.leverage_across_bases(
+            debt_period=debt_period, ebitda_period=ebitda_period)
+    except MissingEvidence as dated_refusal:
+        # Some readers label a year-end balance sheet with its fiscal year,
+        # not its date. Same moment, different label: the year-end figures are
+        # tried, and the answer's citations show which period was used. If
+        # that also fails, the refusal about the dated balance sheet stands.
+        try:
+            findings = analyst.leverage_across_bases(
+                debt_period=ebitda_period, ebitda_period=ebitda_period)
+        except MissingEvidence:
+            raise dated_refusal
     return LeverageSpread(subject=subject, findings=findings)
 
 

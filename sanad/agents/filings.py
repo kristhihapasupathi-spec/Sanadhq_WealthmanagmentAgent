@@ -40,8 +40,10 @@ SCHEMA = """Each element of the array must be exactly this shape:
              printed number with unit AED_000; if headed AED mn report it
              with AED_MN. Rescaling is arithmetic, and the calculator does
              the arithmetic, not you. 202,907 under AED '000 is
-             value 202907, unit AED_000 -- never 202.907 AED_MN.",
-   "unit": "AED_BN|AED_MN|AED_000|AED|PERCENT|TIMES|YEARS|RATIO",
+             value 202907, unit AED_000 -- never 202.907 AED_MN. Dollar
+             figures keep their currency: a table headed (in millions) with
+             $ amounts is USD_MN. Never convert between currencies.",
+   "unit": "AED_BN|AED_MN|AED_000|AED|USD_BN|USD_MN|USD_000|USD|PERCENT|TIMES|YEARS|RATIO",
    "period": "FY2025|FY2024|H1-2025|Q4-2025|AT-2025-12-31",
    "quote": "text copied verbatim from the page, 10-200 characters",
    "note": "optional short caveat, e.g. excludes hybrid notes"}
@@ -66,7 +68,10 @@ Rules you must follow:
 
 {SCHEMA}
 
-Use these stable keys where they fit: gross_debt, net_debt, cash, total_assets,
+Use these stable keys where they fit: total_debt, gross_debt, net_debt, cash,
+cash_and_cash_equivalents, operating_income, depreciation_and_amortization,
+short_term_debt, commercial_paper, current_portion_of_long_term_debt, long_term_debt,
+total_assets,
 total_equity, ebitda, interest_expense, net_profit, revenue, lease_liability,
 sukuk_outstanding, bank_debt, hybrid_notes, gross_debt_to_total_assets,
 net_debt_to_ebitda, ebitda_to_interest, average_debt_maturity, cost_of_debt.

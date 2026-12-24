@@ -354,7 +354,8 @@ def cmd_analyse(a):
 
     claim = view.sentence()
     gate = publish_gate(claim, store, subject=a.subject,
-                        derived=view.derived_values)
+                        derived=view.derived_values,
+                        inputs=getattr(view, "inputs", None))
     print(f"  publish gate: {'ALLOWED' if gate.allowed else 'BLOCKED'}")
     for r in gate.reasons:
         print(f"    - {r[:150]}")

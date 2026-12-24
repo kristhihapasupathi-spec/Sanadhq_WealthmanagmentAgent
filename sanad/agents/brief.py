@@ -139,7 +139,8 @@ def build_brief(store, subject: str, as_at: str, forecasts=None,
         if o.available:
             sentence = o.view.sentence()
             verdict = publish_gate(sentence, store, subject=subject,
-                                   derived=getattr(o.view, "derived_values", ()))
+                                   derived=getattr(o.view, "derived_values", ()),
+                                   inputs=getattr(o.view, "inputs", None))
             answers.append(Answer(
                 analysis=o.analysis.id, question=o.analysis.question,
                 sentence=sentence, gate="ALLOWED" if verdict.allowed else "BLOCKED",

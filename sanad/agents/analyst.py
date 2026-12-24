@@ -34,7 +34,28 @@ from typing import Dict, List, Optional
 
 from sanad.agents.evidence import Fact, normalised
 from sanad.calc.debt import DebtKind, Obligation, net_debt
-from sanad.calc.money import round_to, safe_div
+from sanad.calc.money import add, round_to, safe_div
+
+# The same line, as different filings name it. Choosing among them is
+# selection, not arithmetic: the citation still shows which one was used.
+DEBT_KEYS = ("total_debt", "gross_debt")
+CASH_KEYS = ("free_unrestricted_cash", "cash_and_cash_equivalents", "cash")
+OPERATING_INCOME_KEYS = ("operating_income", "operating_profit", "income_from_operations")
+# A balance sheet that prints no total debt prints its parts. One figure is
+# taken from each group, so a line is never counted twice; long-term debt is
+# required, because without it the parts are not the whole.
+DEBT_PARTS = (
+    ("short_term_debt", "commercial_paper", "short_term_borrowings"),
+    ("current_portion_of_long_term_debt", "current_term_debt",
+     "term_debt_current", "long_term_debt_current"),
+    ("long_term_debt", "term_debt_non_current", "non_current_term_debt",
+     "long_term_debt_non_current"),
+)
+DA_KEYS = ("depreciation_and_amortization", "depreciation_and_amortisation",
+           "depreciation_amortization", "depreciation_amortization_and_other",
+           # Last resort: depreciation alone. EBITDA is then understated and
+           # leverage overstated, the cautious direction; the note names the line.
+           "depreciation_of_property_and_equipment", "depreciation")
 
 # How a hybrid instrument may be treated, and what each choice means. Spelled
 # out rather than passed as a flag, because the choice is the finding.
@@ -162,15 +183,48 @@ class Analyst:
             )
         return fact
 
-    def _aed(self, fact: Fact) -> Decimal:
-        """A money figure in base units. The scaling is the store's, not a model's."""
+    def _money(self, fact: Fact) -> tuple:
+        """(currency, amount in base units). The scaling is the store's, not a model's."""
         dimension, amount = normalised(fact)
-        if dimension != "AED":
+        if dimension not in ("AED", "USD"):
             raise MissingEvidence(
                 f"{fact.key} is in {fact.unit}, which is not money, so it "
                 f"cannot be used as a debt or cash figure"
             )
-        return amount
+        return dimension, amount
+
+    def _one_currency(self, facts) -> str:
+        """The single currency of an answer's inputs, or a refusal.
+
+        Converting would need an exchange rate, which no filing in evidence
+        asserts. An answer that mixed dollars and dirhams would be wrong by
+        a factor of 3.67 and look perfectly reasonable.
+        """
+        found = {self._money(f)[0] for f in facts}
+        if len(found) != 1:
+            raise MissingEvidence(
+                f"cannot answer for {self.subject}: the figures are in different "
+                f"currencies ({', '.join(sorted(found))}) and none will be converted."
+            )
+        return found.pop()
+
+    def _aed(self, fact: Fact) -> Decimal:
+        """A money figure in base units of its own currency."""
+        return self._money(fact)[1]
+
+    def _first(self, keys, period: str) -> Optional[Fact]:
+        for key in keys:
+            fact = self.store.get(key, period, subject=self.subject)
+            if fact is not None:
+                return fact
+        return None
+
+    def _debt_parts(self, period: str) -> List[Fact]:
+        return [f for f in (self._first(g, period) for g in DEBT_PARTS) if f is not None]
+
+    def has_hybrids(self, period: str,
+                    hybrid_key: str = "outstanding_subordinated_hybrid_notes") -> bool:
+        return self._first((hybrid_key, "hybrid_notes"), period) is not None
 
     def _require(self, wanted: Dict[str, str]) -> Dict[str, Fact]:
         """Fetch every figure an answer needs, or refuse naming all the gaps.
@@ -213,13 +267,37 @@ class Analyst:
                 f"part of the answer and will not be guessed."
             )
 
-        found = self._require({
-            debt_key: period, hybrid_key: period, cash_key: period
-        })
-        debt, hybrid, cash = found[debt_key], found[hybrid_key], found[cash_key]
+        debt = self._first((debt_key,) + DEBT_KEYS, period)
+        parts: List[Fact] = []
+        if debt is None:
+            parts = [f for f in (self._first(g, period) for g in DEBT_PARTS) if f is not None]
+            if not any(f.key in DEBT_PARTS[-1] for f in parts):
+                parts = []
+        cash = self._first((cash_key,) + CASH_KEYS, period)
+        hybrid = self._first((hybrid_key, "hybrid_notes"), period)
+        absent = [name for name, f in ((debt_key, debt or (parts[0] if parts else None)),
+                                       (cash_key, cash)) if f is None]
+        if hybrid is None and hybrids != "as_debt":
+            absent.append(f"{hybrid_key} (needed for any basis but the accounting one)")
+        if absent:
+            raise MissingEvidence(
+                f"cannot answer for {self.subject}: no agent has read "
+                f"{', '.join(absent)} for {period}. Read pages that state them, "
+                f"or ask a question the evidence can support -- these figures "
+                f"will not be assumed. Missing is not zero."
+            )
+        self._one_currency([f for f in (debt, hybrid, cash) if f is not None] + parts)
 
-        gross = self._aed(debt)
-        hybrid_amount = self._aed(hybrid)
+        # A debt line is a liability. A negative one is a deduction in the
+        # note's presentation ("Less: current portion (2,748)"), so its size
+        # is the debt; adding the sign would subtract debt that exists.
+        gross = (self._aed(debt) if debt is not None
+                 else add(*(abs(self._aed(f)) for f in parts)))
+        debt = debt or parts[-1]          # the page the senior debt line cites
+        # With no hybrid notes in evidence, the accounting basis is reported
+        # debt as it stands: whatever hybrids exist are already inside it. The
+        # zero here splits nothing out; it is not a hybrid figure assumed.
+        hybrid_amount = self._aed(hybrid) if hybrid is not None else Decimal(0)
         # The hybrid sits inside the reported gross debt figure, so each basis
         # is expressed as how much of it to take back out.
         removed = {
@@ -245,10 +323,11 @@ class Analyst:
                 kind=DebtKind.BANK_LOAN,
                 perpetual=True,
                 maturity=_SENTINEL_MATURITY,
-                page=hybrid.page,
+                page=hybrid.page if hybrid is not None else debt.page,
             ),
         ]
-        return net_debt(obligations, cash=self._aed(cash)), [debt, hybrid, cash]
+        used = (parts if parts else [debt]) + [f for f in (hybrid, cash) if f is not None]
+        return net_debt(obligations, cash=self._aed(cash)), used
 
     # -- the answer --------------------------------------------------------
     def net_debt_on(
@@ -270,7 +349,7 @@ class Analyst:
         return Finding(
             question=f"{self.subject} net debt",
             value=position.on("without_leases"),
-            unit="AED",
+            unit=self._one_currency(used),
             basis=HYBRID_TREATMENTS[hybrids],
             label=HYBRID_LABELS[hybrids],
             inputs=[Citation.of(f) for f in used],
@@ -284,10 +363,9 @@ class Analyst:
     def net_debt_across_bases(self, **kwargs) -> Dict[str, Finding]:
         """Net debt as a creditor, a rating agency and the company each see it."""
         kwargs.pop("hybrids", None)
-        return {
-            treatment: self.net_debt_on(treatment, **kwargs)
-            for treatment in ("as_debt", "equity_credit_50", "excluded")
-        }
+        bases = (("as_debt", "equity_credit_50", "excluded")
+                 if self.has_hybrids(kwargs.get("period", "")) else ("as_debt",))
+        return {treatment: self.net_debt_on(treatment, **kwargs) for treatment in bases}
 
     def leverage(
         self,
@@ -311,10 +389,11 @@ class Analyst:
 
         position, used = self._position(hybrids, debt_period, debt_key,
                                        hybrid_key, cash_key)
-        ebitda = self._require({ebitda_key: ebitda_period})[ebitda_key]
-        used = used + [ebitda]
+        ebitda, ebitda_amount, derivation = self._ebitda(ebitda_key, ebitda_period)
+        used = used + ebitda
+        self._one_currency(used)
 
-        exact = safe_div(position.on("without_leases"), self._aed(ebitda))
+        exact = safe_div(position.on("without_leases"), ebitda_amount)
         # A leverage multiple carried to 28 decimal places is false precision:
         # the inputs are printed to four significant figures at best. Rounding
         # for presentation stays in the calculator, where the arithmetic lives.
@@ -344,8 +423,51 @@ class Analyst:
                 "No filing prints this ratio on every basis; the figure is "
                 "derived from the cited inputs and is not presented as "
                 "something a filing stated."
+                + derivation
+                + ("" if self.store.get(debt_key, debt_period, subject=self.subject)
+                   or self._first(DEBT_KEYS, debt_period) else
+                   " Total debt is not printed as one line: it is the sum of "
+                   "the balance sheet's cited debt lines, leases excluded."
+                   + ("" if not any(f.value < 0 for f in self._debt_parts(debt_period)) else
+                      " A debt line printed as a deduction ('Less: ...') is counted "
+                      "at its size, as the debt it is.")
+                   + ("" if any(self._first(g, debt_period) for g in DEBT_PARTS[:2]) else
+                      " Only the long-term debt line is in evidence; any current "
+                      "portion shown elsewhere in the filing is not included."))
+                + ("" if self.has_hybrids(debt_period, hybrid_key) else
+                   " No hybrid notes are in evidence, so only the accounting "
+                   "basis on reported debt is given; the other bases would "
+                   "need a hybrid figure, which will not be assumed.")
             ),
         )
+
+    def _ebitda(self, key: str, period: str):
+        """EBITDA as printed, or derived from its cited parts and said so.
+
+        A US 10-K does not print EBITDA. Operating income plus depreciation
+        and amortisation is the standard derivation, and each part carries its
+        own page -- so the derived figure is as checkable as a printed one.
+        """
+        printed = self.store.get(key, period, subject=self.subject)
+        if printed is not None:
+            return [printed], self._aed(printed), ""
+        op = self._first(OPERATING_INCOME_KEYS, period)
+        da = self._first(DA_KEYS, period)
+        if op is None or da is None:
+            missing = [k for k, f in (("operating_income", op),
+                                      ("depreciation_and_amortization", da)) if f is None]
+            raise MissingEvidence(
+                f"cannot answer for {self.subject}: no agent has read ebitda for "
+                f"{period}, nor both parts to derive it ({', '.join(missing)} "
+                f"missing). Missing is not zero."
+            )
+        self._one_currency([op, da])
+        amount = add(self._aed(op), self._aed(da))
+        return [op, da], amount, (
+            f" EBITDA is not printed in this filing: it is derived as "
+            f"{op.key.replace('_', ' ')} plus the depreciation line quoted on "
+            f"page {da.page} ('{da.quote.strip()}'), both cited. That line is "
+            f"used as printed, including anything else it names.")
 
     def leverage_across_bases(self, **kwargs) -> Dict[str, Finding]:
         """The same question on every defensible treatment of the hybrid.
@@ -355,7 +477,6 @@ class Analyst:
         doing -- which is the thing an analyst is actually paid to notice.
         """
         kwargs.pop("hybrids", None)
-        return {
-            treatment: self.leverage(hybrids=treatment, **kwargs)
-            for treatment in ("as_debt", "equity_credit_50", "excluded")
-        }
+        bases = (("as_debt", "equity_credit_50", "excluded")
+                 if self.has_hybrids(kwargs.get("debt_period", "")) else ("as_debt",))
+        return {treatment: self.leverage(hybrids=treatment, **kwargs) for treatment in bases}

@@ -2,7 +2,7 @@
 
 Everything here can be re-run. On the public demo, open **③ Testing evidence**
 and press *Run the graded questions*. On a copy of the code, run
-`python -m pytest -q` (656 tests) and `python -m sanad eval` (16 graded
+`python -m pytest -q` (670 tests) and `python -m sanad eval` (22 graded
 questions).
 
 Results as of 24 Dec 2026.
@@ -11,20 +11,20 @@ Results as of 24 Dec 2026.
 
 | Measure | Result | How measured |
 |---|---|---|
-| Graded questions | **16 / 16** | `sanad eval`, against `evals/golden.json` |
-| — answers that should be given | **4 / 4** correct | each must match the expected figure and cite its pages |
-| — questions that should be refused | **12 / 12** correctly refused | each refusal must name the missing figures |
-| Automated tests | **656 passing, 0 failing** | `pytest -q` |
+| Graded questions | **22 / 22** | `sanad eval`, against `evals/golden.json` |
+| — answers that should be given | **9 / 9** correct | each must match the expected figure and cite its pages |
+| — questions that should be refused | **13 / 13** correctly refused | each refusal must name the missing figures |
+| Automated tests | **670 passing, 0 failing** | `pytest -q` |
 | Skills verified against their own test cases | **58 run, 0 failures** | `sanad verify` |
-| Cited facts in the evidence store | **1,624**, each with document, page and quote | `sanad conflicts` |
+| Cited facts in the evidence store | **2,558** across 8 companies (3 UAE, 5 US), each with document, page and quote | `sanad conflicts` |
 | Quotes re-checked against the PDFs when loaded | **0 refused** on the live run | `sanad ingest` |
-| Genuine disagreements between documents | **0**, after 16 rounding pairs were reconciled | `sanad conflicts` |
-| AI pages spent | **45 of a 100-page cap** | the page ledger |
+| Genuine disagreements between documents | **2**, both Microsoft, both sent to a person (two different lines the reader gave one name); 0 among the UAE filings after 16 rounding pairs were reconciled | `sanad conflicts` |
+| AI pages spent | **61 of a 100-page cap** (16 on the five US filings) | the page ledger |
 | Median time for the AI to read one page | **38 seconds** | page-ledger timestamps, 43 intervals |
 | Time for the agents to run a goal, after reading | **under 0.2 seconds** (excluding the gap planner's PDF search, ~3.5 s) | the step timings in every run log |
 
-A correct refusal counts as a pass. A system that answered all 16 questions
-would score 4/16: it would be inventing 12 answers that the filings do not
+A correct refusal counts as a pass. A system that answered all 22 questions
+would score 9/22: it would be inventing 13 answers that the filings do not
 support.
 
 ## 2. Standard and challenging cases: expected vs actual
@@ -37,6 +37,9 @@ support.
 | Emirates NBD: which regulatory floor binds? | standard | Total capital ratio: 16.6% against 14.57% | ✓ |
 | Dubai Islamic Bank: room above the regulator's minimum | **challenging**: the minimums are in no page read | Refuse and name the 3 missing minimums; **do not borrow Emirates NBD's** | ✓ refused; the gap planner declines to spend pages because no page on disk completes the answer |
 | A bank asked a corporate-leverage question | challenging | Refuse: a bank does not report total debt and EBITDA | ✓ refused, offering the analyses that do apply |
+| Apple, Microsoft, NVIDIA, Amazon, Alphabet: how leveraged? | **challenging**: US 10-Ks print neither EBITDA nor total debt, and no hybrid notes | Answer in dollars, never converted; derive EBITDA (operating income + depreciation line) and total debt (sum of debt lines), each declared and cited | ✓ 0.43x, 0.08x, −0.02x, −0.13x, 0.11x (negative = more cash than debt); each checked by hand from the cited pages |
+| Mixed currencies in one answer | adversarial | Refuse: no exchange rate is in any filing | ✓ refused (`test_global_holdings.py`) |
+| Apple asked a bank-capital question | challenging | Refuse, offering the leverage question instead | ✓ refused |
 | A figure altered by one digit in a claim | **adversarial** | Publish gate blocks it | ✓ blocked (`test_banker.py`, `test_analyst.py`) |
 | A claim more precise than its evidence ("17.9bn" from "18bn") | adversarial | Blocked | ✓ blocked (`test_coordinator.py`) |
 | A press-release rounding ("11.6bn" vs 11,575mn) | challenging | Treated as agreement, not conflict | ✓ (`test_conflict_is_real.py`, 16 real pairs) |
@@ -68,6 +71,10 @@ not in a fixture. Each is now pinned by a regression test.
 | 8 | Audit, 24 Dec | A blocked claim was still printed under the word BLOCKED | Withheld; the command exits non-zero | ✓ |
 | 9 | Audit, 24 Dec | `fill --go` carried on to analysis after a failed load | Stops and says what to re-run | ✓ |
 | 10 | Autopilot tests, 24 Dec | A step credited to an agent that does not own the skill | Ownership checked for every step of every goal | ✓ `test_every_step_is_taken_by_the_agent_that_owns_its_skill` |
+| 11 | First US read, 24 Dec | Amazon's note prints "Less: current portion of long-term debt (2,748)"; summed with its sign, real debt was subtracted (−0.16x) | A debt line is counted at its size; the note says so | Hand check: (65,648 + 2,748 − 86,810) ÷ 145,731 = −0.13x ✓ |
+| 12 | Same run | The publish gate dropped the minus sign, so a true −0.16x was blocked and a flipped 0.16x would have passed | A leading minus is part of the figure | ✓ both directions tested |
+| 13 | Same run | A Microsoft dispute about deferred taxes blocked its leverage answer, which never uses that figure | When an answer names its inputs, only disputes about those inputs block it; the dispute still goes to a person | ✓ `test_a_dispute_the_answer_does_not_use_does_not_block_it` |
+| 14 | Same run | The reader labelled Apple's and Microsoft's balance sheets "FY2025", not a date, so leverage refused | Fall back to the year-end figures; the citations show the period used | ✓ |
 
 ## 4. Bilingual check (real filing)
 

@@ -99,7 +99,7 @@ customers are marked **(hypothesis)**.
 
 | Risk | Response |
 |---|---|
-| Clients mostly hold global assets, and SANAD has read only UAE issuers | Phase 3 coverage moves forward: read the top 50 global holdings first; reading works on any English filing |
+| Clients mostly hold global assets | Started: SANAD now answers in US dollars from US 10-K filings, never converting currencies. Apple, Microsoft, NVIDIA, Amazon and Alphabet were read on 24 Dec 2026 (16 pages, about US$1–2 of model use at list price, at the measured US$0.07–0.11 a page). Next: the top 50 global holdings |
 | Advisers will not trust AI with suitability | SANAD never recommends; it shows evidence and breaches, and a person decides |
 | UAE data-protection law (PDPL) and data residency | Client data never reaches the model (enforced by a test); private deployment for banks |
 | Clerent or a global platform adds evidence checks | Move fast in the UAE niche: Arabic filings, Sharia screens, tokenised property |

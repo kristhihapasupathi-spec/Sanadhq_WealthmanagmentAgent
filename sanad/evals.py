@@ -138,7 +138,8 @@ def _grade_refusal(case: Case, message: str) -> Result:
 def _grade_answer(case: Case, store, view) -> Result:
     claim = view.sentence()
     verdict = publish_gate(claim, store, subject=case.subject,
-                           derived=view.derived_values)
+                           derived=view.derived_values,
+                           inputs=getattr(view, "inputs", None))
     gate = "ALLOWED" if verdict.allowed else "BLOCKED"
 
     if case.outcome == "refusal":
