@@ -41,7 +41,7 @@ CSS = f"""
 /* The root size follows the window, so the app reads the same on a laptop, a large monitor or a
    zoomed-out browser: every size below is in rem. */
 /* Width and height both count, so a wide but short window is not blown up. */
-html {{font-size:clamp(16px, min(calc(0.75vw + 4px), calc(1.5vh + 4px)), 30px)}}
+html {{font-size:clamp(16px, min(calc(0.75vw + 4px), calc(1.5vh + 4px)), 64px)}}
 [data-testid="stSidebar"] {{min-width:17rem !important; max-width:17rem !important; width:17rem !important}}
 .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button {{font-family:var(--sans)}}
 .stApp {{background:var(--ivory); color:var(--ink)}}
@@ -67,7 +67,7 @@ a {{color:var(--emerald)}}
 [data-testid="stSidebarNavLink"][aria-current="page"] {{background:#1e2b36; box-shadow:inset 3px 0 0 var(--gold)}}
 [data-testid="stSidebarNavLink"][aria-current="page"] span {{color:#fff !important; font-weight:600}}
 [data-testid="stSidebarNavSeparator"] {{display:none}}
-.brand {{padding:0.471rem 0.941rem 1.294rem}}
+.brand {{white-space:nowrap; padding:0.471rem 0.941rem 1.294rem}}
 .brand .word {{font-family:var(--serif); font-size:2rem; font-weight:600; color:var(--gold) !important; letter-spacing:.06em}}
 .brand .ar {{font-family:var(--serif); font-size:1.412rem; color:var(--gold) !important; opacity:.8; margin-left:0.471rem}}
 .brand .tag {{font-size:0.765rem; color:#8d97a0 !important; margin-top:0.235rem; line-height:1.4}}
