@@ -58,17 +58,17 @@ def render() -> None:
 
     left, right = st.columns([1, 1], gap="large")
     with left:
-        section("Waiting for you")
+        html(f'<div class="sec-row"><div class="section-h">Waiting for you</div>'
+             f'<a href="approvals" target="_self">See all {len(pending)} →</a></div>')
         if not pending:
             html('<div class="empty"><b>All clear</b>Nothing is waiting.</div>')
         else:
             html('<div class="list">' + "".join(
                 f'<div class="row"><div class="b">{escape(a.title)}<small>{escape(a.kind)}</small></div></div>'
                 for a in pending[:4]) + '</div>')
-            if len(pending) > 4 and st.button(f"See all {len(pending)}", key="ov-all"):
-                go("approvals")
     with right:
-        section("Recent activity")
+        html('<div class="sec-row"><div class="section-h">Recent activity</div>'
+             '<a href="activity" target="_self">Open activity →</a></div>')
         ev = data.events()[:4]
         if not ev:
             html('<div class="empty"><b>No activity yet</b>Run a task to see the agents work.</div>')
@@ -78,10 +78,9 @@ def render() -> None:
                 f'{escape(data.when(e["at"]))}</small></div>'
                 f'<div>{status(e["outcome"]) if e["type"] != "AI page read" else ""}</div></div>'
                 for e in ev) + '</div>')
-            if st.button("Open activity", key="ov-act"):
-                go("activity")
 
-    section("Safety checks")
+    html('<div class="sec-row"><div class="section-h">Safety checks</div>'
+         '<a href="trust" target="_self">How each check works →</a></div>')
     checks = [("Publish gate", "Blocks any figure nobody read"),
               ("AI budget", f"{spent} of {data.PAGE_CAP} pages"),
               ("Client data", "Never reaches the AI model"),
@@ -91,5 +90,3 @@ def render() -> None:
         col.markdown(f'<div class="metric" style="padding:16px 18px"><div class="l">{escape(name)}</div>'
                      f'<div style="margin:8px 0 4px">{status("enforced")}</div><div class="s">{escape(desc)}</div></div>',
                      unsafe_allow_html=True)
-    if st.button("See how each check works", key="ov-ts"):
-        go("safety")

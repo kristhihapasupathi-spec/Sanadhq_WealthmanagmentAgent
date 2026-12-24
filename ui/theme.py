@@ -41,11 +41,11 @@ CSS = f"""
 /* The root size follows the window, so the app reads the same on a laptop, a large monitor or a
    zoomed-out browser: every size below is in rem. */
 /* Width and height both count, so a wide but short window is not blown up. */
-html {{font-size:clamp(16px, min(calc(0.75vw + 4px), calc(1.5vh + 4px)), 64px)}}
+html {{font-size:clamp(16px, min(calc(0.8vw + 4px), calc(1.65vh + 4px)), 64px)}}
 [data-testid="stSidebar"] {{min-width:17rem !important; max-width:17rem !important; width:17rem !important}}
 .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button {{font-family:var(--sans)}}
 .stApp {{background:var(--ivory); color:var(--ink)}}
-.block-container {{max-width:74rem !important; padding-top:2.6rem; padding-bottom:5rem}}
+.block-container {{max-width:92rem !important; padding:2.4rem 3.2rem 4rem !important}}
 #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"] {{display:none !important}}
 header[data-testid="stHeader"] {{background:transparent}}
 .stMarkdown p, .stMarkdown li {{font-size:1rem; line-height:1.6}}
@@ -71,7 +71,7 @@ a {{color:var(--emerald)}}
 .brand .word {{font-family:var(--serif); font-size:2rem; font-weight:600; color:var(--gold) !important; letter-spacing:.06em}}
 .brand .ar {{font-family:var(--serif); font-size:1.412rem; color:var(--gold) !important; opacity:.8; margin-left:0.471rem}}
 .brand .tag {{font-size:0.765rem; color:#8d97a0 !important; margin-top:0.235rem; line-height:1.4}}
-.rail-foot {{margin:1.059rem 1.294rem 1.412rem; font-size:0.765rem; color:#8d97a0 !important; line-height:1.5}}
+.rail-foot {{margin:1rem 1.2rem 2rem; font-size:0.765rem; color:#8d97a0 !important; line-height:1.5}}
 .rail-foot b {{color:#C9CDD2 !important; font-weight:600}}
 
 /* ── page header ─────────────────────────────────────────────── */
@@ -166,6 +166,12 @@ a {{color:var(--emerald)}}
 /* Agent cards: the button sits inside the card. */
 [class*="st-key-card-ag"] {{padding:1.1rem 1.2rem !important; gap:.6rem}}
 [class*="st-key-card-ag"] .agent-card {{box-shadow:none; padding:0 0 .5rem; margin:0; border-radius:0}}
+
+/* Section title with its link on the same line, so paired columns line up. */
+.sec-row {{display:flex; align-items:baseline; justify-content:space-between; margin:2rem 0 .7rem}}
+.sec-row .section-h {{margin:0}}
+.sec-row a {{font-size:.92rem; font-weight:600; color:var(--emerald); text-decoration:none}}
+.sec-row a:hover {{text-decoration:underline}}
 
 /* ── controls ────────────────────────────────────────────────── */
 .stButton>button, .stDownloadButton>button, [data-testid="stFormSubmitButton"]>button {{border-radius:0.588rem; font-weight:600;
