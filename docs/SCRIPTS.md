@@ -40,7 +40,7 @@ Practise to the clock. Spoken pace is about 130 words a minute.
 "We ran it on real filings from Aldar, Dubai Islamic Bank and Emirates NBD. That exposed real failures. The model divided by a thousand on its own, and a model must never do arithmetic. Twenty-six 'conflicts' turned out to be two different banks. A press release rounding to one decimal was flagged as a contradiction. We fixed each one and locked it in with a test. We now have 656 tests, all passing."
 
 **6. Business (4:40–5:30)**
-"Reading costs roughly ten cents a page, and each page is read once; every later question is free. One company's results cost one to two dollars to read. Our first customers are DIFC and ADGM boutique managers and family offices. Our working price is AED 3,500 a month, a hypothesis we are testing in conversations now. Our closest competitor is a governed AI platform for private wealth, reported to have launched in DIFC this month. Our difference: every figure is tied to a page, and SANAD refuses rather than estimates."
+"Reading costs roughly ten cents a page, and each page is read once; every later question is free. One company's results cost one to two dollars to read. Our first customers are DIFC and ADGM boutique managers and family offices. Our working price is AED 2,500 a month for a boutique: about half of one seat of a global research tool, and a fraction of one analyst's salary. It's a hypothesis we are testing with free 60-day pilots. We break even at twelve customers, then grow into Saudi Arabia, where Arabic filings and Sharia screens are our edge, and from there to the world. Our closest competitor is a governed AI platform for private wealth, reported to have launched in DIFC this month. Our difference: every figure is tied to a page, and SANAD refuses rather than estimates."
 
 **7. Close (5:30–6:00)**
 "What's not built yet: the Arabic and English report writer, reading token offering documents, and more issuers. Those are next. SANAD means 'support', and 'chain of evidence'. AI reads, code calculates, people decide. Thank you."
@@ -50,6 +50,6 @@ Practise to the clock. Spoken pace is about 130 words a minute.
 ### Before recording, fill in or check
 
 - [ ] The live demo link (README and the deck's last slide).
-- [ ] Clerent: confirm it exists and what it does before naming it on camera. If you cannot confirm it, say "new governed-AI wealth platforms in DIFC".
-- [ ] DIFC market numbers: confirm on DIFC's own site before quoting.
+- [x] Clerent: confirmed (launched in DIFC around 7 Dec 2026; see BUSINESS.md source 12).
+- [ ] DIFC's 592 and the 71% AI-adoption figure come from press reports: confirm on DIFC's and DFSA's own sites before quoting.
 - [ ] Customer conversations: if anyone replies, add one line, with their permission: who (by role) and what they said.

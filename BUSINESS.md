@@ -1,82 +1,125 @@
-# Business viability
+# Business model
 
-## The problem, and who pays for it
+Every outside figure below names its source (listed at the end). Figures we
+estimated are marked **(estimate)**; prices we have not yet tested with
+customers are marked **(hypothesis)**.
 
-UAE wealth managers and family offices must show that every holding they put in
-front of a client is **suitable** and **backed by evidence**. Today that means
-an analyst reading 200-page annual reports by hand, a compliance officer
-re-checking the numbers, and a policy document checked against a spreadsheet,
-for every client and every review.
+## 1. Why now
 
-| Customer | Why they buy | Who signs |
+- **The regulator is looking at exactly this.** The DFSA, DIFC's financial regulator, is running a thematic review of suitability in 2026. A compliance-firm summary reports that many firms confused the client information gathered at onboarding with an actual suitability assessment [1]. SANAD produces that assessment, rule by rule, with evidence.
+- **AI is already accepted.** In the DFSA's 2025 AI survey, 52% of DIFC firms used AI, up from 33% in 2024 [2]. Press reports of the 2026 survey give 71% [3], but we have not yet confirmed that figure against DFSA's own publication.
+- **Tokenised property is arriving.** The Dubai Land Department projects tokenised real estate at AED 60bn by 2033, 7% of property transactions [4]. Its programme reached Phase II, with secondary-market resales, in February 2026 [5]. Every token offered to a client needs the same evidence check as any other holding.
+
+## 2. Target customers
+
+| Segment | How many | Why they buy | Buyer |
+|---|---|---|---|
+| **Wealth and asset managers in DIFC** | 592 firms (DIFC H1 2026, as reported) [6] | Same suitability duty as a private bank, without a research team; DFSA review under way | Managing partner, CIO or compliance officer |
+| **Asset and fund managers in ADGM** | 199 firms (Q3 2026) [7] | Same, under ADGM's regulator | Same |
+| **Family offices** | Not published as a single count. DIFC reports 1,408 family-business-related entities [8]; ADGM reports 27% growth in 2026 [7] | Concentrated local holdings; tokens now on offer | Head of the family office |
+| **Later: private-bank advisory desks** | A handful of large buyers | Audit trail from figure to page | Head of advisory |
+
+**Beachhead:** the roughly 790 DIFC and ADGM managers, starting with the smaller ones that have no in-house research. We assume, without verifying, that about a third of them advise private clients. That gives **about 260 firms (estimate)** in the first market.
+
+## 3. Pricing
+
+**Benchmark.** AlphaSense, the best-known AI research tool, does not publish prices. Contract-tracking sites put a typical seat at about **$15,000–$25,000 per user per year** [9], roughly AED 4,600–7,600 a month, for research alone: no client policy and no suitability checks.
+
+**Our structure:** a flat monthly fee per firm, by number of advisers, so a small firm can afford the whole team. A free pilot leads into it.
+
+| Plan | Price (hypothesis) | For | Includes |
+|---|---|---|---|
+| **Pilot** | Free for 60 days | Any firm | Their own policy rules, 10 issuers, up to 20 client reviews |
+| **Boutique** | **AED 2,500 a month** | Up to 5 advisers | 25 issuers kept current; 40 client reviews a month; token checks |
+| **Professional** | **AED 6,500 a month** | Up to 20 advisers | 75 issuers; unlimited reviews; Sharia screens; audit export |
+| **Enterprise** | From **AED 25,000 a month** | Private banks | Private deployment; their own AI model account; custom rules |
+| *Add-on* | AED 200 per extra issuer a year | Any plan | One more company read each reporting period |
+
+**Why these numbers.** Boutique costs about **half of one AlphaSense seat** (AED 2,500 against about AED 4,600), yet covers the whole team and adds the suitability work. It also costs about **7–19% of one investment analyst's salary**: Dubai salaries run roughly AED 13,000–38,000 a month for entry to mid-level, by source [10][11]. The free pilot exists because no customer has yet told us what they would pay. Ten conversations will confirm or change these prices.
+
+## 4. Operating costs
+
+**AI cost per unit.** This is small because each page is read once and every later answer reuses the cited facts.
+
+| Item | Cost |
+|---|---|
+| One page read (Opus 5.5 at $4 / $20 per million tokens, Anthropic list) | **$0.07–0.11** (estimate from measured characters) |
+| One company, one reporting period (10–20 pages) | **$1–2** |
+| A goal run: company question, client review, token check | **$0**: no AI calls |
+| One Boutique customer (25 issuers × 4 reports a year) | **AED 31–61 a month**, under 3% of the fee |
+
+**Year-1 operating budget (estimate).** These are planning assumptions, not quotes.
+
+| Item | AED a year |
+|---|---|
+| Founder (deferred salary) | 0 |
+| One engineer, from month 6 | 180,000 |
+| Hosting, AI reading, monitoring | 25,000 |
+| Licensed market-price data | 60,000 |
+| Licence, legal, data-protection advice | 60,000 |
+| Sales and events (DIFC / ADGM) | 35,000 |
+| **Total** | **≈ 360,000 (≈ AED 30,000 a month)** |
+
+**Break-even:** about **12 Boutique or 5 Professional customers**.
+
+## 5. Revenue and funding
+
+| | Customers (estimate) | Annual recurring revenue |
 |---|---|---|
-| **Boutique wealth managers in DIFC and ADGM** (first target) | Too small for an in-house research team; still carry the full suitability duty | Managing partner / CIO |
-| **Single- and multi-family offices** | Concentrated holdings in local issuers, plus real-estate tokens now on offer | Head of the family office |
-| **Private banks' advisory desks** (later) | Volume of client reviews; an audit trail regulators can follow | Head of advisory / compliance |
+| End 2027 | 8 Boutique + 3 Professional (+ pilots) | ≈ AED 0.47m |
+| End 2028 | 30 Boutique + 12 Professional + 1 Enterprise | ≈ AED 2.1m |
+| End 2029 | 70 Boutique + 30 Professional + 3 Enterprise, UAE and GCC | ≈ AED 5.3m |
 
-Market size, as published by DIFC (June 2026; **verify the source before
-quoting**): 600+ wealth and asset managers and 1,408 family-related entities in
-DIFC alone, before ADGM.
+**Funding path.**
+1. **Now to mid-2027:** bootstrapped, plus any championship prize. Apply for a DIFC Innovation Licence, the licence Clerent holds [12], and the ADGM sandbox if a pilot needs regulated client data.
+2. **After 5 paying customers:** a pre-seed round of about **USD 500k (estimate)**, for 18 months of runway: two engineers, licensed price data, and the Arabic-first Report Writer.
+3. **Seed round** once GCC customers convert.
 
-## What SANAD costs to run (per task)
+## 6. Growth: UAE, then GCC, then the world
 
-SANAD's design keeps AI cost small. The model is used **only to read pages**,
-and each page is read once: every later question about that company reuses the
-cited facts at **zero AI cost**. Calculating, checking, routing and gating are
-ordinary code, measured at under 0.2 seconds per goal.
+| Phase | Market | Size | What it takes |
+|---|---|---|---|
+| **1 · 2027** | DIFC + ADGM | ~790 managers [6][7] | The product as it is, plus pilots |
+| **2 · 2028** | Saudi Arabia, Bahrain, Qatar | Saudi Arabia: 215 licensed capital-market institutions, end 2025 [13] | **Arabic filings and Sharia screens**, already built and tested in SANAD, are the edge here |
+| **3 · 2029+** | Global wealth managers | US: 16,544 SEC-registered advisers, end 2025 [14]; global wealth-management software ≈ USD 12bn by 2030, ~14% a year [15] | Reading English filings and global funds. The method is not UAE-specific: any PDF filing works |
 
-| Item | Measured | Cost |
-|---|---|---|
-| Input sent per page | ~2,100 characters of instructions + median 1,900 characters of page text ≈ **1,200 tokens** | Opus 5.5 at $4 / million → **$0.005** |
-| Output per page | ~36 facts as JSON ≈ 2,000 tokens, plus the model's reasoning (estimate: 1,000–3,000) ≈ **3,000–5,000 tokens** | Opus 5.5 at $20 / million → **$0.06–$0.10** |
-| **One page read** | | **≈ $0.07–$0.11** *(estimate; prices: Anthropic list, Nov 2026)* |
-| One company, one reporting period | 10–20 pages chosen by the free Scout from 200+ | **≈ $1–$2** |
-| A goal run (company question, client review, token check) | No AI calls | **$0.00** |
-| Hosting the demo | Streamlit Community Cloud | $0 |
+**Global size check (estimate):** 5% of US registered advisers at USD 8,000 a year is about USD 6.6m a year, from the US alone.
 
-Token counts per page are estimates from measured characters. They will be
-replaced with the model's reported usage once the reader is switched from the
-operator's subscription to the API. A cheaper model (Sonnet 5.5 at $2 / $10)
-would roughly halve this, but only if the graded questions still score 16/16.
-
-**Time.** A person reading and checking the 45 pages SANAD has read would need
-**several hours** (estimate: at 5–10 minutes a page to find, transcribe and
-cross-check the figures, 4–7½ hours). SANAD's model reads at a measured median
-of **38 seconds a page** (under 30 minutes for all 45), and each later answer
-takes under a second.
-
-## Pricing hypothesis (to be tested in customer conversations)
-
-| Plan | Price (hypothesis) | Includes |
-|---|---|---|
-| Boutique | AED 3,500 / month | Up to 40 client reviews a month; 25 UAE issuers kept current |
-| Family office | AED 7,500 / month | Unlimited reviews; tokenised-asset checks; custom policy rules |
-| Enterprise | Priced per desk | Private deployment; their own model account; audit export |
-
-AI reading for 25 issuers × 4 reports a year at ~$1–$2 each is $100–$200 a
-year, or about **AED 31–61 a month** (at AED 3.67 per dollar): under 2% of the
-Boutique price, before hosting and support. **No
-customer has agreed to any price yet.** This is the hypothesis the first ten
-conversations must confirm or kill.
-
-## Competitors
+## 7. Competitors
 
 | | What it does | Where SANAD differs |
 |---|---|---|
-| **AlphaSense, Hebbia, Rogo** | AI research over filings for analysts and bankers | Global and analyst-facing. No client policy, no suitability, and no refusal when evidence is missing |
-| **Clerent** (DIFC; reported launch Dec 2026, **unverified**) | Governed AI platform for private wealth, suitability-aware workflows | Closest competitor. SANAD's difference: every figure is cited to a page, and SANAD refuses publicly rather than estimating |
-| **WealthAi** | Compliance tooling; a suitability agent is planned | Process compliance, not reading the evidence behind holdings |
-| **CUSP Wealth** | UAE robo-adviser | Serves retail investors directly; SANAD serves the adviser |
-| **Excel + an analyst** | Today's real competitor | Hours per client review; no audit trail from figure to page |
+| **Clerent** (DIFC; launched around 7 Dec 2026; founded by a former Barclays private banker; DIFC Innovation Licence) [12] | Governed AI across the client lifecycle: prospecting, onboarding, portfolio insights, meeting prep, **investment recommendations**; audit trail | **The closest competitor.** Clerent automates the adviser's workflow and makes recommendations. SANAD checks the **evidence** behind each holding: every figure tied to a page, refusals when evidence is missing, and no recommendations. The two could sit side by side |
+| **WealthAi** (London) [16] | AI compliance monitoring of client communications; its suitability agent is **not yet live**; expanding to Switzerland, Jersey and Italy, with no UAE plan announced | Reads the filings behind holdings; built for UAE regulators |
+| **AlphaSense, Hebbia, Rogo** | AI research over filings; ~$15–25k per seat a year [9] | No client policy, no suitability, no refusals |
+| **CUSP** | UAE robo-adviser for individual investors | SANAD serves the adviser |
+| **Excel + an analyst** | Today's real competitor | Hours per client review and no audit trail |
 
-## Route to market
+## 8. Risks, and what we do about them
 
-1. **Now to Feb 2027:** ten conversations with DIFC/ADGM boutique managers and family offices (under way). Two free pilots on their real policy (their data stays on their own machine).
-2. **2027:** paid pilots. The DIFC Innovation Hub and ADGM's regulatory sandbox, if the pilots need regulated client data.
-3. **Funding:** bootstrapped through the pilots. A pre-seed round only once pilots convert, to pay for licensed price data and an Arabic-first Report Writer.
+| Risk | Response |
+|---|---|
+| Clients mostly hold global assets, and SANAD has read only UAE issuers | Phase 3 coverage moves forward: read the top 50 global holdings first; reading works on any English filing |
+| Advisers will not trust AI with suitability | SANAD never recommends; it shows evidence and breaches, and a person decides |
+| UAE data-protection law (PDPL) and data residency | Client data never reaches the model (enforced by a test); private deployment for banks |
+| Clerent or a global platform adds evidence checks | Move fast in the UAE niche: Arabic filings, Sharia screens, tokenised property |
+| Price is wrong | Free pilots first; prices set after ten conversations |
 
-## What would stop this
+## Sources
 
-- Advisers will not trust AI with suitability. *SANAD's answer:* it never makes a recommendation; it shows evidence and breaches, and a person decides.
-- PDPL (the UAE's data-protection law) and data residency. *Answer:* client data never reaches the model (enforced by a test); a private deployment keeps it on the customer's own machines.
-- A large platform adds the same feature. *Answer:* local issuers, Arabic filings, Sharia screens and tokenised UAE property are a niche the global tools serve poorly.
+1. Waystone Compliance, *DFSA Suitability Thematic Review 2026: Key Implications for Authorised Firms*. https://compliance.waystone.com/wp-content/uploads/2026/02/WCS_DFSA-Suitability-Thematic-Review-2026_Key-Implications-for-Authorised-Firms.pdf
+2. DFSA, *AI Survey 2025*. https://www.dfsa.ae/news/new-dfsa-ai-survey-generative-ai-adoption-has-nearly-tripled-within-difc-last-12-months-governance-continues-develop
+3. Middle East AI News, *AI use at DIFC firms hits 71%*. https://www.middleeastainews.com/p/ai-use-at-difc-firms-hits-71-doubling (press report; check against DFSA)
+4. Dubai Land Department, *Pilot phase of the Real Estate Tokenisation Project*. https://dubailand.gov.ae/en/news-media/dubai-land-department-launches-pilot-phase-of-the-real-estate-tokenisation-project
+5. Phase II and resale from 20 Feb 2026, as reported in search coverage of DLD announcements; check against DLD before quoting.
+6. Atlas Corp, *How many family offices are registered in DIFC?*, citing DIFC H1 2026 results (592 wealth and asset management firms). https://www.atlascorp.ae/blog/difc-family-office-numbers-2026/ (check against DIFC's own release)
+7. WAM, *ADFW 2026 sets new record…* (199 asset and fund managers; family offices +27%). https://www.wam.ae/en/article/c3vp075-adfw-2026-sets-new-record-top-international-firms
+8. Institutional Investor, *A record number of family-related businesses have moved to Dubai*. https://www.institutionalinvestor.com/article/record-number-family-related-businesses-have-moved-dubai
+9. Vendr, AlphaSense pricing (median $18,375 a year); CostBench ($15k–$30k per seat). https://www.vendr.com/marketplace/alphasense · https://costbench.com/software/financial-data-terminals/alphasense
+10. Naukrigulf, Equity Research Analyst salary in Dubai (average AED 13,044 a month). https://www.naukrigulf.com/salaries/equity-research-analyst-salary-in-dubai
+11. Edoxi (Apr 2026), Dubai finance salary tiers (mid-level AED 28,000–38,000 a month). https://www.edoxi.com/studyhub-detail/financial-modeling-analyst-salary-dubai
+12. Zawya, *Former Barclays private banker launches Clerent in DIFC*. https://www.zawya.com/en/press-release/former-barclays-private-banker-launches-clerent-in-difc-2826052
+13. Capital Market Authority (Saudi Arabia), *2025 annual report* (215 licensed institutions). https://cma.gov.sa/en/MediaCenter/PR/Pages/CMA_2025_REPORT.aspx
+14. IAA and Comply, *2026 Investment Adviser Industry Snapshot* (16,544 SEC-registered advisers). https://www.investmentadviser.org/iaatoday/press-release/2026-investment-adviser-industry-snapshot-shows-continued-growth-in-demand-for-adviser-services/
+15. Grand View Research, *Wealth Management Software Market* (USD 12.07bn by 2030, 14.0% a year). https://grandviewresearch.com/industry-analysis/wealth-management-software-market
+16. FinTech Global, *WealthAi launches AI platform for independent advisers*. https://fintech.global/2026/09/03/wealthai-launches-ai-platform-for-independent-advisers/

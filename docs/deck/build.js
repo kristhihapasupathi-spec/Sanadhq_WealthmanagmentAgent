@@ -65,9 +65,9 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
 
 // 3 ── Customers
 { const s = slide("Who it is for: firms with the duty but without the research team", "The problem",
-  "Market figure from DIFC, June 2026. Check it on DIFC's own site before presenting.");
-  stat(s, 0.6, 1.7, 3.6, "600+", "wealth and asset managers in DIFC alone (DIFC, June 2026)");
-  stat(s, 0.6, 4.0, 3.6, "1,408", "family-related entities in DIFC (DIFC, June 2026)");
+  "Sources: DIFC H1 2026 results as reported (592); ADGM Q3 2026 (199); DLD tokenisation forecast. Also: the DFSA is running a suitability thematic review in 2026. Full sources in BUSINESS.md.");
+  stat(s, 0.6, 1.7, 3.6, "~790", "wealth and asset managers in DIFC (592) and ADGM (199), 2026");
+  stat(s, 0.6, 4.0, 3.6, "AED 60bn", "tokenised Dubai property by 2033 (Dubai Land Department forecast)");
   card(s, 4.6, 1.6, 8.13, 1.5, "1 · Boutique managers in DIFC and ADGM", "First target. Full suitability duty, no in-house research. Buyer: managing partner or CIO.");
   card(s, 4.6, 3.3, 8.13, 1.5, "2 · Single- and multi-family offices", "Concentrated local holdings, and real-estate tokens now on offer. Buyer: head of the family office.");
   card(s, 4.6, 5.0, 8.13, 1.5, "3 · Private banks' advisory desks (later)", "Volume of client reviews, and an audit trail a regulator can follow. Buyer: head of advisory."); }
@@ -178,8 +178,8 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
   const cells = [["Customers", "DIFC/ADGM boutique managers; family offices; later, private-bank desks"],
     ["Value", "Cited answers, policy breaches and token checks in seconds; a trail from figure to page"],
     ["Channels", "Direct conversations; DIFC Innovation Hub; ADGM sandbox for pilots"],
-    ["Revenue", "Subscription, AED 3,500–7,500 a month (hypothesis); enterprise per desk"],
-    ["Costs", "AI reading ≈ $0.07–0.11 a page (estimate), read once; hosting; support"],
+    ["Revenue", "Per-firm subscription: AED 2,500 / 6,500 a month; enterprise from 25,000 (hypothesis)"],
+    ["Costs", "≈ AED 30k a month in year 1 (estimate); AI under 3% of the fee"],
     ["Key resources", "Evidence store; 58 tested skills; publish gate; graded test set"],
     ["Key activities", "Keep UAE issuers read and current; extend policy rules"],
     ["Partners", "Model provider; licensed price-data vendor (next)"],
@@ -205,22 +205,22 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
 
 // 13 ── Competitors
 { const s = slide("Where SANAD sits among the alternatives", "Business",
-  "Clerent's December 2026 launch is reported but unverified: confirm before naming it. If unconfirmed, say 'new governed-AI wealth platforms in DIFC'.");
+  "Clerent launched in DIFC around 7 Dec 2026 (Zawya, FF News). AlphaSense prices from Vendr and CostBench estimates.");
   const rows = [["Alternative", "What it does", "SANAD's difference"],
     ["AlphaSense, Hebbia, Rogo", "AI research over filings for analysts and bankers", "Adds the client's policy and suitability; refuses without evidence"],
-    ["Clerent (DIFC, reported)", "Governed AI platform for private wealth", "Every figure tied to a page; public refusals instead of estimates"],
-    ["WealthAi", "Compliance tooling; suitability agent planned", "Reads the evidence behind each holding"],
+    ["Clerent (DIFC, Dec 2026)", "Governed AI across the client lifecycle, incl. recommendations", "Checks the evidence behind holdings; refuses, never recommends"],
+    ["WealthAi (London)", "Compliance monitoring; suitability agent not yet live", "Built for UAE regulators; reads the filings"],
     ["CUSP Wealth", "UAE robo-adviser for retail investors", "Serves the adviser, not the end investor"],
     ["Excel + an analyst", "Today's real competitor", "Seconds instead of hours, with an audit trail"]];
   s.addTable(rows.map((r, i) => r.map((t, j) => ({ text: t, options: { bold: i === 0 || j === 0, color: i === 0 ? GOLD : j === 2 ? GREEN : INK, fill: { color: i === 0 ? PANEL2 : PANEL } } }))),
     { x: 0.6, y: 1.6, w: 12.13, colW: [3.0, 4.4, 4.73], fontSize: 15, fontFace: "Calibri", border: { type: "solid", color: BG, pt: 2 }, rowH: 0.75, valign: "middle" }); }
 
 // 14 ── Close
-{ const s = slide("Next: pilots, the Report Writer, more issuers", "Close",
+{ const s = slide("Growth: UAE, then the GCC, then the world", "Close",
   "Close on the line: AI reads, code calculates, people decide. Ask the judges to try the live demo themselves.");
-  const steps = [["Now – Feb 2027", "Ten conversations with DIFC and ADGM managers; two free pilots on their own policy"],
-    ["2027", "Paid pilots; Arabic-first Report Writer; reading token offering documents"],
-    ["After pilots convert", "Licensed price data; more UAE issuers; private deployments"]];
+  const steps = [["2027 · UAE", "DIFC + ADGM: free 60-day pilots, then Boutique and Professional plans. Break-even at 12 Boutique customers"],
+    ["2028 · GCC", "Saudi Arabia, Bahrain, Qatar: Arabic filings and Sharia screens are the edge"],
+    ["2029+ · World", "Global filings and funds; 16,544 US registered advisers alone"]];
   steps.forEach(([h, b], i) => card(s, 0.6 + i * 4.12, 1.6, 3.95, 2.6, h, b, [GOLD, BLUE, GREEN][i]));
   T(s, "AI reads · code calculates · people decide", { x: 0.6, y: 4.7, w: 12.1, h: 0.8, fontSize: 32, bold: true, italic: true, color: GOLD, fontFace: "Cambria", align: "center" });
   T(s, "Try the live demo: the link is in the README · Not investment advice", { x: 0.6, y: 5.7, w: 12.1, h: 0.4, fontSize: 14, color: MUTED, align: "center" }); }
