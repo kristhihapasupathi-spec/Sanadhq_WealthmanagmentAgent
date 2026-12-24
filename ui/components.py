@@ -69,6 +69,22 @@ def metric(label: str, value: str, definition: str = "", tone: str = "", sub: st
          + (f'<div class="s">{escape(note)}</div>' if note else "") + '</div>')
 
 
+def table(rows, height: int | None = None, **_ignored) -> None:
+    """An HTML table: it scales with the page's text size, unlike the canvas data grid."""
+    rows = list(rows)
+    if not rows:
+        return
+    cols = list(rows[0])
+    def cell(v):
+        num = isinstance(v, (int, float)) and not isinstance(v, bool)
+        return f'<td class="num">{v:,}</td>' if num else f'<td>{escape(str(v))}</td>'
+    style = f' style="max-height:{height / 17:.1f}rem"' if height else ""
+    html(f'<div class="tbl-wrap"{style}><table class="tbl"><thead><tr>'
+         + "".join(f"<th>{escape(c)}</th>" for c in cols) + "</tr></thead><tbody>"
+         + "".join("<tr>" + "".join(cell(r.get(c, "")) for c in cols) + "</tr>" for r in rows)
+         + "</tbody></table></div>")
+
+
 def empty(title: str, body: str) -> None:
     html(f'<div class="empty"><b>{escape(title)}</b>{escape(body)}</div>')
 

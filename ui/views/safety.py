@@ -7,7 +7,7 @@ from html import escape
 import streamlit as st
 
 from ui import data
-from ui.components import header, html, metric, section
+from ui.components import header, html, metric, section, table
 
 # Every policy here is enforced in code and named by its test. Nothing is listed
 # that the application does not do; "last updated" is the last commit to the
@@ -77,7 +77,7 @@ def render() -> None:
                 ("Client policies and holdings", "Client Interviewer, Risk & Compliance", "Never (import-graph test)",
                  "Fictional clients only; excluded from the repository"),
                 ("Real personal data", "Nobody", "None is held", "Refused at intake")]
-        st.dataframe([{"Data": a, "Who may see it": b, "Reaches the AI model": c, "Where it lives": d}
+        table([{"Data": a, "Who may see it": b, "Reaches the AI model": c, "Where it lives": d}
                       for a, b, c, d in rows], use_container_width=True, hide_index=True)
 
     with t3:
@@ -142,7 +142,7 @@ def render() -> None:
                     metric("Answers", f"{s['answers']['passed']}/{s['answers']['total']}", "Correct value.")
                 with cc[2]:
                     metric("Refusals", f"{s['refusals']['passed']}/{s['refusals']['total']}", "Correctly refused.")
-                st.dataframe([{"Case": r.case.id, "Company": data.name(r.case.subject), "Expected": r.case.outcome,
+                table([{"Case": r.case.id, "Company": data.name(r.case.subject), "Expected": r.case.outcome,
                                "Got": r.outcome, "Passed": "Yes" if r.passed else "No", "Detail": r.detail[:140]}
                               for r in results], use_container_width=True, hide_index=True)
             html('<div class="note">Hard cases, the failures found on real filings, their fixes and retests are in '

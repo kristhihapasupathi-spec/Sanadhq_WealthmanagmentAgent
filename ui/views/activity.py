@@ -8,7 +8,7 @@ from datetime import date, datetime
 import streamlit as st
 
 from ui import data
-from ui.components import header, html, metric, run_timeline, section
+from ui.components import header, html, metric, run_timeline, section, table
 
 
 def render() -> None:
@@ -44,7 +44,7 @@ def render() -> None:
     if not shown:
         html('<div class="empty"><b>No entry matches</b>Clear the search or filters.</div>')
         return
-    st.dataframe([{"When": data.when(e["at"]), "What": e["summary"], "Type": e["type"],
+    table([{"When": data.when(e["at"]), "What": e["summary"], "Type": e["type"],
                    "Outcome": e["outcome"]} for e in shown],
                  use_container_width=True, hide_index=True, height=380)
     st.download_button("Export as CSV", _csv(shown), file_name="sanad-activity.csv", key="act-csv")

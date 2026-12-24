@@ -7,7 +7,7 @@ from html import escape
 import streamlit as st
 
 from ui import data
-from ui.components import header, html, metric, section
+from ui.components import header, html, metric, section, table
 
 
 def render() -> None:
@@ -27,7 +27,7 @@ def render() -> None:
         stand = f3.selectbox("Standing", ["All"] + sorted({d["standing"] for d in docs}), key="doc-st")
         shown = [d for d in docs if (not q or q.lower() in d["doc"].lower())
                  and comp in ("All", d["company"]) and stand in ("All", d["standing"])]
-        st.dataframe([{"Company": d["company"], "Document": d["doc"], "Type": d["standing"],
+        table([{"Company": d["company"], "Document": d["doc"], "Type": d["standing"],
                        "Figures": d["facts"]} for d in shown], use_container_width=True, hide_index=True,
                      column_config={"Type": st.column_config.TextColumn(
                          help="Audited annual reports outrank interim statements, then presentations, press "
@@ -53,7 +53,7 @@ def render() -> None:
         html(f'<div class="note">{len(shown):,} of {sum(f.subject == who for f in facts):,} figures for '
              f'{escape(data.name(who))}{" (first 500 shown)" if len(shown) > 500 else ""}.</div>')
         if shown:
-            st.dataframe(_fact_rows(shown[:500]), use_container_width=True, hide_index=True)
+            table(_fact_rows(shown[:500]), use_container_width=True, hide_index=True)
         else:
             html('<div class="empty"><b>No figure matches</b>Missing is not zero: a figure that is not here has '
                  'not been read, and SANAD will refuse a question that needs it.</div>')
@@ -76,7 +76,7 @@ def detail(d: dict) -> None:
     c1, c2 = st.columns([3, 2], gap="large")
     with c1:
         section("Figures from this document")
-        st.dataframe(_fact_rows(facts[:400]), use_container_width=True, hide_index=True, height=320)
+        table(_fact_rows(facts[:400]), use_container_width=True, hide_index=True, height=320)
     with c2:
         section("Runs that used it")
         used = data.runs_using(d["doc"])

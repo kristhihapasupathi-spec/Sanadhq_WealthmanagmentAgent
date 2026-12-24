@@ -8,7 +8,7 @@ import streamlit as st
 
 from sanad import org
 from ui import data
-from ui.components import AGENT_COLOR, header, html, section, status
+from ui.components import AGENT_COLOR, header, html, section, status, table
 from ui.views import office
 
 
@@ -92,7 +92,7 @@ def profile(name: str) -> None:
             html('<div class="note">Officers hold authorities rather than skills.</div>')
         else:
             html(f'<div class="note" style="margin:6px 0 10px">{n_ok} of {n_ok + n_no} skills run today.</div>')
-            st.dataframe([{"Skill": s, "Status": "Runs", "Why not": ""} for s in a.skills_working]
+            table([{"Skill": s, "Status": "Runs", "Why not": ""} for s in a.skills_working]
                          + [{"Skill": s, "Status": "Not yet", "Why not": why} for s, why in a.skills_blocked],
                          use_container_width=True, hide_index=True)
     with t3:
