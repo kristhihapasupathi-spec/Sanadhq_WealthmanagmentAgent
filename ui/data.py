@@ -376,3 +376,47 @@ def escalated_conflicts() -> int:
 
 def blocked_runs() -> int:
     return sum(1 for r in runs() if r.get("outcome") == "blocked")
+
+
+# ════════════════════════════════════════════════════════════════ validation
+# Conversations with real advisers and compliance staff, logged by the founder.
+# No names are stored: role and firm type only, and a quote only with consent.
+INTERVIEWS = ROOT / "data/validation/interviews.jsonl"
+
+
+def interviews() -> List[dict]:
+    return _jsonl(INTERVIEWS)
+
+
+def record_interview(rec: dict) -> bool:
+    """Append one conversation. Returns False if the log could not be written."""
+    rec = dict(rec, logged=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    try:
+        INTERVIEWS.parent.mkdir(parents=True, exist_ok=True)
+        with INTERVIEWS.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return True
+    except OSError:
+        return False
+
+
+def measured() -> dict:
+    """SANAD's own numbers, computed from its records each time the page loads."""
+    rs = runs()
+    times = [sum(int(s.get("ms", 0)) for s in r.get("steps", [])) for r in rs]
+    facts = store_fact_count()
+    pages = pages_spent()
+    return {"runs": len(rs), "slowest_ms": max(times) if times else 0,
+            "facts": facts, "pages": pages, "facts_per_page": round(facts / pages) if pages else 0,
+            "disputes": escalated_conflicts(),
+            "outcomes": {k: sum(1 for r in rs if r.get("outcome") == k)
+                         for k in ("answered", "breaches", "blocked", "refused")}}
+
+
+def store_fact_count() -> int:
+    import sqlite3
+    try:
+        with sqlite3.connect(DB) as c:
+            return int(c.execute("select count(*) from facts").fetchone()[0])
+    except sqlite3.Error:
+        return 0

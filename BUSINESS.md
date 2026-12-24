@@ -91,9 +91,48 @@ customers are marked **(hypothesis)**.
 |---|---|---|
 | **Clerent** (DIFC; launched around 7 Dec 2026; founded by a former Barclays private banker; DIFC Innovation Licence) [12] | Governed AI across the client lifecycle: prospecting, onboarding, portfolio insights, meeting prep, **investment recommendations**; audit trail | **The closest competitor.** Clerent automates the adviser's workflow and makes recommendations. SANAD checks the **evidence** behind each holding: every figure tied to a page, refusals when evidence is missing, and no recommendations. The two could sit side by side |
 | **WealthAi** (London) [16] | AI compliance monitoring of client communications; its suitability agent is **not yet live**; expanding to Switzerland, Jersey and Italy, with no UAE plan announced | Reads the filings behind holdings; built for UAE regulators |
+| **BridgeWise** (DIFC licence; $21m round with Emirates NBD taking part) [17] | AI stock ratings across ~90% of listed equities, in many languages including Arabic; may not give buy/sell recommendations in the UAE | Rates stocks for investors. SANAD checks a **client's** holdings against that client's signed policy, with the page behind every figure. A possible data partner, not a substitute |
+| **Aveni** (UK; £12m raised 2026) [18] | Drafts suitability reports from adviser–client conversations | Writes the report from what was **said**. SANAD checks the **evidence** behind each holding in filings. UK-only today |
 | **AlphaSense, Hebbia, Rogo** | AI research over filings; ~$15–25k per seat a year [9] | No client policy, no suitability, no refusals |
 | **CUSP** | UAE robo-adviser for individual investors | SANAD serves the adviser |
 | **Excel + an analyst** | Today's real competitor | Hours per client review and no audit trail |
+
+## 7a. Why this has to be an agent
+
+- **The inputs are unstructured.** Filings are long PDFs, some bilingual (Arabic and English), with no common format. Rules software cannot read them. An AI reader can, if every figure it reports is checked against the page.
+- **The path changes with each company.** Which analyses a company's filings can support is found by trying, not assumed. The Coordinator tries each analysis against the evidence, sends answerable ones to the analyst, and for gaps plans which pages would close them. It **asks before spending** reading budget. A fixed workflow cannot do that.
+- **It takes actions and hands off.** It reads, checks quotes, calculates, flags policy breaches, withholds unsupported answers and escalates conflicts to a person. That is a team of agents with tools and a human-approval step, not one chat reply.
+- **A chatbot is the wrong tool.** A general chatbot answers even when the evidence is missing. SANAD refuses: 14 of 14 trick questions were refused correctly.
+
+## 7b. Defensibility: what is hard to copy
+
+1. **Evidence that compounds.** Each page is read once, then reused for every client and question at zero AI cost. The store already holds 2,777 cited facts from 17 documents. A newcomer must pay to read all of it again, and every reporting season widens the gap.
+2. **A verification method, not a prompt.** Quote-to-page checking, a publish gate, honest refusals, conflict escalation and 25 graded questions run on every change (675 automated tests). Competitors that generate text without this cannot easily retrofit it.
+3. **UAE-specific depth.** Arabic and English filings cross-checked, Sharia screens, sukuk and AT1 analysis, tokenised-property checks, AED and USD kept separate. A global tool has little reason to build this; a local one starts from zero.
+4. **A track record that cannot be backdated.** Four real FY2026 forecasts were frozen on 9 Dec 2026 and will be scored against results (about Feb 2027). Each season adds to a public, verifiable record.
+5. **Built for the regulator.** The client-data boundary is enforced by a test, every human decision is logged with name, role and reason, and the AI model never decides. This shortens a compliance team's procurement review, and the decision history stays with the firm in SANAD, which creates switching cost.
+6. **Low cost to serve.** AI is used only to read. Answers are code, so prices can undercut research seats and still keep a high margin (below).
+
+## 7c. Unit economics (estimates)
+
+| | Boutique | Professional |
+|---|---|---|
+| Price a month | AED 2,500 | AED 6,500 |
+| AI reading cost a month | AED 31–61 (§4) | about AED 90–180 (3× the issuers) |
+| Hosting and support share a month | about AED 100 | about AED 250 |
+| **Gross margin** | **about 93–95%** | **about 90–95%** |
+| Customer acquisition cost | about AED 3,200 (year-1 sales budget AED 35,000 ÷ 11 customers) | same |
+| **Payback** | **about 1.4 months** of gross margin | under 1 month |
+
+**Worst case.** If prices must fall 40% and only half the customers convert, the end-2028 recurring revenue is about **AED 0.63m** instead of AED 2.1m, and break-even moves to about **22 Boutique customers**. That is still under 3% of the roughly 790 DIFC and ADGM managers. The year-1 budget does not depend on revenue: the founder's salary is deferred, plus any prize.
+
+## 7d. How we reach customers
+
+1. **Direct, founder-led** in DIFC and ADGM: SP Jain and alumni networks, Abu Dhabi Finance Week, DIFC FinTech Hive events. Lead with the free 60-day pilot on one anonymised client policy.
+2. **Compliance consultancies as channel partners.** Firms that help wealth managers answer the DFSA suitability review reach exactly our buyers, and SANAD gives them evidence to show.
+3. **Data and platform partners later.** Custodians, platforms and research providers such as BridgeWise. SANAD adds the client-policy and evidence layer to what they already sell.
+
+**Licensing.** SANAD gives no advice or recommendations, so the starting point is a **DIFC Innovation Licence** (reported subsidised fee of about USD 1,500 a year [19]). If a pilot needs regulated activity, the DFSA Innovation Testing Licence application fee is **USD 5,000** [20]. To be confirmed with the regulator and a lawyer before applying.
 
 ## 8. Risks, and what we do about them
 
@@ -123,3 +162,7 @@ customers are marked **(hypothesis)**.
 14. IAA and Comply, *2026 Investment Adviser Industry Snapshot* (16,544 SEC-registered advisers). https://www.investmentadviser.org/iaatoday/press-release/2026-investment-adviser-industry-snapshot-shows-continued-growth-in-demand-for-adviser-services/
 15. Grand View Research, *Wealth Management Software Market* (USD 12.07bn by 2030, 14.0% a year). https://grandviewresearch.com/industry-analysis/wealth-management-software-market
 16. FinTech Global, *WealthAi launches AI platform for independent advisers*. https://fintech.global/2026/09/03/wealthai-launches-ai-platform-for-independent-advisers/
+17. Bloomberg Law, *AI Stock-Analytics Chatbot BridgeWise Expands Into Dubai*. https://news.bloomberglaw.com/artificial-intelligence/ai-stock-analytics-chatbot-bridgewise-expands-into-dubai
+18. Dealroom, Aveni (£12m round, June 2026). https://dealroom.co/companies/aveni/
+19. Kayrouz & Associates, *Regulatory sandbox and innovation testing licence, DIFC and ADGM 2026*. https://www.kayrouzandassociates.com/insights/regulatory-sandbox-innovation-testing-licence-difc-adgm-2026
+20. DFSA, *Request for Innovation Testing Licence* (service fee). https://services.dfsa.ae/services/crypto-and-innovation-innovation/request-for-Innovation-testing-license
