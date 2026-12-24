@@ -63,6 +63,17 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
         { text: "Its brochures are claims, not evidence, and someone has to check them against the developer's audited accounts before a client buys.", options: { color: INK } }],
     { x: 0.9, y: 5.35, w: 11.6, h: 1.0, fontSize: 17, valign: "middle" }); }
 
+// 2b ── Evidence of demand
+{ const s = slide("The problem is real, and buyers already pay to fix it", "The problem",
+  "Sources: Waystone on the DFSA suitability review (Dear SEO letter 28 Nov 2025); AdvisoryAI survey of 150+ UK advisers, Oct 2025 (Professional Adviser); Dealroom (Aveni £12m, June 2026); Bloomberg Law (BridgeWise $21m, Emirates NBD participating); DFSA AI survey as reported (71%); ACA Group 2026 via Neurons Lab (<20%). UK figures are used where no UAE survey exists. Full list: VALIDATION.md. UPDATE the bottom line with your real conversation count and one quote once you have them.");
+  stat(s, 0.6, 1.5, 2.9, "2026", "the DFSA is reviewing suitability at UAE firms right now");
+  stat(s, 3.65, 1.5, 2.9, "72%", "of advisers spend 1–7 hours on one suitability report (UK survey)");
+  stat(s, 6.7, 1.5, 2.9, "£12m", "raised by Aveni for AI suitability; BridgeWise raised $21m with Emirates NBD", GREEN);
+  stat(s, 9.75, 1.5, 3.0, "<20%", "of firms use AI inside compliance, while 71% of DIFC firms use AI", BLUE);
+  card(s, 0.6, 3.75, 6.0, 2.6, "Who is affected", "Advisers and compliance officers who must prove each holding suits the client, and the clients themselves when an unsuitable product slips through.", GOLD, "", 16);
+  card(s, 6.73, 3.75, 6.0, 2.6, "Measured in SANAD", "2,777 cited facts from 67 AI-read pages · every agent run under 1 second · 4 errors stopped before reaching a person · 25/25 graded questions", GREEN, "", 16);
+  T(s, "Customer conversations are logged in the app's Impact page: role and firm only, never names. Target: 10 before the semi-final.", { x: 0.6, y: 6.5, w: 12.1, h: 0.4, fontSize: 13, color: MUTED }); }
+
 // 3 ── Customers
 { const s = slide("Who it is for: firms with the duty but without the research team", "The problem",
   "Sources: DIFC H1 2026 results as reported (592); ADGM Q3 2026 (199); DLD tokenisation forecast. Also: the DFSA is running a suitability thematic review in 2026. Full sources in BUSINESS.md.");
@@ -111,6 +122,22 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
       { x: x + 0.25, y: y + 0.6, w: w - 0.4, h: h - 0.75, fontSize: 15, color: INK, paraSpaceAfter: 6 });
   }); }
 
+// 5b ── Why an agent, and why it is hard to copy
+{ const s = slide("Why it must be an agent, and why it is hard to copy", "The agent",
+  "Rules software cannot read bilingual PDFs; a chatbot answers even without evidence. Moats: evidence that compounds, a verification method, UAE depth, a track record that cannot be backdated, built for the regulator, low cost to serve. See BUSINESS.md 7a–7b.");
+  card(s, 0.6, 1.55, 4.6, 4.95, "Why an agent", "Reads unstructured filings, in Arabic and English\n\nPlans its own path: tries each analysis, plans the reading that closes a gap\n\nAsks before spending its reading budget\n\nRefuses instead of guessing: 14 of 14 trick questions", GOLD, "", 15);
+  const moats = [["Evidence compounds", "Each page read once, reused for every client at $0"],
+    ["A method, not a prompt", "Quote-to-page checks, publish gate, 677 tests"],
+    ["UAE depth", "Arabic filings, Sharia screens, sukuk, tokenised property"],
+    ["Track record", "4 real forecasts frozen 9 Dec 2026, scored on results"],
+    ["Built for the regulator", "Client data never reaches the AI; every decision logged"]];
+  moats.forEach(([h, b], i) => {
+    const y = 1.55 + i * 1.0;
+    dot(s, 5.6, y + 0.12, [GREEN, BLUE, GOLD, PINK, RED][i]);
+    T(s, h, { x: 6.0, y, w: 2.9, h: 0.5, fontSize: 17, bold: true, color: INK });
+    T(s, b, { x: 8.9, y: y + 0.02, w: 3.85, h: 0.85, fontSize: 14, color: MUTED });
+  }); }
+
 // 6 ── Demo video
 { const s = slide("Demo: three goals, run live", "Proof",
   "Insert the 2-minute screen recording with your webcam overlay here: Insert > Video > This Device, then resize it to fill the frame. Script: docs/SCRIPTS.md, part A.");
@@ -139,7 +166,7 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
 { const s = slide("Tested: right answers, and right refusals", "Trust",
   "A system that answered all 25 questions would score 11/25: it would be inventing 14 answers. Every failure in the table was found on real filings or in an audit, fixed, and locked in with a test.");
   stat(s, 0.6, 1.5, 2.9, "25/25", "graded questions: 11 answers + 14 refusals", GREEN);
-  stat(s, 3.6, 1.5, 2.9, "672", "automated tests passing, 0 failing");
+  stat(s, 3.6, 1.5, 2.9, "677", "automated tests passing, 0 failing");
   stat(s, 6.6, 1.5, 2.9, "2,777", "cited facts, each with document, page and quote");
   stat(s, 9.6, 1.5, 3.1, "2", "genuine conflicts (Microsoft), both sent to a person", BLUE);
   const rows = [["Found on real filings", "Fix", "Retest"],
@@ -156,7 +183,7 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
   const rows = [["Cited or blocked", "A figure not in evidence, or not declared as derived from it, cannot be published. One altered digit is caught.", GREEN],
     ["Client data never reaches the model", "A test fails the build if any module that can call the model can open the client store.", BLUE],
     ["Refuses when the evidence is missing", "Names the exact missing figures; missing is never treated as zero.", GOLD],
-    ["People approve spend and publishing", "AI pages are charged before the call, against a hard 100-page cap; 45 used.", PINK],
+    ["People approve spend and publishing", "AI pages are charged before the call, against a hard 100-page cap; 67 used.", PINK],
     ["Independent compliance", "Risk & Compliance does not report to the CIO; documents of equal standing that disagree go to a person.", RED]];
   rows.forEach(([h, b, c], i) => {
     const y = 1.55 + i * 1.03;
@@ -177,7 +204,7 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
   "Price is a hypothesis to test in customer conversations; no customer has agreed to it yet.");
   const cells = [["Customers", "DIFC/ADGM boutique managers; family offices; later, private-bank desks"],
     ["Value", "Cited answers, policy breaches and token checks in seconds; a trail from figure to page"],
-    ["Channels", "Direct conversations; DIFC Innovation Hub; ADGM sandbox for pilots"],
+    ["Channels", "Founder-led in DIFC/ADGM; compliance consultancies as partners; data platforms later"],
     ["Revenue", "Per-firm subscription: AED 2,500 / 6,500 a month; enterprise from 25,000 (hypothesis)"],
     ["Costs", "≈ AED 30k a month in year 1 (estimate); AI under 3% of the fee"],
     ["Key resources", "Evidence store; 58 tested skills; publish gate; graded test set"],
@@ -203,17 +230,30 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
   stat(s, 7.7, 3.2, 5, "$1–2", "per company per reporting period");
   stat(s, 7.7, 4.9, 5, "$0", "per goal run: no AI calls after reading", GREEN); }
 
+// 12b ── Margins and worst case
+{ const s = slide("High margins, fast payback, and it survives a bad year", "Business",
+  "All estimates, from BUSINESS.md 7c. Gross margin = price minus AI reading, hosting and support. Acquisition cost = year-1 sales budget AED 35,000 / 11 customers. Worst case: prices 40% lower and half the customers.");
+  stat(s, 0.6, 1.5, 2.9, "93–95%", "gross margin on the Boutique plan (estimate)", GREEN);
+  stat(s, 3.65, 1.5, 2.9, "1.4", "months to earn back the cost of winning a customer (estimate)");
+  stat(s, 6.7, 1.5, 2.9, "12", "Boutique customers to break even (base case)", BLUE);
+  stat(s, 9.75, 1.5, 3.0, "22", "to break even in the worst case: under 3% of ~790 firms", PINK);
+  card(s, 0.6, 3.75, 3.95, 2.6, "1 · Direct", "Founder-led in DIFC and ADGM, opening with a free 60-day pilot on one anonymised client policy", GOLD, "", 15);
+  card(s, 4.72, 3.75, 3.95, 2.6, "2 · Partners", "Compliance consultancies that help firms answer the DFSA suitability review reach exactly our buyers", BLUE, "", 15);
+  card(s, 8.84, 3.75, 3.89, 2.6, "3 · Licence", "No advice given: start on a DIFC Innovation Licence (~USD 1,500 a year, reported); DFSA testing licence USD 5,000 if needed", GREEN, "", 15); }
+
 // 13 ── Competitors
 { const s = slide("Where SANAD sits among the alternatives", "Business",
-  "Clerent launched in DIFC around 7 Dec 2026 (Zawya, FF News). AlphaSense prices from Vendr and CostBench estimates.");
+  "Clerent launched in DIFC around 7 Dec 2026 (Zawya, FF News). BridgeWise: Bloomberg Law, Finextra. Aveni: Dealroom. AlphaSense prices from Vendr and CostBench estimates.");
   const rows = [["Alternative", "What it does", "SANAD's difference"],
     ["AlphaSense, Hebbia, Rogo", "AI research over filings for analysts and bankers", "Adds the client's policy and suitability; refuses without evidence"],
     ["Clerent (DIFC, Dec 2026)", "Governed AI across the client lifecycle, incl. recommendations", "Checks the evidence behind holdings; refuses, never recommends"],
+    ["BridgeWise (DIFC; $21m, Emirates NBD)", "AI stock ratings in many languages", "Checks a client's holdings against that client's policy"],
+    ["Aveni (UK; £12m)", "Drafts suitability reports from conversations", "Checks the evidence in filings; UAE-first"],
     ["WealthAi (London)", "Compliance monitoring; suitability agent not yet live", "Built for UAE regulators; reads the filings"],
     ["CUSP Wealth", "UAE robo-adviser for retail investors", "Serves the adviser, not the end investor"],
     ["Excel + an analyst", "Today's real competitor", "Seconds instead of hours, with an audit trail"]];
   s.addTable(rows.map((r, i) => r.map((t, j) => ({ text: t, options: { bold: i === 0 || j === 0, color: i === 0 ? GOLD : j === 2 ? GREEN : INK, fill: { color: i === 0 ? PANEL2 : PANEL } } }))),
-    { x: 0.6, y: 1.6, w: 12.13, colW: [3.0, 4.4, 4.73], fontSize: 15, fontFace: "Calibri", border: { type: "solid", color: BG, pt: 2 }, rowH: 0.75, valign: "middle" }); }
+    { x: 0.6, y: 1.6, w: 12.13, colW: [3.3, 4.2, 4.63], fontSize: 14, fontFace: "Calibri", border: { type: "solid", color: BG, pt: 2 }, rowH: 0.62, valign: "middle" }); }
 
 // 14 ── Close
 { const s = slide("Growth: UAE, then the GCC, then the world", "Close",
