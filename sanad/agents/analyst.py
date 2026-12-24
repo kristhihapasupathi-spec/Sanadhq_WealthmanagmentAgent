@@ -38,8 +38,10 @@ from sanad.calc.money import add, round_to, safe_div
 
 # The same line, as different filings name it. Choosing among them is
 # selection, not arithmetic: the citation still shows which one was used.
-DEBT_KEYS = ("total_debt", "gross_debt")
-CASH_KEYS = ("free_unrestricted_cash", "cash_and_cash_equivalents", "cash")
+DEBT_KEYS = ("total_debt", "gross_debt", "total_borrowings", "total_bank_borrowings",
+             "bank_borrowings_total", "borrowings_total")
+CASH_KEYS = ("free_unrestricted_cash", "cash_and_cash_equivalents", "cash",
+             "cash_and_equivalents_end_of_year", "cash_and_cash_equivalents_end_of_period")
 OPERATING_INCOME_KEYS = ("operating_income", "operating_profit", "income_from_operations")
 # A balance sheet that prints no total debt prints its parts. One figure is
 # taken from each group, so a line is never counted twice; long-term debt is
@@ -453,6 +455,10 @@ class Analyst:
             return [printed], self._aed(printed), ""
         op = self._first(OPERATING_INCOME_KEYS, period)
         da = self._first(DA_KEYS, period)
+        if op is None and da is not None:
+            built = self._ebitda_from_pre_tax(period, da)
+            if built is not None:
+                return built
         if op is None or da is None:
             missing = [k for k, f in (("operating_income", op),
                                       ("depreciation_and_amortization", da)) if f is None]
@@ -468,6 +474,28 @@ class Analyst:
             f"{op.key.replace('_', ' ')} plus the depreciation line quoted on "
             f"page {da.page} ('{da.quote.strip()}'), both cited. That line is "
             f"used as printed, including anything else it names.")
+
+    def _ebitda_from_pre_tax(self, period: str, da: Fact):
+        """For a statement with no operating line: profit before tax, add back
+        finance costs, take out finance income, add depreciation. Every part is
+        a printed line; the note says this route was taken and that the result
+        still contains whatever else sits above the tax line (other income,
+        associates' share)."""
+        pbt = self._first(("profit_before_tax", "net_profit_before_tax"), period)
+        costs = self._first(("finance_costs", "finance_cost"), period)
+        income = self._first(("finance_income",), period)
+        if pbt is None or costs is None or income is None:
+            return None
+        parts = [pbt, costs, income, da]
+        self._one_currency(parts)
+        amount = add(self._aed(pbt), abs(self._aed(costs)),
+                     -abs(self._aed(income)), self._aed(da))
+        return parts, amount, (
+            " Neither EBITDA nor an operating profit line is printed: EBITDA is "
+            "derived as profit before tax, plus finance costs, less finance "
+            "income, plus depreciation and amortization, all cited. It still "
+            "includes other income and any share of associates' profit printed "
+            "above the tax line.")
 
     def leverage_across_bases(self, **kwargs) -> Dict[str, Finding]:
         """The same question on every defensible treatment of the hybrid.

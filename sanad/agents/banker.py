@@ -65,6 +65,11 @@ STACK_KEYS = {
     "at1": "total_additional_tier1_capital",
     "tier2": "total_tier2_capital",
 }
+STACK_ALIASES = {
+    "total_cet1_capital": ("cet1_capital", "cet1_capital_after_regulatory_adjustments"),
+    "total_additional_tier1_capital": ("additional_tier1_capital", "at1_capital"),
+    "total_tier2_capital": ("tier2_capital", "tier_2_capital"),
+}
 RWA_KEYS = {
     "credit": "rwa_credit_risk",
     "market": "rwa_market_risk",
@@ -250,8 +255,22 @@ class BankAnalyst(Analyst):
 
     def _stack_and_rwa(self, period: str):
         """The six components, or a refusal naming every one that is absent."""
+        # Banks name the same line differently ("Tier 2 capital" vs "Total
+        # tier 2 capital"). An alias is taken only when the canonical name is
+        # absent; the citation still shows the line actually used.
+        aliased = {}
+        for canonical, alternatives in STACK_ALIASES.items():
+            if self.store.get(canonical, period, subject=self.subject) is None:
+                alt = self._first_of(alternatives, period)
+                if alt is not None:
+                    aliased[canonical] = alt
+        wanted = {k: period for k in list(STACK_KEYS.values()) + list(RWA_KEYS.values())
+                  if k not in aliased}
+        found = dict(self._require(wanted))
+        found.update(aliased)
         wanted = {k: period for k in list(STACK_KEYS.values()) + list(RWA_KEYS.values())}
-        found = self._require(wanted)
+        # Ratios are currency-free, but only if every part is in one currency.
+        self._one_currency(list(found.values()))
         stack = CapitalStack(**{
             layer: self._aed(found[key]) for layer, key in STACK_KEYS.items()
         })

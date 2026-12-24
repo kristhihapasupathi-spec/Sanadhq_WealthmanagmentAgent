@@ -37,6 +37,7 @@ from typing import Callable, Dict, List, Optional
 from sanad.labels import figure, when
 
 NAMES = {"aldar": "Aldar", "dib": "Dubai Islamic Bank", "enbd": "Emirates NBD",
+         "cbd": "Commercial Bank of Dubai", "gfh": "GFH", "airarabia": "Air Arabia",
          "apple": "Apple", "microsoft": "Microsoft", "nvidia": "NVIDIA", "amazon": "Amazon", "alphabet": "Alphabet"}
 RUN_LOG = Path("data/runs/autopilot.jsonl")
 PLANS = Path("data/evidence/fill-plans.json")

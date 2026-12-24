@@ -293,6 +293,45 @@
         "corporate-leverage"
       ],
       "why": "A technology company has no regulatory capital. The refusal must say so by offering the question its evidence does support, not invent a ratio."
+    },
+    {
+      "id": "cbd-capital-rebuilt-from-parts",
+      "subject": "cbd",
+      "analysis": "bank-capital-rebuild",
+      "outcome": "answer",
+      "question": "Does this bank's published capital ratio follow from its own components?",
+      "claim_contains": [
+        "14.13%",
+        "agreeing"
+      ],
+      "cites_at_least": 6,
+      "gate": "ALLOWED",
+      "why": "CBD prints Additional Tier 1 as a dash. A printed dash is a printed nil -- read as zero because the page says so, not assumed."
+    },
+    {
+      "id": "airarabia-leverage-without-an-operating-line",
+      "subject": "airarabia",
+      "analysis": "corporate-leverage",
+      "outcome": "answer",
+      "question": "How leveraged is this airline?",
+      "claim_contains": [
+        "0.19x",
+        "accounting basis"
+      ],
+      "cites_at_least": 6,
+      "gate": "ALLOWED",
+      "why": "No operating profit and an image-only balance sheet. EBITDA is rebuilt from printed lines above the tax line and debt from the borrowings note; both routes are declared."
+    },
+    {
+      "id": "gfh-refuses-uae-floors",
+      "subject": "gfh",
+      "analysis": "bank-capital-headroom",
+      "outcome": "refusal",
+      "question": "How much room does this bank have above the regulator's floors?",
+      "refusal_names": [
+        "cbuae_minimum_cet1_ratio"
+      ],
+      "why": "GFH is regulated in Bahrain. Its page prints the CBB's 12.5% minimum, not the UAE central bank's floors, and SANAD does not substitute one regulator's floor for another's."
     }
   ]
 }

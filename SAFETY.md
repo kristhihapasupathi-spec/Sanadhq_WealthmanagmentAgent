@@ -32,7 +32,7 @@ document name, page and a short quote. See `LEGAL.md`.
 - **A figure nobody read is blocked.** The publish gate rejects any number in a claim that is not in evidence, or derived from evidence and declared (`tests/test_analyst.py`, `tests/test_banker.py`).
 - **A quote that is not on its page is rejected at intake.** The model is challenged once, and then the fact is dropped.
 - **Missing is not zero.** A rule with no data reports *unknown*, never *kept*. A Sharia screen with no market value returns *unknown*, never *pass*.
-- **A question the evidence cannot answer is refused,** naming the exact missing figures. In the graded set, 13 of 22 questions should be refused, and all 13 are.
+- **A question the evidence cannot answer is refused,** naming the exact missing figures. In the graded set, 14 of 25 questions should be refused, and all 14 are.
 - **Another company's figures are never borrowed.** Evidence, disputes and the publish gate are all scoped to one company (`tests/test_orchestration_audit.py`).
 - **A failed step stops the run and says so.** A model error, a timeout, a reply that cannot be parsed, an exhausted budget or a failed load is reported, never hidden.
 - **Unknown companies and unsupported questions** are refused with the list of what SANAD *can* do.
@@ -41,7 +41,7 @@ document name, page and a short quote. See `LEGAL.md`.
 
 - **Simulated:** the client FATIMA and the tokenised tower are fictional test cases, labelled wherever they appear.
 - **Recorded:** on the public demo, the AI model's reading is shown from its execution log, because the filings and the model access stay on the operator's machine.
-- **Not built yet:** 34 of 92 skills, including the Arabic/English Report Writer (needs a connected language model), token offering-document reading, licensed price data, and automatic licence checks on platforms. The last is deliberately left manual: a wrong answer about whether a firm is licensed is worse than none.
+- **Not built yet:** 34 of 92 skills, including the Arabic/English Report Writer (needs a connected language model), token offering-document reading, an insurance solvency check (no insurer has been read; asked about one, SANAD says it has no evidence rather than guess), currencies other than dirhams and US dollars (a Kuwaiti-dinar filing such as Agility's is refused, never converted), licensed price data, and automatic licence checks on platforms. The last is deliberately left manual: a wrong answer about whether a firm is licensed is worse than none.
 
 ## Security of the public demo
 

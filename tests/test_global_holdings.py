@@ -211,3 +211,50 @@ def test_a_debt_line_printed_as_a_deduction_is_still_counted_as_debt():
     finding = Analyst(s, "acme").leverage(debt_period="AT-2025-12-31", ebitda_period="FY2025")
     assert finding.value == Decimal("3.97")
     assert "deduction" in finding.note
+
+
+# -- a bank that names its capital lines a little differently ---------------
+from sanad.agents.banker import BankAnalyst  # noqa: E402
+
+
+def test_cbd_style_names_rebuild_the_capital_ratio():
+    """CBD prints 'Additional tier 1 (AT1) Capital -' and 'Tier 2 capital'."""
+    page = {42: "Total CET1 capital 16,407,904 AT1 - Tier 2 capital 1,425,666 "
+                "Credit risk 114,053,318 Market risk 1,572,538 Operational risk "
+                "10,541,976 Capital adequacy ratio 14.13%"}
+    s = SqliteEvidenceStore(":memory:")
+    for key, value, unit, quote in (
+            ("total_cet1_capital", "16407904", "AED_000", "Total CET1 capital 16,407,904"),
+            ("additional_tier1_capital", "0", "AED_000", "AT1 -"),
+            ("tier2_capital", "1425666", "AED_000", "Tier 2 capital 1,425,666"),
+            ("rwa_credit_risk", "114053318", "AED_000", "Credit risk 114,053,318"),
+            ("rwa_market_risk", "1572538", "AED_000", "Market risk 1,572,538"),
+            ("rwa_operational_risk", "10541976", "AED_000", "Operational risk 10,541,976"),
+            ("capital_adequacy_ratio", "14.13", "PERCENT", "Capital adequacy ratio 14.13%")):
+        s.add(Fact(key=key, value=Decimal(value), unit=unit, period="AT-2026-06-30",
+                   subject="cbd", doc="cbd.pdf", page=42, quote=quote,
+                   agent="filings-reader"), page)
+    view = BankAnalyst(s, "cbd").capital_from_components("AT-2026-06-30")
+    assert view.agrees is True
+
+
+def test_ebitda_from_profit_before_tax_when_no_operating_line_is_printed():
+    """Air Arabia prints no operating profit: PBT + finance costs - finance income + D&A."""
+    pages = {11: "Finance income 240,774 Finance costs (66,672) PROFIT BEFORE TAX 1,830,789",
+             15: "Depreciation and amortization 621,798 Cash at end of year 1,072,692",
+             54: "Total bank borrowings 1,515,068"}
+    s = SqliteEvidenceStore(":memory:")
+    rows = (("total_bank_borrowings", "1515068", 54, "Total bank borrowings 1,515,068", "AT-2025-12-31"),
+            ("cash_and_equivalents_end_of_year", "1072692", 15, "Cash at end of year 1,072,692", "AT-2025-12-31"),
+            ("profit_before_tax", "1830789", 11, "PROFIT BEFORE TAX 1,830,789", "FY2025"),
+            ("finance_costs", "-66672", 11, "Finance costs (66,672)", "FY2025"),
+            ("finance_income", "240774", 11, "Finance income 240,774", "FY2025"),
+            ("depreciation_and_amortization", "621798", 15, "Depreciation and amortization 621,798", "FY2025"))
+    for key, value, page, quote, period in rows:
+        s.add(Fact(key=key, value=Decimal(value), unit="AED_000", period=period,
+                   subject="airarabia", doc="aa.pdf", page=page, quote=quote,
+                   agent="filings-reader"), pages)
+    finding = Analyst(s, "airarabia").leverage(debt_period="AT-2025-12-31", ebitda_period="FY2025")
+    # (1,515,068 - 1,072,692) / (1,830,789 + 66,672 - 240,774 + 621,798) = 442,376 / 2,278,485
+    assert finding.value == Decimal("0.19")
+    assert "profit before tax" in finding.note

@@ -975,12 +975,156 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 /* SANAD-DATA:START written by `sanad office`, do not edit */
 const SANAD = {
  "built": "24 Dec 2026",
- "facts": 2558,
+ "facts": 2777,
  "pages": {
-  "spent": 61,
+  "spent": 67,
   "limit": 100
  },
  "companies": [
+  {
+   "id": "airarabia",
+   "name": "AIRARABIA",
+   "latest": "31 Dec 2025",
+   "answers": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "value": {
+      "big": "0.19x",
+      "what": "net debt to EBITDA"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "One choice moves the answer",
+       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
+       "rows": [
+        {
+         "label": "Notes counted as debt",
+         "parts": [
+          {
+           "name": "Net debt to EBITDA",
+           "value": 0.19,
+           "say": "0.19x"
+          }
+         ],
+         "total": "0.19x",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "What goes into it",
+       "note": "AED billion, as cited below.",
+       "rows": []
+      }
+     ],
+     "sentence": "AIRARABIA net debt to EBITDA is 0.19x on the accounting basis, from 6 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Its source is not audited accounts",
+       "detail": "At least one figure comes from an unrecognised document, which ranks below audited statements."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "bank borrowings total",
+       "value": "1,515,068 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 54,
+       "quote": "Total bank borrowings 1,515,068 1,059,165",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=54"
+      },
+      {
+       "label": "cash and equivalents end of year",
+       "value": "1,072,692 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 15,
+       "quote": "Cash and cash equivalents at the end of the year 16 1,072,692 700,229",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=15"
+      },
+      {
+       "label": "profit before tax",
+       "value": "1,830,789 AED '000",
+       "when": "FY2025",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 11,
+       "quote": "PROFIT BEFORE TAX 1,830,789 1,609,138",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=11"
+      },
+      {
+       "label": "finance costs",
+       "value": "-66,672 AED '000",
+       "when": "FY2025",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 11,
+       "quote": "Finance costs (66,672) (82,092)",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=11"
+      },
+      {
+       "label": "finance income",
+       "value": "240,774 AED '000",
+       "when": "FY2025",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 11,
+       "quote": "Finance income 240,774 250,698",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=11"
+      },
+      {
+       "label": "depreciation and amortization",
+       "value": "621,798 AED '000",
+       "when": "FY2025",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 15,
+       "quote": "Depreciation and amortization 5,6,9,10 621,798 648,588",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=15"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for AIRARABIA: no agent has read CET1 capital (31 Dec 2025), Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025), credit risk-weighted assets (31 Dec 2025), market risk-weighted assets (31 Dec 2025), operational risk-weighted assets (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for AIRARABIA: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for AIRARABIA: that needs two balance sheet dates in evidence and there is only one.",
+     "neverRead": false
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "airarabia-fs-2025.pdf",
+     "facts": 143,
+     "pages": [
+      11,
+      15,
+      54
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 4
+  },
   {
    "id": "aldar",
    "name": "Aldar",
@@ -1641,6 +1785,325 @@ const SANAD = {
    "pagesSpent": 3
   },
   {
+   "id": "cbd",
+   "name": "CBD",
+   "latest": "30 Jun 2026",
+   "answers": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "value": {
+      "big": "14.13%",
+      "what": "total capital ratio, rebuilt"
+     },
+     "charts": [
+      {
+       "kind": "parts",
+       "title": "What the capital is made of",
+       "note": "Share of total capital.",
+       "parts": [
+        {
+         "name": "CET1",
+         "value": 92.0,
+         "say": "92.0%"
+        },
+        {
+         "name": "Additional Tier 1",
+         "value": 0.0,
+         "say": "0.0%"
+        },
+        {
+         "name": "Tier 2",
+         "value": 8.0,
+         "say": "8.0%"
+        }
+       ]
+      },
+      {
+       "kind": "parts",
+       "title": "Where the risk sits",
+       "note": "Share of risk-weighted assets.",
+       "parts": [
+        {
+         "name": "Credit",
+         "value": 90.4,
+         "say": "90.4%"
+        },
+        {
+         "name": "Operational",
+         "value": 8.4,
+         "say": "8.4%"
+        },
+        {
+         "name": "Market",
+         "value": 1.2,
+         "say": "1.2%"
+        }
+       ]
+      }
+     ],
+     "sentence": "CBD capital adequacy ratio is 14.13% at 30 Jun 2026, rebuilt from 6 cited figures (cbd-fs-h1-2026.pdf page 42), agreeing with the 14.13% the bank publishes.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "It rests on one page",
+       "detail": "All 6 figures come from page 42 of one document, so one misprint there would carry through."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "CET1 capital",
+       "value": "16,407,904 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Total CET1 capital 16,407,904 14,947,076",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "additional tier1 capital",
+       "value": "0 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Additional tier 1 (AT1) Capital - 2,203,800",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "tier2 capital",
+       "value": "1,425,666 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Tier 2 capital 1,425,666 1,349,056",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "credit risk-weighted assets",
+       "value": "114,053,318 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Credit risk 114,053,318 107,924,516",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "market risk-weighted assets",
+       "value": "1,572,538 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Market risk 1,572,538 1,053,734",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "operational risk-weighted assets",
+       "value": "10,541,976 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Operational risk 10,541,976 10,217,522",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      }
+     ]
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "value": {
+      "big": "15.52% → 14.13%",
+      "what": "total capital ratio"
+     },
+     "charts": [
+      {
+       "kind": "steps",
+       "title": "What moved the ratio",
+       "note": "Total capital ratio, in percentage points.",
+       "rows": [
+        {
+         "label": "31 Dec 2025",
+         "from": 0.0,
+         "value": 15.52,
+         "say": "15.52%",
+         "whole": true
+        },
+        {
+         "label": "Capital",
+         "from": 15.52,
+         "value": -0.56,
+         "say": "-0.56"
+        },
+        {
+         "label": "Risk-weighted assets",
+         "from": 14.96,
+         "value": -0.83,
+         "say": "-0.83"
+        },
+        {
+         "label": "30 Jun 2026",
+         "from": 0.0,
+         "value": 14.13,
+         "say": "14.13%",
+         "whole": true
+        }
+       ]
+      }
+     ],
+     "sentence": "CBD total capital ratio moved from 15.52% to 14.13% between 31 Dec 2025 and 30 Jun 2026, -0.56 points from capital and -0.83 points from risk-weighted assets, so the driver is risk-weighted asset growth, from 12 cited figures (cbd-fs-h1-2026.pdf page 42).",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "It rests on one page",
+       "detail": "All 12 figures come from page 42 of one document, so one misprint there would carry through."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "CET1 capital",
+       "value": "14,947,076 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Total CET1 capital 16,407,904 14,947,076",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "additional tier1 capital",
+       "value": "2,203,800 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Additional tier 1 (AT1) Capital - 2,203,800",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "tier2 capital",
+       "value": "1,349,056 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Tier 2 capital 1,425,666 1,349,056",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "credit risk-weighted assets",
+       "value": "107,924,516 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Credit risk 114,053,318 107,924,516",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "market risk-weighted assets",
+       "value": "1,053,734 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Market risk 1,572,538 1,053,734",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "operational risk-weighted assets",
+       "value": "10,217,522 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Operational risk 10,541,976 10,217,522",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "CET1 capital",
+       "value": "16,407,904 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Total CET1 capital 16,407,904 14,947,076",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "additional tier1 capital",
+       "value": "0 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Additional tier 1 (AT1) Capital - 2,203,800",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "tier2 capital",
+       "value": "1,425,666 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Tier 2 capital 1,425,666 1,349,056",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "credit risk-weighted assets",
+       "value": "114,053,318 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Credit risk 114,053,318 107,924,516",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "market risk-weighted assets",
+       "value": "1,572,538 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Market risk 1,572,538 1,053,734",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "operational risk-weighted assets",
+       "value": "10,541,976 AED '000",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Operational risk 10,541,976 10,217,522",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "text": "cannot answer for CBD: a leverage ratio needs total debt, subordinated hybrid notes, free unrestricted cash, ebitda, and no earnings period is in evidence for cbd. These figures will not be assumed.",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for CBD: no agent has read CBUAE minimum CET1 ratio (30 Jun 2026), CBUAE minimum Tier 1 ratio (30 Jun 2026), CBUAE minimum total capital ratio (30 Jun 2026).",
+     "neverRead": true
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "cbd-fs-h1-2026.pdf",
+     "facts": 46,
+     "pages": [
+      42
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 1
+  },
+  {
    "id": "dib",
    "name": "Dubai Islamic Bank",
    "latest": "31 Dec 2025",
@@ -2154,7 +2617,7 @@ const SANAD = {
     {
      "id": "bank-capital-change",
      "question": "Why did this bank's capital ratio move?",
-     "text": "cannot explain a change for Emirates NBD: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (30 Sep 2026, 31 Dec 2025, 30 Sep 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for Emirates NBD: no agent has read CET1 capital (31 Dec 2025), Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025).",
+     "text": "cannot explain a change for Emirates NBD: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (30 Sep 2026, 31 Dec 2025, 30 Sep 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for Emirates NBD: no agent has read Tier 2 capital (31 Dec 2025).",
      "neverRead": true
     }
    ],
@@ -2203,6 +2666,51 @@ const SANAD = {
     ]
    },
    "pagesSpent": 15
+  },
+  {
+   "id": "gfh",
+   "name": "GFH",
+   "latest": "31 Dec 2025",
+   "answers": [],
+   "refusals": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "text": "cannot answer for GFH: no agent has read total debt, free unrestricted cash for 31 Dec 2025.",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for GFH: no agent has read Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025), credit risk-weighted assets (31 Dec 2025), market risk-weighted assets (31 Dec 2025), operational risk-weighted assets (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for GFH: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for GFH: that needs a full capital stack at two balance sheet dates, and no two of the 2 dates in evidence (31 Dec 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for GFH: no agent has read Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
+     "neverRead": true
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "gfh-fs-2025.pdf",
+     "facts": 30,
+     "pages": [
+      104
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 1
   },
   {
    "id": "microsoft",
@@ -2903,7 +3411,7 @@ const SANAD = {
    "ok": true,
    "testInputs": false,
    "value": {
-    "evidence": "data\\evidence\\sanad.db (2558 facts from live runs)",
+    "evidence": "data\\evidence\\sanad.db (2777 facts from live runs)",
     "net_debt_aed": {
      "as_debt": "10987000000.0",
      "equity_credit_50": "8237000000.0",
@@ -4253,7 +4761,7 @@ const IDLE = SANAD.companies.flatMap(c => c.answers.flatMap(a => stepsFor(c, a))
 // 4182 while the store held 1218, so the page's headline number was the one
 // figure in the building that no page citation backed. A test now fails if
 // this drifts from the real count.
-const FACTS_IN_STORE = 2558;
+const FACTS_IN_STORE = 2777;
 let step = 0;
 const facts = FACTS_IN_STORE;
 function tick(){

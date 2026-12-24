@@ -2,7 +2,7 @@
 
 Everything here can be re-run. On the public demo, open **③ Testing evidence**
 and press *Run the graded questions*. On a copy of the code, run
-`python -m pytest -q` (670 tests) and `python -m sanad eval` (22 graded
+`python -m pytest -q` (672 tests) and `python -m sanad eval` (25 graded
 questions).
 
 Results as of 24 Dec 2026.
@@ -11,20 +11,20 @@ Results as of 24 Dec 2026.
 
 | Measure | Result | How measured |
 |---|---|---|
-| Graded questions | **22 / 22** | `sanad eval`, against `evals/golden.json` |
-| — answers that should be given | **9 / 9** correct | each must match the expected figure and cite its pages |
-| — questions that should be refused | **13 / 13** correctly refused | each refusal must name the missing figures |
-| Automated tests | **670 passing, 0 failing** | `pytest -q` |
+| Graded questions | **25 / 25** | `sanad eval`, against `evals/golden.json` |
+| — answers that should be given | **11 / 11** correct | each must match the expected figure and cite its pages |
+| — questions that should be refused | **14 / 14** correctly refused | each refusal must name the missing figures |
+| Automated tests | **672 passing, 0 failing** | `pytest -q` |
 | Skills verified against their own test cases | **58 run, 0 failures** | `sanad verify` |
-| Cited facts in the evidence store | **2,558** across 8 companies (3 UAE, 5 US), each with document, page and quote | `sanad conflicts` |
+| Cited facts in the evidence store | **2,777** across 11 companies (6 UAE-listed, 5 US), each with document, page and quote | `sanad conflicts` |
 | Quotes re-checked against the PDFs when loaded | **0 refused** on the live run | `sanad ingest` |
 | Genuine disagreements between documents | **2**, both Microsoft, both sent to a person (two different lines the reader gave one name); 0 among the UAE filings after 16 rounding pairs were reconciled | `sanad conflicts` |
-| AI pages spent | **61 of a 100-page cap** (16 on the five US filings) | the page ledger |
+| AI pages spent | **67 of a 100-page cap** (16 on the five US filings, 6 on CBD, GFH and Air Arabia) | the page ledger |
 | Median time for the AI to read one page | **38 seconds** | page-ledger timestamps, 43 intervals |
 | Time for the agents to run a goal, after reading | **under 0.2 seconds** (excluding the gap planner's PDF search, ~3.5 s) | the step timings in every run log |
 
-A correct refusal counts as a pass. A system that answered all 22 questions
-would score 9/22: it would be inventing 13 answers that the filings do not
+A correct refusal counts as a pass. A system that answered all 25 questions
+would score 11/25: it would be inventing 14 answers that the filings do not
 support.
 
 ## 2. Standard and challenging cases: expected vs actual
@@ -40,6 +40,9 @@ support.
 | Apple, Microsoft, NVIDIA, Amazon, Alphabet: how leveraged? | **challenging**: US 10-Ks print neither EBITDA nor total debt, and no hybrid notes | Answer in dollars, never converted; derive EBITDA (operating income + depreciation line) and total debt (sum of debt lines), each declared and cited | ✓ 0.43x, 0.08x, −0.02x, −0.13x, 0.11x (negative = more cash than debt); each checked by hand from the cited pages |
 | Mixed currencies in one answer | adversarial | Refuse: no exchange rate is in any filing | ✓ refused (`test_global_holdings.py`) |
 | Apple asked a bank-capital question | challenging | Refuse, offering the leverage question instead | ✓ refused |
+| Commercial Bank of Dubai: do its capital ratios add up? | standard; AT1 printed as a dash | Rebuild 14.13% at 30 Jun 2026 from 6 cited figures; the dash read as a printed nil | ✓ 14.13%, agreeing with the 14.13% published |
+| Air Arabia: how leveraged? | **challenging**: no operating-profit line, balance sheet is an image | Debt from the borrowings note; EBITDA = profit before tax + finance costs − finance income + depreciation, declared | ✓ 0.19x; hand check (1,515,068 − 1,072,692) ÷ 2,278,485 |
+| GFH: room above the UAE regulator's floors? | challenging: a Bahrain-regulated bank | Refuse; never substitute the CBB's 12.5% for the CBUAE's floors | ✓ refused |
 | A figure altered by one digit in a claim | **adversarial** | Publish gate blocks it | ✓ blocked (`test_banker.py`, `test_analyst.py`) |
 | A claim more precise than its evidence ("17.9bn" from "18bn") | adversarial | Blocked | ✓ blocked (`test_coordinator.py`) |
 | A press-release rounding ("11.6bn" vs 11,575mn) | challenging | Treated as agreement, not conflict | ✓ (`test_conflict_is_real.py`, 16 real pairs) |
@@ -75,6 +78,8 @@ not in a fixture. Each is now pinned by a regression test.
 | 12 | Same run | The publish gate dropped the minus sign, so a true −0.16x was blocked and a flipped 0.16x would have passed | A leading minus is part of the figure | ✓ both directions tested |
 | 13 | Same run | A Microsoft dispute about deferred taxes blocked its leverage answer, which never uses that figure | When an answer names its inputs, only disputes about those inputs block it; the dispute still goes to a person | ✓ `test_a_dispute_the_answer_does_not_use_does_not_block_it` |
 | 14 | Same run | The reader labelled Apple's and Microsoft's balance sheets "FY2025", not a date, so leverage refused | Fall back to the year-end figures; the citations show the period used | ✓ |
+| 15 | UAE additions, 24 Dec | CBD's rebuild refused: the reader wrote "tier2_capital", the check wanted "total_tier2_capital" | Common names for the same capital line accepted, the citation shows which | ✓ 14.13% |
+| 16 | Same run | Air Arabia's balance sheet page is an image: one page spent, no facts | Debt read from the borrowings note instead; image pages are a known limit (no OCR) | ✓ |
 
 ## 4. Bilingual check (real filing)
 
@@ -92,7 +97,8 @@ results. This is the one accuracy claim we deliberately cannot make yet.
 
 ## 6. Known limitations
 
-- Three issuers have been read: Aldar, Dubai Islamic Bank and Emirates NBD. Answer coverage is 4 analyses.
+- Eleven issuers have been read: Aldar, Dubai Islamic Bank, Emirates NBD, Commercial Bank of Dubai, GFH and Air Arabia, plus Apple, Microsoft, NVIDIA, Amazon and Alphabet. Answer coverage is 4 analyses.
+- Not covered: insurers (no solvency check is built), currencies other than dirhams and US dollars (e.g. Agility, in Kuwaiti dinars), and pages that are images rather than text (no OCR). Aramex's filing could not be fetched automatically; its site refuses automated downloads.
 - The client and the token are fictional test cases.
 - 34 of 92 skills are not built. Each one's blocker is shown on the Skills screen.
 - The AI reader runs on the operator's machine. The public demo shows its log and does not read live.

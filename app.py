@@ -142,7 +142,7 @@ against the policy the client signed, and refuse when the evidence is not there.
 <div class="stats">
  <div class="stat"><b>14</b><span>agents, organised like a real firm</span></div>
  <div class="stat"><b>{store().count():,}</b><span>cited facts, each with its page</span></div>
- <div class="stat"><b>22/22</b><span>graded questions passed</span></div>
+ <div class="stat"><b>25/25</b><span>graded questions passed</span></div>
  <div class="stat"><b>{pages}/100</b><span>AI pages used of a hard cap</span></div>
 </div></div>
 <div class="legend">
@@ -229,6 +229,7 @@ with tabs[0]:
         with st.container(border=True):
             c1, c2 = st.columns(2)
             names = {"aldar": "Aldar Properties", "dib": "Dubai Islamic Bank", "enbd": "Emirates NBD",
+                     "cbd": "Commercial Bank of Dubai", "gfh": "GFH Financial Group", "airarabia": "Air Arabia",
                      "apple": "Apple (US)", "microsoft": "Microsoft (US)", "nvidia": "NVIDIA (US)", "amazon": "Amazon (US)", "alphabet": "Alphabet (US)"}
             subject = c1.selectbox("Company", list(names), format_func=names.get)
             qs = {None: "Let SANAD decide what it can answer"} | {a.id: a.question for a in ANALYSES}
@@ -320,8 +321,8 @@ with tabs[1]:
 # ─────────────────────────────────────────────────────────────── ③ testing
 with tabs[2]:
     st.subheader("Graded questions, run now")
-    st.caption("22 questions with known right answers. A correct refusal scores: a system that answered everything "
-               "would be inventing 13 answers it has no evidence for.")
+    st.caption("25 questions with known right answers. A correct refusal scores: a system that answered everything "
+               "would be inventing 14 answers it has no evidence for.")
     if st.button("🧪 Run the graded questions", type="primary"):
         from sanad.evals import load_cases, run_case, score
         results = [run_case(store(), c) for c in load_cases(ROOT / "evals/golden.json")]

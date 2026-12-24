@@ -137,10 +137,10 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
 
 // 8 ── Testing
 { const s = slide("Tested: right answers, and right refusals", "Trust",
-  "A system that answered all 22 questions would score 9/22: it would be inventing 13 answers. Every failure in the table was found on real filings or in an audit, fixed, and locked in with a test.");
-  stat(s, 0.6, 1.5, 2.9, "22/22", "graded questions: 9 answers + 13 refusals", GREEN);
-  stat(s, 3.6, 1.5, 2.9, "670", "automated tests passing, 0 failing");
-  stat(s, 6.6, 1.5, 2.9, "2,558", "cited facts, each with document, page and quote");
+  "A system that answered all 25 questions would score 11/25: it would be inventing 14 answers. Every failure in the table was found on real filings or in an audit, fixed, and locked in with a test.");
+  stat(s, 0.6, 1.5, 2.9, "25/25", "graded questions: 11 answers + 14 refusals", GREEN);
+  stat(s, 3.6, 1.5, 2.9, "672", "automated tests passing, 0 failing");
+  stat(s, 6.6, 1.5, 2.9, "2,777", "cited facts, each with document, page and quote");
   stat(s, 9.6, 1.5, 3.1, "2", "genuine conflicts (Microsoft), both sent to a person", BLUE);
   const rows = [["Found on real filings", "Fix", "Retest"],
     ["The model converted AED '000 to millions itself", "AED_000 unit offered; no model arithmetic", "✓"],
@@ -168,7 +168,7 @@ const dot = (s, x, y, col) => s.addShape(pres.shapes.OVAL, { x, y, w: 0.22, h: 0
 // 10 ── Real / simulated / not built
 { const s = slide("What is real, what is simulated, what is not built", "Trust",
   "The guide asks us to identify any simulated integration clearly. This is that slide.");
-  card(s, 0.6, 1.6, 3.9, 4.9, "Real", "Filings of Aldar, DIB and Emirates NBD, plus Apple, Microsoft, NVIDIA, Amazon and Alphabet\n\n61 pages read by the AI model; 2,558 cited facts\n\n58 working skills", GREEN, "", 17);
+  card(s, 0.6, 1.6, 3.9, 4.9, "Real", "Aldar, DIB, Emirates NBD, CBD, GFH, Air Arabia, plus Apple, Microsoft, NVIDIA, Amazon and Alphabet\n\n67 pages read by the AI model; 2,777 cited facts\n\n58 working skills", GREEN, "", 17);
   card(s, 4.72, 1.6, 3.9, 4.9, "Simulated (labelled)", "Client FATIMA and her signed policy\n\nTokenised tower TOK-PROP-001\n\nOn the public demo, AI reading is shown from its log; it runs on the operator's machine", PINK, "", 17);
   card(s, 8.84, 1.6, 3.9, 4.9, "Not built yet", "34 of 92 skills, each with its blocker shown\n\nArabic/English Report Writer\n\nReading token offering documents; licensed price data", MUTED, "", 17); }
 
