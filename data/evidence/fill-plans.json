@@ -35,7 +35,7 @@
   ],
   "note": "reading the pages that mention some of these could not complete the answer, because the rest are on no page on disk; nothing proposed",
   "cost": 0,
-  "recorded_on": "2026-12-24"
+  "recorded_on": "2026-12-26"
  },
  "aldar/bank-capital-rebuild": {
   "source": "live",
@@ -357,5 +357,85 @@
   "note": "reading the pages that mention some of these could not complete the answer, because the rest are on no page on disk; nothing proposed",
   "cost": 0,
   "recorded_on": "2026-12-24"
+ },
+ "enbd/business-health": {
+  "source": "live",
+  "docs": [
+   "emirates_nbd_financial_statements_q3_2026_english.pdf",
+   "enbd-fy2025-investor-presentation.pdf"
+  ],
+  "missing": [
+   [
+    "net_income",
+    "FY2025"
+   ]
+  ],
+  "picks": [
+   {
+    "doc": "emirates_nbd_financial_statements_q3_2026_english.pdf",
+    "page": 5,
+    "keys": [
+     "net_income"
+    ]
+   }
+  ],
+  "leads": [],
+  "uncovered": [],
+  "note": "",
+  "cost": 1,
+  "recorded_on": "2026-12-26"
+ },
+ "cbd/business-health": {
+  "source": "live",
+  "docs": [
+   "cbd-agm-report-2025.pdf",
+   "cbd-fs-h1-2026.pdf"
+  ],
+  "missing": [
+   [
+    "net_income",
+    "FY2025"
+   ]
+  ],
+  "picks": [
+   {
+    "doc": "cbd-fs-h1-2026.pdf",
+    "page": 5,
+    "keys": [
+     "net_income"
+    ]
+   }
+  ],
+  "leads": [],
+  "uncovered": [],
+  "note": "",
+  "cost": 1,
+  "recorded_on": "2026-12-26"
+ },
+ "gfh/business-health": {
+  "source": "live",
+  "docs": [
+   "gfh-fs-2025.pdf"
+  ],
+  "missing": [
+   [
+    "net_income",
+    "FY2025"
+   ]
+  ],
+  "picks": [
+   {
+    "doc": "gfh-fs-2025.pdf",
+    "page": 19,
+    "keys": [
+     "net_income"
+    ]
+   }
+  ],
+  "leads": [],
+  "uncovered": [],
+  "note": "",
+  "cost": 1,
+  "recorded_on": "2026-12-26"
  }
 }

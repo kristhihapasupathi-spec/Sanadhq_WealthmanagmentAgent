@@ -2,7 +2,7 @@
 
 Everything here can be re-run. On the public demo, open **③ Testing evidence**
 and press *Run the graded questions*. On a copy of the code, run
-`python -m pytest -q` (672 tests) and `python -m sanad eval` (25 graded
+`python -m pytest -q` (697 tests) and `python -m sanad eval` (25 graded
 questions).
 
 Results as of 24 Dec 2026.
@@ -14,7 +14,7 @@ Results as of 24 Dec 2026.
 | Graded questions | **25 / 25** | `sanad eval`, against `evals/golden.json` |
 | — answers that should be given | **11 / 11** correct | each must match the expected figure and cite its pages |
 | — questions that should be refused | **14 / 14** correctly refused | each refusal must name the missing figures |
-| Automated tests | **672 passing, 0 failing** | `pytest -q` |
+| Automated tests | **697 passing, 0 failing** | `pytest -q` |
 | Skills verified against their own test cases | **58 run, 0 failures** | `sanad verify` |
 | Cited facts in the evidence store | **2,777** across 11 companies (6 UAE-listed, 5 US), each with document, page and quote | `sanad conflicts` |
 | Quotes re-checked against the PDFs when loaded | **0 refused** on the live run | `sanad ingest` |

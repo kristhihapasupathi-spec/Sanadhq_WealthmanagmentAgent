@@ -238,6 +238,11 @@ def _bank_change(store, subject: str):
     )
 
 
+def _business_health(store, subject: str):
+    from sanad.agents.health import business_health
+    return business_health(store, subject)
+
+
 # ---------------------------------------------------------------- the catalogue
 @dataclass(frozen=True)
 class Analysis:
@@ -286,6 +291,18 @@ ANALYSES: List[Analysis] = [
         attempt=_bank_change,
         note="Needs a full capital stack at two balance sheet dates, to split "
              "the move between capital and balance-sheet growth.",
+    ),
+    # Last on purpose: it answers something for most companies, so placed
+    # earlier it would become every subject's default and hide the sharper
+    # question its evidence supports.
+    Analysis(
+        id="business-health",
+        question="How healthy is this business, on the standard ratios?",
+        team="research",
+        attempt=_business_health,
+        note="Growth, margins, liquidity, gearing, returns and free cash flow, "
+             "each from cited figures or left blank. A bank gets only the "
+             "returns; the rest have no meaning for one.",
     ),
 ]
 

@@ -49,6 +49,7 @@ ANALYST = {
     "bank-capital-rebuild": "Debt & Sukuk Detective",
     "bank-capital-headroom": "Debt & Sukuk Detective",
     "bank-capital-change": "Debt & Sukuk Detective",
+    "business-health": "Business Health Checker",
 }
 
 

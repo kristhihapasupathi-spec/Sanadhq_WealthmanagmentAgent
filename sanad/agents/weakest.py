@@ -62,6 +62,10 @@ def find(view) -> WeakestLink:
             f"({', '.join(when(p) for p in skipped)}), but no filing read for "
             f"them states every figure this needs."))
 
+    # An answer that knows its own gaps names them; the checker passes them on.
+    for kind, title, detail in getattr(view, "caveats", ()):
+        out.append(Weakness(kind, title, detail))
+
     if inputs:
         lowest = min(authority(c.doc) for c in inputs)
         if lowest < Authority.INTERIM:

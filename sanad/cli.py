@@ -250,6 +250,27 @@ def _show_capital(view):
     print()
 
 
+def _show_health(view):
+    print(f"{view.subject.upper()} -- business health ratios for {view.year}, "
+          f"each from cited figures or left blank")
+    print()
+    for r in view.rows:
+        shown = r.said if r.value is not None else r.status
+        line = f"  {r.name:22} {shown:>16}"
+        if r.basis:
+            line += f"   ({r.basis})"
+        elif r.reason:
+            line += f"   {r.reason}"
+        if r.reported is not None:
+            verdict = "agrees with" if r.agrees else "DIFFERS from"
+            line += f"   {verdict} the {r.reported}% the company prints"
+        print(line)
+    print()
+    print("  every figure, with the page a reader can check:")
+    _cite_lines(view.inputs)
+    print()
+
+
 def _show_headroom(view):
     print(f"{view.subject.upper()} -- room above the CBUAE floors at {when(view.period)}")
     _show_not_current(view)
@@ -306,6 +327,7 @@ _RENDER = {
     "CapitalView": _show_capital,
     "HeadroomView": _show_headroom,
     "ChangeView": _show_change,
+    "HealthSheet": _show_health,
 }
 
 

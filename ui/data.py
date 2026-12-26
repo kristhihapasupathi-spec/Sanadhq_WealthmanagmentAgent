@@ -275,6 +275,7 @@ class Approval:
 
 # Steps whose output is the evidence a reviewer needs to see.
 EVIDENCE_TOOLS = ("cite-page", "corporate-leverage", "bank-capital-headroom", "bank-capital-rebuild",
+                  "business-health",
                   "weakest-link", "ips-monitor", "fund-look-through", "token-disclosure-check",
                   "token-fee-stack", "token-suitability-check", "publish-gate")
 

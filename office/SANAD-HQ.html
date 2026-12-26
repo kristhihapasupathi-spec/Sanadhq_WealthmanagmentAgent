@@ -974,7 +974,7 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 <script>
 /* SANAD-DATA:START written by `sanad office`, do not edit */
 const SANAD = {
- "built": "24 Dec 2026",
+ "built": "26 Dec 2026",
  "facts": 2777,
  "pages": {
   "spent": 67,
@@ -1080,6 +1080,91 @@ const SANAD = {
        "page": 15,
        "quote": "Depreciation and amortization 5,6,9,10 621,798 648,588",
        "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=15"
+      }
+     ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "2 of 8",
+      "what": "health ratios calculated, FY2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Revenue growth",
+         "parts": [
+          {
+           "name": "revenue growth",
+           "value": 15.1,
+           "say": "15.1%"
+          }
+         ],
+         "total": "15.1%",
+         "mark": null
+        },
+        {
+         "label": "Net profit margin",
+         "parts": [
+          {
+           "name": "net profit margin",
+           "value": 20.9,
+           "say": "20.9%"
+          }
+         ],
+         "total": "20.9%",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "AIRARABIA business health for FY2025, from 3 cited figures: revenue growth 15.1%; net profit margin 20.9%. Not calculated, because figures are not read or not reported: EBITDA margin, current ratio, debt to equity, return on equity, return on assets, free cash flow.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Some ratios could not be calculated",
+       "detail": "6 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); current ratio (not read: total current assets (31 Dec 2025), total current liabilities (31 Dec 2025)); debt to equity (not read: total equity (31 Dec 2025)); return on equity (not read: equity attributable to owners (FY2024, 31 Dec 2025)); return on assets (not read: total assets (FY2024, 31 Dec 2025)); free cash flow (not read: capital expenditure (FY2025)). They are left blank, not estimated."
+      },
+      {
+       "title": "It rests on one page",
+       "detail": "All 3 figures come from page 11 of one document, so one misprint there would carry through."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "revenue",
+       "value": "7,787,581 AED '000",
+       "when": "FY2025",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 11,
+       "quote": "Revenue 28 7,787,581 6,765,852",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=11"
+      },
+      {
+       "label": "revenue",
+       "value": "6,765,852 AED '000",
+       "when": "FY2024",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 11,
+       "quote": "Revenue 28 7,787,581 6,765,852",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=11"
+      },
+      {
+       "label": "profit for the year",
+       "value": "1,628,735 AED '000",
+       "when": "FY2025",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 11,
+       "quote": "PROFIT FOR THE YEAR 1,628,735 1,467,630",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=11"
       }
      ]
     }
@@ -1285,6 +1370,200 @@ const SANAD = {
        "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=5"
       }
      ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "6 of 8",
+      "what": "health ratios calculated, FY2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Revenue growth",
+         "parts": [
+          {
+           "name": "revenue growth",
+           "value": 47.0,
+           "say": "47.0%"
+          }
+         ],
+         "total": "47.0%",
+         "mark": null
+        },
+        {
+         "label": "Net profit margin",
+         "parts": [
+          {
+           "name": "net profit margin",
+           "value": 26.1,
+           "say": "26.1%"
+          }
+         ],
+         "total": "26.1%",
+         "mark": null
+        },
+        {
+         "label": "EBITDA margin",
+         "parts": [
+          {
+           "name": "EBITDA margin",
+           "value": 33.2,
+           "say": "33.2%"
+          }
+         ],
+         "total": "33.2%",
+         "mark": null
+        },
+        {
+         "label": "Return on equity",
+         "parts": [
+          {
+           "name": "return on equity",
+           "value": 19.3,
+           "say": "19.3%"
+          }
+         ],
+         "total": "19.3%",
+         "mark": null
+        },
+        {
+         "label": "Return on assets",
+         "parts": [
+          {
+           "name": "return on assets",
+           "value": 9.0,
+           "say": "9.0%"
+          }
+         ],
+         "total": "9.0%",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "Liquidity and gearing",
+       "note": "Times, from cited figures.",
+       "rows": [
+        {
+         "label": "Debt to equity",
+         "parts": [
+          {
+           "name": "debt to equity",
+           "value": 0.52,
+           "say": "0.52x"
+          }
+         ],
+         "total": "0.52x",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "ALDAR business health for FY2025, from 9 cited figures: revenue growth 47.0%; net profit margin 26.1%; EBITDA margin 33.2%; debt to equity 0.52x (total debt as reported); return on equity 19.3% (whole group's profit and equity, including holders other than ordinary shareholders); return on assets 9.0%. Not calculated, because figures are not read or not reported: current ratio, free cash flow.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Some ratios could not be calculated",
+       "detail": "2 of 8 lines have no value: current ratio (not read: total current assets (31 Dec 2025), total current liabilities (31 Dec 2025)); free cash flow (not read: net cash from operating activities (FY2025), capital expenditure (FY2025)). They are left blank, not estimated."
+      },
+      {
+       "title": "Its source is not audited accounts",
+       "detail": "At least one figure comes from a management presentation, which ranks below audited statements."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "revenue",
+       "value": "33,818 AED mn",
+       "when": "FY2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 21,
+       "quote": "Revenue 10,265 6,498 58% 33,818 22,998 47%",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=21"
+      },
+      {
+       "label": "revenue",
+       "value": "22,998 AED mn",
+       "when": "FY2024",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 21,
+       "quote": "Revenue 10,265 6,498 58% 33,818 22,998 47%",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=21"
+      },
+      {
+       "label": "net profit after tax",
+       "value": "8,834 AED mn",
+       "when": "FY2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 21,
+       "quote": "Net profit after tax 2,868 1,929 49% 8,834 6,504 36%",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=21"
+      },
+      {
+       "label": "EBITDA",
+       "value": "11,230 AED mn",
+       "when": "FY2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 21,
+       "quote": "EBITDA 3,438 2,312 49% 11,230 7,709 46%",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=21"
+      },
+      {
+       "label": "total debt",
+       "value": "25,187 AED mn",
+       "when": "31 Dec 2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 13,
+       "quote": "Debt1 25,187 16,386",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=13"
+      },
+      {
+       "label": "total equity",
+       "value": "48,752 AED mn",
+       "when": "31 Dec 2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 13,
+       "quote": "Total Equity 48,752 42,796",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=13"
+      },
+      {
+       "label": "total equity",
+       "value": "42,796 AED mn",
+       "when": "FY2024",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 13,
+       "quote": "Total Equity 48,752 42,796",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=13"
+      },
+      {
+       "label": "total assets",
+       "value": "85,736 AED mn",
+       "when": "FY2024",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 22,
+       "quote": "Total Assets 109,574 85,736",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=22"
+      },
+      {
+       "label": "total assets",
+       "value": "109,574 AED mn",
+       "when": "31 Dec 2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 22,
+       "quote": "Total Assets 109,574 85,736",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=22"
+      }
+     ]
     }
    ],
    "refusals": [
@@ -1461,6 +1740,172 @@ const SANAD = {
        "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=53"
       }
      ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "5 of 8",
+      "what": "health ratios calculated, FY2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Revenue growth",
+         "parts": [
+          {
+           "name": "revenue growth",
+           "value": 15.1,
+           "say": "15.1%"
+          }
+         ],
+         "total": "15.1%",
+         "mark": null
+        },
+        {
+         "label": "Net profit margin",
+         "parts": [
+          {
+           "name": "net profit margin",
+           "value": 32.8,
+           "say": "32.8%"
+          }
+         ],
+         "total": "32.8%",
+         "mark": null
+        },
+        {
+         "label": "Return on assets",
+         "parts": [
+          {
+           "name": "return on assets",
+           "value": 25.3,
+           "say": "25.3%"
+          }
+         ],
+         "total": "25.3%",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "Liquidity and gearing",
+       "note": "Times, from cited figures.",
+       "rows": [
+        {
+         "label": "Current ratio",
+         "parts": [
+          {
+           "name": "current ratio",
+           "value": 2.01,
+           "say": "2.01x"
+          }
+         ],
+         "total": "2.01x",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "ALPHABET business health for FY2025, from 9 cited figures: revenue growth 15.1%; net profit margin 32.8%; current ratio 2.01x; return on assets 25.3%; free cash flow USD 73,266 mn. Not calculated, because figures are not read or not reported: EBITDA margin, debt to equity, return on equity.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Some ratios could not be calculated",
+       "detail": "3 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); debt to equity (not read: total debt (31 Dec 2025), total equity (31 Dec 2025)); return on equity (not read: equity attributable to owners (31 Dec 2024, 31 Dec 2025)). They are left blank, not estimated."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "revenues",
+       "value": "402,836 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 50,
+       "quote": "Revenues $ 307,394 $ 350,018 $ 402,836",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
+      },
+      {
+       "label": "revenues",
+       "value": "350,018 USD_MN",
+       "when": "FY2024",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 50,
+       "quote": "Revenues $ 307,394 $ 350,018 $ 402,836",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
+      },
+      {
+       "label": "net income",
+       "value": "132,170 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 50,
+       "quote": "Net income $ 73,795 $ 100,118 $ 132,170",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
+      },
+      {
+       "label": "total current assets",
+       "value": "206,038 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Total current assets 163,711 206,038",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "total current liabilities",
+       "value": "102,745 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Total current liabilities 89,122 102,745",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "total assets",
+       "value": "450,256 USD_MN",
+       "when": "31 Dec 2024",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Total assets $ 450,256 $ 595,281",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "total assets",
+       "value": "595,281 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Total assets $ 450,256 $ 595,281",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "net cash provided by operating activities",
+       "value": "164,713 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 53,
+       "quote": "Net cash provided by operating activities 101,746 125,299 164,713",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=53"
+      },
+      {
+       "label": "purchases of property and equipment",
+       "value": "-91,447 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 53,
+       "quote": "Purchases of property and equipment (32,251) (52,535) (91,447)",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=53"
+      }
+     ]
     }
    ],
    "refusals": [
@@ -1588,6 +2033,172 @@ const SANAD = {
        "doc": "amazon-annual-report-2025.pdf",
        "page": 47,
        "quote": "operating lease assets, and other 48,663 52,795 65,756",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
+      }
+     ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "5 of 8",
+      "what": "health ratios calculated, FY2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Revenue growth",
+         "parts": [
+          {
+           "name": "revenue growth",
+           "value": 12.4,
+           "say": "12.4%"
+          }
+         ],
+         "total": "12.4%",
+         "mark": null
+        },
+        {
+         "label": "Net profit margin",
+         "parts": [
+          {
+           "name": "net profit margin",
+           "value": 10.8,
+           "say": "10.8%"
+          }
+         ],
+         "total": "10.8%",
+         "mark": null
+        },
+        {
+         "label": "Return on assets",
+         "parts": [
+          {
+           "name": "return on assets",
+           "value": 10.8,
+           "say": "10.8%"
+          }
+         ],
+         "total": "10.8%",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "Liquidity and gearing",
+       "note": "Times, from cited figures.",
+       "rows": [
+        {
+         "label": "Current ratio",
+         "parts": [
+          {
+           "name": "current ratio",
+           "value": 1.05,
+           "say": "1.05x"
+          }
+         ],
+         "total": "1.05x",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "AMAZON business health for FY2025, from 9 cited figures: revenue growth 12.4%; net profit margin 10.8%; current ratio 1.05x; return on assets 10.8%; free cash flow USD 7,695 mn. Not calculated, because figures are not read or not reported: EBITDA margin, debt to equity, return on equity.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Some ratios could not be calculated",
+       "detail": "3 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); debt to equity (not read: total debt (31 Dec 2025), total equity (31 Dec 2025)); return on equity (not read: equity attributable to owners (31 Dec 2024, 31 Dec 2025)). They are left blank, not estimated."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "total net sales",
+       "value": "716,924 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 48,
+       "quote": "Total net sales 574,785 637,959 716,924",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=48"
+      },
+      {
+       "label": "total net sales",
+       "value": "637,959 USD_MN",
+       "when": "FY2024",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 48,
+       "quote": "Total net sales 574,785 637,959 716,924",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=48"
+      },
+      {
+       "label": "net income",
+       "value": "77,670 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 47,
+       "quote": "Net income 30,425 59,248 77,670",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
+      },
+      {
+       "label": "total current assets",
+       "value": "229,083 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Total current assets 190,867 229,083",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "total current liabilities",
+       "value": "218,005 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Total current liabilities 179,431 218,005",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "total assets",
+       "value": "624,894 USD_MN",
+       "when": "FY2024",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Total assets $ 624,894 $ 818,042",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "total assets",
+       "value": "818,042 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Total assets $ 624,894 $ 818,042",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "net cash from operating activities",
+       "value": "139,514 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 47,
+       "quote": "Net cash provided by (used in) operating activities 84,946 115,877 139,514",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
+      },
+      {
+       "label": "purchases of property and equipment",
+       "value": "-131,819 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 47,
+       "quote": "Purchases of property and equipment (52,729) (82,999) (131,819)",
        "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
       }
      ]
@@ -1729,6 +2340,223 @@ const SANAD = {
        "page": 36,
        "quote": "Depreciation and amortization 11,698 11,445 11,519",
        "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=36"
+      }
+     ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "6 of 8",
+      "what": "health ratios calculated, FY2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Revenue growth",
+         "parts": [
+          {
+           "name": "revenue growth",
+           "value": 6.4,
+           "say": "6.4%"
+          }
+         ],
+         "total": "6.4%",
+         "mark": null
+        },
+        {
+         "label": "Net profit margin",
+         "parts": [
+          {
+           "name": "net profit margin",
+           "value": 26.9,
+           "say": "26.9%"
+          }
+         ],
+         "total": "26.9%",
+         "mark": null
+        },
+        {
+         "label": "Return on equity",
+         "parts": [
+          {
+           "name": "return on equity",
+           "value": 171.4,
+           "say": "171.4%"
+          }
+         ],
+         "total": "171.4%",
+         "mark": null
+        },
+        {
+         "label": "Return on assets",
+         "parts": [
+          {
+           "name": "return on assets",
+           "value": 30.9,
+           "say": "30.9%"
+          }
+         ],
+         "total": "30.9%",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "Liquidity and gearing",
+       "note": "Times, from cited figures.",
+       "rows": [
+        {
+         "label": "Current ratio",
+         "parts": [
+          {
+           "name": "current ratio",
+           "value": 0.89,
+           "say": "0.89x"
+          }
+         ],
+         "total": "0.89x",
+         "mark": null
+        },
+        {
+         "label": "Debt to equity",
+         "parts": [
+          {
+           "name": "debt to equity",
+           "value": 1.34,
+           "say": "1.34x"
+          }
+         ],
+         "total": "1.34x",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "APPLE business health for FY2025, from 12 cited figures: revenue growth 6.4%; net profit margin 26.9%; current ratio 0.89x; debt to equity 1.34x (debt added up from its parts); return on equity 171.4%; return on assets 30.9%. Not calculated, because figures are not read or not reported: EBITDA margin, free cash flow.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Some ratios could not be calculated",
+       "detail": "2 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); free cash flow (not read: net cash from operating activities (FY2025), capital expenditure (FY2025)). They are left blank, not estimated."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "total net sales",
+       "value": "416,161 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 32,
+       "quote": "Total net sales 416,161 391,035 383,285",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
+      },
+      {
+       "label": "total net sales",
+       "value": "391,035 USD_MN",
+       "when": "FY2024",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 32,
+       "quote": "Total net sales 416,161 391,035 383,285",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
+      },
+      {
+       "label": "net income",
+       "value": "112,010 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 32,
+       "quote": "Net income $ 112,010 $ 93,736 $ 96,995",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
+      },
+      {
+       "label": "total current assets",
+       "value": "147,957 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total current assets 147,957 152,987",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "total current liabilities",
+       "value": "165,631 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total current liabilities 165,631 176,392",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "commercial paper",
+       "value": "7,979 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Commercial paper 7,979 9,967",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "term debt current",
+       "value": "12,350 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Term debt 12,350 10,912",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "term debt non current",
+       "value": "78,328 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Term debt 78,328 85,750",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "total shareholders equity",
+       "value": "73,733 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total shareholders’ equity 73,733 56,950",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "total shareholders equity",
+       "value": "56,950 USD_MN",
+       "when": "FY2024",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total shareholders’ equity 73,733 56,950",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "total assets",
+       "value": "364,980 USD_MN",
+       "when": "FY2024",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total assets $ 359,241 $ 364,980",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "total assets",
+       "value": "359,241 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total assets $ 359,241 $ 364,980",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
       }
      ]
     }
@@ -2072,6 +2900,12 @@ const SANAD = {
      "question": "How much room does this bank have above the regulator's floors?",
      "text": "cannot answer for CBD: no agent has read CBUAE minimum CET1 ratio (30 Jun 2026), CBUAE minimum Tier 1 ratio (30 Jun 2026), CBUAE minimum total capital ratio (30 Jun 2026).",
      "neverRead": true
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "text": "cannot answer for CBD: no agent has read net income (FY2025). Every ratio on the sheet starts from a full year's results; a part-year figure will not be scaled up to one. Missing is not zero.",
+     "neverRead": true
     }
    ],
    "forecasts": [],
@@ -2377,6 +3211,100 @@ const SANAD = {
        "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
       }
      ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "2 of 8",
+      "what": "health ratios calculated, FY2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Return on equity",
+         "parts": [
+          {
+           "name": "return on equity",
+           "value": 14.7,
+           "say": "14.7%"
+          }
+         ],
+         "total": "14.7%",
+         "mark": null
+        },
+        {
+         "label": "Return on assets",
+         "parts": [
+          {
+           "name": "return on assets",
+           "value": 2.1,
+           "say": "2.1%"
+          }
+         ],
+         "total": "2.1%",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "DIB business health for FY2025, from 5 cited figures: return on equity 14.7% (whole group's profit and equity, including holders other than ordinary shareholders); return on assets 2.1%. Ratios that do not apply to a bank are left out.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "net profit",
+       "value": "7,807,542 AED '000",
+       "when": "FY2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 142,
+       "quote": "Net profit for the year – – – – – 7,500,278 7,500,278 307,264 7,807,542",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=142"
+      },
+      {
+       "label": "total equity",
+       "value": "52,852,879 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Total equity 53,135,484 52,852,879",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "total equity",
+       "value": "53,135,484 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Total equity 53,135,484 52,852,879",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "total assets",
+       "value": "344,686,818 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Total assets 415,948,243 344,686,818",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "total assets",
+       "value": "415,948,243 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Total assets 415,948,243 344,686,818",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      }
+     ]
     }
    ],
    "refusals": [
@@ -2604,6 +3532,12 @@ const SANAD = {
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for Emirates NBD: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (30 Sep 2026, 31 Dec 2025, 30 Sep 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for Emirates NBD: no agent has read Tier 2 capital (31 Dec 2025).",
      "neverRead": true
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "text": "cannot answer for Emirates NBD: no agent has read net income (FY2025). Every ratio on the sheet starts from a full year's results; a part-year figure will not be scaled up to one. Missing is not zero.",
+     "neverRead": true
     }
    ],
    "forecasts": [],
@@ -2680,6 +3614,12 @@ const SANAD = {
      "id": "bank-capital-change",
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for GFH: that needs a full capital stack at two balance sheet dates, and no two of the 2 dates in evidence (31 Dec 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for GFH: no agent has read Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
+     "neverRead": true
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "text": "cannot answer for GFH: no agent has read net income (FY2025). Every ratio on the sheet starts from a full year's results; a part-year figure will not be scaled up to one. Missing is not zero.",
      "neverRead": true
     }
    ],
@@ -2796,6 +3736,154 @@ const SANAD = {
        "page": 52,
        "quote": "Depreciation, amortization, and other 34,153 22,287 13,861",
        "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=52"
+      }
+     ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "4 of 8",
+      "what": "health ratios calculated, FY2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Revenue growth",
+         "parts": [
+          {
+           "name": "revenue growth",
+           "value": 14.9,
+           "say": "14.9%"
+          }
+         ],
+         "total": "14.9%",
+         "mark": null
+        },
+        {
+         "label": "Net profit margin",
+         "parts": [
+          {
+           "name": "net profit margin",
+           "value": 36.1,
+           "say": "36.1%"
+          }
+         ],
+         "total": "36.1%",
+         "mark": null
+        },
+        {
+         "label": "Return on assets",
+         "parts": [
+          {
+           "name": "return on assets",
+           "value": 18.0,
+           "say": "18.0%"
+          }
+         ],
+         "total": "18.0%",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "Liquidity and gearing",
+       "note": "Times, from cited figures.",
+       "rows": [
+        {
+         "label": "Current ratio",
+         "parts": [
+          {
+           "name": "current ratio",
+           "value": 1.35,
+           "say": "1.35x"
+          }
+         ],
+         "total": "1.35x",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "MICROSOFT business health for FY2025, from 7 cited figures: revenue growth 14.9%; net profit margin 36.1%; current ratio 1.35x; return on assets 18.0%. Not calculated, because figures are not read or not reported: EBITDA margin, debt to equity, return on equity, free cash flow.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Some ratios could not be calculated",
+       "detail": "4 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); debt to equity (not read: total debt (30 Jun 2025), total equity (30 Jun 2025)); return on equity (not read: equity attributable to owners (30 Jun 2024, 30 Jun 2025)); free cash flow (not read: capital expenditure (FY2025)). They are left blank, not estimated."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "total revenue",
+       "value": "281,724 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 49,
+       "quote": "Total revenue 281,724 245,122 211,915",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=49"
+      },
+      {
+       "label": "total revenue",
+       "value": "245,122 USD_MN",
+       "when": "FY2024",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 49,
+       "quote": "Total revenue 281,724 245,122 211,915",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=49"
+      },
+      {
+       "label": "net income",
+       "value": "101,832 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 49,
+       "quote": "Net income $ 101,832 $ 88,136 $ 72,361",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=49"
+      },
+      {
+       "label": "total current assets",
+       "value": "191,131 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 51,
+       "quote": "Total current assets 191,131 159,734",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=51"
+      },
+      {
+       "label": "total current liabilities",
+       "value": "141,218 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 51,
+       "quote": "Total current liabilities 141,218 125,286",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=51"
+      },
+      {
+       "label": "total assets",
+       "value": "512,163 USD_MN",
+       "when": "FY2024",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 51,
+       "quote": "Total assets $ 619,003 $ 512,163",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=51"
+      },
+      {
+       "label": "total assets",
+       "value": "619,003 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 51,
+       "quote": "Total assets $ 619,003 $ 512,163",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=51"
       }
      ]
     }
@@ -2925,6 +4013,232 @@ const SANAD = {
        "doc": "nvidia-annual-report-fy2026.pdf",
        "page": 143,
        "quote": "Depreciation and amortization 2,843 1,864 1,508",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=143"
+      }
+     ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "7 of 8",
+      "what": "health ratios calculated, FY2026"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Revenue growth",
+         "parts": [
+          {
+           "name": "revenue growth",
+           "value": 65.5,
+           "say": "65.5%"
+          }
+         ],
+         "total": "65.5%",
+         "mark": null
+        },
+        {
+         "label": "Net profit margin",
+         "parts": [
+          {
+           "name": "net profit margin",
+           "value": 55.6,
+           "say": "55.6%"
+          }
+         ],
+         "total": "55.6%",
+         "mark": null
+        },
+        {
+         "label": "Return on equity",
+         "parts": [
+          {
+           "name": "return on equity",
+           "value": 101.5,
+           "say": "101.5%"
+          }
+         ],
+         "total": "101.5%",
+         "mark": null
+        },
+        {
+         "label": "Return on assets",
+         "parts": [
+          {
+           "name": "return on assets",
+           "value": 75.4,
+           "say": "75.4%"
+          }
+         ],
+         "total": "75.4%",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "Liquidity and gearing",
+       "note": "Times, from cited figures.",
+       "rows": [
+        {
+         "label": "Current ratio",
+         "parts": [
+          {
+           "name": "current ratio",
+           "value": 3.91,
+           "say": "3.91x"
+          }
+         ],
+         "total": "3.91x",
+         "mark": null
+        },
+        {
+         "label": "Debt to equity",
+         "parts": [
+          {
+           "name": "debt to equity",
+           "value": 0.05,
+           "say": "0.05x"
+          }
+         ],
+         "total": "0.05x",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "NVIDIA business health for FY2026, from 13 cited figures: revenue growth 65.5%; net profit margin 55.6%; current ratio 3.91x; debt to equity 0.05x (debt added up from its parts); return on equity 101.5%; return on assets 75.4%; free cash flow USD 96,676 mn. Not calculated, because figures are not read or not reported: EBITDA margin.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Some ratios could not be calculated",
+       "detail": "1 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently). They are left blank, not estimated."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "revenue",
+       "value": "215,938 USD_MN",
+       "when": "FY2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 139,
+       "quote": "Revenue $ 215,938 $ 130,497 $ 60,922",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=139"
+      },
+      {
+       "label": "revenue",
+       "value": "130,497 USD_MN",
+       "when": "FY2025",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 139,
+       "quote": "Revenue $ 215,938 $ 130,497 $ 60,922",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=139"
+      },
+      {
+       "label": "net income",
+       "value": "120,067 USD_MN",
+       "when": "FY2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 139,
+       "quote": "Net income $ 120,067 $ 72,880 $ 29,760",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=139"
+      },
+      {
+       "label": "total current assets",
+       "value": "125,605 USD_MN",
+       "when": "25 Jan 2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Total current assets 125,605 80,126",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "total current liabilities",
+       "value": "32,163 USD_MN",
+       "when": "25 Jan 2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Total current liabilities 32,163 18,047",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "short term debt",
+       "value": "999 USD_MN",
+       "when": "25 Jan 2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Short-term debt 999 —",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "long term debt",
+       "value": "7,469 USD_MN",
+       "when": "25 Jan 2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Long-term debt 7,469 8,463",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "total shareholders equity",
+       "value": "157,293 USD_MN",
+       "when": "25 Jan 2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Total shareholders' equity 157,293 79,327",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "total shareholders equity",
+       "value": "79,327 USD_MN",
+       "when": "26 Jan 2025",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Total shareholders' equity 157,293 79,327",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "total assets",
+       "value": "111,601 USD_MN",
+       "when": "26 Jan 2025",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Total assets $ 206,803 $ 111,601",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "total assets",
+       "value": "206,803 USD_MN",
+       "when": "25 Jan 2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 141,
+       "quote": "Total assets $ 206,803 $ 111,601",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=141"
+      },
+      {
+       "label": "net cash from operating activities",
+       "value": "102,718 USD_MN",
+       "when": "FY2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 143,
+       "quote": "Net cash provided by operating activities 102,718 64,089 28,090",
+       "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=143"
+      },
+      {
+       "label": "purchases of property equipment and intangible assets",
+       "value": "-6,042 USD_MN",
+       "when": "FY2026",
+       "doc": "nvidia-annual-report-fy2026.pdf",
+       "page": 143,
+       "quote": "assets (6,042) (3,236) (1,069)",
        "href": "../data/filings/nvidia/nvidia-annual-report-fy2026.pdf#page=143"
       }
      ]

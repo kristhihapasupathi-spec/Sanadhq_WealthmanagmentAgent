@@ -46,6 +46,9 @@ def _amount(value, unit: str) -> str:
 
 def _value(view) -> Dict[str, str]:
     """The one number a reader should see first, and what it measures."""
+    if hasattr(view, "calculated"):
+        return {"big": f"{len(view.calculated)} of {len(view.rows)}",
+                "what": f"health ratios calculated, {view.year}"}
     if hasattr(view, "headline"):
         return {"big": f"{view.headline.value}x", "what": "net debt to EBITDA"}
     if hasattr(view, "binding_room"):
@@ -76,6 +79,15 @@ def _share(part, whole) -> Decimal:
 
 def _charts(view) -> List[dict]:
     """The same answer as pictures. Every length comes from the calculation or a cited figure."""
+    if hasattr(view, "calculated"):
+        out = []
+        for unit, title, note in (("%", "Growth, margins and returns", "Per cent, from cited figures."),
+                                  ("x", "Liquidity and gearing", "Times, from cited figures.")):
+            rows = [_row(cap(r.name), _part(r.name, r.value, r.said))
+                    for r in view.calculated if r.unit == unit]
+            if rows:
+                out.append({"kind": "bars", "title": title, "note": note, "rows": rows})
+        return out
     if hasattr(view, "headline"):
         bn = {"AED_MN": Decimal(1000), "AED_BN": Decimal(1)}
         sized = [(c, round_to(D(c.value) / bn[c.unit], 1)) for c in view.inputs if c.unit in bn]

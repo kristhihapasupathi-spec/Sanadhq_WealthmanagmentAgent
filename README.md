@@ -53,7 +53,7 @@ missing.
 
 ```bash
 python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt pytest
-.venv/Scripts/python -m pytest -q                 # 672 tests
+.venv/Scripts/python -m pytest -q                 # 697 tests
 .venv/Scripts/python -m sanad eval                # 25 graded questions
 .venv/Scripts/python -m sanad goal company aldar  # one goal, every step printed
 .venv/Scripts/python -m streamlit run app.py      # the judges' interface
