@@ -281,3 +281,32 @@ def break_point(ratio: Decimal, minimum: Decimal) -> BreakPoint:
         rwa_growth_pct=round_to((ratio / minimum - 1) * 100, 1),
         capital_fall_pct=round_to((1 - minimum / ratio) * 100, 1),
     )
+
+
+def points_over(ratio: Number, minimum: Number) -> Decimal:
+    """Percentage points a ratio sits above (positive) or below (negative) its floor."""
+    return round_to(D(ratio) - D(minimum), 2)
+
+
+def loan_to_deposit(loans: Number, deposits: Number) -> Optional[Decimal]:
+    """Loans (or Islamic financing) / customer deposits, as a percentage to one place.
+
+    Above 100% a bank lends more than its depositors fund, and leans on
+    wholesale money for the rest. Unknown when deposits are not positive.
+    """
+    if D(deposits) <= 0:
+        return None
+    return round_to(D(loans) / D(deposits) * 100, 1)
+
+
+def cost_of_risk(impairment_charge: Number, opening_loans: Number,
+                 closing_loans: Number) -> Optional[Decimal]:
+    """A year's impairment charge / average loans, as a percentage to two places.
+
+    The average of the opening and closing book is used, because a charge
+    accrues across the year while the book moves. Unknown on an empty book.
+    """
+    average = (D(opening_loans) + D(closing_loans)) / 2
+    if average <= 0:
+        return None
+    return round_to(D(impairment_charge) / average * 100, 2)

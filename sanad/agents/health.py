@@ -53,10 +53,12 @@ TOTAL_ASSETS = ("total_assets",)
 OPERATING_CASH = ("net_cash_from_operating_activities",
                   "net_cash_provided_by_operating_activities",
                   "net_cash_from_operations", "net_cash_flows_from_operating_activities",
-                  "cash_from_operations")
+                  "cash_generated_by_operating_activities", "cash_from_operations")
 CAPEX = ("capital_expenditure", "purchases_of_property_and_equipment",
          "purchase_of_property_plant_and_equipment",
-         "purchases_of_property_equipment_and_intangible_assets")
+         "purchases_of_property_equipment_and_intangible_assets",
+         "additions_to_property_and_equipment", "payments_for_property_plant_and_equipment",
+         "acquisition_of_property_and_equipment")
 
 # A margin the company prints itself, keyed by the EBITDA line it rests on.
 REPORTED_EBITDA_MARGIN = {"ebitda": "ebitda_margin",
@@ -277,8 +279,9 @@ class HealthAnalyst:
         return normalised(fact)[1]
 
     # -- the sheet -----------------------------------------------------------
-    def sheet(self) -> HealthSheet:
-        year = self._year()
+    def sheet(self, year: Optional[int] = None) -> HealthSheet:
+        """The sheet for `year`, or for the latest full year in evidence."""
+        year = year or self._year()
         if year is None:
             wanted = ["net_income"] if self.is_bank else ["total_revenue", "net_income"]
             latest = self._latest_year()

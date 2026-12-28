@@ -974,7 +974,7 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 <script>
 /* SANAD-DATA:START written by `sanad office`, do not edit */
 const SANAD = {
- "built": "26 Dec 2026",
+ "built": "28 Dec 2026",
  "facts": 2777,
  "pages": {
   "spent": 67,
@@ -1087,7 +1087,7 @@ const SANAD = {
      "id": "business-health",
      "question": "How healthy is this business, on the standard ratios?",
      "value": {
-      "big": "2 of 8",
+      "big": "3 of 8",
       "what": "health ratios calculated, FY2025"
      },
      "charts": [
@@ -1123,17 +1123,13 @@ const SANAD = {
        ]
       }
      ],
-     "sentence": "AIRARABIA business health for FY2025, from 3 cited figures: revenue growth 15.1%; net profit margin 20.9%. Not calculated, because figures are not read or not reported: EBITDA margin, current ratio, debt to equity, return on equity, return on assets, free cash flow.",
+     "sentence": "AIRARABIA business health for FY2025, from 5 cited figures: revenue growth 15.1%; net profit margin 20.9%; free cash flow AED 1,473 mn. Not calculated, because figures are not read or not reported: EBITDA margin, current ratio, debt to equity, return on equity, return on assets.",
      "gate": "ALLOWED",
      "gateReasons": [],
      "weak": [
       {
        "title": "Some ratios could not be calculated",
-       "detail": "6 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); current ratio (not read: total current assets (31 Dec 2025), total current liabilities (31 Dec 2025)); debt to equity (not read: total equity (31 Dec 2025)); return on equity (not read: equity attributable to owners (FY2024, 31 Dec 2025)); return on assets (not read: total assets (FY2024, 31 Dec 2025)); free cash flow (not read: capital expenditure (FY2025)). They are left blank, not estimated."
-      },
-      {
-       "title": "It rests on one page",
-       "detail": "All 3 figures come from page 11 of one document, so one misprint there would carry through."
+       "detail": "5 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); current ratio (not read: total current assets (31 Dec 2025), total current liabilities (31 Dec 2025)); debt to equity (not read: total equity (31 Dec 2025)); return on equity (not read: equity attributable to owners (FY2024, 31 Dec 2025)); return on assets (not read: total assets (FY2024, 31 Dec 2025)). They are left blank, not estimated."
       }
      ],
      "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
@@ -1165,6 +1161,24 @@ const SANAD = {
        "page": 11,
        "quote": "PROFIT FOR THE YEAR 1,628,735 1,467,630",
        "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=11"
+      },
+      {
+       "label": "net cash from operating activities",
+       "value": "2,860,401 AED '000",
+       "when": "FY2025",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 15,
+       "quote": "Net cash flows from operating activities 2,860,401 2,278,691",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=15"
+      },
+      {
+       "label": "acquisition of property and equipment",
+       "value": "-1,387,154 AED '000",
+       "when": "FY2025",
+       "doc": "airarabia-fs-2025.pdf",
+       "page": 15,
+       "quote": "Acquisition of property and equipment 5 (1,387,154) (203,935)",
+       "href": "../data/filings/airarabia/airarabia-fs-2025.pdf#page=15"
       }
      ]
     }
@@ -1186,6 +1200,18 @@ const SANAD = {
      "id": "bank-capital-change",
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for AIRARABIA: that needs two balance sheet dates in evidence and there is only one.",
+     "neverRead": false
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "text": "no bank review for AIRARABIA: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
+     "neverRead": false
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for AIRARABIA: no share price or market value has been read. Read the price from a results presentation or exchange page.",
      "neverRead": false
     }
    ],
@@ -1368,6 +1394,130 @@ const SANAD = {
        "page": 5,
        "quote": "EBITDA 2.4 11.2 36%",
        "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "value": {
+      "big": "9.06x",
+      "what": "price to earnings"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "What the market pays",
+       "note": "Times, from cited figures.",
+       "rows": [
+        {
+         "label": "Price to earnings",
+         "parts": [
+          {
+           "name": "Price to earnings",
+           "value": 9.06,
+           "say": "9.06x"
+          }
+         ],
+         "total": "9.06x",
+         "mark": null
+        },
+        {
+         "label": "Market value to profit",
+         "parts": [
+          {
+           "name": "Market value to profit",
+           "value": 8.99,
+           "say": "8.99x"
+          }
+         ],
+         "total": "8.99x",
+         "mark": null
+        },
+        {
+         "label": "Price to book",
+         "parts": [
+          {
+           "name": "Price to book",
+           "value": 1.68,
+           "say": "1.68x"
+          }
+         ],
+         "total": "1.68x",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "ALDAR trades at price to earnings 9.06x, market value to profit 8.99x, price to book 1.68x, dividend yield 2.4%, from 6 cited figures; EV to EBITDA is not calculated, because its inputs are on different bases or unread.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "No per-share value",
+       "detail": "The number of shares has not been read, so a valuation is shown for the whole company's equity, not per share."
+      },
+      {
+       "title": "Its source is not audited accounts",
+       "detail": "At least one figure comes from a press release, which ranks below audited statements."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "closing share price",
+       "value": "8.70 AED",
+       "when": "31 Dec 2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 5,
+       "quote": "Closing share price – 31 Dec 2025: AED 8.70",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=5"
+      },
+      {
+       "label": "EPS",
+       "value": "0.96 AED",
+       "when": "FY2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 5,
+       "quote": "EPS (AED) 0.25 0.96 31%",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=5"
+      },
+      {
+       "label": "market cap",
+       "value": "68.42 AED bn",
+       "when": "31 Dec 2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 5,
+       "quote": "Market Cap 24.81 68.42 22%",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=5"
+      },
+      {
+       "label": "net profit attributable to equity holders",
+       "value": "7,611 AED mn",
+       "when": "FY2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 21,
+       "quote": "equity holders 2,469 1,640 51% 7,611 5,596 36%",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=21"
+      },
+      {
+       "label": "equity",
+       "value": "40,747 AED mn",
+       "when": "31 Dec 2025",
+       "doc": "aldar-fy2025-results-presentation.pdf",
+       "page": 22,
+       "quote": "Equity 40,747 34,893",
+       "href": "../data/filings/aldar/aldar-fy2025-results-presentation.pdf#page=22"
+      },
+      {
+       "label": "dividend per share recommended",
+       "value": "0.205 AED",
+       "when": "FY2025",
+       "doc": "aldar-q4fy25-press-release.pdf",
+       "page": 1,
+       "quote": "Recommended dividend of AED 0.205 per share, an",
+       "href": "../data/filings/aldar/aldar-q4fy25-press-release.pdf#page=1"
       }
      ]
     },
@@ -1584,6 +1734,12 @@ const SANAD = {
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for Aldar: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (31 Dec 2025, 31 Dec 2024, 31 Dec 2023, 31 Dec 2022) both carry one. The newest gap: cannot answer for Aldar: no agent has read CET1 capital (31 Dec 2024), Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
      "neverRead": true
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "text": "no bank review for Aldar: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
+     "neverRead": false
     }
    ],
    "forecasts": [
@@ -1926,6 +2082,18 @@ const SANAD = {
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for ALPHABET: that needs a full capital stack at two balance sheet dates, and no two of the 2 dates in evidence (31 Dec 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for ALPHABET: no agent has read CET1 capital (31 Dec 2024), Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
      "neverRead": true
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "text": "no bank review for ALPHABET: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
+     "neverRead": false
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for ALPHABET: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
     }
    ],
    "forecasts": [],
@@ -2222,6 +2390,18 @@ const SANAD = {
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for AMAZON: that needs a full capital stack at two balance sheet dates, and no two of the 3 dates in evidence (31 Dec 2025, 31 Dec 2024, 31 Dec 2023) both carry one. The newest gap: cannot answer for AMAZON: no agent has read CET1 capital (31 Dec 2024), Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
      "neverRead": true
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "text": "no bank review for AMAZON: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
+     "neverRead": false
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for AMAZON: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
     }
    ],
    "forecasts": [],
@@ -2347,7 +2527,7 @@ const SANAD = {
      "id": "business-health",
      "question": "How healthy is this business, on the standard ratios?",
      "value": {
-      "big": "6 of 8",
+      "big": "7 of 8",
       "what": "health ratios calculated, FY2025"
      },
      "charts": [
@@ -2438,13 +2618,13 @@ const SANAD = {
        ]
       }
      ],
-     "sentence": "APPLE business health for FY2025, from 12 cited figures: revenue growth 6.4%; net profit margin 26.9%; current ratio 0.89x; debt to equity 1.34x (debt added up from its parts); return on equity 171.4%; return on assets 30.9%. Not calculated, because figures are not read or not reported: EBITDA margin, free cash flow.",
+     "sentence": "APPLE business health for FY2025, from 14 cited figures: revenue growth 6.4%; net profit margin 26.9%; current ratio 0.89x; debt to equity 1.34x (debt added up from its parts); return on equity 171.4%; return on assets 30.9%; free cash flow USD 98,767 mn. Not calculated, because figures are not read or not reported: EBITDA margin.",
      "gate": "ALLOWED",
      "gateReasons": [],
      "weak": [
       {
        "title": "Some ratios could not be calculated",
-       "detail": "2 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); free cash flow (not read: net cash from operating activities (FY2025), capital expenditure (FY2025)). They are left blank, not estimated."
+       "detail": "1 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently). They are left blank, not estimated."
       }
      ],
      "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
@@ -2557,6 +2737,24 @@ const SANAD = {
        "page": 34,
        "quote": "Total assets $ 359,241 $ 364,980",
        "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "cash generated by operating activities",
+       "value": "111,482 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 36,
+       "quote": "Cash generated by operating activities 111,482 118,254 110,543",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=36"
+      },
+      {
+       "label": "payments for property plant and equipment",
+       "value": "-12,715 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 36,
+       "quote": "Payments for acquisition of property, plant and equipment (12,715) (9,447) (10,959)",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=36"
       }
      ]
     }
@@ -2578,6 +2776,18 @@ const SANAD = {
      "id": "bank-capital-change",
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for APPLE: that needs two balance sheet dates in evidence and there are none.",
+     "neverRead": false
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "text": "no bank review for APPLE: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
+     "neverRead": false
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for APPLE: no share price or market value has been read. Read the price from a results presentation or exchange page.",
      "neverRead": false
     }
    ],
@@ -2886,6 +3096,83 @@ const SANAD = {
        "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
       }
      ]
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "value": {
+      "big": "13.00%",
+      "what": "CET1 ratio, 30 Jun 2026"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Capital and liquidity",
+       "note": "Each bar is the bank's ratio. A line is its floor, where one was read or set by regulation.",
+       "markName": "Floor",
+       "rows": [
+        {
+         "label": "CET1 ratio",
+         "parts": [
+          {
+           "name": "CET1 ratio",
+           "value": 13.0,
+           "say": "13.00%"
+          }
+         ],
+         "total": "13.00%",
+         "mark": null
+        },
+        {
+         "label": "Capital adequacy ratio",
+         "parts": [
+          {
+           "name": "Capital adequacy ratio",
+           "value": 14.13,
+           "say": "14.13%"
+          }
+         ],
+         "total": "14.13%",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "CBD: cet1 ratio 13.00% (30 Jun 2026), capital adequacy ratio 14.13% (30 Jun 2026); no cited limit is breached, from 2 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "10 measures not read",
+       "detail": "Not read for this bank: Net profit, Return on equity, Return on assets, Cost of risk, Tier 1 ratio, Non-performing ratio, Coverage ratio, Liquidity coverage ratio, Net stable funding ratio, Loans to deposits. They are left blank rather than estimated."
+      },
+      {
+       "title": "It rests on one page",
+       "detail": "All 2 figures come from page 42 of one document, so one misprint there would carry through."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "CET1 ratio",
+       "value": "13.00%",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "CET1 ratio 13.00% 12.54%",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      },
+      {
+       "label": "capital adequacy ratio",
+       "value": "14.13%",
+       "when": "30 Jun 2026",
+       "doc": "cbd-fs-h1-2026.pdf",
+       "page": 42,
+       "quote": "Capital adequacy ratio 14.13% 15.52%",
+       "href": "../data/filings/cbd/cbd-fs-h1-2026.pdf#page=42"
+      }
+     ]
     }
    ],
    "refusals": [
@@ -2900,6 +3187,12 @@ const SANAD = {
      "question": "How much room does this bank have above the regulator's floors?",
      "text": "cannot answer for CBD: no agent has read CBUAE minimum CET1 ratio (30 Jun 2026), CBUAE minimum Tier 1 ratio (30 Jun 2026), CBUAE minimum total capital ratio (30 Jun 2026).",
      "neverRead": true
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for CBD: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
     },
     {
      "id": "business-health",
@@ -3213,6 +3506,317 @@ const SANAD = {
      ]
     },
     {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "value": {
+      "big": "12.3%",
+      "what": "CET1 ratio, 31 Dec 2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Capital and liquidity",
+       "note": "Each bar is the bank's ratio. A line is its floor, where one was read or set by regulation.",
+       "markName": "Floor",
+       "rows": [
+        {
+         "label": "CET1 ratio",
+         "parts": [
+          {
+           "name": "CET1 ratio",
+           "value": 12.3,
+           "say": "12.3%"
+          }
+         ],
+         "total": "12.3%",
+         "mark": null
+        },
+        {
+         "label": "Tier 1 ratio",
+         "parts": [
+          {
+           "name": "Tier 1 ratio",
+           "value": 14.8,
+           "say": "14.8%"
+          }
+         ],
+         "total": "14.8%",
+         "mark": null
+        },
+        {
+         "label": "Capital adequacy ratio",
+         "parts": [
+          {
+           "name": "Capital adequacy ratio",
+           "value": 15.5,
+           "say": "15.5%"
+          }
+         ],
+         "total": "15.5%",
+         "mark": null
+        },
+        {
+         "label": "Liquidity coverage ratio",
+         "parts": [
+          {
+           "name": "Liquidity coverage ratio",
+           "value": 128.0,
+           "say": "128%"
+          }
+         ],
+         "total": "128%",
+         "mark": {
+          "value": 100.0,
+          "say": "100%"
+         }
+        },
+        {
+         "label": "Net stable funding ratio",
+         "parts": [
+          {
+           "name": "Net stable funding ratio",
+           "value": 107.0,
+           "say": "107%"
+          }
+         ],
+         "total": "107%",
+         "mark": {
+          "value": 100.0,
+          "say": "100%"
+         }
+        },
+        {
+         "label": "Loans to deposits",
+         "parts": [
+          {
+           "name": "Loans to deposits",
+           "value": 83.6,
+           "say": "83.6%"
+          }
+         ],
+         "total": "83.6%",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "DIB: cet1 ratio 12.3% (31 Dec 2025), tier 1 ratio 14.8% (31 Dec 2025), capital adequacy ratio 15.5% (31 Dec 2025), non-performing ratio 3.36% (H1-2025); no cited limit is breached, from 22 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "1 measure not read",
+       "detail": "Not read for this bank: Coverage ratio. They are left blank rather than estimated."
+      },
+      {
+       "title": "Its source is not audited accounts",
+       "detail": "At least one figure comes from a management presentation, which ranks below audited statements."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "net profit",
+       "value": "7,807,542 AED '000",
+       "when": "FY2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 142,
+       "quote": "Net profit for the year – – – – – 7,500,278 7,500,278 307,264 7,807,542",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=142"
+      },
+      {
+       "label": "profit for EPS calculation",
+       "value": "7,063,918 AED '000",
+       "when": "FY2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 182,
+       "quote": "7,063,918 7, 5 10 ,7 6 0",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=182"
+      },
+      {
+       "label": "equity attributable to owners and sukuk holders",
+       "value": "49,824,798 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Equity attributable to owners and Sukuk-holders of the Bank 49,907,972 49,824,798",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "tier 1 sukuk",
+       "value": "10,100,750 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Tier 1 Sukuk 25 7,346,000 10,100,750",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "equity attributable to owners and sukuk holders",
+       "value": "49,907,972 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Equity attributable to owners and Sukuk-holders of the Bank 49,907,972 49,824,798",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "tier 1 sukuk",
+       "value": "7,346,000 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Tier 1 Sukuk 25 7,346,000 10,100,750",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "total assets",
+       "value": "344,686,818 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Total assets 415,948,243 344,686,818",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "total assets",
+       "value": "415,948,243 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Total assets 415,948,243 344,686,818",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "impairment charges financial assets net",
+       "value": "516,592 AED '000",
+       "when": "FY2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 182,
+       "quote": "Impairment charges for financial assets, net 516,592 422,813",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=182"
+      },
+      {
+       "label": "islamic financing and investing assets net",
+       "value": "212,426,748 AED '000",
+       "when": "31 Dec 2024",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Islamic financing and investing assets, net 9 262,055,139 212,426,748",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "islamic financing and investing assets net",
+       "value": "262,055,139 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Islamic financing and investing assets, net 9 262,055,139 212,426,748",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "CET1 ratio",
+       "value": "12.3%",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Common Equity Tier 1 ratio 12.3% 13.2%",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "Tier 1 ratio",
+       "value": "14.8%",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Tier 1 Capital ratio 14.8% 17. 2 %",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "capital adequacy ratio",
+       "value": "15.5%",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 204,
+       "quote": "Capital adequacy ratio 15.5% 18.3%",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=204"
+      },
+      {
+       "label": "npf ratio",
+       "value": "3.36%",
+       "when": "H1-2025",
+       "doc": "dib-q2-2025-earnings-presentation.pdf",
+       "page": 12,
+       "quote": "NPF ratio 3.36% 4.00% (64 bps) 4.99% (163 bps)",
+       "href": "../data/filings/dib/dib-q2-2025-earnings-presentation.pdf#page=12"
+      },
+      {
+       "label": "liquidity coverage ratio",
+       "value": "128%",
+       "when": "30 Jun 2025",
+       "doc": "dib-q2-2025-earnings-presentation.pdf",
+       "page": 16,
+       "quote": "146% 140% 159% 133% 128%",
+       "href": "../data/filings/dib/dib-q2-2025-earnings-presentation.pdf#page=16"
+      },
+      {
+       "label": "net stable funding ratio",
+       "value": "107%",
+       "when": "30 Jun 2025",
+       "doc": "dib-q2-2025-earnings-presentation.pdf",
+       "page": 16,
+       "quote": "106% 108% 105% 112% 105% 107%",
+       "href": "../data/filings/dib/dib-q2-2025-earnings-presentation.pdf#page=16"
+      },
+      {
+       "label": "islamic financing and investing assets net",
+       "value": "237,376 AED mn",
+       "when": "H1-2025",
+       "doc": "dib-q2-2025-earnings-presentation.pdf",
+       "page": 32,
+       "quote": "Islamic financing and investing assets, net 237,376 212,427",
+       "href": "../data/filings/dib/dib-q2-2025-earnings-presentation.pdf#page=32"
+      },
+      {
+       "label": "customer deposits",
+       "value": "284 AED bn",
+       "when": "H1-2025",
+       "doc": "dib-q2-2025-earnings-presentation.pdf",
+       "page": 12,
+       "quote": "Customer Deposits 284 249 14% 234 21%",
+       "href": "../data/filings/dib/dib-q2-2025-earnings-presentation.pdf#page=12"
+      },
+      {
+       "label": "sukuk issued",
+       "value": "25,070,676 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Sukuk issued 20 25,070,676 24,154,397",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "investment in sukuk",
+       "value": "90,588,649 AED '000",
+       "when": "31 Dec 2025",
+       "doc": "dib-annual-report-2025.pdf",
+       "page": 140,
+       "quote": "Investment in Sukuk 10 90,588,649 82,160,734",
+       "href": "../data/filings/dib/dib-annual-report-2025.pdf#page=140"
+      },
+      {
+       "label": "casa ratio",
+       "value": "36%",
+       "when": "30 Jun 2025",
+       "doc": "dib-q2-2025-earnings-presentation.pdf",
+       "page": 16,
+       "quote": "38% 42% 38% 38% 37% 36%",
+       "href": "../data/filings/dib/dib-q2-2025-earnings-presentation.pdf#page=16"
+      }
+     ]
+    },
+    {
      "id": "business-health",
      "question": "How healthy is this business, on the standard ratios?",
      "value": {
@@ -3319,6 +3923,12 @@ const SANAD = {
      "question": "How much room does this bank have above the regulator's floors?",
      "text": "cannot answer for Dubai Islamic Bank: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
      "neverRead": true
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for Dubai Islamic Bank: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
     }
    ],
    "forecasts": [
@@ -3512,6 +4122,170 @@ const SANAD = {
        "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
       }
      ]
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "value": {
+      "big": "14.4%",
+      "what": "CET1 ratio, 31 Dec 2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Capital and liquidity",
+       "note": "Each bar is the bank's ratio. A line is its floor, where one was read or set by regulation.",
+       "markName": "Floor",
+       "rows": [
+        {
+         "label": "CET1 ratio",
+         "parts": [
+          {
+           "name": "CET1 ratio",
+           "value": 14.4,
+           "say": "14.4%"
+          }
+         ],
+         "total": "14.4%",
+         "mark": {
+          "value": 11.07,
+          "say": "11.07%"
+         }
+        },
+        {
+         "label": "Capital adequacy ratio",
+         "parts": [
+          {
+           "name": "Capital adequacy ratio",
+           "value": 16.6,
+           "say": "16.6%"
+          }
+         ],
+         "total": "16.6%",
+         "mark": {
+          "value": 14.57,
+          "say": "14.57%"
+         }
+        },
+        {
+         "label": "Liquidity coverage ratio",
+         "parts": [
+          {
+           "name": "Liquidity coverage ratio",
+           "value": 152.0,
+           "say": "152%"
+          }
+         ],
+         "total": "152%",
+         "mark": {
+          "value": 100.0,
+          "say": "100%"
+         }
+        },
+        {
+         "label": "Loans to deposits",
+         "parts": [
+          {
+           "name": "Loans to deposits",
+           "value": 81.0,
+           "say": "81%"
+          }
+         ],
+         "total": "81%",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "ENBD: cet1 ratio 14.4% (31 Dec 2025), capital adequacy ratio 16.6% (31 Dec 2025), liquidity coverage ratio 152% (31 Dec 2025), loans to deposits 81% (31 Dec 2025); no cited limit is breached, from 8 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "8 measures not read",
+       "detail": "Not read for this bank: Net profit, Return on equity, Return on assets, Cost of risk, Tier 1 ratio, Non-performing ratio, Coverage ratio, Net stable funding ratio. They are left blank rather than estimated."
+      },
+      {
+       "title": "Its source is not audited accounts",
+       "detail": "At least one figure comes from a management presentation, which ranks below audited statements."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "CET1 ratio",
+       "value": "14.4%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "Healthy Common Equity Tier 1 (CET-1) ratio at 14.4% supporting strong",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      },
+      {
+       "label": "CBUAE minimum CET1 ratio",
+       "value": "11.07%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "CET-1: 11.07%, T1: 12.57% & CAR: 14.57%",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      },
+      {
+       "label": "total capital adequacy ratio",
+       "value": "16.6%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "17.1 17.0 17.0 16.9 16.6",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      },
+      {
+       "label": "CBUAE minimum total capital ratio",
+       "value": "14.57%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 23,
+       "quote": "CET-1: 11.07%, T1: 12.57% & CAR: 14.57%",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=23"
+      },
+      {
+       "label": "liquidity coverage ratio",
+       "value": "152%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 22,
+       "quote": "LCR of 152% and ADR of 81% demonstrating healthy liquidity",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=22"
+      },
+      {
+       "label": "advances to deposits ratio",
+       "value": "81%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 22,
+       "quote": "LCR of 152% and ADR of 81% demonstrating healthy liquidity",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=22"
+      },
+      {
+       "label": "sukuks payable",
+       "value": "9,694 AED mn",
+       "when": "30 Sep 2026",
+       "doc": "emirates_nbd_financial_statements_q3_2026_english.pdf",
+       "page": 17,
+       "quote": "Sukuks payable 9,694 10,181",
+       "href": "../data/filings/enbd/emirates_nbd_financial_statements_q3_2026_english.pdf#page=17"
+      },
+      {
+       "label": "rbwm casa ratio",
+       "value": "74%",
+       "when": "31 Dec 2025",
+       "doc": "enbd-fy2025-investor-presentation.pdf",
+       "page": 24,
+       "quote": "Deposit growth of AED 58 billion with healthy CASA ratio of 74%",
+       "href": "../data/filings/enbd/enbd-fy2025-investor-presentation.pdf#page=24"
+      }
+     ]
     }
    ],
    "refusals": [
@@ -3532,6 +4306,12 @@ const SANAD = {
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for Emirates NBD: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (30 Sep 2026, 31 Dec 2025, 30 Sep 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for Emirates NBD: no agent has read Tier 2 capital (31 Dec 2025).",
      "neverRead": true
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for Emirates NBD: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
     },
     {
      "id": "business-health",
@@ -3590,7 +4370,64 @@ const SANAD = {
    "id": "gfh",
    "name": "GFH",
    "latest": "31 Dec 2025",
-   "answers": [],
+   "answers": [
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "value": {
+      "big": "16.62%",
+      "what": "Capital adequacy ratio, 31 Dec 2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Capital and liquidity",
+       "note": "Each bar is the bank's ratio. A line is its floor, where one was read or set by regulation.",
+       "markName": "Floor",
+       "rows": [
+        {
+         "label": "Capital adequacy ratio",
+         "parts": [
+          {
+           "name": "Capital adequacy ratio",
+           "value": 16.62,
+           "say": "16.62%"
+          }
+         ],
+         "total": "16.62%",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "GFH: capital adequacy ratio 16.62% (31 Dec 2025); no cited limit is breached, from 1 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "11 measures not read",
+       "detail": "Not read for this bank: Net profit, Return on equity, Return on assets, Cost of risk, CET1 ratio, Tier 1 ratio, Non-performing ratio, Coverage ratio, Liquidity coverage ratio, Net stable funding ratio, Loans to deposits. They are left blank rather than estimated."
+      },
+      {
+       "title": "It rests on one page",
+       "detail": "All 1 figures come from page 104 of one document, so one misprint there would carry through."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "capital adequacy ratio",
+       "value": "16.62%",
+       "when": "31 Dec 2025",
+       "doc": "gfh-fs-2025.pdf",
+       "page": 104,
+       "quote": "Capital Adequacy Ratio 16.62%",
+       "href": "../data/filings/gfh/gfh-fs-2025.pdf#page=104"
+      }
+     ]
+    }
+   ],
    "refusals": [
     {
      "id": "corporate-leverage",
@@ -3615,6 +4452,12 @@ const SANAD = {
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for GFH: that needs a full capital stack at two balance sheet dates, and no two of the 2 dates in evidence (31 Dec 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for GFH: no agent has read Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
      "neverRead": true
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for GFH: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
     },
     {
      "id": "business-health",
@@ -3743,7 +4586,7 @@ const SANAD = {
      "id": "business-health",
      "question": "How healthy is this business, on the standard ratios?",
      "value": {
-      "big": "4 of 8",
+      "big": "5 of 8",
       "what": "health ratios calculated, FY2025"
      },
      "charts": [
@@ -3810,13 +4653,13 @@ const SANAD = {
        ]
       }
      ],
-     "sentence": "MICROSOFT business health for FY2025, from 7 cited figures: revenue growth 14.9%; net profit margin 36.1%; current ratio 1.35x; return on assets 18.0%. Not calculated, because figures are not read or not reported: EBITDA margin, debt to equity, return on equity, free cash flow.",
+     "sentence": "MICROSOFT business health for FY2025, from 9 cited figures: revenue growth 14.9%; net profit margin 36.1%; current ratio 1.35x; return on assets 18.0%; free cash flow USD 71,611 mn. Not calculated, because figures are not read or not reported: EBITDA margin, debt to equity, return on equity.",
      "gate": "ALLOWED",
      "gateReasons": [],
      "weak": [
       {
        "title": "Some ratios could not be calculated",
-       "detail": "4 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); debt to equity (not read: total debt (30 Jun 2025), total equity (30 Jun 2025)); return on equity (not read: equity attributable to owners (30 Jun 2024, 30 Jun 2025)); free cash flow (not read: capital expenditure (FY2025)). They are left blank, not estimated."
+       "detail": "3 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); debt to equity (not read: total debt (30 Jun 2025), total equity (30 Jun 2025)); return on equity (not read: equity attributable to owners (30 Jun 2024, 30 Jun 2025)). They are left blank, not estimated."
       }
      ],
      "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
@@ -3884,6 +4727,24 @@ const SANAD = {
        "page": 51,
        "quote": "Total assets $ 619,003 $ 512,163",
        "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=51"
+      },
+      {
+       "label": "net cash from operations",
+       "value": "136,162 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 52,
+       "quote": "Net cash from operations 136,162 118,548 87,582",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=52"
+      },
+      {
+       "label": "additions to property and equipment",
+       "value": "-64,551 USD_MN",
+       "when": "FY2025",
+       "doc": "microsoft-10k-fy2025.pdf",
+       "page": 52,
+       "quote": "Additions to property and equipment (64,551 ) (44,477 ) (28,107 )",
+       "href": "../data/filings/microsoft/microsoft-10k-fy2025.pdf#page=52"
       }
      ]
     }
@@ -3906,6 +4767,18 @@ const SANAD = {
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for MICROSOFT: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (30 Jun 2025, 30 Jun 2024, 30 Jun 2023, 30 Jun 2022) both carry one. The newest gap: cannot answer for MICROSOFT: no agent has read CET1 capital (30 Jun 2024), Additional Tier 1 capital (30 Jun 2024), Tier 2 capital (30 Jun 2024), credit risk-weighted assets (30 Jun 2024), market risk-weighted assets (30 Jun 2024), operational risk-weighted assets (30 Jun 2024).",
      "neverRead": true
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "text": "no bank review for MICROSOFT: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
+     "neverRead": false
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for MICROSOFT: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
     }
    ],
    "forecasts": [],
@@ -4262,6 +5135,18 @@ const SANAD = {
      "question": "Why did this bank's capital ratio move?",
      "text": "cannot explain a change for NVIDIA: that needs a full capital stack at two balance sheet dates, and no two of the 4 dates in evidence (25 Jan 2026, 26 Jan 2025, 28 Jan 2024, 29 Jan 2023) both carry one. The newest gap: cannot answer for NVIDIA: no agent has read CET1 capital (26 Jan 2025), Additional Tier 1 capital (26 Jan 2025), Tier 2 capital (26 Jan 2025), credit risk-weighted assets (26 Jan 2025), market risk-weighted assets (26 Jan 2025), operational risk-weighted assets (26 Jan 2025).",
      "neverRead": true
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "text": "no bank review for NVIDIA: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
+     "neverRead": false
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for NVIDIA: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
     }
    ],
    "forecasts": [],

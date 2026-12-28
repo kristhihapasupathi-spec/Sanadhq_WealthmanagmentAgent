@@ -67,6 +67,11 @@ def round_to(value: Number, places: int = 2) -> Decimal:
     return D(value).quantize(quant, rounding=ROUND_HALF_UP)
 
 
+def in_millions(amount: Number, places: int = 1) -> Decimal:
+    """A base-unit amount shown in millions of the same currency, rounded once."""
+    return round_to(D(amount) / Decimal(10) ** 6, places)
+
+
 def add(*amounts: Number) -> Decimal:
     """The sum of figures already in the same unit. Used to derive a figure a
     filing does not print (EBITDA from its parts) -- the derivation is declared

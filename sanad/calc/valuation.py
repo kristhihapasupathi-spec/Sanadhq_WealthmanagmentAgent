@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from enum import Enum
 
-from sanad.calc.money import D, Number, safe_div
+from sanad.calc.money import D, Number, round_to, safe_div
 
 
 class LeaseBasis(str, Enum):
@@ -210,3 +210,177 @@ def justified_price_to_book(roe: Number, cost_of_equity: Number,
     if k <= g:
         return None
     return (r - g) / (k - g)
+
+
+# ------------------------------------------------------------------ multiples
+#
+# Implements: valuation-multiples. Each function returns None where the answer
+# would print a number with no meaning: a price over a loss, a market value over
+# negative book. A multiple is rounded once, here, to two places, so the figure a
+# reader sees is the figure the publish gate is told was derived.
+
+MULTIPLE_PLACES = 2
+
+
+def _times(value: Decimal | None) -> Decimal | None:
+    return None if value is None else round_to(value, MULTIPLE_PLACES)
+
+
+def price_to_earnings(price: Number, earnings_per_share: Number) -> Decimal | None:
+    """Share price / earnings per share. Unknown on a loss or zero earnings."""
+    if D(earnings_per_share) <= 0:
+        return None
+    return _times(safe_div(price, earnings_per_share))
+
+
+def price_to_book(market_value: Number, book_equity: Number) -> Decimal | None:
+    """Market value of equity / book equity. Unknown when book equity is not positive."""
+    if D(book_equity) <= 0:
+        return None
+    return _times(safe_div(market_value, book_equity))
+
+
+def ev_to_ebitda(enterprise_value: Number, ebitda: Number) -> Decimal | None:
+    """Enterprise value / EBITDA, both already on one lease basis (see `ev_ebitda`)."""
+    if D(ebitda) <= 0:
+        return None
+    return _times(safe_div(enterprise_value, ebitda))
+
+
+def dividend_yield(dividend_per_share: Number, price: Number) -> Decimal | None:
+    """Dividend per share / price, as a percentage to one decimal place."""
+    if D(price) <= 0:
+        return None
+    return round_to(D(dividend_per_share) / D(price) * 100, 1)
+
+
+def median(values) -> Decimal | None:
+    """The middle of a peer set, or None for an empty one. Not an average:
+    one outlier peer should not move the benchmark."""
+    vals = sorted(D(v) for v in values if v is not None)
+    if not vals:
+        return None
+    mid = len(vals) // 2
+    return vals[mid] if len(vals) % 2 else (vals[mid - 1] + vals[mid]) / 2
+
+
+def implied_value(metric: Number, multiple: Number) -> Decimal | None:
+    """What a company is worth at a peer multiple: metric × multiple.
+    Unknown when the metric is a loss, because a multiple of a loss is not a value."""
+    if D(metric) <= 0:
+        return None
+    return D(metric) * D(multiple)
+
+
+# ------------------------------------------------------------------ discounted cash flow
+#
+# Implements: operating-dcf. The assumptions are a person's, never the code's:
+# growth, discount rate and terminal growth arrive as arguments and travel with
+# the result, so a reader always sees which choices produced the value. Cash flows
+# are discounted at the end of each year; the terminal value is a Gordon growth
+# perpetuity on the last projected year.
+
+
+class DcfError(ValueError):
+    """Raised when a DCF would produce a number with no meaning."""
+
+
+@dataclass(frozen=True)
+class DcfAssumptions:
+    """One scenario: yearly growth rates, a discount rate and a terminal growth rate.
+    All are rates (0.05 is 5%)."""
+
+    growth: tuple
+    discount_rate: Decimal
+    terminal_growth: Decimal
+    name: str = "base"
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "growth", tuple(D(g) for g in self.growth))
+        object.__setattr__(self, "discount_rate", D(self.discount_rate))
+        object.__setattr__(self, "terminal_growth", D(self.terminal_growth))
+        if not 1 <= len(self.growth) <= 10:
+            raise DcfError("a DCF needs between 1 and 10 projected years")
+        if any(g <= -1 for g in self.growth):
+            raise DcfError("a growth rate of -100% or less leaves nothing to value")
+        if not Decimal(0) < self.discount_rate < Decimal(1):
+            raise DcfError("the discount rate must be between 0% and 100%")
+        if self.terminal_growth >= self.discount_rate:
+            raise DcfError(
+                f"terminal growth ({self.terminal_growth * 100}%) must be below the discount "
+                f"rate ({self.discount_rate * 100}%): otherwise the terminal value is infinite")
+
+
+def scenarios(base: DcfAssumptions, growth_shift: Number, rate_shift: Number) -> tuple:
+    """Downside, base and upside from one set of assumptions and two shifts.
+
+    The upside grows `growth_shift` faster each year and is discounted
+    `rate_shift` lower; the downside the reverse. The shifts are a person's
+    choice, like the base: the code only applies them, the same way to every year.
+    """
+    gs, rs = D(growth_shift), D(rate_shift)
+    def moved(sign: int, name: str) -> DcfAssumptions:
+        return DcfAssumptions(tuple(g + sign * gs for g in base.growth),
+                              base.discount_rate - sign * rs, base.terminal_growth, name)
+    return (moved(-1, "downside"), DcfAssumptions(base.growth, base.discount_rate,
+                                                  base.terminal_growth, "base"), moved(1, "upside"))
+
+
+@dataclass(frozen=True)
+class DcfResult:
+    assumptions: DcfAssumptions
+    base_cash_flow: Decimal
+    cash_flows: tuple          # projected free cash flow, year 1..n
+    present_values: tuple      # each discounted to today
+    terminal_value: Decimal    # at the end of year n
+    terminal_present_value: Decimal
+    enterprise_value: Decimal
+    net_debt: Decimal
+    equity_value: Decimal
+
+    @property
+    def terminal_share_pct(self) -> Decimal:
+        """How much of the value sits in the terminal value. Above about 75%, the
+        answer is mostly the terminal assumption, and a reader should know."""
+        return round_to(self.terminal_present_value / self.enterprise_value * 100, 1)
+
+
+def dcf(base_cash_flow: Number, assumptions: DcfAssumptions, net_debt: Number = 0) -> DcfResult:
+    """Value a business from its latest free cash flow and a person's assumptions."""
+    base = D(base_cash_flow)
+    if base <= 0:
+        raise DcfError(
+            "the latest free cash flow is zero or negative; growing it forward gives "
+            "no meaningful value, so no DCF is produced")
+    r, g_t = assumptions.discount_rate, assumptions.terminal_growth
+    flows, pvs, cf, factor = [], [], base, Decimal(1)
+    for g in assumptions.growth:
+        cf = cf * (1 + g)
+        factor = factor / (1 + r)
+        flows.append(cf)
+        pvs.append(cf * factor)
+    terminal = cf * (1 + g_t) / (r - g_t)
+    terminal_pv = terminal * factor
+    ev = sum(pvs, Decimal(0)) + terminal_pv
+    nd = D(net_debt)
+    return DcfResult(assumptions=assumptions, base_cash_flow=base, cash_flows=tuple(flows),
+                     present_values=tuple(pvs), terminal_value=terminal,
+                     terminal_present_value=terminal_pv, enterprise_value=ev,
+                     net_debt=nd, equity_value=ev - nd)
+
+
+def sensitivity(base_cash_flow: Number, assumptions: DcfAssumptions, discount_rates,
+                terminal_growths, net_debt: Number = 0) -> list:
+    """Equity value across discount rates (rows) and terminal growth rates (columns).
+    A cell where terminal growth reaches the discount rate is None, not infinity."""
+    grid = []
+    for r in discount_rates:
+        row = []
+        for g in terminal_growths:
+            try:
+                a = DcfAssumptions(assumptions.growth, r, g, assumptions.name)
+                row.append(dcf(base_cash_flow, a, net_debt).equity_value)
+            except DcfError:
+                row.append(None)
+        grid.append((D(r), row))
+    return grid

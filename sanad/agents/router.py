@@ -238,6 +238,16 @@ def _bank_change(store, subject: str):
     )
 
 
+def _market_multiples(store, subject: str):
+    from sanad.agents.valuer import market_multiples
+    return market_multiples(store, subject)
+
+
+def _bank_review(store, subject: str):
+    from sanad.agents.bankreview import bank_review
+    return bank_review(store, subject)
+
+
 def _business_health(store, subject: str):
     from sanad.agents.health import business_health
     return business_health(store, subject)
@@ -291,6 +301,23 @@ ANALYSES: List[Analysis] = [
         attempt=_bank_change,
         note="Needs a full capital stack at two balance sheet dates, to split "
              "the move between capital and balance-sheet growth.",
+    ),
+    Analysis(
+        id="bank-review",
+        question="How does this bank stand on profitability, capital, asset quality and liquidity?",
+        team="research",
+        attempt=_bank_review,
+        note="Each measure as the bank prints it, or calculated from figures it "
+             "prints, or left blank. Limits come from the bank's filing or are "
+             "labelled as regulation.",
+    ),
+    Analysis(
+        id="market-multiples",
+        question="What does the market pay for this company?",
+        team="research",
+        attempt=_market_multiples,
+        note="Needs a share price or market value. EV to EBITDA also needs "
+             "lease liabilities on the same IFRS 16 basis as EBITDA.",
     ),
     # Last on purpose: it answers something for most companies, so placed
     # earlier it would become every subject's default and hide the sharper

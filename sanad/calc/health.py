@@ -39,8 +39,8 @@ def average(opening: Number, closing: Number) -> Decimal:
     return (D(opening) + D(closing)) / 2
 
 
-def revenue_growth(current: Number, previous: Number) -> Optional[Decimal]:
-    """(current − previous) / previous, as a percentage.
+def growth(current: Number, previous: Number) -> Optional[Decimal]:
+    """(current − previous) / previous, as a percentage, for any line.
 
     Growth from zero or from a negative base has no meaning, so it is unknown.
     """
@@ -48,6 +48,24 @@ def revenue_growth(current: Number, previous: Number) -> Optional[Decimal]:
     if prev <= 0:
         return None
     return _pct(safe_div(D(current) - prev, prev))
+
+
+def revenue_growth(current: Number, previous: Number) -> Optional[Decimal]:
+    """Revenue growth: `growth` applied to revenue, named for the ratio sheet."""
+    return growth(current, previous)
+
+
+def cagr(first: Number, last: Number, years: int) -> Optional[Decimal]:
+    """Compound annual growth from `first` to `last` over `years`, as a percentage.
+
+    (last / first) ^ (1 / years) − 1. A loss at either end, or no years
+    between them, has no compound rate, so it is unknown rather than a
+    number that looks like one.
+    """
+    a, b = D(first), D(last)
+    if a <= 0 or b <= 0 or years <= 0:
+        return None
+    return _pct((b / a) ** (Decimal(1) / Decimal(years)) - 1)
 
 
 def margin(part: Number, revenue: Number) -> Optional[Decimal]:

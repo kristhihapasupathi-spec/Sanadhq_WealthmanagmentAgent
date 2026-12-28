@@ -46,6 +46,12 @@ def _amount(value, unit: str) -> str:
 
 def _value(view) -> Dict[str, str]:
     """The one number a reader should see first, and what it measures."""
+    if hasattr(view, "multiples"):
+        lead = view.calculated[0]
+        return {"big": lead.said, "what": lead.name.lower()}
+    if hasattr(view, "flags"):
+        lead = next((m for m in view.capital if m.value is not None), None) or view.known[0]
+        return {"big": lead.said, "what": f"{lead.name}, {when(lead.period)}"}
     if hasattr(view, "calculated"):
         return {"big": f"{len(view.calculated)} of {len(view.rows)}",
                 "what": f"health ratios calculated, {view.year}"}
@@ -79,6 +85,20 @@ def _share(part, whole) -> Decimal:
 
 def _charts(view) -> List[dict]:
     """The same answer as pictures. Every length comes from the calculation or a cited figure."""
+    if hasattr(view, "multiples"):
+        rows = [_row(m.name, _part(m.name, m.value, m.said)) for m in view.calculated if m.unit == "x"]
+        return [{"kind": "bars", "title": "What the market pays", "note": "Times, from cited figures.",
+                 "rows": rows}] if rows else []
+    if hasattr(view, "flags"):
+        rows = []
+        for m in view.capital + view.liquidity:
+            if m.value is None or m.unit != "%":
+                continue
+            mark = {"value": float(m.floor), "say": f"{m.floor}%"} if m.floor is not None else None
+            rows.append(_row(m.name, _part(m.name, m.value, m.said), mark=mark))
+        return [{"kind": "bars", "title": "Capital and liquidity",
+                 "note": "Each bar is the bank's ratio. A line is its floor, where one was read or set by regulation.",
+                 "markName": "Floor", "rows": rows}] if rows else []
     if hasattr(view, "calculated"):
         out = []
         for unit, title, note in (("%", "Growth, margins and returns", "Per cent, from cited figures."),

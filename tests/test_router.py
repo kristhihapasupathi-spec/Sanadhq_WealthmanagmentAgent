@@ -159,8 +159,8 @@ def test_the_corporate_leverage_question_is_not_offered_for_that_bank(store):
 
 
 def test_a_bank_with_floors_but_no_tier2_is_offered_only_headroom(store):
-    ids = {a.id for a in available(store, "enbd")}
-    assert ids == {"bank-capital-headroom"}
+    capital = {a.id for a in available(store, "enbd") if a.id.startswith("bank-capital")}
+    assert capital == {"bank-capital-headroom"}
 
 
 def test_a_developer_is_offered_the_leverage_question(store):
