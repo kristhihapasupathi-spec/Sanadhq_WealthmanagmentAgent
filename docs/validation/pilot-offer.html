@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SANAD: free 60-day pilot</title>
+<style>
+/* One A4 page, printed light: navy masthead, white body, gold accents. Same palette as the one-pager. */
+:root{--navy:#0E2747;--navy-2:#173A66;--gold:#C9A24A;--gold-deep:#9C7A2C;--gold-soft:#F7EFD9;
+  --ink:#13213A;--muted:#56637A;--line:#DCE3EC;--soft:#F3F6FA;--ok:#1E7A50}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Calibri,"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:10.6pt;line-height:1.45;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
+.page{width:210mm;height:296mm;overflow:hidden;margin:0 auto;display:flex;flex-direction:column}
+h1,h2{font-family:Cambria,Georgia,serif;margin:0;line-height:1.15}
+p{margin:0}
+.mast{background:linear-gradient(100deg,var(--navy) 0%,var(--navy) 50%,var(--navy-2) 100%);color:#fff;padding:11mm 15mm 8mm}
+.brand{display:flex;align-items:baseline;gap:10px;font-family:Cambria,Georgia,serif}
+.brand b{font-size:26pt;letter-spacing:.03em}
+.brand span{font-size:22pt;color:var(--gold)}
+.mast h1{font-size:20pt;margin-top:6mm;font-weight:700}
+.mast p{margin-top:3mm;color:#C9D5E6;font-size:11pt;max-width:150mm}
+.body{padding:8mm 15mm 6mm;display:grid;grid-template-columns:1.35fr 1fr;gap:8mm;flex:1}
+h2{font-size:12.5pt;color:var(--navy);margin:0 0 2.5mm}
+.block{margin-bottom:6mm}
+ol,ul{margin:0;padding-left:5mm}
+li{margin-bottom:1.6mm}
+li b{color:var(--navy)}
+.rail{background:var(--soft);border-radius:3mm;padding:6mm 6mm 4mm}
+.stat{margin-bottom:4.2mm}
+.stat .n{font-family:Cambria,Georgia,serif;font-size:19pt;font-weight:700;color:var(--navy);line-height:1}
+.stat .w{font-size:9.4pt;color:var(--muted);margin-top:1mm}
+.ask{background:var(--gold-soft);border-radius:3mm;padding:5mm 6mm}
+.ask h2{color:var(--gold-deep)}
+.small{font-size:8.8pt;color:var(--muted)}
+.foot{border-top:1px solid var(--line);margin:0 15mm;padding:4mm 0 6mm;display:flex;justify-content:space-between;gap:8mm}
+.foot p{font-size:8.8pt;color:var(--muted)}
+.foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <div class="brand"><b>SANAD</b><span>سند</span></div>
+    <h1>A free 60-day pilot for UAE wealth teams</h1>
+    <p>SANAD checks each holding in a client portfolio against the company's own filings, shows the page behind every figure, and says "not known" instead of guessing. Your advisers make every decision.</p>
+  </header>
+
+  <main class="body">
+    <section>
+      <div class="block">
+        <h2>What happens in the pilot</h2>
+        <ol>
+          <li><b>Week 1, one hour together.</b> You choose up to five UAE-listed holdings and share one client investment policy with every name and detail removed.</li>
+          <li><b>Weeks 2–8.</b> SANAD reads the companies' published reports, checks each holding against the policy's limits, and flags any breach. Every figure links to its document and page.</li>
+          <li><b>Days 30 and 60, twenty minutes each.</b> You tell us what helped, what was wrong and what was missing.</li>
+        </ol>
+      </div>
+      <div class="block">
+        <h2>What you get</h2>
+        <ul>
+          <li>A review file where <b>every number has a source</b>: document, page and the quoted line.</li>
+          <li><b>Honest gaps:</b> when a figure has not been read, SANAD names it and asks before spending effort on it.</li>
+          <li>A record of every step and every approval, ready for compliance to read.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>What it is not</h2>
+        <ul>
+          <li><b>Not investment advice.</b> It is an evidence tool. Licensed advisers decide and sign off.</li>
+          <li><b>No client data.</b> We ask only for an anonymised policy, and we use only public company reports.</li>
+          <li><b>An early product.</b> It was built for Dubai's AI Agents Championship. The pilot is how we learn what a real team needs.</li>
+        </ul>
+      </div>
+      <div class="ask">
+        <h2>The ask</h2>
+        <p>About two hours of your team's time over 60 days. It is free and carries no obligation. If it proves useful, the Boutique plan is AED 2,500 a month for up to five advisers. Your feedback sets that price.</p>
+      </div>
+    </section>
+
+    <aside class="rail">
+      <h2>What it does today</h2>
+      <div class="stat"><div class="n">11</div><div class="w">companies read from their published reports, UAE-listed and global</div></div>
+      <div class="stat"><div class="n">2,777</div><div class="w">figures stored, each with its document, page and quoted line</div></div>
+      <div class="stat"><div class="n">25 / 25</div><div class="w">graded test questions answered correctly, including the ones it must refuse</div></div>
+      <div class="stat"><div class="n">6.2%</div><div class="w">typical miss when it predicted a hidden year for 70 reported figures, against 17.5% for "same as last year"</div></div>
+      <div class="stat"><div class="n">0</div><div class="w">figures invented: a missing figure stays missing and is named</div></div>
+      <p class="small">All measured by SANAD's own tests on public filings. The demo client is fictional.</p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p><b>Interested?</b> Reply to the message this came with, and we'll set up the first hour.</p>
+    <p>Built by an SP Jain Global MBA student · Dubai, 2026</p>
+  </footer>
+</div>
+</body>
+</html>

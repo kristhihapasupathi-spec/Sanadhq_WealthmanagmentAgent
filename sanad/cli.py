@@ -698,6 +698,28 @@ def cmd_org(a):
         print(f"  {a_} vs {b_:13} -> {who.title}")
 
 
+def cmd_backtest(a):
+    from sanad.agents.backtest import holdout
+    from sanad.agents.store import SqliteEvidenceStore
+    r = holdout(SqliteEvidenceStore(a.db))
+    if not r.trials:
+        print("No figure has three cited annual values yet; nothing to test.")
+        return 1
+    print(r.sentence())
+    print("A hold-out test on figures as later reported, not a record of past predictions.\n")
+    print(f"{'company':<12}{'tested':>7}{'trend miss':>12}{'same-as-last':>14}")
+    for s, x in r.by_subject().items():
+        print(f"{s:<12}{x.tested:>7}{str(x.median()) + '%':>12}{str(x.median('same')) + '%':>14}")
+    if r.skipped:
+        print("\nNot tested: " + "; ".join(f"{n} {why}" for why, n in r.skipped.items()))
+    shown = r.trials if a.all else sorted(r.trials, key=lambda t: t.trend_miss)[:5]
+    print("\nAll figures:" if a.all else "\nClosest five:")
+    for t in shown:
+        print(f"  {t.subject} {t.key} {t.target}: predicted {t.predicted:,} {t.actual.unit}, "
+              f"filed {t.actual.value:,} ({t.actual.doc} p{t.actual.page}), miss {t.trend_miss}%")
+    return 0
+
+
 def cmd_forecast(a):
     """Freeze a forecast before the outcome, list the log, or score it."""
     from datetime import date
@@ -1089,6 +1111,11 @@ def main(argv=None):
     fo.add_argument("--db", default="data/evidence/sanad.db")
     fo.add_argument("--log", default="data/evidence/forecasts.db")
     fo.set_defaults(func=cmd_forecast)
+
+    bt = sub.add_parser("backtest", help="hide the latest year, predict it, check it against the filing")
+    bt.add_argument("--db", default="data/evidence/sanad.db")
+    bt.add_argument("--all", action="store_true", help="list every figure tested")
+    bt.set_defaults(func=cmd_backtest)
 
     of = sub.add_parser("office", help="write the current real results into the office screen")
     of.add_argument("--page", default="office/SANAD-HQ.html")

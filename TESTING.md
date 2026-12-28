@@ -2,7 +2,7 @@
 
 Everything here can be re-run. On the public demo, open **③ Testing evidence**
 and press *Run the graded questions*. On a copy of the code, run
-`python -m pytest -q` (697 tests) and `python -m sanad eval` (25 graded
+`python -m pytest -q` (704 tests) and `python -m sanad eval` (25 graded
 questions).
 
 Results as of 24 Dec 2026.
@@ -14,7 +14,7 @@ Results as of 24 Dec 2026.
 | Graded questions | **25 / 25** | `sanad eval`, against `evals/golden.json` |
 | — answers that should be given | **11 / 11** correct | each must match the expected figure and cite its pages |
 | — questions that should be refused | **14 / 14** correctly refused | each refusal must name the missing figures |
-| Automated tests | **697 passing, 0 failing** | `pytest -q` |
+| Automated tests | **704 passing, 0 failing** | `pytest -q` |
 | Skills verified against their own test cases | **58 run, 0 failures** | `sanad verify` |
 | Cited facts in the evidence store | **2,777** across 11 companies (6 UAE-listed, 5 US), each with document, page and quote | `sanad conflicts` |
 | Quotes re-checked against the PDFs when loaded | **0 refused** on the live run | `sanad ingest` |
@@ -88,6 +88,10 @@ figure by figure: **156 figures punctuated differently** (155 where the Arabic
 uses a full stop for the English comma, 1 the other way). **No value differs.**
 Read literally, each would be out by a factor of 10 or 1,000, which is why the
 check exists.
+
+## 5a. Hold-out test of the forecast method
+
+`python -m sanad backtest` hides the latest year of every money figure with three cited annual values, predicts it with the unchanged trend forecaster, and checks it against the filing. Result today: **6.2%** median miss across 70 figures, against **17.5%** for "same as last year"; 38 of 70 within 10%. NVIDIA is the honest failure: 47.6% against 36.2%, because its growth slowed. Losses and outflows (36 figures) are skipped and counted, not scored. Held in place by `tests/test_backtest.py` (7 tests), including that the test never writes to the live forecast log.
 
 ## 5. Forecasts, to be scored later
 

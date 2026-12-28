@@ -42,6 +42,7 @@ These figures were measured on 24 Dec 2026 from SANAD's own records. The Impact 
 | Graded questions | **25 / 25** correct: 11 answers, 14 refusals | `python -m sanad eval`, also run from the Trust & Safety page |
 | Errors stopped before reaching a person | **2** answers withheld by the publish gate. **2** conflicting Microsoft figures sent to a person rather than guessed | Run log; evidence store |
 | Client data sent to the AI | **None**: enforced by `tests/test_data_boundary.py` | Automated test |
+| Forecast method, hold-out test | **6.2%** median miss on 70 cited figures, against **17.5%** for "same as last year"; 38 of 70 within 10% (20 for the baseline). It does worse on NVIDIA (47.6% against 36.2%), where growth slowed | `python -m sanad backtest`; App › Impact › Measured. A test on figures as later reported, not past predictions |
 | AI cost per page | about **$0.07–0.11** at list price; a goal run costs $0 | BUSINESS.md §4 |
 
 **Estimated benefit (an estimate, not a measurement).** Take a boutique firm with 40 client reviews a month and assume one hour of evidence gathering per review (the low end of the UK range). That is 40 hours a month. At the average Dubai research-analyst salary of AED 13,044 a month [13], about 170 working hours, those hours are worth about AED 3,000 a month, against a price of AED 2,500. At the survey's upper range the value is several times the price. The Impact page has a calculator for a firm's own numbers. A person still reviews and signs off every result.
@@ -58,7 +59,7 @@ These figures were measured on 24 Dec 2026 from SANAD's own records. The Impact 
 | Price test: "AED 2,500 a month for up to 5 advisers is…" | Most say Fair or Cheap. If most say Too high, reprice | Same |
 | Pilot on a firm's own (anonymised) policy | 1 firm before the Grand Final | Client review run in the app |
 
-The interview guide and outreach message are in `docs/validation/interview-guide.md`. Logs store no names, only role and firm type. A quote is stored only when the person agrees.
+The interview guide and outreach message are in `docs/validation/interview-guide.md`. A two-minute anonymous survey (`docs/validation/survey.md`) reaches more people; **survey replies are reported separately from conversations**, because a tick-box answer is weaker evidence than a call. A one-page pilot offer (`docs/validation/SANAD-pilot-offer.pdf`) is sent to anyone who says yes. Logs store no names, only role and firm type. A quote is stored only when the person agrees.
 
 **What would prove us wrong.** If advisers say suitability evidence takes minutes rather than hours, or that a compliance team already covers it, the problem is smaller than we think. We would then lead with the token and sukuk checks instead.
 

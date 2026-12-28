@@ -79,6 +79,7 @@ def _measured() -> None:
            {"Outcome": "Honestly refused (evidence missing)", "Runs": o["refused"]}])
     html('<div class="note">Graded questions: run all 25 on the Trust &amp; Safety page. '
          'The demo client and token are fictional; the company filings are real.</div>')
+    _holdout()
 
     section("What it could save a firm", "an estimate: change the numbers to your own")
     c1, c2, c3 = st.columns(3)
@@ -94,6 +95,41 @@ def _measured() -> None:
          f'<b>AED {value:,.0f}</b> of analyst time, against a plan price of <b>AED {plan:,}</b> '
          f'({value / plan:,.1f}× the price).</p><p class="note" style="margin:.5rem 0 0">An estimate, not a measurement: '
          f'it assumes SANAD removes the evidence-gathering part of a review. A person still reviews and signs off.</p></div>')
+
+
+def _holdout() -> None:
+    from sanad.agents.backtest import holdout
+    r = holdout(data.store())
+    section("Has the forecast method worked before?",
+            "hold-out test: the latest year is hidden, predicted, then checked against the filing")
+    if not r.trials:
+        html('<div class="empty"><b>Nothing to test yet</b>A figure needs three cited annual values.</div>')
+        return
+    c = st.columns(3)
+    with c[0]:
+        metric("Typical miss", f"{r.median()}%",
+               f"Median miss of the trend forecast across {r.tested} cited figures.",
+               note=f"'same as last year' misses by {r.median('same')}%")
+    with c[1]:
+        metric("Within 10%", f"{r.within()} of {r.tested}",
+               "Predictions that landed within 10% of the figure the company later filed.",
+               note=f"{r.within('same')} of {r.tested} for 'same as last year'")
+    with c[2]:
+        metric("Beat the baseline", f"{r.beat} of {r.tested}",
+               "Figures where the trend came closer than simply repeating last year.")
+    table([{"Company": data.name(s), "Figures tested": x.tested, "Trend miss (median)": f"{x.median()}%",
+            "Same as last year": f"{x.median('same')}%"} for s, x in r.by_subject().items()])
+    best = sorted(r.trials, key=lambda t: t.trend_miss)[:5]
+    table([{"Figure": f"{data.name(t.subject)} · {t.key.replace('_', ' ')} · {t.target}",
+            "Predicted": f"{t.predicted:,} {t.actual.unit}", "Filed": f"{t.actual.value:,}",
+            "Miss": f"{t.trend_miss}%", "Source": f"{t.actual.doc} p{t.actual.page}"} for t in best])
+    worst = max(r.by_subject().items(), key=lambda kv: kv[1].median())
+    html(f'<div class="note">Where it fails: for {escape(data.name(worst[0]))} the trend misses by '
+         f'{worst[1].median()}% at the median, because growth changed speed and a simple trend '
+         f'carries the old speed forward. This is a hold-out test on figures as later reported, not a '
+         f'record of past predictions; live forecasts are frozen in the forecast log and scored when '
+         f'the next filings arrive. {sum(r.skipped.values())} figures were not tested (losses, outflows '
+         f'or disagreeing copies). Run it yourself: <code>python -m sanad backtest</code>.</div>')
 
 
 def _problem() -> None:
