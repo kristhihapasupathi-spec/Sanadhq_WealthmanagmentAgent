@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 from ui import data
 from ui.components import html
@@ -18,4 +17,17 @@ def body() -> None:
              '<span class="code">python -m sanad office</span>.</div>')
         return
     if st.toggle("Load the office view", key="office", help="A large page; it loads only when asked."):
-        components.html(page.read_text(encoding="utf-8"), height=860, scrolling=False)
+        st.iframe(page, height=860)
+
+
+def render() -> None:
+    """The office as its own page: the same file, loaded at once and full height."""
+    from ui.components import header
+    header("Office", "SANAD's saved real results as a building of agents. Each company links to its "
+                "full profile, valuation and bank review on the Companies page.")
+    page = data.ROOT / "office/SANAD-HQ.html"
+    if not page.exists():
+        html('<div class="empty"><b>The office view is not in this build</b>Regenerate it with '
+             '<span class="code">python -m sanad office</span>.</div>')
+        return
+    st.iframe(page, height=900)

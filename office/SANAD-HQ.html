@@ -974,8 +974,9 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 <script>
 /* SANAD-DATA:START written by `sanad office`, do not edit */
 const SANAD = {
- "built": "28 Dec 2026",
+ "built": "29 Dec 2026",
  "facts": 2777,
+ "app": "https://sanad-uae.streamlit.app",
  "pages": {
   "spent": 67,
   "limit": 100
@@ -6781,7 +6782,7 @@ function showAnswer(c, a){
   busyUntil = Date.now() + 6000;
   const el = card(`${c.name} · saved answer, ${SANAD.built}`, answerHtml(c, a) +
     `<div class="acts"><button class="btn primary" id="anReview">Approve or send back</button>
-     <button class="btn ghost" id="anCompany">Everything on ${esc(c.name)}</button></div>`);
+     <button class="btn ghost" id="anCompany">Everything on ${esc(c.name)}</button>${appLink(c)}</div>`);
   wireFigures(el, c, a);
   $id('anReview').onclick = () => { const t = TASKS.find(x => x.key === taskKey(c, a)); if (t) openReview(t.id); };
   $id('anCompany').onclick = () => openCompany(c.id);
@@ -6840,12 +6841,15 @@ async function askSaqr(q){
 // ═══════════════════════════════════════════════════ company page
 let selCompany = SANAD.companies[0].id;
 function openCompany(id){ selCompany = id; lastCompany = companyById(id); go('Companies'); }
+// The full profile, valuation and bank review live in the app; a new tab, so this page stays put.
+const appHref = id => SANAD.app ? `${SANAD.app}/companies?company=${encodeURIComponent(id)}` : '';
+const appLink = c => appHref(c.id) ? `<a class="btn ghost" href="${appHref(c.id)}" target="_blank" rel="noopener">Profile, valuation and bank review in the app ↗</a>` : '';
 function drawCompanies(){
   const c = companyById(selCompany), el = $id('coBody');
   $id('coPick').innerHTML = SANAD.companies.map(x =>
     `<button class="chip${x.id === c.id ? ' on' : ''}" data-co="${x.id}">${esc(x.name)}</button>`).join('');
   $id('coPick').querySelectorAll('[data-co]').forEach(b => b.onclick = () => openCompany(b.dataset.co));
-  $id('coMeta').textContent = `latest balance sheet ${c.latest} · ${c.pagesSpent} pages read`;
+  $id('coMeta').innerHTML = `latest balance sheet ${esc(c.latest)} · ${c.pagesSpent} pages read ${appLink(c)}`;
   const gaps = c.refusals.filter(r => !r.neverRead), unfit = c.refusals.filter(r => r.neverRead);
   el.innerHTML = `<div class="cols">
     ${c.answers.map((a, n) => `<div class="card" data-an="${n}"><h4>${esc(askFor(c, a.id))}</h4>${answerHtml(c, a, true)}</div>`).join('')}

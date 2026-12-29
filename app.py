@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 st.set_page_config(page_title="SANAD · سند", page_icon="◆", layout="wide", initial_sidebar_state="auto")
 
 from ui import data, nav, theme  # noqa: E402
-from ui.views import activity, agents, approvals, companies, documents, impact, overview, safety, settings, tasks  # noqa: E402
+from ui.views import activity, agents, approvals, companies, documents, impact, office, overview, safety, settings, tasks  # noqa: E402
 
 theme.inject()
 
@@ -29,6 +29,7 @@ P = nav.PAGES
 P["overview"] = st.Page(overview.render, title="Overview", icon=":material/home:", default=True)
 P["companies"] = st.Page(companies.render, title="Companies", icon=":material/apartment:", url_path="companies")
 P["tasks"] = st.Page(tasks.render, title="Run a task", icon=":material/play_circle:", url_path="run")
+P["office"] = st.Page(office.render, title="Office", icon=":material/domain:", url_path="office")
 P["agents"] = st.Page(agents.render, title="Agents", icon=":material/groups:", url_path="agents")
 P["documents"] = st.Page(documents.render, title="Documents", icon=":material/description:", url_path="documents")
 P["approvals"] = st.Page(approvals.render, title=f"Approvals · {pending}" if pending else "Approvals", icon=":material/task_alt:",
@@ -44,7 +45,7 @@ with st.sidebar:
                 unsafe_allow_html=True)
 
 # One flat, short menu: the most-used places first.
-page = st.navigation([P["overview"], P["approvals"], P["companies"], P["tasks"], P["agents"], P["documents"], P["impact"],
+page = st.navigation([P["overview"], P["approvals"], P["companies"], P["tasks"], P["office"], P["agents"], P["documents"], P["impact"],
                       P["activity"], P["safety"], P["settings"]])
 
 with st.sidebar:

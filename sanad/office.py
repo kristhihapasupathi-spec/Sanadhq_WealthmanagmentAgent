@@ -10,6 +10,8 @@ Nothing here calls a model.
 
 from __future__ import annotations
 
+import os
+
 import json
 from datetime import date
 from decimal import Decimal
@@ -291,13 +293,17 @@ def _cases() -> dict:
     return out
 
 
+# Where the live app runs; each company in the office links to its page there.
+APP_URL = os.environ.get("SANAD_APP_URL", "https://sanad-uae.streamlit.app")
+
+
 def build(store, as_at: Optional[str] = None, forecasts=None, ledger=None,
           bilingual: Optional[dict] = None, limit: int = 100,
           filings: Path = Path("data/filings")) -> dict:
     subjects = sorted({f.subject for f in store.all() if f.subject})
     as_at = as_at or date.today().isoformat()
     return {
-        "built": day(as_at), "facts": store.count(),
+        "built": day(as_at), "facts": store.count(), "app": APP_URL,
         "pages": {"spent": sum(c.pages for c in ledger or ()), "limit": limit},
         "companies": [_company(store, s, as_at, forecasts, ledger,
                                (bilingual or {}).get(s), filings) for s in subjects],
