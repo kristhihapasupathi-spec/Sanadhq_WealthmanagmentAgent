@@ -110,7 +110,7 @@ async function iconData(name, color) {
     T(s, 0, "سند", { x: 5.05, y: 1.95, w: 2.3, h: 1.45, fontSize: 64, bold: true, color: GOLD, valign: "middle", rtlMode: true });
     T(s, 1, "A team of AI agents for UAE wealth managers", { x: 0.8, y: 3.5, w: 6.6, h: 1.0, fontSize: 26, color: INK, fontFace: HEAD });
     T(s, 2, "AI reads · code calculates · people decide", { x: 0.8, y: 4.6, w: 7.6, h: 0.45, fontSize: 20, italic: true, color: GOLD });
-    [["14", "AI agents"], ["2,777", "cited facts"], ["704", "tests passing"]].forEach(([n, l], i) => {
+    [["14", "AI agents"], ["2,777", "cited facts"], ["751", "tests passing"]].forEach(([n, l], i) => {
       const x = 0.8 + i * 2.35;
       glass(s, 3 + i, x, 5.35, 2.15, 1.05);
       T(s, 3 + i, n, { x: x + 0.22, y: 5.45, w: 1.8, h: 0.5, fontSize: 24, bold: true, color: [GOLD, TEAL, SKY][i], fontFace: HEAD });
@@ -225,7 +225,7 @@ async function iconData(name, color) {
       .map((t, k, a) => ({ text: t, options: { bullet: { code: "25C6" }, breakLine: k < a.length - 1 } })),
       { x: 0.9, y: 3.65, w: 4.05, h: 2.9, fontSize: 15, color: NAVY, paraSpaceAfter: 8 });
     const moats = [["LuDatabase", "Evidence compounds", "Each page read once, reused for every client at $0", TEAL],
-      ["LuFlaskConical", "A method, not a prompt", "Quote-to-page checks, publish gate, 704 tests", SKY],
+      ["LuFlaskConical", "A method, not a prompt", "Quote-to-page checks, publish gate, 751 tests", SKY],
       ["LuLanguages", "UAE depth", "Arabic filings, Sharia screens, sukuk, tokenised property", GOLD],
       ["LuTrendingUp", "Track record", "4 live forecasts frozen 9 Dec 2026; hold-out test misses 6.2% vs 17.5%", VIOLET],
       ["LuLock", "Built for the regulator", "Client data never reaches the AI; every decision logged", CORAL]];
@@ -295,7 +295,7 @@ async function iconData(name, color) {
   // 11 ── Testing
   { const s = slide("10 · TESTING", "Right answers, and right refusals", "Trust",
     "A system that answered all 25 questions would score 11/25: it would be inventing 14 answers. Every failure in the table was found on real filings or in an audit, fixed, and locked in with a test.");
-    [["25/25", "graded questions: 11 answers + 14 refusals", TEAL], ["704", "automated tests passing, 0 failing", GOLD],
+    [["25/25", "graded questions: 11 answers + 14 refusals", TEAL], ["751", "automated tests passing, 0 failing", GOLD],
      ["2,777", "cited facts, each with document, page and quote", SKY], ["2", "genuine conflicts (Microsoft), both sent to a person", VIOLET]]
       .forEach(([b, l, c], i) => stat(s, i + 1, 0.6 + i * 3.08, 1.95, 2.88, 1.8, b, l, c));
     const rows = [["Found on real filings", "Fix", "Retest"],
@@ -329,9 +329,9 @@ async function iconData(name, color) {
   // 13 ── Real / simulated / not built
   { const s = slide("12 · HONESTY", "What is real, simulated, and not built yet", "Trust",
     "The guide asks us to identify any simulated integration clearly. This is that slide.");
-    const cols = [["LuCircleCheck", "Real", TEAL, ["Aldar, DIB, Emirates NBD, CBD, GFH, Air Arabia, plus Apple, Microsoft, NVIDIA, Amazon and Alphabet", "67 pages read by the AI model; 2,777 cited facts", "58 working skills"]],
+    const cols = [["LuCircleCheck", "Real", TEAL, ["Aldar, DIB, Emirates NBD, CBD, GFH, Air Arabia, plus Apple, Microsoft, NVIDIA, Amazon and Alphabet", "67 pages read by the AI model; 2,777 cited facts", "59 working skills"]],
       ["LuFlaskConical", "Simulated (labelled)", VIOLET, ["Client FATIMA and her signed policy", "Tokenised tower TOK-PROP-001", "On the public demo, AI reading is shown from its log; it runs on the operator's machine"]],
-      ["LuHammer", "Not built yet", MUTED, ["34 of 92 skills, each with its blocker shown", "Arabic/English Report Writer", "Reading token offering documents; licensed price data"]]];
+      ["LuHammer", "Not built yet", MUTED, ["33 of 92 skills, each with its blocker shown", "Arabic/English Report Writer", "Reading token offering documents; licensed price data"]]];
     for (const [i, [ic, h, c, items]] of cols.entries()) {
       const x = 0.6 + i * 4.12, g = i + 1;
       glass(s, g, x, 1.95, 3.9, 4.75);
@@ -349,7 +349,7 @@ async function iconData(name, color) {
       ["LuCompass", "Channels", "Founder-led in DIFC/ADGM; compliance consultancies as partners; data platforms later"],
       ["LuCoins", "Revenue", "Per-firm subscription: AED 2,500 / 6,500 a month; enterprise from 25,000 (hypothesis)"],
       ["LuWallet", "Costs", "≈ AED 30k a month in year 1 (estimate); AI under 3% of the fee"],
-      ["LuDatabase", "Key resources", "Evidence store; 58 tested skills; publish gate; graded test set"],
+      ["LuDatabase", "Key resources", "Evidence store; 59 tested skills; publish gate; graded test set"],
       ["LuRoute", "Key activities", "Keep UAE issuers read and current; extend policy rules"],
       ["LuHandshake", "Partners", "Model provider; licensed price-data vendor (next)"],
       ["LuChartBar", "Metrics", "Reviews per client per month; refusal accuracy; hours saved"]];

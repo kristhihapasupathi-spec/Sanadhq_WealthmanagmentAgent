@@ -28,16 +28,17 @@ missing.
 |---|---|
 | Receive a goal | Three goals: a company question, a client review, a token check |
 | Determine the steps | The Coordinator (Saqr) routes the goal to the analyses that the evidence can answer; the CIO decides whether a reading is worth its cost |
-| Use tools and data | 58 working skills: page reading, ratio rebuilding, policy rules, fund look-through, token fee stacks, a publish gate |
+| Use tools and data | 59 working skills: page reading, ratio rebuilding, policy rules, fund look-through, token fee stacks, a publish gate |
 | Take action | Reads filings within a page budget, records cited facts, blocks unsupported claims, logs every step |
 | Return a result | A cited answer, a list of breaches or a refusal, ending in **Your decision** for a person |
 
 ## What is real, simulated and not built
 
 - **Real:** filings of Aldar Properties, Dubai Islamic Bank and Emirates NBD, and the latest annual reports of Apple, Microsoft, NVIDIA, Amazon and Alphabet. 67 pages read by the AI model; 2,777 cited facts.
+- **Companies page:** for each listed company, up to five years of reported lines, the standard ratios, what the market pays (P/E, P/B, dividend yield, EV/EBITDA with its lease basis checked), a DCF or justified price to book on assumptions a person sets and records, and for banks capital, asset quality and liquidity against cited floors. Every figure links to its page.
 - **Simulated (labelled wherever it appears):** the client FATIMA and the tokenised tower TOK-PROP-001. No real person's data is held.
 - **Recorded on the public demo:** the AI model's reading. It runs on the operator's machine with a person's approval; the demo shows its log.
-- **Not built:** 34 of 92 skills, each listed with its blocker. Examples: the Arabic/English Report Writer, and reading token offering documents.
+- **Not built:** 33 of 92 skills, each listed with its blocker. Examples: the Arabic/English Report Writer, and reading token offering documents.
 
 ## Submission documents
 
@@ -53,7 +54,7 @@ missing.
 
 ```bash
 python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt pytest
-.venv/Scripts/python -m pytest -q                 # 704 tests
+.venv/Scripts/python -m pytest -q                 # 751 tests
 .venv/Scripts/python -m sanad eval                # 25 graded questions
 .venv/Scripts/python -m sanad backtest            # hide a year, predict it, check it
 .venv/Scripts/python -m sanad goal company aldar  # one goal, every step printed

@@ -447,7 +447,7 @@ python -m sanad run recompute-metric
   `etf-tracking-difference`) wait on the market-data licensing question, which
   is a legal question before it is a technical one. See `LEGAL.md`.
 - The remaining four signature skills, and the "should"/"later" skills.
-- 40 of 92 skills are still blocked, and the catalogue says why for each one:
+- 33 of 92 skills are still blocked, and the catalogue says why for each one:
   14 need a language model wired into *their* path, 7 need store-backed work
   that is not written, 4 need a filing parsed differently, 4 need a token
   offering document, 4 are not started, 3 need a sector template, 2 need a

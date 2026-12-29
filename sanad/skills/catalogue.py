@@ -104,6 +104,21 @@ def _ev_ebitda(f=None):
     f = f or fx.developer()
     return valuation.ev_ebitda(f["ev"], f["ebitda"])
 
+def _operating_dcf(f=None):
+    """A DCF on cited free cash flow with stated assumptions; refused for a bank."""
+    a = valuation.DcfAssumptions([D("0.05")] * 5, D("0.10"), D("0.025"))
+    down, base, up = (valuation.dcf(D(1000), s, D(200)) for s in valuation.scenarios(a, D("0.02"), D("0.01")))
+    if not down.equity_value < base.equity_value < up.equity_value:
+        raise AssertionError("scenarios are not ordered")
+    try:
+        valuation.DcfAssumptions([D("0.05")], D("0.03"), D("0.03"))
+    except valuation.DcfError:
+        pass
+    else:
+        raise AssertionError("terminal growth at the discount rate was accepted")
+    return {"equity_value": base.equity_value, "terminal_share_pct": base.terminal_share_pct,
+            "assumptions": "a person's, recorded as a decision"}
+
 def _cost_of_capital(f=None):
     c = (f or fx.developer())["wacc"]
     return {"cost_of_equity": c.cost_of_equity, "wacc": c.wacc, "tax_rate": c.tax_rate}
@@ -636,7 +651,9 @@ S("equity-analysis", "research", "Valuer", "M", False,
 S("landlord-nav", "research", "Valuer", "S", False,
   "Valuing a landlord like a developer", blocker=B.NEEDS_TEMPLATE)
 S("operating-dcf", "research", "Valuer", "S", False,
-  "One DCF template used for every sector", blocker=B.NEEDS_TEMPLATE)
+  "One DCF template used for every sector", run=_operating_dcf,
+  note="Cited free cash flow, a person's growth and rates, scenarios and a sensitivity grid. "
+       "Not offered for a bank, whose borrowings are its raw material.")
 S("ev-ebitda-peers", "research", "Valuer", "S", False,
   "A peer table built by hand", run=_ev_ebitda,
   note="The multiple is computed and basis-checked; the peer set needs prices.")

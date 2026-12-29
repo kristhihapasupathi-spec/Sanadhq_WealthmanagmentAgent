@@ -41,7 +41,7 @@ document name, page and a short quote. See `LEGAL.md`.
 
 - **Simulated:** the client FATIMA and the tokenised tower are fictional test cases, labelled wherever they appear.
 - **Recorded:** on the public demo, the AI model's reading is shown from its execution log, because the filings and the model access stay on the operator's machine.
-- **Not built yet:** 34 of 92 skills, including the Arabic/English Report Writer (needs a connected language model), token offering-document reading, an insurance solvency check (no insurer has been read; asked about one, SANAD says it has no evidence rather than guess), currencies other than dirhams and US dollars (a Kuwaiti-dinar filing such as Agility's is refused, never converted), licensed price data, and automatic licence checks on platforms. The last is deliberately left manual: a wrong answer about whether a firm is licensed is worse than none.
+- **Not built yet:** 33 of 92 skills, including the Arabic/English Report Writer (needs a connected language model), token offering-document reading, an insurance solvency check (no insurer has been read; asked about one, SANAD says it has no evidence rather than guess), currencies other than dirhams and US dollars (a Kuwaiti-dinar filing such as Agility's is refused, never converted), licensed price data, and automatic licence checks on platforms. The last is deliberately left manual: a wrong answer about whether a firm is licensed is worse than none.
 
 ## Security of the public demo
 

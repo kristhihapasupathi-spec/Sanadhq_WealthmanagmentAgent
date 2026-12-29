@@ -5953,7 +5953,7 @@ const SKMETA = {
  'uae-cost-of-capital'           :[10,1,0],
  'equity-analysis'               :[10,0,'NOT_STARTED'],
  'landlord-nav'                  :[10,0,'NEEDS_TEMPLATE'],
- 'operating-dcf'                 :[10,0,'NEEDS_TEMPLATE'],
+ 'operating-dcf'                 :[10,1,0],
  'ev-ebitda-peers'               :[10,1,0],
  'sum-of-parts'                  :[10,0,'NEEDS_TEMPLATE'],
  'fundamental-forecast'          :[6,1,0],
@@ -6549,7 +6549,7 @@ function drawSpec(name){
 // Stamped from `python -m sanad coverage`. A test re-derives every number here
 // from the registry and fails if this literal drifts, because these bars are
 // the project's central claim and a stale literal asserts what it claims to derive.
-const LIVE = {"working":58,"defined":92,"must_working":41,"must":54,"signature_working":21,"signature":22,"teams":{"filings":{"w":5,"d":10,"mw":4,"m":7},"research":{"w":18,"d":31,"mw":12,"m":17},"forecast":{"w":6,"d":6,"mw":4,"m":4},"market":{"w":8,"d":10,"mw":4,"m":5},"quality":{"w":5,"d":5,"mw":4,"m":4},"wealth":{"w":7,"d":13,"mw":5,"m":6},"command":{"w":5,"d":7,"mw":4,"m":5},"tokenization":{"w":4,"d":10,"mw":4,"m":6}},"blockers":{"NEEDS_FILING":4,"NEEDS_LLM":14,"NOT_STARTED":3,"NEEDS_STORE":2,"NEEDS_TEMPLATE":3,"NEEDS_PRICES":2,"NEEDS_VOICE":2,"NEEDS_OFFERING":4}};
+const LIVE = {"working":59,"defined":92,"must_working":41,"must":54,"signature_working":21,"signature":22,"teams":{"filings":{"w":5,"d":10,"mw":4,"m":7},"research":{"w":19,"d":31,"mw":12,"m":17},"forecast":{"w":6,"d":6,"mw":4,"m":4},"market":{"w":8,"d":10,"mw":4,"m":5},"quality":{"w":5,"d":5,"mw":4,"m":4},"wealth":{"w":7,"d":13,"mw":5,"m":6},"command":{"w":5,"d":7,"mw":4,"m":5},"tokenization":{"w":4,"d":10,"mw":4,"m":6}},"blockers":{"NEEDS_FILING":4,"NEEDS_LLM":14,"NOT_STARTED":3,"NEEDS_STORE":2,"NEEDS_TEMPLATE":2,"NEEDS_PRICES":2,"NEEDS_VOICE":2,"NEEDS_OFFERING":4}};
 
 function drawCoverage(){
   document.getElementById('covWarn').innerHTML =
