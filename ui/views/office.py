@@ -21,13 +21,19 @@ def body() -> None:
 
 
 def render() -> None:
-    """The office as its own page: the same file, loaded at once and full height."""
-    from ui.components import header
-    header("Office", "SANAD's saved real results as a building of agents. Each company links to its "
-                "full profile, valuation and bank review on the Companies page.")
+    """The office as its own page: edge to edge and one screen tall, so it reads as part of the app."""
     page = data.ROOT / "office/SANAD-HQ.html"
     if not page.exists():
         html('<div class="empty"><b>The office view is not in this build</b>Regenerate it with '
              '<span class="code">python -m sanad office</span>.</div>')
         return
+    # Scoped to this page by the marker: drop the page padding and let the office fill the window.
+    html('<span class="office-full"></span><style>'
+         '.block-container:has(.office-full){padding:0 !important; max-width:none !important}'
+         '.block-container:has(.office-full) [data-testid="stVerticalBlock"]{gap:0}'
+         '.block-container:has(.office-full) [data-testid="stElementContainer"]:has(.office-full){display:none}'
+         '.block-container:has(.office-full) [data-testid="stIFrame"]{height:100vh !important; display:block; border:0}'
+         '@media (max-width:760px){.block-container:has(.office-full){padding-top:3.4rem !important}'
+         '.block-container:has(.office-full) [data-testid="stIFrame"]{height:calc(100vh - 3.4rem) !important}}'
+         '</style>')
     st.iframe(page, height=900)

@@ -39,6 +39,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ai);outline-offset:2px;border-radius:var(--r1)}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 
+/* Inside the app, the app's own menu carries the name: no second logo. */
+html.in-app #top .brand{display:none}
+.app-link{white-space:nowrap; display:inline-block; margin-left:10px}
 /* ══════════════════════════════════ app frame ══════════════════════════════════ */
 #app{
   display:grid; height:100vh;
@@ -815,6 +818,7 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 <body>
 <div id="app">
 
+  <script>try{if(window.self!==window.top)document.documentElement.classList.add('in-app')}catch(e){document.documentElement.classList.add('in-app')}</script>
   <header id="top">
     <div class="brand"><svg id="rosette" viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"></svg><b>SANAD</b></div>
     <nav id="nav">
@@ -6843,7 +6847,7 @@ let selCompany = SANAD.companies[0].id;
 function openCompany(id){ selCompany = id; lastCompany = companyById(id); go('Companies'); }
 // The full profile, valuation and bank review live in the app; a new tab, so this page stays put.
 const appHref = id => SANAD.app ? `${SANAD.app}/companies?company=${encodeURIComponent(id)}` : '';
-const appLink = c => appHref(c.id) ? `<a class="btn ghost" href="${appHref(c.id)}" target="_blank" rel="noopener">Profile, valuation and bank review in the app ↗</a>` : '';
+const appLink = c => appHref(c.id) ? `<a class="btn ghost app-link" href="${appHref(c.id)}" target="_blank" rel="noopener" title="Profile, valuation and bank review on the app's Companies page">Full analysis in the app ↗</a>` : '';
 function drawCompanies(){
   const c = companyById(selCompany), el = $id('coBody');
   $id('coPick').innerHTML = SANAD.companies.map(x =>

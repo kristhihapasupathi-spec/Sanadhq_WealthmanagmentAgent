@@ -49,6 +49,9 @@ html {{font-size:clamp(16px, min(calc(0.8vw + 4px), calc(1.65vh + 4px)), 64px)}}
 #MainMenu, footer, [data-testid="stToolbarActions"], [data-testid="stAppDeployButton"], [data-testid="stDecoration"],
 [data-testid="stStatusWidget"] {{display:none !important}}
 /* The toolbar stays: on a phone it holds the only button that opens the menu. */
+/* ...but the strip itself is invisible and must not catch clicks meant for the page under it. */
+header[data-testid="stHeader"], [data-testid="stToolbar"] {{pointer-events:none}}
+[data-testid="stExpandSidebarButton"] {{pointer-events:auto}}
 [data-testid="stExpandSidebarButton"] {{background:var(--obsidian) !important; border-radius:0.6rem; box-shadow:var(--shadow);
   padding:0.3rem 0.75rem 0.3rem 0.5rem !important; gap:0.25rem; height:auto !important; width:auto !important}}
 [data-testid="stExpandSidebarButton"] span {{color:#F3F0EA !important}}
