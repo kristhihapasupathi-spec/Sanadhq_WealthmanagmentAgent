@@ -176,7 +176,10 @@ Anthropic's API under its Commercial Terms** (or an enterprise agreement), with
 its own key held in the deployment's secret store, before any customer is
 charged. The same review should confirm the data-retention and
 zero-retention options a regulated firm will ask about. `sanad/agents/llm.py`
-is the only module that calls a model, so the change is in one place.
+is the only module that calls a model, so the change is in one place: it already
+has an `anthropic-api` backend using the official SDK, chosen with
+`SANAD_MODEL_PROVIDER=anthropic-api`. What remains is the account, the terms and
+the key, which are the team's.
 
 ## Demo safeguards
 

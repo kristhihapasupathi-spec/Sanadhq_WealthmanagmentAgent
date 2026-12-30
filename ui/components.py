@@ -79,8 +79,9 @@ def table(rows, height: int | None = None, **_ignored) -> None:
         num = isinstance(v, (int, float)) and not isinstance(v, bool)
         return f'<td class="num">{v:,}</td>' if num else f'<td>{escape(str(v))}</td>'
     style = f' style="max-height:{height / 17:.1f}rem"' if height else ""
-    html(f'<div class="tbl-wrap"{style}><table class="tbl"><thead><tr>'
-         + "".join(f"<th>{escape(c)}</th>" for c in cols) + "</tr></thead><tbody>"
+    # tabindex lets a keyboard user scroll a wide table sideways on a phone
+    html(f'<div class="tbl-wrap" role="region" aria-label="Table" tabindex="0"{style}><table class="tbl"><thead><tr>'
+         + "".join(f'<th scope="col">{escape(c)}</th>' for c in cols) + "</tr></thead><tbody>"
          + "".join("<tr>" + "".join(cell(r.get(c, "")) for c in cols) + "</tr>" for r in rows)
          + "</tbody></table></div>")
 

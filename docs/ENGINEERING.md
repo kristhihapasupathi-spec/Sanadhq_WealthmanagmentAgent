@@ -448,17 +448,34 @@ python -m sanad run recompute-metric
   is a legal question before it is a technical one. See `LEGAL.md`.
 - The remaining four signature skills, and the "should"/"later" skills.
 - 33 of 92 skills are still blocked, and the catalogue says why for each one:
-  14 need a language model wired into *their* path, 7 need store-backed work
-  that is not written, 4 need a filing parsed differently, 4 need a token
-  offering document, 4 are not started, 3 need a sector template, 2 need a
+  14 need a language model wired into *their* path, 4 need a filing parsed
+  differently, 4 need a token offering document, 3 are not started, 2 need
+  store-backed work that is not written, 2 need a sector template, 2 need a
   speech service and 2 need licensed price data. The Coverage screen keeps
   saying so until the code exists -- run `sanad coverage`, which counts the
   registry rather than repeating a number written here.
-- 65 of the 100-page budget is unspent, deliberately: the next run should be
-  aimed at a question, not at more pages.
+- 33 of the 100-page budget is unspent (67 read), deliberately: the next run
+  should be aimed at a question, not at more pages.
 
 ## Note on git
 
-This folder sits inside the home directory, which is itself a git repository. Nothing
-here has been committed. If you commit, scope the path — `git add fin-platform/` — and
-never `git add -A` from the home directory.
+The project has its own repository (`sanad-platform`, branch `main`). Stage files by
+name; never `git add -A`. `data/filings/` and `data/clients/` are ignored: issuer PDFs
+are not redistributed, and no client data is held.
+
+## 30 Dec 2026: readiness, filings, tax, hardening
+
+| Module | What it does |
+|---|---|
+| `sanad/config.py` | Every setting in one place, each overridable by a `SANAD_` variable: model, provider, page cap, app URL, demo mode, privacy contact, and the notice wording. |
+| `sanad/access.py` | Who may decide each kind of approval. The public demo decides nothing. |
+| `sanad/audit.py` | The decision log is a hash chain; `verify` reports a broken or edited line. |
+| `sanad/privacy.py` | Refuses notes that contain an email, Emirates ID, phone number or IBAN. |
+| `sanad/filings_view.py` | Says what each cited page is (statement, period, unit, printed page number), writes values in words, and explains similar documents and similar-sounding figures without assuming why they differ. `sanad pages` builds the index with no model call. |
+| `sanad/calc/tax.py` | Taxable / tax-exempt / tax-uncertain per holding and income type, with the rule, its source and what is missing. Three investor profiles; everything else is uncertain. |
+| `sanad/agents/llm.py` | Adds `AnthropicApi` (official SDK, refusal fallbacks) and `NoModel`; `make_model` picks one from `SANAD_MODEL_PROVIDER`. |
+| `sanad/agents/clients.py` | The client store is scoped to one firm; lock timeout and full sync. |
+| `tests/test_pages_render.py` | Renders every page in demo and normal mode and fails on any error. |
+
+Still open: firm scoping of the decision and conversation logs (one file each), real
+sign-in, and a by-eye phone check of the live app.

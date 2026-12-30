@@ -2,7 +2,7 @@
 
 Everything here can be re-run. On the public demo, open **③ Testing evidence**
 and press *Run the graded questions*. On a copy of the code, run
-`python -m pytest -q` (751 tests) and `python -m sanad eval` (25 graded
+`python -m pytest -q` (839 tests) and `python -m sanad eval` (25 graded
 questions).
 
 Results as of 24 Dec 2026.
@@ -14,7 +14,8 @@ Results as of 24 Dec 2026.
 | Graded questions | **25 / 25** | `sanad eval`, against `evals/golden.json` |
 | — answers that should be given | **11 / 11** correct | each must match the expected figure and cite its pages |
 | — questions that should be refused | **14 / 14** correctly refused | each refusal must name the missing figures |
-| Automated tests | **751 passing, 0 failing** | `pytest -q` |
+| Automated tests | **839 passing, 0 failing** | `pytest -q` |
+| Every page renders, demo and normal mode | **17 checks, 0 errors** | `tests/test_pages_render.py` |
 | Skills verified against their own test cases | **59 run, 0 failures** | `sanad verify` |
 | Cited facts in the evidence store | **2,777** across 11 companies (6 UAE-listed, 5 US), each with document, page and quote | `sanad conflicts` |
 | Quotes re-checked against the PDFs when loaded | **0 refused** on the live run | `sanad ingest` |
@@ -106,4 +107,6 @@ results. This is the one accuracy claim we deliberately cannot make yet.
 - The client and the token are fictional test cases.
 - 33 of 92 skills are not built. Each one's blocker is shown on the Skills screen.
 - The AI reader runs on the operator's machine. The public demo shows its log and does not read live.
-- No user testing with advisers yet. Conversations are under way, and results will be added here.
+- No user testing with advisers yet: no adviser interview is recorded. Results will be added here when there are some.
+- The tax view covers three investor profiles and three income types under UAE and US rules checked on 30 Dec 2026. Every other case is reported as uncertain, never guessed (`tests/test_tax.py`).
+- Firms are separated in the client store (`tests/test_clients.py`), but there is no real sign-in: roles on the approvals form are self-declared, and the public demo records nothing.

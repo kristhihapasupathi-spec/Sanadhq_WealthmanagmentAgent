@@ -15,15 +15,15 @@ import streamlit as st
 OBSIDIAN = "#101820"
 CHARCOAL = "#202C36"
 GOLD = "#D8C5A0"
-GOLD_DEEP = "#A8915F"      # gold dark enough to read on ivory
+GOLD_DEEP = "#857043"      # 4.3:1 on ivory: focus rings and tab marks meet WCAG 1.4.11 (3:1)
 IVORY = "#F5F3EE"
 CARD = "#FFFFFF"
 EMERALD = "#153E3B"
 INK = "#14202A"
 MUTED = "#5E6670"
 RULE = "#E7E2D8"
-OK = "#2E7D5B"
-WARN = "#B26B00"
+OK = "#276E50"            # 5.4:1 on its chip
+WARN = "#935700"          # 5.2:1 on its chip
 BAD = "#B42318"
 INFO = "#3F6B8E"
 
@@ -207,6 +207,16 @@ a {{color:var(--emerald)}}
 [data-baseweb="select"] > div, [data-baseweb="input"] > div, .stTextInput input, .stTextArea textarea {{border-radius:0.588rem !important;
   background:var(--card) !important}}
 div[role="dialog"] {{border-radius:0.941rem}}
+
+/* people who ask their device for less motion get none */
+@media (prefers-reduced-motion: reduce) {{
+  *, *::before, *::after {{animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important}}
+}}
+/* Windows high-contrast: keep chips and cards outlined when backgrounds are dropped */
+@media (forced-colors: active) {{
+  .st, .metric, .card, .tbl-wrap, .demo-bar {{border:1px solid CanvasText}}
+}}
 
 @media (max-width: 760px) {{
   html {{font-size:15px}}
