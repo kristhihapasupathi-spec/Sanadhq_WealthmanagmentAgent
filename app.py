@@ -21,7 +21,7 @@ st.set_page_config(page_title="SANAD · سند", page_icon="◆", layout="wide",
 
 from ui import data, nav, theme  # noqa: E402
 from ui.components import footer, notices  # noqa: E402
-from ui.views import activity, agents, approvals, companies, documents, impact, office, overview, safety, settings, tasks  # noqa: E402
+from ui.views import activity, agents, approvals, companies, documents, impact, office, overview, safety, settings, tasks, tax  # noqa: E402
 
 theme.inject()
 
@@ -29,6 +29,7 @@ pending = len(data.approvals())
 P = nav.PAGES
 P["overview"] = st.Page(overview.render, title="Overview", icon=":material/home:", default=True)
 P["companies"] = st.Page(companies.render, title="Companies", icon=":material/apartment:", url_path="companies")
+P["tax"] = st.Page(tax.render, title="Tax view", icon=":material/receipt_long:", url_path="tax")
 P["tasks"] = st.Page(tasks.render, title="Run a task", icon=":material/play_circle:", url_path="run")
 P["office"] = st.Page(office.render, title="Office", icon=":material/domain:", url_path="office")
 P["agents"] = st.Page(agents.render, title="Agents", icon=":material/groups:", url_path="agents")
@@ -46,7 +47,7 @@ with st.sidebar:
                 unsafe_allow_html=True)
 
 # One flat, short menu: the most-used places first.
-page = st.navigation([P["overview"], P["approvals"], P["companies"], P["tasks"], P["office"], P["agents"], P["documents"], P["impact"],
+page = st.navigation([P["overview"], P["approvals"], P["companies"], P["tax"], P["tasks"], P["office"], P["agents"], P["documents"], P["impact"],
                       P["activity"], P["safety"], P["settings"]])
 
 with st.sidebar:
