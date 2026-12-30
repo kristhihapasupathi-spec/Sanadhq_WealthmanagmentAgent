@@ -46,7 +46,13 @@ html {{font-size:clamp(16px, min(calc(0.8vw + 4px), calc(1.65vh + 4px)), 64px)}}
 .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button {{font-family:var(--sans)}}
 .stApp {{background:var(--ivory); color:var(--ink)}}
 .block-container {{max-width:92rem !important; padding:2.4rem 3.2rem 4rem !important}}
-#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"] {{display:none !important}}
+#MainMenu, footer, [data-testid="stToolbarActions"], [data-testid="stAppDeployButton"], [data-testid="stDecoration"],
+[data-testid="stStatusWidget"] {{display:none !important}}
+/* The toolbar stays: on a phone it holds the only button that opens the menu. */
+[data-testid="stExpandSidebarButton"] {{background:var(--obsidian) !important; border-radius:0.6rem; box-shadow:var(--shadow);
+  padding:0.3rem 0.75rem 0.3rem 0.5rem !important; gap:0.25rem; height:auto !important; width:auto !important}}
+[data-testid="stExpandSidebarButton"] span {{color:#F3F0EA !important}}
+[data-testid="stExpandSidebarButton"]::after {{content:"Menu"; color:#F3F0EA; font-family:var(--sans); font-size:.9rem; font-weight:600}}
 header[data-testid="stHeader"] {{background:transparent}}
 .stMarkdown p, .stMarkdown li {{font-size:1rem; line-height:1.6}}
 a {{color:var(--emerald)}}
@@ -192,8 +198,26 @@ a {{color:var(--emerald)}}
 div[role="dialog"] {{border-radius:0.941rem}}
 
 @media (max-width: 760px) {{
-  html {{font-size:16px}} .page-title {{font-size:2rem}} .kv {{grid-template-columns:1fr}}
-  .row {{flex-direction:column; align-items:flex-start; gap:0.235rem}} .step .meta {{margin-left:0}} .metric .v {{font-size:1.882rem}}
+  html {{font-size:15px}}
+  .block-container {{padding:3.6rem 0.85rem 3rem !important}}
+  .hero, .card, .metric, .outcome, .list, .agent-card {{padding-left:1rem; padding-right:1rem}}
+  /* metric cards two to a row instead of one long column */
+  [data-testid="stHorizontalBlock"]:has(.metric) {{flex-wrap:wrap !important; gap:0.6rem !important; row-gap:0.6rem !important}}
+  [data-testid="stHorizontalBlock"]:has(.metric) .metric {{margin:0}}
+  /* Streamlit pulls each text block up by 1rem; next to a wrapped card that overlaps the row below */
+  [data-testid="stMarkdownContainer"]:has(> .metric) {{margin-bottom:0 !important}}
+  [data-testid="stHorizontalBlock"]:has(.metric) > [data-testid="stColumn"] {{flex:1 1 calc(50% - 0.3rem) !important;
+    min-width:calc(50% - 0.3rem) !important; width:calc(50% - 0.3rem) !important}}
+  .metric {{padding:0.9rem 0.95rem}}
+  /* tables: figures stay on one line and the table scrolls sideways */
+  .tbl {{font-size:.86rem}}
+  .tbl th, .tbl td {{padding:.55rem .7rem}}
+  .tbl td:not(:first-child), .tbl th {{white-space:nowrap}}
+  .tbl td:first-child {{min-width:7.5rem}}
+  .tbl-wrap {{-webkit-overflow-scrolling:touch}}
+  .stTabs [data-baseweb="tab-list"] {{gap:1rem; overflow-x:auto}}
+  [data-testid="stIFrame"] {{height:85vh !important}} .page-title {{font-size:2rem}} .kv {{grid-template-columns:1fr}}
+  .row {{flex-direction:column; align-items:flex-start; gap:0.235rem}} .step .meta {{margin-left:0}} .metric .v {{font-size:1.6rem}}
   .hero-in .big {{font-size:1.588rem}}
 }}
 </style>
