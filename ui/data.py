@@ -253,6 +253,26 @@ def documents() -> List[dict]:
     return sorted(out, key=lambda x: (-x["rank"], x["company"], x["doc"]))
 
 
+def page_index() -> dict:
+    """Headings, statements and printed page numbers of cited pages (built by `python -m sanad pages`)."""
+    from sanad.filings_view import load
+    return load(ROOT / "data/evidence/page-index.json")
+
+
+def fact_rows(facts, index: Optional[dict] = None, where: str = "") -> List[dict]:
+    """A figure as a reader checks it: words, the amount, its period and statement, both page numbers, the quote."""
+    from sanad.filings_view import describe
+    index = page_index() if index is None else index
+    rows = []
+    for f in facts:
+        d = describe(f, index)
+        row = {"Figure": d.figure[:1].upper() + d.figure[1:], "Value": d.value, "As printed": d.printed,
+               "Period": d.period, "Statement": d.statement, "Document": d.document, "PDF page": d.pdf_page,
+               "Printed page": d.printed_page if d.printed_page else "—", "Words on the page": d.quote[:140]}
+        rows.append({"Used on": where, **row} if where else row)
+    return rows
+
+
 def runs_using(doc: str) -> List[dict]:
     hits = []
     for r in runs():

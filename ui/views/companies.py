@@ -501,15 +501,14 @@ def _evidence_tab(p, val, r) -> None:
     seen, rows = set(), []
     groups = [("Profile", p.inputs if p else []), ("Valuation", val.inputs if val else []),
               ("Bank", r.inputs if r else [])]
+    index = data.page_index()
     for where, cites in groups:
         for c in cites:
             ident = (c.key, c.period, c.doc, c.page)
             if ident in seen:
                 continue
             seen.add(ident)
-            rows.append({"Used on": where, "Figure": c.key.replace("_", " "), "Period": when(c.period),
-                         "Value": f"{c.value:,} {c.unit}", "Document": c.doc, "Page": c.page,
-                         "Words on the page": (c.quote or "")[:140]})
+            rows.extend(data.fact_rows([c], index, where))
     if not rows:
         empty("No figures cited yet", "Nothing on this company has been read.")
         return

@@ -19,7 +19,7 @@ def render() -> None:
     html(f'<div class="note" style="margin:-14px 0 18px">{len(docs)} filings · '
          f'{len({d["subject"] for d in docs})} companies · {sum(d["facts"] for d in docs):,} cited figures</div>')
 
-    tab_docs, tab_facts = st.tabs(["Library", "Figure search"])
+    tab_docs, tab_facts, tab_same = st.tabs(["Library", "Figure search", "Similar documents and figures"])
     with tab_docs:
         f1, f2, f3 = st.columns([2, 1, 1])
         q = f1.text_input("Search documents", placeholder="File name", key="doc-q")
@@ -39,6 +39,9 @@ def render() -> None:
         pick = st.selectbox("Open a document", [d["doc"] for d in shown], key="doc-pick",
                             label_visibility="collapsed")
         detail(next(d for d in shown if d["doc"] == pick))
+
+    with tab_same:
+        _similar(docs)
 
     with tab_facts:
         facts = list(data.store().all())
@@ -60,8 +63,37 @@ def render() -> None:
 
 
 def _fact_rows(facts):
-    return [{"Figure": f.key, "Value": str(f.value), "Unit": f.unit, "Period": f.period, "Document": f.doc,
-             "Page": f.page, "Quote": " ".join(f.quote.split())[:140]} for f in facts]
+    return data.fact_rows(facts)
+
+
+def _similar(docs) -> None:
+    from sanad.filings_view import period_words, similar_documents, similar_figures
+    facts, index = list(data.store().all()), data.page_index()
+    who = st.selectbox("Company", sorted({f.subject for f in facts}, key=data.name), format_func=data.name,
+                       key="sim-co")
+    mine = [f for f in facts if f.subject == who]
+    section("Documents that look alike", "compared on what was read from them, never on the file name alone")
+    pairs = similar_documents(mine, index)
+    if not pairs:
+        html('<div class="note">Only one document of each kind has been read for this company.</div>')
+    for c in pairs:
+        html('<div class="card" style="margin-bottom:.7rem"><b>' + " · ".join(escape(d) for d in c.documents)
+             + '</b><ul style="margin:.4rem 0 0 1.1rem">' + "".join(f"<li>{escape(l)}</li>" for l in c.explanation)
+             + '</ul></div>')
+    section("Figures that sound alike and differ", "what each one is, and what the filing shows about why")
+    sims = similar_figures(mine, index)
+    if not sims:
+        html('<div class="note">No two figures of the same kind differ in one period for this company.</div>')
+        return
+    periods = sorted({c.period for c in sims})
+    per = st.selectbox("Period", periods, index=len(periods) - 1, key="sim-per",
+                       format_func=period_words)
+    for c in [c for c in sims if c.period == per]:
+        with st.container(border=True):
+            table([{"Figure": d.figure[:1].upper() + d.figure[1:], "Value": d.value, "Statement": d.statement,
+                    "Where": d.where()} for d in c.figures])
+            html('<ul class="note" style="margin:.3rem 0 0 1.1rem">' + "".join(f"<li>{escape(r)}</li>" for r in c.reasons)
+                 + '</ul>')
 
 
 def detail(d: dict) -> None:
@@ -73,6 +105,16 @@ def detail(d: dict) -> None:
          f'<div class="k">Source file</div><div>Kept on the operator\'s machine only. Filings are the issuer\'s '
          f'copyright and are not redistributed; SANAD keeps the name, page and a short quote.</div></div></div>')
     facts = [f for f in data.store().all() if f.doc == d["doc"]]
+    from sanad.filings_view import page_summary
+    index = data.page_index()
+    meta = index.get(d["doc"], {})
+    if meta:
+        html(f'<div class="note" style="margin:.6rem 0">{escape(meta.get("language", ""))} · '
+             f'{meta.get("pages_in_file", "?")} pages in the file · {len(meta.get("pages", {}))} pages cited</div>')
+    section("What each cited page contains", "PDF page and the page number printed in the report")
+    html('<div class="list">' + "".join(
+        f'<div class="row"><div class="b" style="font-size:.93rem">{escape(page_summary(d["doc"], p, facts, index))}</div></div>'
+        for p in sorted({int(f.page) for f in facts})) + '</div>')
     c1, c2 = st.columns([3, 2], gap="large")
     with c1:
         section("Figures from this document")

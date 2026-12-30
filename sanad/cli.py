@@ -847,6 +847,27 @@ def office_payload(db="data/evidence/sanad.db", log="data/evidence/forecasts.db"
                         ledger=Budget(100, ledger).ledger())
 
 
+def cmd_pages(a):
+    """Describe every cited page from the PDFs on this machine. No model call."""
+    from collections import Counter
+
+    from sanad.agents.store import SqliteEvidenceStore
+    from sanad.filings_view import build_index
+
+    if not Path(a.db).exists():
+        print(f"refused: no evidence store at {a.db}")
+        return 1
+    index = build_index(SqliteEvidenceStore(a.db), Path(a.filings), Path(a.out))
+    pages = [p for d in index.values() for p in d["pages"].values()]
+    kinds = Counter(p["statement"] for p in pages)
+    print(f"indexed {len(pages)} cited pages in {len(index)} documents -> {a.out}. No model call was made.")
+    for k, n in kinds.most_common():
+        print(f"  {n:4}  {k}")
+    printed = sum(1 for p in pages if p["printed"])
+    print(f"  printed page number found on {printed} of {len(pages)} pages")
+    return 0
+
+
 def cmd_office(a):
     """Write the current real results into the office screen."""
     import re as _re
@@ -1126,6 +1147,12 @@ def main(argv=None):
     of.add_argument("--log", default="data/evidence/forecasts.db")
     of.add_argument("--ledger", default=str(DEFAULT_LEDGER))
     of.set_defaults(func=cmd_office)
+
+    pi = sub.add_parser("pages", help="index the cited pages: printed page number, heading, statement (no model)")
+    pi.add_argument("--db", default="data/evidence/sanad.db")
+    pi.add_argument("--filings", default="data/filings")
+    pi.add_argument("--out", default="data/evidence/page-index.json")
+    pi.set_defaults(func=cmd_pages)
 
     bg = sub.add_parser("budget", help="show where the page quota went")
     bg.add_argument("--limit", type=int, default=config.PAGE_CAP)

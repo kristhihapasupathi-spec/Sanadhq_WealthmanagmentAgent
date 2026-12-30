@@ -1,0 +1,724 @@
+{
+ "airarabia-fs-2025.pdf": {
+  "language": "English",
+  "pages": {
+   "11": {
+    "basis": "heading on the page",
+    "pdf": 11,
+    "period": "year ended December 31",
+    "printed": null,
+    "statement": "Income statement",
+    "title": "Consolidated statement of profit or loss",
+    "unit": "AED'000"
+   },
+   "15": {
+    "basis": "heading on the page",
+    "pdf": 15,
+    "period": "year ended December 31",
+    "printed": null,
+    "statement": "Cash flow statement",
+    "title": "Consolidated statement of cash flows",
+    "unit": "AED'000"
+   },
+   "54": {
+    "basis": "heading on the page",
+    "pdf": 54,
+    "period": "year ended December 31",
+    "printed": null,
+    "statement": "Notes to the financial statements",
+    "title": "Notes to the consolidated financial statements (continued)",
+    "unit": "AED'000"
+   }
+  },
+  "pages_in_file": 67,
+  "subject": "airarabia"
+ },
+ "aldar-annual-report-2023-full.pdf": {
+  "language": "English",
+  "pages": {
+   "154": {
+    "basis": "no heading recognised",
+    "pdf": 154,
+    "period": "",
+    "printed": 154,
+    "statement": "Not identified",
+    "title": "Note",
+    "unit": "AED ’000"
+   },
+   "161": {
+    "basis": "heading on the page",
+    "pdf": 161,
+    "period": "",
+    "printed": 161,
+    "statement": "Cash flow statement",
+    "title": "Cash flows from financing activities",
+    "unit": "AED ’000"
+   },
+   "216": {
+    "basis": "no heading recognised",
+    "pdf": 216,
+    "period": "",
+    "printed": 216,
+    "statement": "Not identified",
+    "title": "Financial Statements",
+    "unit": ""
+   },
+   "217": {
+    "basis": "heading on the page",
+    "pdf": 217,
+    "period": "year ended 31 December",
+    "printed": 217,
+    "statement": "Notes to the financial statements",
+    "title": "Notes to the Consolidated Financial Statements",
+    "unit": ""
+   },
+   "219": {
+    "basis": "heading on the page",
+    "pdf": 219,
+    "period": "year ended 31 December",
+    "printed": 219,
+    "statement": "Notes to the financial statements",
+    "title": "Notes to the Consolidated Financial Statements",
+    "unit": ""
+   },
+   "223": {
+    "basis": "heading on the page",
+    "pdf": 223,
+    "period": "year ended 31 December",
+    "printed": 223,
+    "statement": "Notes to the financial statements",
+    "title": "Notes to the Consolidated Financial Statements",
+    "unit": ""
+   },
+   "229": {
+    "basis": "heading on the page",
+    "pdf": 229,
+    "period": "year ended 31 December",
+    "printed": 229,
+    "statement": "Notes to the financial statements",
+    "title": "Notes to the Consolidated Financial Statements",
+    "unit": ""
+   },
+   "96": {
+    "basis": "no heading recognised",
+    "pdf": 96,
+    "period": "",
+    "printed": 96,
+    "statement": "Not identified",
+    "title": "31 December 2023 31 December 2022",
+    "unit": ""
+   }
+  },
+  "pages_in_file": 258,
+  "subject": "aldar"
+ },
+ "aldar-fy2025-earnings-call.pdf": {
+  "language": "English",
+  "pages": {
+   "19": {
+    "basis": "no heading recognised",
+    "pdf": 19,
+    "period": "",
+    "printed": 19,
+    "statement": "Not identified",
+    "title": "",
+    "unit": ""
+   },
+   "7": {
+    "basis": "no heading recognised",
+    "pdf": 7,
+    "period": "",
+    "printed": 7,
+    "statement": "Not identified",
+    "title": "Business Hub.",
+    "unit": ""
+   },
+   "8": {
+    "basis": "no heading recognised",
+    "pdf": 8,
+    "period": "",
+    "printed": 8,
+    "statement": "Not identified",
+    "title": "",
+    "unit": ""
+   }
+  },
+  "pages_in_file": 28,
+  "subject": "aldar"
+ },
+ "aldar-fy2025-results-presentation.pdf": {
+  "language": "English",
+  "pages": {
+   "13": {
+    "basis": "heading on the page",
+    "pdf": 13,
+    "period": "",
+    "printed": null,
+    "statement": "Balance sheet",
+    "title": "ROBUST GROUP BALANCE SHEET SUPPORTING GROWTH",
+    "unit": "AED mn"
+   },
+   "21": {
+    "basis": "no heading recognised",
+    "pdf": 21,
+    "period": "",
+    "printed": null,
+    "statement": "Not identified",
+    "title": "Net profit after tax (AED mn)",
+    "unit": "AED mn"
+   },
+   "22": {
+    "basis": "heading on the page",
+    "pdf": 22,
+    "period": "",
+    "printed": null,
+    "statement": "Balance sheet",
+    "title": "FY 2025 GROUP BALANCE SHEET",
+    "unit": ""
+   },
+   "5": {
+    "basis": "no heading recognised",
+    "pdf": 5,
+    "period": "",
+    "printed": null,
+    "statement": "Not identified",
+    "title": "STRONG EXECUTION ON GROWTH & EXPANSION STRATEGY",
+    "unit": "AED bn"
+   },
+   "8": {
+    "basis": "no heading recognised",
+    "pdf": 8,
+    "period": "",
+    "printed": null,
+    "statement": "Not identified",
+    "title": "ALDAR DEVELOPMENT (1/2)",
+    "unit": ""
+   }
+  },
+  "pages_in_file": 54,
+  "subject": "aldar"
+ },
+ "aldar-q4fy25-press-release.pdf": {
+  "language": "English",
+  "pages": {
+   "1": {
+    "basis": "no heading recognised",
+    "pdf": 1,
+    "period": "",
+    "printed": null,
+    "statement": "Not identified",
+    "title": "Aldar Q4/FY 2025 Financial Results",
+    "unit": ""
+   },
+   "7": {
+    "basis": "no heading recognised",
+    "pdf": 7,
+    "period": "",
+    "printed": 7,
+    "statement": "Not identified",
+    "title": "Abu Dhabi and Al Yasmina British Academy. The platform continued to expand during 2025,",
+    "unit": ""
+   }
+  },
+  "pages_in_file": 9,
+  "subject": "aldar"
+ },
+ "alphabet-10k-2025.pdf": {
+  "language": "English",
+  "pages": {
+   "49": {
+    "basis": "heading on the page",
+    "pdf": 49,
+    "period": "As of December 31",
+    "printed": null,
+    "statement": "Balance sheet",
+    "title": "CONSOLIDATED BALANCE SHEETS",
+    "unit": "in millions, except par value per share amounts"
+   },
+   "50": {
+    "basis": "heading on the page",
+    "pdf": 50,
+    "period": "Year Ended December 31",
+    "printed": null,
+    "statement": "Income statement",
+    "title": "CONSOLIDATED STATEMENTS OF INCOME",
+    "unit": "in millions, except per share amounts"
+   },
+   "53": {
+    "basis": "heading on the page",
+    "pdf": 53,
+    "period": "Year Ended December 31",
+    "printed": null,
+    "statement": "Cash flow statement",
+    "title": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
+    "unit": "in millions"
+   }
+  },
+  "pages_in_file": 99,
+  "subject": "alphabet"
+ },
+ "amazon-annual-report-2025.pdf": {
+  "language": "English",
+  "pages": {
+   "47": {
+    "basis": "heading on the page",
+    "pdf": 47,
+    "period": "Year Ended December 31",
+    "printed": 36,
+    "statement": "Cash flow statement",
+    "title": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
+    "unit": "in millions"
+   },
+   "48": {
+    "basis": "heading on the page",
+    "pdf": 48,
+    "period": "Year Ended December 31",
+    "printed": 37,
+    "statement": "Income statement",
+    "title": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+    "unit": "in millions, except per share data"
+   },
+   "50": {
+    "basis": "heading on the page",
+    "pdf": 50,
+    "period": "December 31,",
+    "printed": 39,
+    "statement": "Balance sheet",
+    "title": "CONSOLIDATED BALANCE SHEETS",
+    "unit": "in millions, except per share data"
+   },
+   "69": {
+    "basis": "heading on the page",
+    "pdf": 69,
+    "period": "As of December 31",
+    "printed": 58,
+    "statement": "Notes to the financial statements",
+    "title": "Note 6 — DEBT",
+    "unit": "in millions"
+   }
+  },
+  "pages_in_file": 92,
+  "subject": "amazon"
+ },
+ "apple-10k-fy2025.pdf": {
+  "language": "English",
+  "pages": {
+   "32": {
+    "basis": "heading on the page",
+    "pdf": 32,
+    "period": "Years ended September 27",
+    "printed": null,
+    "statement": "Income statement",
+    "title": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+    "unit": "In millions, except number of shares, which are reflected in thousands, and per-share amounts"
+   },
+   "34": {
+    "basis": "heading on the page",
+    "pdf": 34,
+    "period": "September 27,",
+    "printed": null,
+    "statement": "Balance sheet",
+    "title": "CONSOLIDATED BALANCE SHEETS",
+    "unit": "In millions, except number of shares, which are reflected in thousands, and par value"
+   },
+   "36": {
+    "basis": "heading on the page",
+    "pdf": 36,
+    "period": "Years ended September 27",
+    "printed": null,
+    "statement": "Cash flow statement",
+    "title": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
+    "unit": "In millions"
+   }
+  },
+  "pages_in_file": 80,
+  "subject": "apple"
+ },
+ "cbd-fs-h1-2026.pdf": {
+  "language": "English",
+  "pages": {
+   "42": {
+    "basis": "heading on the page",
+    "pdf": 42,
+    "period": "",
+    "printed": 40,
+    "statement": "Notes to the financial statements",
+    "title": "Notes to the Group condensed consolidated interim financial statements",
+    "unit": ""
+   }
+  },
+  "pages_in_file": 45,
+  "subject": "cbd"
+ },
+ "dib-annual-report-2025.pdf": {
+  "language": "English",
+  "pages": {
+   "127": {
+    "basis": "no heading recognised",
+    "pdf": 127,
+    "period": "",
+    "printed": 125,
+    "statement": "Not identified",
+    "title": "General Information continued",
+    "unit": ""
+   },
+   "140": {
+    "basis": "heading on the page",
+    "pdf": 140,
+    "period": "As at 31 December",
+    "printed": 138,
+    "statement": "Balance sheet",
+    "title": "Consolidated Statement of Financial Position",
+    "unit": "AED’000"
+   },
+   "142": {
+    "basis": "heading on the page",
+    "pdf": 142,
+    "period": "year ended 31 December",
+    "printed": 140,
+    "statement": "Statement of changes in equity",
+    "title": "Consolidated Statement of Changes in Equity",
+    "unit": "AED’000"
+   },
+   "143": {
+    "basis": "heading on the page",
+    "pdf": 143,
+    "period": "year ended 31 December",
+    "printed": 141,
+    "statement": "Cash flow statement",
+    "title": "Consolidated Statement of Cash Flows",
+    "unit": "AED’000"
+   },
+   "179": {
+    "basis": "a numbered note heading after the primary statements",
+    "pdf": 179,
+    "period": "",
+    "printed": 177,
+    "statement": "Notes to the financial statements",
+    "title": "23 Zakat payable",
+    "unit": "AED’000"
+   },
+   "182": {
+    "basis": "a numbered note heading after the primary statements",
+    "pdf": 182,
+    "period": "",
+    "printed": 180,
+    "statement": "Notes to the financial statements",
+    "title": "39 General and administrative expenses",
+    "unit": "AED’000"
+   },
+   "195": {
+    "basis": "a numbered note heading after the primary statements",
+    "pdf": 195,
+    "period": "",
+    "printed": 193,
+    "statement": "Notes to the financial statements",
+    "title": "47 Financial risk management continued",
+    "unit": "AED’000"
+   },
+   "204": {
+    "basis": "heading on the page",
+    "pdf": 204,
+    "period": "",
+    "printed": 202,
+    "statement": "Regulatory capital disclosure",
+    "title": "Capital Adequacy Ratio (CAR) under Basel III in accordance with regulations of the Central",
+    "unit": "AED’000"
+   }
+  },
+  "pages_in_file": 205,
+  "subject": "dib"
+ },
+ "dib-q2-2025-earnings-presentation.pdf": {
+  "language": "English",
+  "pages": {
+   "12": {
+    "basis": "no heading recognised",
+    "pdf": 12,
+    "period": "",
+    "printed": 12,
+    "statement": "Not identified",
+    "title": "AED Bn H1’25 FY’24 YTD % H1’24 YoY %",
+    "unit": "AED Bn"
+   },
+   "16": {
+    "basis": "no heading recognised",
+    "pdf": 16,
+    "period": "",
+    "printed": null,
+    "statement": "Not identified",
+    "title": "Wholesale",
+    "unit": ""
+   },
+   "17": {
+    "basis": "no heading recognised",
+    "pdf": 17,
+    "period": "",
+    "printed": null,
+    "statement": "Not identified",
+    "title": "CAR CET1 Ratio Tier 1",
+    "unit": ""
+   },
+   "32": {
+    "basis": "no heading recognised",
+    "pdf": 32,
+    "period": "",
+    "printed": 32,
+    "statement": "Not identified",
+    "title": "AED Mn 30 Jun 2025 31 Dec 2024",
+    "unit": "AED Mn"
+   },
+   "34": {
+    "basis": "no heading recognised",
+    "pdf": 34,
+    "period": "",
+    "printed": 34,
+    "statement": "Not identified",
+    "title": "DIB Debt Capital Markets – Deal Experience",
+    "unit": ""
+   }
+  },
+  "pages_in_file": 36,
+  "subject": "dib"
+ },
+ "emirates_nbd_financial_statements_q3_2026_arabic.pdf": {
+  "language": "Arabic",
+  "pages": {
+   "10": {
+    "basis": "heading on the page",
+    "pdf": 10,
+    "period": "",
+    "printed": 8,
+    "statement": "Notes to the financial statements",
+    "title": "إيضاحات حول البيانات المالية المرحلية الموجزة الموحدة للمجموعة",
+    "unit": ""
+   },
+   "17": {
+    "basis": "heading on the page",
+    "pdf": 17,
+    "period": "",
+    "printed": 15,
+    "statement": "Notes to the financial statements",
+    "title": "إيضاحات حول البيانات المالية المرحلية الموجزة الموحدة للمجموعة",
+    "unit": ""
+   },
+   "18": {
+    "basis": "heading on the page",
+    "pdf": 18,
+    "period": "",
+    "printed": 16,
+    "statement": "Notes to the financial statements",
+    "title": "إيضاحات حول البيانات المالية المرحلية الموجزة الموحدة للمجموعة",
+    "unit": ""
+   },
+   "4": {
+    "basis": "heading on the page",
+    "pdf": 4,
+    "period": "",
+    "printed": 2,
+    "statement": "Balance sheet",
+    "title": "بيان المركز المالي المرحلي الموجز الموحد للمجموعة",
+    "unit": ""
+   },
+   "7": {
+    "basis": "heading on the page",
+    "pdf": 7,
+    "period": "",
+    "printed": 5,
+    "statement": "Cash flow statement",
+    "title": "بيان التدفقات النقدية المرحلية الموجزة الموحدة للمجموعة",
+    "unit": ""
+   }
+  },
+  "pages_in_file": 35,
+  "subject": "enbd"
+ },
+ "emirates_nbd_financial_statements_q3_2026_english.pdf": {
+  "language": "English",
+  "pages": {
+   "10": {
+    "basis": "heading on the page",
+    "pdf": 10,
+    "period": "PERIOD ENDED 30 SEPTEMBER",
+    "printed": 8,
+    "statement": "Notes to the financial statements",
+    "title": "NOTES TO THE GROUP CONDENSED CONSOLIDATED INTERIM FINANCIAL STATEMENTS",
+    "unit": ""
+   },
+   "17": {
+    "basis": "heading on the page",
+    "pdf": 17,
+    "period": "PERIOD ENDED 30 SEPTEMBER",
+    "printed": 15,
+    "statement": "Notes to the financial statements",
+    "title": "NOTES TO THE GROUP CONDENSED CONSOLIDATED INTERIM FINANCIAL STATEMENTS",
+    "unit": ""
+   },
+   "18": {
+    "basis": "heading on the page",
+    "pdf": 18,
+    "period": "PERIOD ENDED 30 SEPTEMBER",
+    "printed": 16,
+    "statement": "Notes to the financial statements",
+    "title": "NOTES TO THE GROUP CONDENSED CONSOLIDATED INTERIM FINANCIAL STATEMENTS",
+    "unit": ""
+   },
+   "4": {
+    "basis": "heading on the page",
+    "pdf": 4,
+    "period": "AS AT 30 SEPTEMBER",
+    "printed": 2,
+    "statement": "Balance sheet",
+    "title": "GROUP CONDENSED CONSOLIDATED INTERIM STATEMENT OF FINANCIAL POSITION",
+    "unit": ""
+   },
+   "7": {
+    "basis": "heading on the page",
+    "pdf": 7,
+    "period": "PERIOD ENDED 30 SEPTEMBER",
+    "printed": 5,
+    "statement": "Cash flow statement",
+    "title": "GROUP CONDENSED CONSOLIDATED INTERIM STATEMENT OF CASH FLOWS",
+    "unit": ""
+   }
+  },
+  "pages_in_file": 35,
+  "subject": "enbd"
+ },
+ "enbd-fy2025-investor-presentation.pdf": {
+  "language": "English",
+  "pages": {
+   "22": {
+    "basis": "no heading recognised",
+    "pdf": 22,
+    "period": "",
+    "printed": 21,
+    "statement": "Not identified",
+    "title": "2026 2027 2028 2029 2030 Beyond 2030",
+    "unit": ""
+   },
+   "23": {
+    "basis": "heading on the page",
+    "pdf": 23,
+    "period": "",
+    "printed": 22,
+    "statement": "Regulatory capital disclosure",
+    "title": "Capital ratios (%)Risk weighted assets (RWA)",
+    "unit": "AED bn"
+   },
+   "24": {
+    "basis": "no heading recognised",
+    "pdf": 24,
+    "period": "",
+    "printed": null,
+    "statement": "Not identified",
+    "title": "Divisional performance",
+    "unit": ""
+   },
+   "26": {
+    "basis": "no heading recognised",
+    "pdf": 26,
+    "period": "",
+    "printed": 25,
+    "statement": "Not identified",
+    "title": "Emirates NBD: a leading bank in ESG",
+    "unit": ""
+   },
+   "35": {
+    "basis": "no heading recognised",
+    "pdf": 35,
+    "period": "",
+    "printed": 34,
+    "statement": "Not identified",
+    "title": "Hyperinflation",
+    "unit": ""
+   }
+  },
+  "pages_in_file": 39,
+  "subject": "enbd"
+ },
+ "gfh-fs-2025.pdf": {
+  "language": "English",
+  "pages": {
+   "104": {
+    "basis": "heading on the page",
+    "pdf": 104,
+    "period": "",
+    "printed": null,
+    "statement": "Notes to the financial statements",
+    "title": "NOTES TO THE CONSOLIDATED FINANCIAL STATEMENTS",
+    "unit": ""
+   }
+  },
+  "pages_in_file": 104,
+  "subject": "gfh"
+ },
+ "microsoft-10k-fy2025.pdf": {
+  "language": "English",
+  "pages": {
+   "49": {
+    "basis": "heading on the page",
+    "pdf": 49,
+    "period": "Year Ended June 30",
+    "printed": 48,
+    "statement": "Income statement",
+    "title": "INCOME STATEMENTS",
+    "unit": "In millions, except per share amounts"
+   },
+   "51": {
+    "basis": "heading on the page",
+    "pdf": 51,
+    "period": "June 30,",
+    "printed": 50,
+    "statement": "Balance sheet",
+    "title": "BALANCE SHEETS",
+    "unit": "In millions"
+   },
+   "52": {
+    "basis": "heading on the page",
+    "pdf": 52,
+    "period": "Year Ended June 30",
+    "printed": 51,
+    "statement": "Cash flow statement",
+    "title": "CASH FLOWS STATEMENTS",
+    "unit": "In millions"
+   }
+  },
+  "pages_in_file": 158,
+  "subject": "microsoft"
+ },
+ "nvidia-annual-report-fy2026.pdf": {
+  "language": "English",
+  "pages": {
+   "139": {
+    "basis": "heading on the page",
+    "pdf": 139,
+    "period": "Year Ended Jan 25",
+    "printed": 51,
+    "statement": "Income statement",
+    "title": "Consolidated Statements of Income",
+    "unit": "In millions, except per share data"
+   },
+   "141": {
+    "basis": "heading on the page",
+    "pdf": 141,
+    "period": "Jan 25,",
+    "printed": 53,
+    "statement": "Balance sheet",
+    "title": "Consolidated Balance Sheets",
+    "unit": "In millions, except par value"
+   },
+   "143": {
+    "basis": "heading on the page",
+    "pdf": 143,
+    "period": "Year Ended Jan 25",
+    "printed": 55,
+    "statement": "Cash flow statement",
+    "title": "Consolidated Statements of Cash Flows",
+    "unit": "In millions"
+   }
+  },
+  "pages_in_file": 175,
+  "subject": "nvidia"
+ }
+}
