@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import date, datetime
+from datetime import date
 
 import streamlit as st
 
 from ui import data
-from ui.components import header, html, metric, run_timeline, section, table
+from ui.components import header, html, run_timeline, section, table
 
 
 def render() -> None:

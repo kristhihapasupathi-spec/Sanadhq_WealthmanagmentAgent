@@ -49,6 +49,8 @@ def on_hosted_demo() -> bool:
 
 # The one model SANAD calls, and only from the Filings Reader.
 MODEL = _env("MODEL", "claude-opus-5-5")
+# How the model is reached: claude-code (development), anthropic-api (commercial), or none.
+MODEL_PROVIDER = _env("MODEL_PROVIDER", "claude-code")
 # Pages the model may read, in total, across every run. Raising it is a person's decision.
 PAGE_CAP = _int("PAGE_CAP", 100)
 # Where the Office page links "Full analysis in the app".

@@ -27,7 +27,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import List, Optional, Sequence, Tuple
 
 from sanad.agents.analyst import Citation, MissingEvidence
 from sanad.agents.banker import CAR_KEYS, MINIMUM_KEYS

@@ -40,7 +40,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import Mapping, Optional
 
-from sanad.calc.money import D, round_to
+from sanad.calc.money import D, Number, round_to
 
 # Percentages are carried to two places because that is the precision the
 # regulator's own minimums are published at (14.57%, 11.07%), and rounding a

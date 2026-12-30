@@ -136,7 +136,6 @@ def evidence_for(f: dict) -> dict:
     from sanad.calc import liquidity as lq
     from sanad.calc import sharia as sh
 
-    lt = pf_mod.look_through(f["portfolio"], f["funds"], f["as_at"])
     wall = pf_mod.portfolio_debt_wall(f["portfolio"], f["issuer_obligations"],
                                       f["issuer_ebit"], f["as_at"], funds=f["funds"])
     breaches = pf_mod.hidden_concentration(f["portfolio"], f["funds"],

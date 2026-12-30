@@ -445,8 +445,9 @@ def measured() -> dict:
 
 def store_fact_count() -> int:
     import sqlite3
+    from contextlib import closing
     try:
-        with sqlite3.connect(DB) as c:
+        with closing(sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)) as c:
             return int(c.execute("select count(*) from facts").fetchone()[0])
     except sqlite3.Error:
         return 0

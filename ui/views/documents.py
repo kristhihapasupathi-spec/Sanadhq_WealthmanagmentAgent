@@ -7,7 +7,7 @@ from html import escape
 import streamlit as st
 
 from ui import data
-from ui.components import header, html, metric, section, table
+from ui.components import header, html, section, table
 
 
 def render() -> None:

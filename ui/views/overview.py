@@ -8,7 +8,7 @@ from html import escape
 import streamlit as st
 
 from ui import data
-from ui.components import html, metric, section, status
+from ui.components import html, metric, status
 from ui.nav import go
 
 

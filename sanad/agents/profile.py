@@ -35,7 +35,7 @@ from decimal import Decimal
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from sanad.agents.analyst import CASH_KEYS, DEBT_KEYS, DEBT_PARTS, OPERATING_INCOME_KEYS, Citation, MissingEvidence
-from sanad.agents.evidence import SCALES, Fact, currency_of, disagreeing, normalised
+from sanad.agents.evidence import Fact, currency_of, disagreeing, normalised
 from sanad.agents.health import (CAPEX, EBITDA, EQUITY_OWNERS, EQUITY_TOTAL, OPERATING_CASH, PROFIT,
                                  PROFIT_OWNERS, REVENUE, TOTAL_ASSETS, HealthAnalyst, HealthSheet)
 from sanad.calc import health as calc

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from html import escape
-from typing import Iterable, List, Optional
+from typing import Iterable
 
 import streamlit as st
 

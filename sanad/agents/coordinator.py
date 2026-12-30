@@ -24,7 +24,6 @@ from enum import IntEnum
 from typing import List, Optional, Protocol, Sequence
 
 from sanad.agents.evidence import (
-    SCALES,
     Conflict,
     units_of,
     Fact,

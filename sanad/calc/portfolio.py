@@ -11,13 +11,12 @@ issuer held twice. That is what this module does.
 
 from __future__ import annotations
 
-from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 
-from sanad.calc.debt import BUCKETS, Obligation, StressResult, interest_cover, maturity_wall, rate_stress_test
-from sanad.calc.money import D, Number, bp, round_to, safe_div
+from sanad.calc.debt import BUCKETS, Obligation, maturity_wall, rate_stress_test
+from sanad.calc.money import D, Number, round_to, safe_div
 
 
 class PortfolioError(ValueError):

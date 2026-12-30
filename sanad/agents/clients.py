@@ -37,6 +37,7 @@ LEGAL.md to ask politely while the table accepts whatever it is given.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
@@ -158,9 +159,16 @@ def _now() -> str:
 class SqliteClientStore:
     """Clients, their policy history, and every suitability run against it."""
 
-    def __init__(self, path: str | Path = ":memory:") -> None:
-        self._db = sqlite3.connect(str(path))
+    def __init__(self, path: str | Path = ":memory:", firm: str = "demo") -> None:
+        # One store serves one firm at a time: every read is scoped to `firm`, so a
+        # second firm's adviser cannot list, open or judge the first firm's clients.
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,40}", firm or ""):
+            raise ClientError(f"{firm!r} is not a valid firm id (lower-case letters, digits and hyphens)")
+        self.firm = firm
+        self._db = sqlite3.connect(str(path), timeout=10)
         self._db.row_factory = sqlite3.Row
+        self._db.execute("PRAGMA busy_timeout = 10000")
+        self._db.execute("PRAGMA synchronous = FULL")
         self._db.executescript(
             """
             CREATE TABLE IF NOT EXISTS clients (
@@ -189,6 +197,10 @@ class SqliteClientStore:
             );
             """
         )
+        # Stores written before firms existed belong to the demo firm.
+        cols = {r["name"] for r in self._db.execute("PRAGMA table_info(clients)")}
+        if "firm" not in cols:
+            self._db.execute("ALTER TABLE clients ADD COLUMN firm TEXT NOT NULL DEFAULT 'demo'")
         self._db.commit()
 
     # -- clients -----------------------------------------------------------
@@ -210,15 +222,16 @@ class SqliteClientStore:
             )
         if self._db.execute("SELECT 1 FROM clients WHERE ref = ?",
                             (client.ref,)).fetchone():
+            # The same words whichever firm holds it: the reply must not reveal another firm's client.
             raise ClientError(
-                f"{client.ref!r} is already on file. To change a "
-                f"classification, record the change rather than replacing the "
-                f"client."
+                f"{client.ref!r} cannot be added: that reference is in use. To "
+                f"change a classification, record the change rather than "
+                f"replacing the client."
             )
         self._db.execute(
-            "INSERT INTO clients (ref, classification, fictional, added_at) "
-            "VALUES (?,?,?,?)",
-            (client.ref, client.classification, 1, _now()),
+            "INSERT INTO clients (ref, classification, fictional, added_at, firm) "
+            "VALUES (?,?,?,?,?)",
+            (client.ref, client.classification, 1, _now(), self.firm),
         )
         self._db.commit()
         return client
@@ -227,12 +240,12 @@ class SqliteClientStore:
         return [
             Client(ref=r["ref"], classification=r["classification"],
                    fictional=bool(r["fictional"]), added_at=r["added_at"])
-            for r in self._db.execute("SELECT * FROM clients ORDER BY ref")
+            for r in self._db.execute("SELECT * FROM clients WHERE firm = ? ORDER BY ref", (self.firm,))
         ]
 
     def client(self, ref: str) -> Client:
-        row = self._db.execute("SELECT * FROM clients WHERE ref = ?",
-                               (ref,)).fetchone()
+        row = self._db.execute("SELECT * FROM clients WHERE ref = ? AND firm = ?",
+                               (ref, self.firm)).fetchone()
         if row is None:
             raise ClientError(f"{ref!r} is not a client on file")
         return Client(ref=row["ref"], classification=row["classification"],
@@ -279,10 +292,12 @@ class SqliteClientStore:
         )
 
     def ips_history(self, ref: str) -> List[IpsVersion]:
+        self.client(ref)                         # scoped to this firm; raises otherwise
         return [self._ips(r) for r in self._db.execute(
             "SELECT * FROM ips WHERE client_ref = ? ORDER BY version", (ref,))]
 
     def ips_version(self, ref: str, version: int) -> IpsVersion:
+        self.client(ref)
         row = self._db.execute(
             "SELECT * FROM ips WHERE client_ref = ? AND version = ?",
             (ref, version)).fetchone()
@@ -292,6 +307,7 @@ class SqliteClientStore:
 
     def current_ips(self, ref: str, missing_ok: bool = False
                     ) -> Optional[IpsVersion]:
+        self.client(ref)
         row = self._db.execute(
             "SELECT * FROM ips WHERE client_ref = ? ORDER BY version DESC "
             "LIMIT 1", (ref,)).fetchone()
@@ -337,6 +353,7 @@ class SqliteClientStore:
         return record
 
     def suitability_history(self, ref: str) -> List[SuitabilityRecord]:
+        self.client(ref)
         return [
             SuitabilityRecord(
                 client_ref=r["client_ref"], ips_version=r["ips_version"],

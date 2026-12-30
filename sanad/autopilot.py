@@ -188,8 +188,6 @@ def _budget():
 def company_question(store, subject: str, analysis_id: Optional[str] = None,
                      record: bool = True) -> Run:
     """Answer one question about one company from cited evidence, or refuse."""
-    from sanad.agents import weakest
-    from sanad.agents.coordinator import evidence_sufficiency, publish_gate
     from sanad.agents.router import ANALYSES, offers
 
     name = NAMES.get(subject, subject.upper())
@@ -359,7 +357,7 @@ def client_review(f: Optional[dict] = None, record: bool = True) -> Run:
            "A portfolio is judged against the policy in force, never one edited later.",
            lambda: (None, f"Policy signed {p.signed_off_on:%d %b %Y}; portfolio AED {pf.total_value:,.0f}", "done",
                     [f"{h.instrument}: AED {h.value:,.0f}" for h in pf.holdings] + [f"Cash: AED {pf.cash:,.0f}"]))
-    seen = run.do("Market, Funds & Sharia Checker", "Look inside the funds", "fund-look-through",
+    run.do("Market, Funds & Sharia Checker", "Look inside the funds", "fund-look-through",
                   "A fund can hide a second holding in a company the client already owns.",
                   lambda: (lambda s: (s, f"Largest true exposure: {s.ranked()[0].issuer} "
                                          f"{_pct(s.share_of(s.ranked()[0].issuer))}", "done",
@@ -443,7 +441,8 @@ def token_check(t: Optional[dict] = None, f: Optional[dict] = None, record: bool
            "The client keeps the net return, and can only leave as fast as buyers really appear.",
            lambda: (None, f"Keeps {_pct(net)} of a {_pct(o.gross_yield)} headline; exit {o.days_to_exit} days",
                     "done", [f"{k} fee: {_pct(v)}" for k, v in o.fees.items()] +
-                    [f"Advertised exit: {o.advertised_days_to_exit} day(s); measured: {o.observed_days_to_exit} days"]))
+                    [f"All fees together: {_pct(drag)} a year",
+                     f"Advertised exit: {o.advertised_days_to_exit} day(s); measured: {o.observed_days_to_exit} days"]))
     breaches = tokenized.suitability_breaches(o, p, t["weight"])
     seen = look_through(f["portfolio"], f["funds"], f["as_at"])
     held = seen.share_of(o.sponsor)

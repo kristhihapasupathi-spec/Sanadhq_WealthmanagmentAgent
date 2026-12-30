@@ -20,7 +20,7 @@ import streamlit as st
 from sanad.agents.analyst import MissingEvidence
 from sanad.agents.bankreview import REGULATION, bank_review
 from sanad.agents.profile import DERIVED, DISPUTED, MISSING, NOT_APPLICABLE, company_profile
-from sanad.agents.valuer import BLOCKED, CALCULATED, PEER_COLUMNS, peers, valuation
+from sanad.agents.valuer import BLOCKED, PEER_COLUMNS, peers, valuation
 from sanad.calc import valuation as v
 from sanad.calc.money import in_millions
 from sanad.labels import when

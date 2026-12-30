@@ -235,10 +235,9 @@ def readable(value: Decimal, unit: str) -> str:
         return f"{value:,} years"
     ccy, _, suffix = unit.partition("_")
     if suffix:
-        word, mult = _SCALE.get("_" + suffix, ("", Decimal(1)))
-        base = value * mult
+        base = value * _SCALE.get("_" + suffix, ("", Decimal(1)))[1]
     else:
-        word, base = "", value
+        base = value
     if ccy in ("AED", "USD", "EUR", "GBP", "BHD", "SAR") or suffix:
         for name, size in (("billion", Decimal(10) ** 9), ("million", Decimal(10) ** 6)):
             if abs(base) >= size:

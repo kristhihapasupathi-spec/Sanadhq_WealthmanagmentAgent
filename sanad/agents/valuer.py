@@ -37,7 +37,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from sanad.agents.analyst import Citation, MissingEvidence
 from sanad.agents.evidence import Fact, normalised
-from sanad.agents.health import EQUITY_OWNERS, PROFIT_OWNERS, PROFIT
+from sanad.agents.health import EQUITY_OWNERS, PROFIT_OWNERS
 from sanad.agents.profile import EPS, CompanyProfile, ProfileAnalyst
 from sanad.calc import valuation as v
 from sanad.calc.health import return_on

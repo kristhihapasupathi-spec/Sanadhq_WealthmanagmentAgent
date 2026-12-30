@@ -10,7 +10,7 @@ figure can never silently rest on stale or unlicensed data.
 from __future__ import annotations
 
 from bisect import bisect_left
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 

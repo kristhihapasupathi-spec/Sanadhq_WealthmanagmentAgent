@@ -196,3 +196,48 @@ def test_a_record_written_under_a_superseded_policy_is_flagged_stale(saved):
     stale = saved.stale_records("FATIMA")
     assert len(stale) == 1
     assert stale[0].ips_version == 1
+
+
+# ── firm separation ─────────────────────────────────────────────────────────
+def _fictional(ref):
+    return Client(ref=ref, classification="ordinary", fictional=True)
+
+
+def test_a_firm_cannot_see_or_open_another_firms_client(tmp_path):
+    db = tmp_path / "clients.db"
+    a = SqliteClientStore(db, firm="firm-a")
+    a.add_client(_fictional("A1"))
+    b = SqliteClientStore(db, firm="firm-b")
+    assert [c.ref for c in b.clients()] == []
+    with pytest.raises(ClientError):
+        b.client("A1")
+    with pytest.raises(ClientError):
+        b.ips_history("A1")
+    with pytest.raises(ClientError):
+        b.suitability_history("A1")
+    assert [c.ref for c in a.clients()] == ["A1"]
+
+
+def test_a_taken_reference_does_not_say_which_firm_holds_it(tmp_path):
+    db = tmp_path / "clients.db"
+    SqliteClientStore(db, firm="firm-a").add_client(_fictional("X"))
+    with pytest.raises(ClientError) as e:
+        SqliteClientStore(db, firm="firm-b").add_client(_fictional("X"))
+    assert "firm-a" not in str(e.value)
+
+
+def test_firm_id_is_validated():
+    with pytest.raises(ClientError):
+        SqliteClientStore(":memory:", firm="Firm A; DROP TABLE")
+
+
+def test_a_store_from_before_firms_opens_as_the_demo_firm(tmp_path):
+    import sqlite3
+    db = tmp_path / "old.db"
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE clients (ref TEXT PRIMARY KEY, classification TEXT NOT NULL, "
+                "fictional INTEGER NOT NULL, added_at TEXT NOT NULL)")
+    con.execute("INSERT INTO clients VALUES ('OLD', 'ordinary', 1, '2026-01-01')")
+    con.commit(); con.close()
+    assert [c.ref for c in SqliteClientStore(db).clients()] == ["OLD"]
+    assert SqliteClientStore(db, firm="other").clients() == []

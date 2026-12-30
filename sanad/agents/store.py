@@ -30,7 +30,6 @@ from sanad.agents.evidence import (
     Conflict,
     Fact,
     disagreeing,
-    normalised,
     verify_citation,
 )
 
@@ -76,7 +75,8 @@ class SqliteEvidenceStore:
         self.path = str(path)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-        self._db = sqlite3.connect(self.path)
+        self._db = sqlite3.connect(self.path, timeout=10)
+        self._db.execute("PRAGMA synchronous = FULL")
         self._db.row_factory = sqlite3.Row
         self._db.executescript(SCHEMA)
         self._db.commit()

@@ -6,7 +6,7 @@ import traceback
 from dataclasses import dataclass
 from typing import Any
 
-from sanad.skills.registry import Skill, Status, all_skills, get
+from sanad.skills.registry import Status, all_skills, get
 
 
 @dataclass
