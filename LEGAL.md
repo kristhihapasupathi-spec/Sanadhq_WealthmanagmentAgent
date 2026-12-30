@@ -103,11 +103,89 @@ constraints — never a name, reference or holding value tied to a person.
 
 ## The competition
 
-The Create AI Agents Championship terms require entries to be original and not
-already commercialised. This code is written for the entry. Before SANAD is sold,
-licensed or offered as a service, re-read the terms — some competitions take an
-interest in entrants' IP, and that question should be answered before the
-submission, not after.
+**What the organiser's terms say** (checked 30 Dec 2026 from the official
+championship pages and their excerpts; the full registration terms must still
+be read by the entrant, because one secondary guide describes narrower
+eligibility than the official page):
+
+- **Participants keep ownership** of the IP in their AI agents. Entering grants
+  the Dubai Chamber of Digital Economy a non-exclusive, royalty-free licence to
+  use, reproduce and display the agent **for promotional purposes**.
+- The entrant is responsible for third-party rights in everything the agent
+  uses: sounds, video, images. For SANAD that means the fonts and libraries in
+  the table below, and the filings, which are quoted and never redistributed.
+- An entry must be **original** and **not already a fully commercialised
+  solution**. SANAD has no customers, no revenue and no paid deployment.
+- **Winners must have a Dubai-based company with a valid trade licence** to
+  receive prize money, and finalists must attend the final in Dubai.
+
+**Needs the entrant:** read the full registration terms before submitting,
+confirm eligibility as an individual, and note the trade-licence requirement in
+the business plan.
+
+## Third-party material
+
+| Material | Where | Licence or basis | Action |
+|---|---|---|---|
+| Company filings (PDF) | `data/filings/`, gitignored | Published by the issuer for investors; read, quoted briefly with page, never redistributed | Issuer IR sites have their own terms of use; check each before commercial use (needs legal review) |
+| DFM disclosure feed | Downloads only | Public exchange disclosures | Commercial re-use of exchange data may need a DFM data licence (needs legal review) |
+| Market prices | Not used | Licensed products | Price skills stay blocked until a licence exists |
+| Streamlit, pypdf | Python packages | Apache 2.0, BSD | None |
+| three.js r128, d3 7.9 | Office page, from cdnjs | MIT, ISC | None |
+| Cinzel, Cormorant Garamond, JetBrains Mono and other Google Fonts | Office page and app | SIL Open Font License | None |
+| Company names | Throughout | Named only to identify the company analysed; no logos | Keep it that way |
+
+## Regulatory questions for a UAE lawyer
+
+SANAD is a competition prototype. Before it is offered to anyone outside the
+team, a qualified UAE adviser must answer these. **None of them is settled here.**
+
+1. **SCA (onshore UAE).** Under the SCA Rulebook (Board Decision 13/R.M of
+   2021), "financial analysis" and "financial consultation" are licensed
+   activities. Does selling SANAD as software to licensed firms, which use it
+   internally, need a licence of its own? Does showing analysis of named listed
+   companies on a public demo count as publishing financial analysis?
+2. **DFSA (DIFC).** If a DIFC-licensed firm uses SANAD, which DFSA rules apply
+   to the firm's use of AI in suitability, and what must SANAD's records show?
+   The DFSA's 2025–26 suitability thematic review is the reason this product exists.
+3. **FSRA (ADGM).** The same question for firms in Abu Dhabi Global Market.
+4. **Innovation routes.** Would a DIFC Innovation Testing Licence or the ADGM
+   RegLab be the right way to pilot with a real firm?
+5. **Tax output.** The tax classification is general information. Does
+   showing it to an adviser need a tax agent registration with the Federal Tax
+   Authority, or a disclaimer stronger than the one shown?
+6. **Personal data.** Before any real client file is held: PDPL (Federal
+   Decree-Law No. 45 of 2021), and DIFC Data Protection Law No. 5 of 2020 or the
+   ADGM Data Protection Regulations 2021 where the firm is in a free zone.
+   Cross-border transfer rules apply to anything sent to the model, which is why
+   only public filings are sent.
+
+## The name
+
+"SANAD" is a common Arabic word, and other UAE businesses use it, including a
+single-family office in Abu Dhabi (*Sanad Abu Dhabi*) and Mubadala's aerospace
+company. **Before launch:** search the UAE trademark register (Ministry of
+Economy) in classes 9, 36 and 42, check the free-zone registers, and take advice
+on whether to file or rename. Keep using the name for the competition.
+
+## The AI provider
+
+Development and the demo use Claude Code on a personal subscription. Consumer
+plans are for the subscriber's own use, so **a paid SANAD service must move to
+Anthropic's API under its Commercial Terms** (or an enterprise agreement), with
+its own key held in the deployment's secret store, before any customer is
+charged. The same review should confirm the data-retention and
+zero-retention options a regulated firm will ask about. `sanad/agents/llm.py`
+is the only module that calls a model, so the change is in one place.
+
+## Demo safeguards
+
+The public app runs in demo mode (`SANAD_DEMO`, on automatically on Streamlit
+Community Cloud). In demo mode every page carries a demo banner, decisions and
+conversation logs cannot be written, and the fictional client is labelled as
+fictional wherever she appears. Every page ends with the not-advice line and a
+statement of what is sent to the external model. The checklist of what is done
+and what still needs a person is in `docs/READINESS.md`.
 
 ## Cost
 

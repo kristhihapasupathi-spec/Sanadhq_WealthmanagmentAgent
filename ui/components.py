@@ -18,7 +18,7 @@ _LEAD, _READ, _ANALYST, _DESK, _WRITE = "#153E3B", "#3F6B8E", "#4E7A4A", "#8C6A3
 AGENT_COLOR = {"Coordinator — Saqr": _LEAD, "Chief Investment Officer": _LEAD, "Chief Risk & Compliance Officer": _LEAD,
                "Filings Reader": _READ, "Fact Checker": _READ, "Debt & Sukuk Detective": _ANALYST,
                "Business Health Checker": _ANALYST, "Valuer": _ANALYST, "Forecaster": _ANALYST,
-               "Market, Funds & Sharia Checker": _ANALYST, "Client Interviewer": _DESK, "Token Verifier": _DESK,
+               "Market, Funds & Sharia Checker": _ANALYST, "Client Profile Specialist": _DESK, "Token Verifier": _DESK,
                "Wrapper Analyst": _DESK, "Report Writer": _WRITE}
 
 STATUS_TONE = {"done": "ok", "answered": "ok", "clear": "ok", "allowed": "ok",
@@ -96,40 +96,65 @@ def labels_for(run_labels: Iterable[str]) -> str:
 # ════════════════════════════════════════════════════════════════ decisions
 @st.dialog("Confirm decision", width="large")
 def confirm_decision(item_id: str, title: str, option: str, kind: str, impact: str) -> None:
-    """Every consequential decision passes through here: named, reasoned, logged."""
+    """Every consequential decision passes through here: named, reasoned, checked against the role, logged."""
+    from sanad.access import ROLES, can_decide, who_can
     html(f'<div class="kv"><div class="k">Item</div><div>{escape(title)}</div>'
          f'<div class="k">Type</div><div>{escape(kind)}</div>'
          f'<div class="k">Your decision</div><div><b>{escape(option)}</b></div>'
-         f'<div class="k">Consequence</div><div>{escape(impact)}</div></div>')
+         f'<div class="k">Consequence</div><div>{escape(impact)}</div>'
+         f'<div class="k">Who may decide</div><div>{escape(who_can(kind))}</div></div>')
     st.write("")
+    if data.DEMO:
+        st.info("Public demo: this is the form a reviewer would complete. Decisions are not recorded here, "
+                "so nothing on this page changes a real file.", icon=":material/lock:")
+        return
     with st.form(f"confirm-{item_id}"):
-        who = st.text_input("Your name", value=st.session_state.get("reviewer", ""),
-                            help="Recorded with the decision. The demo has no sign-in, so the name is "
+        who = st.text_input("Your name", value=st.session_state.get("reviewer", ""), max_chars=80,
+                            help="Recorded with the decision. There is no sign-in yet, so the name is "
                                  "self-declared; a deployment would take it from the firm's identity provider.")
-        role = st.selectbox("Acting as", ["Adviser", "Compliance reviewer", "Investment Committee member", "Operator"],
-                            index=["Adviser", "Compliance reviewer", "Investment Committee member", "Operator"].index(
-                                st.session_state.get("role", "Compliance reviewer")))
-        why = st.text_area("Reason for the decision", placeholder="What you checked and why you decided this way.")
+        last = st.session_state.get("role", "Compliance reviewer")
+        role = st.selectbox("Acting as", ROLES, index=ROLES.index(last) if last in ROLES else 1)
+        why = st.text_area("Reason for the decision", max_chars=1000,
+                           placeholder="What you checked and why you decided this way.")
         ok = st.checkbox("I have reviewed the supporting evidence for this item.")
         go = st.form_submit_button("Record decision", type="primary")
     if go:
         problems = []
         if not who.strip():
             problems.append("enter your name")
-        if len(why.strip()) < 8:
-            problems.append("give a reason of at least a few words")
+        if len(why.strip().split()) < 3:
+            problems.append("give a reason of at least three words")
         if not ok:
             problems.append("confirm you reviewed the evidence")
+        verdict = can_decide(role, kind)
+        if not verdict.allowed:
+            problems.append(verdict.reason.rstrip("."))
         if problems:
             st.error("Not recorded yet: " + "; ".join(problems) + ".")
             return
         st.session_state["reviewer"], st.session_state["role"] = who.strip(), role
         saved = data.record_decision({"item": item_id, "title": title, "kind": kind, "decision": option,
                                       "reviewer": who.strip(), "role": role, "note": why.strip()})
-        st.session_state["flash"] = (("Decision recorded in the decision log: " if saved else
-                                      "Decision accepted for this session, but the log file could not be written: ")
-                                     + f"“{option}” on {title}.")
+        if not saved:
+            st.error("The decision log could not be written, so nothing was recorded. Try again, or tell the operator.")
+            return
+        st.session_state["flash"] = f"Decision recorded in the audit log: “{option}” on {title}."
         st.rerun()
+
+
+def notices() -> None:
+    """The banner every page opens with on the public demo."""
+    from sanad import config
+    if config.DEMO:
+        html(f'<div class="demo-bar" role="note"><b>Public demo</b> {escape(config.DEMO_NOTICE)}</div>')
+
+
+def footer() -> None:
+    """The line every page ends with: what this is not, and what leaves the machine."""
+    from sanad import config
+    html(f'<div class="legal-foot" role="contentinfo"><b>Not investment, tax or legal advice.</b> '
+         f'{escape(config.DISCLAIMER.split(". ", 1)[0])}. {escape(config.DISCLAIMER.split(". ", 2)[-1])}'
+         f'<br>{escape(config.AI_DISCLOSURE)}</div>')
 
 
 # ════════════════════════════════════════════════════════════════ a run

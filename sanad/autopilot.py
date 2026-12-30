@@ -351,11 +351,11 @@ def client_review(f: Optional[dict] = None, record: bool = True) -> Run:
 
     f = f or client_file()
     p = f["profile"]
-    run = Run(goal=f"Client {p.client_ref}: is the portfolio inside the policy she signed?",
+    run = Run(goal=f"Client {p.client_ref} (fictional): is the portfolio inside the policy she signed?",
               kind="client_review", started=_now(),
               labels=["Invented client: no real person's data is held."])
     pf = f["portfolio"]
-    run.do("Client Interviewer", "Open the client file", "ips-version-history",
+    run.do("Client Profile Specialist", "Open the client file", "ips-version-history",
            "A portfolio is judged against the policy in force, never one edited later.",
            lambda: (None, f"Policy signed {p.signed_off_on:%d %b %Y}; portfolio AED {pf.total_value:,.0f}", "done",
                     [f"{h.instrument}: AED {h.value:,.0f}" for h in pf.holdings] + [f"Cash: AED {pf.cash:,.0f}"]))
@@ -368,7 +368,7 @@ def client_review(f: Optional[dict] = None, record: bool = True) -> Run:
                                        f"{_pct(e.total / s.total_value)}" for e in s.ranked()]))(
                       look_through(pf, f["funds"], f["as_at"])))
     ev = fx.evidence_for(f)
-    results = run.do("Client Interviewer", "Test all 12 limits", "ips-monitor",
+    results = run.do("Client Profile Specialist", "Test all 12 limits", "ips-monitor",
                      "Each limit is retested from the calculators; a limit with no data is unknown, never kept.",
                      lambda: (lambda r: (r, _rule_count(r), "done",
                                          [f"{x.code} {x.name}: {x.status.value} · {x.detail}" for x in r]))(
@@ -427,7 +427,7 @@ def token_check(t: Optional[dict] = None, f: Optional[dict] = None, record: bool
 
     t, f = t or token_offer(), f or client_file()
     o, p = t["offering"], f["profile"]
-    run = Run(goal=f"Client {p.client_ref} is offered {o.token_id}: should it go to her?",
+    run = Run(goal=f"Client {p.client_ref} (fictional) is offered {o.token_id}: should it go to her?",
               kind="token_check", started=_now(),
               labels=["Test case: the token and the client are fictional."])
     filed = t["filed_value"] * t["filed_scale"]

@@ -771,19 +771,19 @@ S("consistency-check", "quality", "Fact Checker", "S", False,
   note="Unit-aware: 11.1 AED bn and 11,100 AED mn are agreement, not conflict.")
 
 # ═══════════════════════════════════════════════════ CLIENT LOUNGE (10)
-S("rule-setup", "wealth", "Client Interviewer", "M", False,
+S("rule-setup", "wealth", "Client Profile Specialist", "M", False,
   "Rules kept in the advisor's head", run=_rule_setup)
-S("ips-monitor", "wealth", "Client Interviewer", "M", False,
+S("ips-monitor", "wealth", "Client Profile Specialist", "M", False,
   "A quarterly review that misses things", run=_ips_monitor)
-S("hidden-concentration-check", "wealth", "Client Interviewer", "M", True,
+S("hidden-concentration-check", "wealth", "Client Profile Specialist", "M", True,
   "Owning the same company twice without knowing", run=_hidden_concentration)
 S("weekly-advisor-report", "wealth", "Report Writer", "M", False,
   "A report written by hand every week", blocker=B.NEEDS_LLM)
-S("income-ladder-match", "wealth", "Client Interviewer", "S", True,
+S("income-ladder-match", "wealth", "Client Profile Specialist", "S", True,
   "Hoping the cash is there when it is needed", run=_income_ladder)
-S("ips-interview", "wealth", "Client Interviewer", "S", False,
+S("ips-interview", "wealth", "Client Profile Specialist", "S", False,
   "A paper risk questionnaire", blocker=B.NEEDS_LLM)
-S("contradiction-check", "wealth", "Client Interviewer", "S", False,
+S("contradiction-check", "wealth", "Client Profile Specialist", "S", False,
   "A client who wants high returns and no risk", blocker=B.NEEDS_LLM)
 S("arabic-english-writer", "wealth", "Report Writer", "S", False,
   "Paying for translation", blocker=B.NEEDS_LLM)
@@ -1006,20 +1006,20 @@ def _review_clock(f=None):
         "review_months": ips.profile.review_months,
     }
 
-S("ips-version-history", "wealth", "Client Interviewer", "M", True,
+S("ips-version-history", "wealth", "Client Profile Specialist", "M", True,
   "An investment policy statement edited in place in a Word document",
   run=_ips_versions,
   note="A changed limit writes a new version and leaves the old one intact. "
        "A policy edited in place destroys the only evidence of what the "
        "advice was measured against.")
-S("suitability-record", "wealth", "Client Interviewer", "M", True,
+S("suitability-record", "wealth", "Client Profile Specialist", "M", True,
   "A suitability file nobody can reconstruct after the fact",
   run=_suitability_record,
   note="Each run names the policy version it was judged against, so a "
        "decision can be reproduced years later. Records append; none is ever "
        "amended, and a run judged against a superseded policy is flagged by "
        "reading rather than by rewriting it.")
-S("review-due-list", "wealth", "Client Interviewer", "S", False,
+S("review-due-list", "wealth", "Client Profile Specialist", "S", False,
   "Noticing a review is overdue when the client asks", run=_review_clock,
   note="The review interval is in the policy, so the clock is derived from "
        "the file rather than kept in somebody's calendar.")

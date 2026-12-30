@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import argparse
 
+import json
+import sys
+
+from sanad import config
 from sanad.labels import day, plain, when
-import sys, json, sys
 from datetime import date
 from decimal import Decimal
 
@@ -1022,14 +1025,14 @@ def main(argv=None):
     rd = sub.add_parser("read", help="run the Filings Reader agent over a filing")
     rd.add_argument("pdf")
     rd.add_argument("--pages", help="e.g. 13,22 or 13-15")
-    rd.add_argument("--model", default="claude-opus-5-5")
+    rd.add_argument("--model", default=config.MODEL)
     rd.add_argument("--timeout", type=int, default=280)
     rd.add_argument("--out", help="write the verified facts to this JSON file")
     rd.add_argument("--dry-run", action="store_true",
                     help="show what the agent would read, without calling a model")
-    rd.add_argument("--budget", type=int, default=100,
+    rd.add_argument("--budget", type=int, default=config.PAGE_CAP,
                     help="hard cap on model calls, cumulative across every run "
-                         "(default 100). One call per page.")
+                         f"(default {config.PAGE_CAP}). One call per page.")
     rd.add_argument("--ledger", default=str(DEFAULT_LEDGER),
                     help="where the cumulative spend is recorded")
     rd.add_argument("--no-budget", action="store_true",
@@ -1100,7 +1103,7 @@ def main(argv=None):
     fl.add_argument("--max-pages", type=int, default=3)
     fl.add_argument("--go", action="store_true", help="spend the pages and re-answer")
     fl.add_argument("--db", default="data/evidence/sanad.db")
-    fl.add_argument("--budget", type=int, default=100)
+    fl.add_argument("--budget", type=int, default=config.PAGE_CAP)
     fl.add_argument("--ledger", default=str(DEFAULT_LEDGER))
     fl.set_defaults(func=cmd_fill)
 
@@ -1125,7 +1128,7 @@ def main(argv=None):
     of.set_defaults(func=cmd_office)
 
     bg = sub.add_parser("budget", help="show where the page quota went")
-    bg.add_argument("--limit", type=int, default=100)
+    bg.add_argument("--limit", type=int, default=config.PAGE_CAP)
     bg.add_argument("--ledger", default=str(DEFAULT_LEDGER))
     bg.set_defaults(func=cmd_budget)
     a = p.parse_args(argv)

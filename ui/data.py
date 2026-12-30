@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 import sanad.skills.catalogue  # noqa: F401  (registers the skills)
+from sanad import audit, config
 from sanad import autopilot as ap
 from sanad import org
 from sanad.agents.budget import Budget  # noqa: F401  (documented mechanism)
@@ -29,8 +30,9 @@ DB = ROOT / "data/evidence/sanad.db"
 LEDGER = ROOT / "data/evidence/page-budget.jsonl"
 RUN_LOG = ROOT / ap.RUN_LOG
 DECISIONS = ROOT / "data/runs/decisions.jsonl"
-PAGE_CAP = 100
-MODEL = "claude-opus-5-5"
+PAGE_CAP = config.PAGE_CAP
+MODEL = config.MODEL
+DEMO = config.DEMO
 
 NAMES = dict(ap.NAMES, aldar="Aldar Properties", gfh="GFH Financial Group")
 REGION = {"apple": "US", "microsoft": "US", "nvidia": "US", "amazon": "US", "alphabet": "US",
@@ -77,15 +79,19 @@ def decisions() -> List[dict]:
 
 
 def record_decision(rec: dict) -> bool:
-    """Append a decision. Returns False if the log could not be written."""
-    rec = dict(rec, at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    """Append a decision to the chained audit log. Returns False if it was refused or not written."""
+    from sanad.access import can_decide
+    if not can_decide(rec.get("role", ""), rec.get("kind", "")).allowed:
+        return False
     try:
-        DECISIONS.parent.mkdir(parents=True, exist_ok=True)
-        with DECISIONS.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        audit.append(DECISIONS, rec)
         return True
     except OSError:
         return False
+
+
+def audit_check() -> "audit.Check":
+    return audit.verify(DECISIONS)
 
 
 def when(iso: str) -> str:
@@ -153,7 +159,7 @@ _BRIEF = {
     "Market, Funds & Sharia Checker": ("Screens liquidity, ownership limits and Sharia compliance.",
                                        ["Evidence store (read)"], ["Screen against stated rules"],
                                        ["Pass a screen with missing data (it reports unknown)"]),
-    "Client Interviewer": ("Holds the client's signed investment policy and checks every holding against it. "
+    "Client Profile Specialist": ("Holds the client's signed investment policy and checks every holding against it. "
                            "Only fictional clients are accepted.",
                            ["Client policies and holdings (read, fictional only)"],
                            ["List policy breaches"], ["Recommend a trade", "Send anything to a client",
@@ -317,7 +323,7 @@ def approvals(include_decided: bool = False) -> List[Approval]:
         kind = {"answered": "Answer sign-off", "breaches": "Client breach list", "clear": "Client review",
                 "refused": "Page spend"}.get(r.get("outcome", ""), "Decision")
         agent = {"Answer sign-off": "Chief Risk & Compliance Officer", "Page spend": "Chief Investment Officer"
-                 }.get(kind, "Client Interviewer")
+                 }.get(kind, "Client Profile Specialist")
         cites = []
         for s in r.get("steps", []):
             if s.get("tool") in EVIDENCE_TOOLS and s.get("detail"):
@@ -390,7 +396,10 @@ def interviews() -> List[dict]:
 
 
 def record_interview(rec: dict) -> bool:
-    """Append one conversation. Returns False if the log could not be written."""
+    """Append one conversation. Returns False if it was refused (demo, personal data) or not written."""
+    from sanad.privacy import personal_data_in
+    if DEMO or any(personal_data_in(str(v)) for v in rec.values()):
+        return False
     rec = dict(rec, logged=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     try:
         INTERVIEWS.parent.mkdir(parents=True, exist_ok=True)

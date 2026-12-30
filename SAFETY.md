@@ -10,7 +10,7 @@ none of it rests on our word.
 |---|---|---|
 | Public filings: annual reports, investor decks, press releases | Filings Reader | **Yes**: one page at a time, with no tools enabled and a single turn (`--allowed-tools ""`, `--max-turns 1`) |
 | Cited facts: figure, document, page, short quote | All agents | No |
-| Client policies and holdings | Client Interviewer, Risk & Compliance | **Never.** Enforced by an import-graph test: no module that can call the model can import the client store (`tests/test_data_boundary.py`) |
+| Client policies and holdings | Client Profile Specialist, Risk & Compliance | **Never.** Enforced by an import-graph test: no module that can call the model can import the client store (`tests/test_data_boundary.py`) |
 | Real personal data | Nobody | **None is held.** The client store refuses any client not marked fictional (`test_a_client_who_is_not_marked_fictional_is_refused`), until UAE PDPL (Federal Decree-Law No. 45 of 2021) obligations are met. `data/clients/` is excluded from the repository. |
 
 Filings are the issuers' copyright. They stay on the machine that read them

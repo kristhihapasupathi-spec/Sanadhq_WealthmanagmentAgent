@@ -199,7 +199,7 @@ async function iconData(name, color) {
       ["Coordination", SKY, "LuNetwork", ["Coordinator · Saqr"], [4.72, 1.95, 3.9, 1.8], 1],
       ["Evidence", SKY, "LuBookOpen", ["Filings Reader (AI)", "Fact Checker"], [8.84, 1.95, 3.9, 1.8], 1],
       ["Analysts", TEAL, "LuCalculator", ["Business Health Checker", "Debt & Sukuk Detective", "Valuer", "Forecaster", "Market, Funds & Sharia"], [0.6, 3.95, 5.2, 2.75], 2],
-      ["Clients & tokens", VIOLET, "LuUsers", ["Client Interviewer", "Token Verifier", "Wrapper Analyst"], [6.02, 3.95, 3.4, 2.75], 1],
+      ["Clients & tokens", VIOLET, "LuUsers", ["Client Profile Specialist", "Token Verifier", "Wrapper Analyst"], [6.02, 3.95, 3.4, 2.75], 1],
       ["Output", MUTED, "LuFileText", ["Report Writer (not built)"], [9.64, 3.95, 3.09, 2.75], 1]];
     for (const [i, [name, c, ic, people, [x, y, w, h], cols]] of groups.entries()) {
       const g = i + 1;

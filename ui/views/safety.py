@@ -74,7 +74,7 @@ def render() -> None:
         rows = [("Public filings", "Filings Reader", "Yes: one page per call, no tools, one turn",
                  "Kept on the operator's machine; never committed"),
                 ("Cited facts (figure, document, page, quote)", "All agents", "No", "Evidence store"),
-                ("Client policies and holdings", "Client Interviewer, Risk & Compliance", "Never (import-graph test)",
+                ("Client policies and holdings", "Client Profile Specialist, Risk & Compliance", "Never (import-graph test)",
                  "Fictional clients only; excluded from the repository"),
                 ("Real personal data", "Nobody", "None is held", "Refused at intake")]
         table([{"Data": a, "Who may see it": b, "Reaches the AI model": c, "Where it lives": d}

@@ -13,7 +13,7 @@ than a 15-minute call, and we say which is which.
 
 ## Form description
 
-> I'm an SP Jain GMBA student building SANAD, an AI tool for UAE wealth advisers, for Dubai's AI Agents Championship. These nine questions take about two minutes. The form is anonymous: no name, firm or client details. Thank you.
+> I'm an SP Jain GMBA student building SANAD, an AI tool for UAE wealth advisers, for Dubai's AI Agents Championship. These nine questions take about two minutes. The form is anonymous: no name, firm or client details. If you choose to leave an email for a pilot, it is used only to arrange that pilot, is not shared, and is deleted once the pilot is decided. To have an answer or an email removed, write to [privacy contact]. Thank you.
 
 ## Questions
 
@@ -24,7 +24,7 @@ than a 15-minute call, and we say which is which.
 5. **Has a review, audit or regulator ever questioned a file because evidence was missing?** (multiple choice): Yes · No · Prefer not to say
 6. **How useful would a tool be that shows the filing page behind every figure, and says "not known" instead of guessing?** (linear scale 1–5)
 7. **For a team of up to 5 advisers, AED 2,500 a month would be…** (multiple choice): Too high · About right · Cheap · Can't say
-8. **Would your team try a free 60-day pilot?** (multiple choice): Yes · Maybe · No. *If yes, the only contact detail we ask for:* (short answer, optional) "Email, if you'd like us to get in touch"
+8. **Would your team try a free 60-day pilot?** (multiple choice): Yes · Maybe · No. *If yes, the only contact detail we ask for:* (short answer, optional) "Email, if you'd like us to get in touch. Used only to arrange the pilot, then deleted."
 9. **Anything else? We may quote one sentence without your name or firm.** (paragraph, optional), plus a checkbox: "You may quote this anonymously"
 
 ## Message to send with the link (you send it; edit freely)

@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 st.set_page_config(page_title="SANAD · سند", page_icon="◆", layout="wide", initial_sidebar_state="auto")
 
 from ui import data, nav, theme  # noqa: E402
+from ui.components import footer, notices  # noqa: E402
 from ui.views import activity, agents, approvals, companies, documents, impact, office, overview, safety, settings, tasks  # noqa: E402
 
 theme.inject()
@@ -50,6 +51,13 @@ page = st.navigation([P["overview"], P["approvals"], P["companies"], P["tasks"],
 
 with st.sidebar:
     st.markdown(f'<div class="rail-foot rail-end"><b>AI reads, code calculates, people decide.</b><br>'
-                f'Demo client and token are fictional.</div>', unsafe_allow_html=True)
+                f'{"Public demo: sample data, decisions not recorded. " if data.DEMO else ""}'
+                f'The client and the token are fictional. Not investment advice.</div>', unsafe_allow_html=True)
 
+# The office page is one screen of its own and carries its own notice; every other page opens and closes the same way.
+full_bleed = getattr(page, "url_path", "") == "office"
+if not full_bleed:
+    notices()
 page.run()
+if not full_bleed:
+    footer()

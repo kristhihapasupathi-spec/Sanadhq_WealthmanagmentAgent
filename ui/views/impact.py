@@ -12,6 +12,8 @@ from html import escape
 
 import streamlit as st
 
+from sanad import config
+from sanad.privacy import PRIVACY_NOTICE, personal_data_in
 from ui import data
 from ui.components import header, html, metric, section, table
 
@@ -169,6 +171,11 @@ def _conversations() -> None:
              'using the guide in docs/validation/interview-guide.md, then log each one here.</div>')
 
     section("Log a conversation", "no names: role and firm type only")
+    html(f'<div class="note" style="margin-bottom:.6rem">{escape(PRIVACY_NOTICE.format(contact=config.PRIVACY_CONTACT))}</div>')
+    if data.DEMO:
+        st.info("Public demo: the log is read-only here, so a visitor cannot add a conversation that never happened.",
+                icon=":material/lock:")
+        return
     with st.form("interview", clear_on_submit=True):
         a, b = st.columns(2)
         role = a.selectbox("Their role", ROLES)
@@ -187,6 +194,9 @@ def _conversations() -> None:
                 st.error("Record a conversation only with their agreement.")
             elif not process.strip():
                 st.error("Write down how they work today: that is the evidence.")
+            elif personal_data_in(" ".join([process, quote])):
+                st.error("Not saved: the text contains " + " and ".join(personal_data_in(" ".join([process, quote])))
+                         + ". Remove it; the log keeps no way to identify a person.")
             elif data.record_interview({"role": role, "firm": firm, "process": process.strip(), "hours": hours,
                                         "pain": pain, "pilot": pilot, "price": price, "quote": quote.strip()}):
                 st.success("Saved.")

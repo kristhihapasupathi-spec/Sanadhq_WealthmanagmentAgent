@@ -32,9 +32,16 @@ def render() -> None:
             items = [a for a in pending if FILTERS[pick] in (None, a.kind)]
             for i, a in enumerate(items):
                 item(a, i)
-        html('<div class="note" style="margin-top:18px">Prototype: a decision here is saved to the decision log '
-             'only. Spending pages or correcting evidence is still done by the operator, and there is no sign-in '
-             'yet, so the name you enter is taken as given.</div>')
+        chk = data.audit_check()
+        html('<div class="note" style="margin-top:18px">'
+             + ("Public demo: you can open any decision form, but nothing is recorded. " if data.DEMO else "")
+             + 'Each decision type has the roles allowed to make it. There is no sign-in yet, so the name and role '
+               'are self-declared and the log says so. The decision log is chained: editing any past entry '
+               'breaks every entry after it. '
+             + (f'Log check: {chk.chained} chained entries intact'
+                + (f', {chk.unchained} older unchained' if chk.unchained else '') + '.' if chk.ok
+                else f'<b>Log check failed: {escape(chk.problem)}.</b>')
+             + '</div>')
 
     with tab_log:
         if not decided:

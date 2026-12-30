@@ -10,7 +10,6 @@ Nothing here calls a model.
 
 from __future__ import annotations
 
-import os
 
 import json
 from datetime import date
@@ -111,16 +110,22 @@ def _charts(view) -> List[dict]:
                 out.append({"kind": "bars", "title": title, "note": note, "rows": rows})
         return out
     if hasattr(view, "headline"):
-        bn = {"AED_MN": Decimal(1000), "AED_BN": Decimal(1)}
-        sized = [(c, round_to(D(c.value) / bn[c.unit], 1)) for c in view.inputs if c.unit in bn]
-        return [
+        # Bars in billions of whichever currency most inputs are in; a mixed-in other currency is left out.
+        bn = {"_000": Decimal(1_000_000), "_MN": Decimal(1000), "_BN": Decimal(1)}
+        scale = lambda u: next((bn[s] for s in bn if u.endswith(s)), None)
+        ccys = [c.unit.split("_")[0] for c in view.inputs if scale(c.unit)]
+        ccy = max(set(ccys), key=ccys.count) if ccys else "AED"
+        sized = [(c, round_to(D(c.value) / scale(c.unit), 1)) for c in view.inputs
+                 if scale(c.unit) and c.unit.startswith(ccy + "_")]
+        charts = [
             {"kind": "bars", "title": "One choice moves the answer",
              "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
              "rows": [_row(HYBRID_SAID[k], _part("Net debt to EBITDA", f.value, f"{f.value}x"))
                       for k, f in view.findings.items() if f.value is not None]},
-            {"kind": "bars", "title": "What goes into it", "note": "AED billion, as cited below.",
+            {"kind": "bars", "title": "What goes into it", "note": f"{ccy} billion, as cited below.",
              "rows": [_row(cap(figure(c.key)), _part(when(c.period), v, f"{v}")) for c, v in sized]},
         ]
+        return [ch for ch in charts if ch["rows"]]
     if hasattr(view, "binding_room"):
         names = {"cet1": "CET1", "tier1": "Tier 1", "car": "Total capital"}
         return [{"kind": "bars", "title": "Room above the regulator's minimum",
@@ -294,7 +299,7 @@ def _cases() -> dict:
 
 
 # Where the live app runs; each company in the office links to its page there.
-APP_URL = os.environ.get("SANAD_APP_URL", "https://sanad-uae.streamlit.app")
+from sanad.config import APP_URL  # noqa: E402  (one place for every setting)
 
 
 def build(store, as_at: Optional[str] = None, forecasts=None, ledger=None,

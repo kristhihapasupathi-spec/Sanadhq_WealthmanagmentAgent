@@ -150,6 +150,14 @@ a {{color:var(--emerald)}}
 .empty {{border-radius:0.824rem; padding:2rem; text-align:center; color:var(--muted); background:var(--card); box-shadow:var(--shadow)}}
 .empty b {{display:block; color:var(--ink); font-size:1.05rem; margin-bottom:0.353rem}}
 .note {{font-size:.92rem; color:var(--muted); line-height:1.55}}
+.demo-bar {{background:#FBF3E2; border:1px solid #E7D3A8; color:#5C4A24; border-radius:.6rem; padding:.55rem .9rem;
+  font-size:.86rem; line-height:1.45; margin:0 0 1rem}}
+.demo-bar b {{color:#3D2F12; margin-right:.35rem}}
+.legal-foot {{margin:2.5rem 0 .5rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.8rem;
+  color:var(--muted); line-height:1.55; max-width:62rem}}
+.legal-foot b {{color:var(--ink)}}
+.tag-fict {{display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.02em; padding:.08rem .45rem;
+  border-radius:.4rem; background:#F1ECE2; color:#6B5A3A; border:1px solid #E1D6C2; vertical-align:middle; margin-left:.35rem}}
 .bars .bar {{display:grid; grid-template-columns:1fr 6.471rem 2rem; gap:0.706rem; align-items:center; padding:0.412rem 0}}
 .bars .track {{background:#EFECE6; height:0.471rem; border-radius:0.235rem; overflow:hidden}}
 .bars .fill {{background:var(--emerald); height:100%; border-radius:0.235rem; display:block}}
