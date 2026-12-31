@@ -171,8 +171,8 @@ def _conversations() -> None:
         metric("Average pain", f"{sum(pain) / len(pain):.1f}" if pain else "–", sub="/ 5" if pain else "",
                definition="From detailed logs only: how painful they rated proving suitability today, 1 (no problem) to 5 (major problem).")
     with c[2]:
-        metric("Would pilot", f"{pilot.get('Yes', 0)}", sub=f"of {n}" if n else "",
-               definition="From detailed logs only: said yes to a free 60-day pilot.", note=f"{pilot.get('Maybe', 0)} maybe")
+        metric("Would pilot", f"{pilot.get('Yes', 0)}" if n else "–", sub=f"of {n}" if n else "",
+               definition="From detailed logs only: said yes to a free 60-day pilot.", note=f"{pilot.get('Maybe', 0)} maybe" if n else "not asked yet")
     if n:
         section("What they said")
         quotes = [r for r in rows if r.get("quote")]
