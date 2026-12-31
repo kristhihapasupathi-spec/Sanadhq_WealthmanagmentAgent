@@ -13,7 +13,7 @@ The rules come from the official Submission Guide (Submit page, 35-page PDF):
 - Every number must come from your own work. Everything below does.
 
 Speaking pace: about 140 words a minute. The demo script is about 280 words, as the guide
-suggests; the pitch script is about 540 words.
+suggests; the pitch script is about 510 words.
 
 ---
 
@@ -51,22 +51,22 @@ The beats and timings follow the guide's "120-second demo storyboard".
 
 | Slide | Time | What you say |
 |---|---|---|
-| Cover | 0:00–0:10 | "I'm Kristhiha Pasupathi. This is SANAD, Arabic for support and for a chain of evidence. It's a team of AI agents that proves every holding a UAE wealth manager puts in front of a client." |
-| 1 · Business concept | 0:10–0:30 | "SANAD is a subscription for wealth managers in DIFC and ADGM. Its agents read company filings, check each holding against the policy the client signed, and stop anything they cannot prove. For example, an adviser asks whether a client is still inside her policy. SANAD rebuilds Aldar's debt ratio from four cited figures, retests twelve limits, and waits for a person to sign off." |
-| 2 · Problem & solution | 0:30–0:50 | "Today an analyst reads 200-page reports by hand. Forty-five pages takes four to seven and a half hours, and no figure can be traced to its page. SANAD reads a page in 38 seconds, so the same work takes about thirty minutes, with every figure cited. And the DFSA is reviewing suitability at UAE firms right now." |
-| 3 · Customers & market | 0:50–1:10 | "Our first customer is a boutique manager with about five advisers: the same duty as a private bank, and no research team. The adviser uses SANAD, the firm pays, and the managing partner decides. There are about 790 managers in DIFC and ADGM; we estimate 260 advise private clients. Let me show you the agent working." |
-| 4 · Demo | 1:10–3:10 | **Play the 2-minute demo video.** Say nothing over it. |
-| 5 · Architecture & safety | 3:10–3:30 | "The design is simple. The AI only reads and quotes pages. Code calculates. A publish gate blocks any figure without evidence, and a person approves everything. Client data never reaches the AI, and a test fails the build if it could." |
-| 6 · Performance | 3:30–3:50 | "On real filings, 25 out of 25 graded questions were right, including 14 correct refusals. A page costs 7 to 11 cents to read, once. And here are four bugs we found on real filings, what we changed, and the retest." |
-| 7 · User validation | 3:50–4:05 | "We interviewed four wealth managers. They told us figures were hard to read, that they needed the exact page and statement behind each number, how each holding is taxed, and who may approve what. Every one of those is now built and live. Next, ten more conversations to test price and pilots." |
-| 8 · Differentiation | 4:05–4:25 | "Research tools cost fifteen to twenty-five thousand dollars a seat and know nothing about the client. Clerent, launched in DIFC this month, makes recommendations; SANAD never does, it checks evidence. Our edge compounds: each page is read once and reused for every client." |
-| 9 · Revenue model | 4:25–4:45 | "Firms subscribe: 2,500 dirhams a month for a boutique, 6,500 for professional teams, enterprise from 25,000. These prices are hypotheses we'll test. AI costs under three percent of the fee. We break even at 12 boutique customers, or 22 in a bad year." |
-| 10 · Go-to-market | 4:45–5:00 | "We start founder-led in DIFC and ADGM, through the SP Jain network and FinTech Hive events, with a free 60-day pilot. Compliance consultancies are our partners. The target is eleven paying firms by the end of 2027." |
-| 11 · Roadmap | 5:00–5:15 | "Next quarter: real sign-in, commercial AI terms and three pilots. By the Grand Finale in May, one firm live on its own clients. Then a DIFC licence, and the GCC in 2028." |
-| 12 · Founder & team | 5:15–5:35 | "I'm a Global MBA student at SP Jain and a former Deloitte Salesforce developer, and I built SANAD end to end. Next I need a wealth-management practitioner as an adviser, regulatory counsel and a second engineer." *(Add one true sentence on why this problem matters to you.)* |
-| Thank you | 5:35–5:50 | "AI reads, code calculates, people decide. Scan the code to try SANAD yourself. We're looking for three DIFC or ADGM firms for a free pilot. Thank you." |
+| Cover | 0:00–0:12 | "I'm Kristhiha Pasupathi. This is SANAD, Arabic for support and for a chain of evidence: AI agents that prove every holding a UAE wealth manager shows a client." |
+| 1 · Business concept | 0:12–0:35 | "SANAD is a subscription for wealth managers in DIFC and ADGM. Its agents read company filings, check each holding against the policy the client signed, and stop anything they can't prove. Here, it rebuilds Aldar's debt ratio from four cited figures, retests twelve limits, and waits for a person to sign off." |
+| 2 · Problem & solution | 0:35–0:57 | "Today an analyst reads 200-page reports by hand: four to seven and a half hours for 45 pages, with no trail to the page. SANAD reads a page in 38 seconds, so the same work takes about thirty minutes, every figure cited. And the DFSA is reviewing suitability right now." |
+| 3 · Customers & market | 0:57–1:15 | "Our first customer is a five-adviser boutique: a private bank's duty, no research team. Advisers use it, the firm pays, the managing partner decides. About 790 managers in DIFC and ADGM; we assume 260 advise private clients. Let me show you." |
+| 4 · Demo | 1:15–3:15 | **Play the 2-minute demo video.** Say nothing over it. |
+| 5 · Architecture & safety | 3:15–3:35 | "The Coordinator decides what to do: answer from stored evidence, ask to read a page, or refuse. The AI only reads and quotes pages; code calculates; a publish gate blocks anything unproven, and a person approves. Client data never reaches the AI." |
+| 6 · Performance | 3:35–3:57 | "On real filings, 25 of 25 graded questions were right, including 14 correct refusals. Forty-five pages take about thirty minutes instead of hours, at 7 to 11 cents a page, read once. And here are four bugs real filings exposed, and how we fixed them." |
+| 7 · User validation | 3:57–4:16 | "We interviewed four wealth managers. They asked for readable figures, the exact page behind each number, tax treatment, and clear approvals. All eight requests are built. Pilot interest and price are not tested yet; that's our next ten conversations." |
+| 8 · Differentiation | 4:16–4:34 | "Research tools cost fifteen to twenty-five thousand dollars a seat and know nothing about the client. Clerent recommends; SANAD never does, it proves. And our evidence compounds: each page is read once and reused for every client." |
+| 9 · Revenue model | 4:34–4:52 | "Firms subscribe from 2,500 dirhams a month; prices are hypotheses we'll test. AI and hosting stay under seven percent of the fee, and margin grows as each page read serves more customers. Break-even is 12 boutiques." |
+| 10 · Go-to-market | 4:52–5:05 | "We start founder-led in DIFC and ADGM, with a free 60-day pilot, and compliance consultancies as partners. Target: eleven paying firms by the end of 2027." |
+| 11 · Roadmap | 5:05–5:18 | "Next quarter: real sign-in and three pilots. By the Grand Finale, one firm live on its own clients. Then the DIFC licence, eleven paying firms, and the GCC in 2028." |
+| 12 · Founder & team | 5:18–5:40 | "I'm a Global MBA student at SP Jain and a former Deloitte developer. I built enterprise systems where every change had to be traceable, and SANAD brings that proof to wealth advice. Next I need an industry adviser, regulatory counsel and a second engineer. *(Add one true sentence of your own on why this problem matters to you.)*" |
+| Thank you | 5:40–5:52 | "AI reads, code calculates, people decide. Scan the code to try SANAD. We're looking for three DIFC or ADGM firms for a free pilot. Thank you." |
 
-That leaves about 10 seconds of slack under the 6-minute limit. If you run long, shorten slides 8 and 10 first.
+About 510 spoken words, around 125 a minute. That is a calm pace with 8 seconds to spare under 6:00. Add your personal sentence on slide 12 and you will still fit.
 
 ---
 
@@ -74,7 +74,7 @@ That leaves about 10 seconds of slack under the 6-minute limit. If you run long,
 
 - [ ] Rehearse the demo clicks twice on the live app. Wake it first.
 - [ ] Insert the finished demo MP4 into **slide 4**: Insert › Video › This Device, then fit it to the gold frame.
-- [ ] Slide 12: add your photo and one true sentence about why this matters to you. If you have teammates, add them.
+- [ ] Slide 12 (founder): your photo, a "Why me" line and a vision are in. Replace "Why me" with your own true reason if it differs, and add teammates if you have any. Slide 14 shows your email; add a phone number or LinkedIn if you want judges to have them.
 - [ ] Slide 7 shows the 4 wealth-manager interviews and the 8 changes they led to. If you hold more before recording, update the number.
 - [ ] Export both videos at 1080p MP4. Upload each one **unlisted**. Open each link in a private window to check.
 - [ ] Portal: the app link (https://sanad-uae.streamlit.app), the deck with the video embedded, the 6-minute pitch link, and, optionally, a longer full demo.

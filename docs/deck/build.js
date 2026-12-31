@@ -112,7 +112,7 @@ async function iconData(name, color) {
 
   // 0 ── Cover
   { const s = slide(null, "SANAD", "Opening",
-    "COVER (about 10 s). 'I'm Kristhiha. This is SANAD, which means support, and also the chain of evidence behind a hadith. It is a team of AI agents that proves every holding a UAE wealth manager puts in front of a client.'", "SANAD Hero");
+    "COVER (0:00–0:12). 'I'm Kristhiha Pasupathi. This is SANAD, Arabic for support and for a chain of evidence: AI agents that prove every holding a UAE wealth manager shows a client.'", "SANAD Hero");
     pill(s, 0, 0.8, 1.35, 4.7, "CREATE AI AGENTS CHAMPIONSHIP · DUBAI", GOLD);
     T(s, 0, "سند", { x: 5.05, y: 1.95, w: 2.3, h: 1.45, fontSize: 64, bold: true, color: GOLD, valign: "middle", rtlMode: true });
     T(s, 1, "The proof behind every holding a UAE wealth manager shows a client", { x: 0.8, y: 3.45, w: 7.0, h: 1.1, fontSize: 26, color: INK, fontFace: HEAD });
@@ -127,7 +127,7 @@ async function iconData(name, color) {
 
   // 1 ── Business concept & agent
   { const s = slide("01 · BUSINESS CONCEPT", "A research desk for wealth managers who don't have one", "Establish the need",
-    "SLIDE 1 (about 20 s). 'SANAD is a subscription service for wealth managers in DIFC and ADGM. Its agents read company filings, check every holding against the policy the client signed, and stop anything they cannot prove. A person always makes the final call.'");
+    "SLIDE 1 (0:12–0:35). 'SANAD is a subscription for wealth managers in DIFC and ADGM. Its agents read company filings, check each holding against the policy the client signed, and stop anything they can't prove. Here, it rebuilds Aldar's debt ratio from four cited figures, retests twelve limits, and waits for a person to sign off.'");
     solid(s, 1, 0.6, 1.95, 5.2, 4.75, GOLD);
     await icon(s, 1, "LuBriefcase", 0.9, 2.2, 0.7, NAVY, false);
     T(s, 1, "The business", { x: 0.9, y: 3.0, w: 4.6, h: 0.5, fontSize: 22, bold: true, color: NAVY, fontFace: HEAD });
@@ -149,14 +149,14 @@ async function iconData(name, color) {
 
   // 2 ── Problem & solution
   { const s = slide("02 · PROBLEM & SOLUTION", "Hours of reading for every review. No trail to the page.", "Establish the need",
-    "SLIDE 2 (about 20 s). 'Today an analyst reads 200-page reports by hand and copies figures into a spreadsheet. Checking 45 pages takes a person 4 to 7 and a half hours, and nobody can trace a figure back to its page. SANAD reads a page in 38 seconds, cites every figure, and refuses when the evidence is missing.' Sources: DFSA suitability review (Waystone, Dear SEO letter 28 Nov 2025); 72% from AdvisoryAI survey of 150+ UK advisers, Oct 2025. Human time is an estimate; SANAD's is measured.");
+    "SLIDE 2 (0:35–0:57). 'Today an analyst reads 200-page reports by hand: four to seven and a half hours for 45 pages, with no trail to the page. SANAD reads a page in 38 seconds, so the same work takes about thirty minutes, every figure cited. And the DFSA is reviewing suitability right now.' Sources: Waystone on the DFSA Dear SEO letter, 28 Nov 2025; AdvisoryAI survey of 150+ UK advisers, Oct 2025. Human time is an estimate; SANAD's is measured.");
     const side = (g, x, head, c, ic, items) => { glass(s, g, x, 1.95, 5.95, 4.0); return (async () => {
       await icon(s, g, ic, x + 0.3, 2.15, 0.62, c);
       T(s, g, head, { x: x + 1.1, y: 2.15, w: 4.6, h: 0.62, fontSize: 20, bold: true, color: c, fontFace: HEAD, valign: "middle" });
       T(s, g, bullets(items), { x: x + 0.3, y: 2.95, w: 5.4, h: 2.9, fontSize: 15, paraSpaceAfter: 9 }); })(); };
     await side(1, 0.6, "Today", CORAL, "LuFileText", ["An analyst reads 200-page reports by hand, for every company a client holds",
       "4–7½ hours to find and check figures on 45 pages (estimate)", "No trail from a figure to its page; compliance re-checks everything",
-      "72% of advisers spend 1–7 hours on one suitability report (UK survey)"]);
+      "72% of advisers spend 1–7 hours on one suitability report (AdvisoryAI, 150+ UK advisers)"]);
     await side(2, 6.78, "With SANAD", TEAL, "LuSparkles", ["Reads a page in 38 seconds (measured median)",
       "Every figure carries its document, page and quote", "Tests the client's signed policy limit by limit",
       "Refuses and names the missing figures instead of guessing"]);
@@ -168,7 +168,7 @@ async function iconData(name, color) {
 
   // 3 ── Customers & market
   { const s = slide("03 · CUSTOMERS & MARKET", "First customers: boutiques without a research team", "Establish the need",
-    "SLIDE 3 (about 20 s). 'Our first customer is a boutique wealth manager in DIFC or ADGM: about 5 advisers, the same suitability duty as a private bank, and no research team. The adviser uses SANAD; the firm pays; the managing partner or CIO decides. There are about 790 such managers; we estimate 260 advise private clients.' Sources: DIFC H1 2026 (592), ADGM Q3 2026 (199), Grand View Research (USD 12bn by 2030). The one-third share is our assumption, unverified.");
+    "SLIDE 3 (0:57–1:15). 'Our first customer is a five-adviser boutique: a private bank's duty, no research team. Advisers use it, the firm pays, the managing partner decides. About 790 managers in DIFC and ADGM; we assume 260 advise private clients. Let me show you.' Market value = firms × AED 2,500 a month (Boutique price, a hypothesis) at AED 3.6725 per USD.");
     const rings = [["TAM", "USD 12bn", "global wealth-management software by 2030 (Grand View Research)", SKY, 4.6],
       ["SAM", "~790", "wealth and asset managers in DIFC (592) and ADGM (199), 2026", GOLD, 3.35],
       ["SOM", "~260", "of them advising private clients (estimate). Goal: 43 customers by end 2028", TEAL, 2.1]];
@@ -177,8 +177,8 @@ async function iconData(name, color) {
       s.addShape(pres.shapes.OVAL, { x: cx - d / 2, y: cy - d / 2 + (4.6 - d) / 2 - 0.05, w: d, h: d, fill: { color: c, transparency: 86 - i * 4 }, line: { color: c, width: 1.25 }, objectName: `g${g}|ring` });
     });
     T(s, 1, "TAM  USD 12bn", { x: 0.95, y: 2.25, w: 3.8, h: 0.4, fontSize: 15, bold: true, color: SKY, align: "center" });
-    T(s, 2, "SAM  ~790 firms", { x: 0.95, y: 3.4, w: 3.8, h: 0.4, fontSize: 15, bold: true, color: GOLD, align: "center" });
-    T(s, 3, "SOM\n~260", { x: 1.85, y: 4.55, w: 2.0, h: 0.9, fontSize: 20, bold: true, color: TEAL, align: "center", valign: "middle", fontFace: HEAD });
+    T(s, 2, "SAM  ~790 firms\nUSD 6.5m a year", { x: 0.95, y: 3.55, w: 3.8, h: 0.7, fontSize: 14, bold: true, color: GOLD, align: "center" });
+    T(s, 3, "SOM ~260\nUSD 2.1m a year\n(our assumption)", { x: 1.55, y: 4.45, w: 2.6, h: 1.1, fontSize: 14, bold: true, color: TEAL, align: "center", valign: "middle", fontFace: HEAD });
     const who = [["LuUser", "Uses it", "Adviser and compliance officer", INK], ["LuWallet", "Pays", "The firm", GOLD], ["LuGavel", "Decides", "Managing partner or CIO", SKY]];
     who.forEach(([ic, h, b, c], i) => { const x = 6.4 + i * 2.15, g = 4;
       glass(s, g, x, 1.95, 2.0, 1.6);
@@ -189,16 +189,23 @@ async function iconData(name, color) {
     T(s, 5, "Ideal first customer", { x: 7.55, y: 3.95, w: 5, h: 0.4, fontSize: 17, bold: true, color: GOLD, fontFace: HEAD });
     T(s, 5, "Managing partner of a 5-adviser DIFC boutique", { x: 7.55, y: 4.35, w: 5, h: 0.35, fontSize: 13, color: MUTED });
     T(s, 5, bullets(["Same suitability duty as a private bank, no research team", "DFSA review under way: needs a trail a regulator can follow", "Clients now offered tokenised property and global shares"]),
-      { x: 6.65, y: 4.9, w: 5.9, h: 1.7, fontSize: 14, paraSpaceAfter: 6 }); }
+      { x: 6.65, y: 4.9, w: 5.9, h: 1.7, fontSize: 14, paraSpaceAfter: 6 });
+    T(s, 6, "Sources: Grand View Research (2030) · DIFC H1 2026 · ADGM Q3 2026 · value at AED 2,500 a month per firm", { x: 6.4, y: 6.76, w: 6.33, h: 0.24, fontSize: 9.5, color: MUTED }); }
 
   // 4 ── How the agent works + demo video
   { const s = slide("04 · HOW THE AGENT WORKS", "Live demo: one goal in, a cited answer out", "Show evidence",
-    "SLIDE 4: PLAY THE 2-MINUTE DEMO VIDEO HERE (it is part of the 6 minutes). Insert > Video > This Device, then fit it inside the gold frame. After it ends, one line: 'Everything you just saw is live at sanad-uae.streamlit.app.'");
-    glass(s, 1, 0.6, 1.95, 7.9, 4.75, { line: { color: GOLD, transparency: 30, width: 1.5, dashType: "dash" } });
-    s.addShape(pres.shapes.OVAL, { x: 3.9, y: 3.15, w: 1.3, h: 1.3, fill: { color: GOLD }, line: { color: GOLD, width: 0 }, objectName: "g1|play" });
-    await icon(s, 1, "LuPlay", 4.25, 3.5, 0.6, NAVY, false);
-    T(s, 1, "2-minute demo video", { x: 0.6, y: 4.65, w: 7.9, h: 0.45, fontSize: 20, bold: true, align: "center", fontFace: HEAD });
-    T(s, 1, "Screen recording of the live app · webcam in the corner · sample data labelled", { x: 0.6, y: 5.1, w: 7.9, h: 0.4, fontSize: 13, color: MUTED, align: "center" });
+    "SLIDE 4 (1:15–3:15): PLAY THE 2-MINUTE DEMO VIDEO. Insert > Video > This Device, place it over the screenshot inside the frame, and set it to play automatically. Say nothing over it.");
+    const shot = "image/jpeg;base64," + require("fs").readFileSync(__dirname + "/assets/app-client-review.jpg").toString("base64");
+    s.addImage({ data: shot, x: 0.6, y: 1.95, w: 7.9, h: 3.47, objectName: "g1|app screenshot", altText: "SANAD live app: a client review finds 2 limits broken and 3 that cannot be tested yet, waiting for the adviser's decision" });
+    s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 1.95, w: 7.9, h: 3.47, fill: { color: NAVY, transparency: 100 }, line: { color: GOLD, width: 1.5 }, objectName: "g1|frame" });
+    s.addShape(pres.shapes.OVAL, { x: 3.9, y: 3.03, w: 1.3, h: 1.3, fill: { color: GOLD, transparency: 10 }, line: { color: NAVY, width: 2 }, objectName: "g1|play" });
+    await icon(s, 1, "LuPlay", 4.25, 3.38, 0.6, NAVY, false);
+    T(s, 1, "2-minute demo · live app · webcam in the corner · sample client labelled", { x: 0.6, y: 5.47, w: 7.9, h: 0.3, fontSize: 11.5, color: MUTED, align: "center" });
+    const strip = [["Tested", "25/25 graded questions · 844 automated tests", TEAL], ["Built  ·  Next", "Company, client, token, tax views  ·  report writer, sign-in, price data", GOLD]];
+    strip.forEach(([h, b, c], i) => { const x = 0.6 + i * 3.25, w = i ? 4.65 : 3.1, g = 8;
+      glass(s, g, x, 5.85, w, 0.85);
+      T(s, g, h, { x: x + 0.18, y: 5.9, w: w - 0.3, h: 0.3, fontSize: 12, bold: true, color: c, fontFace: HEAD });
+      T(s, g, b, { x: x + 0.18, y: 6.2, w: w - 0.3, h: 0.45, fontSize: 11, color: INK }); });
     const steps = [["LuTarget", "Trigger", "Adviser sets a goal", INK], ["LuRoute", "Plan", "Coordinator picks what evidence can answer", GOLD],
       ["LuBookOpen", "Read", "Filings Reader (AI) cites each page", SKY], ["LuCalculator", "Calculate", "Code, not AI, does the maths", TEAL],
       ["LuShieldCheck", "Gate", "Unproven figures are blocked", CORAL], ["LuUserCheck", "Approve", "A person signs off", GOLD]];
@@ -209,34 +216,36 @@ async function iconData(name, color) {
       T(s, g, h, { x: 9.5, y: y + 0.04, w: 3.1, h: 0.32, fontSize: 14, bold: true, color: c, fontFace: HEAD });
       T(s, g, b, { x: 9.5, y: y + 0.34, w: 3.15, h: 0.32, fontSize: 11.5, color: MUTED });
     }
-    T(s, 8, `Try it: ${APP}`, { x: 0.6, y: 6.8, w: 7.9, h: 0.3, fontSize: 13, color: GOLD, align: "center" }); }
+ }
 
   // 5 ── Architecture & safety
   { const s = slide("05 · ARCHITECTURE & SAFETY", "AI only reads. Code calculates. A person decides.", "Show evidence",
-    "SLIDE 5 (about 20 s). 'The AI model, Claude Opus 5.5, does one job: it reads filing pages and quotes them. Every calculation is ordinary code. Client data never reaches the model, and a test fails the build if it could. A figure without evidence is blocked, and nothing is published without a person's sign-off.'");
+    "SLIDE 5 (3:15–3:35). 'The Coordinator decides what to do: answer from stored evidence, ask to read a page, or refuse. The AI only reads and quotes pages; code calculates; a publish gate blocks anything unproven, and a person approves. Client data never reaches the AI.'");
     const flow = [["Goal", INK], ["Coordinator", GOLD], ["Filings Reader\nClaude Opus 5.5", SKY], ["Evidence store\npage + quote", SKY], ["Analysts\ncode", TEAL], ["Publish gate", CORAL], ["Person\napproves", GOLD]];
     s.addShape(pres.shapes.LINE, { x: 1.2, y: 2.62, w: 11.0, h: 0, line: { color: GOLD, transparency: 50, width: 1.5, endArrowType: "triangle" }, objectName: "g1|flow" });
     flow.forEach(([t, c], i) => { const x = 0.6 + i * 1.75;
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.05, w: 1.6, h: 1.15, rectRadius: 0.14, fill: { color: NAVY }, line: { color: c, width: 1.25 }, objectName: `g1|node${i}` });
       T(s, 1, t, { x, y: 2.05, w: 1.6, h: 1.15, fontSize: 12.5, bold: true, color: c, align: "center", valign: "middle" }); });
+    T(s, 1, "Decides: answer, read or refuse", { x: 2.2, y: 3.25, w: 1.9, h: 0.45, fontSize: 10, color: GOLD, align: "center" });
     T(s, 1, "The only AI step", { x: 4.1, y: 3.25, w: 1.6, h: 0.3, fontSize: 10.5, color: SKY, align: "center" });
+    T(s, 1, "Unproven: refused or sent to a person", { x: 9.2, y: 3.25, w: 1.9, h: 0.45, fontSize: 10, color: CORAL, align: "center" });
     T(s, 1, "Human approval", { x: 11.1, y: 3.25, w: 1.6, h: 0.3, fontSize: 10.5, color: GOLD, align: "center" });
-    const cols = [["LuLock", "Data & privacy", SKY, ["Client data never reaches the AI: a test enforces it", "Public demo stores nothing; personal data is refused", "Issuer filings are public; no real client data held"]],
-      ["LuUserCheck", "Human oversight", GOLD, ["Each approval names who may decide it", "Reading budget spent only with approval (100-page cap)", "Every decision in a tamper-evident log"]],
+    const cols = [["LuLock", "Data & privacy", SKY, ["Client data never reaches the AI: a test enforces it", "Demo on Streamlit Cloud over HTTPS; pilots on encrypted UAE-region storage (planned)", "Deleted on request via the privacy contact"]],
+      ["LuUserCheck", "Human oversight", GOLD, ["Each approval names who may decide it", "Reading budget spent only with approval (100-page cap)", "Tamper-evident decision log (off in the public demo)"]],
       ["LuTriangleAlert", "When unsure", CORAL, ["Missing figure: refuse and name it", "Sources disagree: sent to a person", "Out of scope (insurers, other currencies): refused"]]];
     for (const [i, [ic, h, c, items]] of cols.entries()) {
       const x = 0.6 + i * 4.12, g = 2 + i;
       glass(s, g, x, 3.75, 3.92, 2.95);
       await icon(s, g, ic, x + 0.25, 3.92, 0.55, c);
       T(s, g, h, { x: x + 0.95, y: 3.92, w: 2.8, h: 0.55, fontSize: 17, bold: true, color: c, fontFace: HEAD, valign: "middle" });
-      T(s, g, bullets(items), { x: x + 0.25, y: 4.6, w: 3.5, h: 2.0, fontSize: 13, paraSpaceAfter: 6 });
+      T(s, g, bullets(items), { x: x + 0.25, y: 4.6, w: 3.5, h: 2.0, fontSize: 12.5, paraSpaceAfter: 5 });
     } }
 
   // 6 ── Performance metrics
   { const s = slide("06 · PERFORMANCE", "Measured on real filings, failures included", "Show evidence",
-    "SLIDE 6 (about 20 s). 'We graded 25 questions: 11 should be answered and 14 should be refused. SANAD got all 25 right; a system that answered everything would score 11. Reading costs 7 to 11 cents a page, once; every answer after that costs nothing. Here are bugs we found on real filings, and what we fixed.' Human time is an estimate; SANAD time and cost are measured. Hold-out test: 6.2% median miss vs 17.5% for 'same as last year', 70 figures.");
+    "SLIDE 6 (3:35–3:57). 'On real filings, 25 of 25 graded questions were right, including 14 correct refusals. Forty-five pages take about thirty minutes instead of hours, at 7 to 11 cents a page, read once. And here are four bugs real filings exposed, and how we fixed them.' Human time is an estimate; SANAD time and cost are measured. Hold-out: 6.2% median miss vs 17.5% for 'same as last year', 70 figures.");
     [["25/25", "graded questions right: 11 answers + 14 correct refusals", TEAL], ["38 s", "median to read a page; a goal then runs in < 0.2 s", GOLD],
-     ["$0.07–0.11", "per page, read once; $0 for every answer after", SKY], ["100%", "of published answers signed off by a person", VIOLET]]
+     ["$0.07–0.11", "per page, read once; $0 for every answer after", SKY], ["~30 min", "for 45 pages, vs 4–7½ hours by hand (estimate)", VIOLET]]
       .forEach(([b, l, c], i) => stat(s, i + 1, 0.6 + i * 3.08, 1.95, 2.88, 1.9, b, l, c, 32));
     const rows = [["Failure found on real filings", "What we changed", "Retest"],
       ["The AI converted AED '000 to millions itself", "Units recorded as printed; no AI arithmetic", "✓"],
@@ -249,13 +258,13 @@ async function iconData(name, color) {
 
   // 7 ── User validation
   { const s = slide("07 · USER VALIDATION", "Four wealth managers told us what to fix. We built it.", "Show evidence",
-    "SLIDE 7 (about 20 s). 'We interviewed four wealth managers. They told us the figures were hard to read, that they needed to see exactly which page and statement each number came from, how each holding is taxed, and who may approve what. Every one of those is now built and live in the app. Our next ten conversations test price and pilot interest.' Do not add quotes or ratings that were not recorded. Public demand evidence, if asked: DFSA suitability review (Waystone, Dear SEO letter 28 Nov 2025); Aveni £12m (Dealroom); BridgeWise $21m with Emirates NBD (Bloomberg Law). Full record: docs/validation/interview-feedback.json.");
+    "SLIDE 7 (3:57–4:16). 'We interviewed four wealth managers. They asked for readable figures, the exact page behind each number, tax treatment, and clear approvals. All eight requests are built. Pilot interest and price are not tested yet; that's our next ten conversations.' Record: docs/validation/interview-feedback.json. Public demand evidence if asked: DFSA review; Aveni £12m (Dealroom); BridgeWise $21m with Emirates NBD (Bloomberg Law).");
     glass(s, 1, 0.6, 1.95, 3.6, 4.75);
     T(s, 1, "INTERVIEWED", { x: 0.88, y: 2.15, w: 3.1, h: 0.35, fontSize: 12, bold: true, color: GOLD, charSpacing: 3 });
     T(s, 1, "4", { x: 0.88, y: 2.55, w: 3.1, h: 1.1, fontSize: 72, bold: true, color: GOLD, fontFace: HEAD });
     T(s, 1, "wealth managers in the UAE", { x: 0.88, y: 3.7, w: 3.1, h: 0.45, fontSize: 16, bold: true });
     T(s, 1, "8 of their requests built and live in the app", { x: 0.88, y: 4.2, w: 3.1, h: 0.7, fontSize: 14, color: TEAL });
-    T(s, 1, bullets(["Next: 10 more conversations", "We will test: price, and a free 60-day pilot", "Logged by role only, never names"]),
+    T(s, 1, bullets(["Pilot interest: not yet asked", "Willingness to pay: not yet tested", "Both are tested in the next 10 conversations"]),
       { x: 0.88, y: 5.05, w: 3.15, h: 1.5, fontSize: 12.5, color: MUTED, paraSpaceAfter: 4 });
     const rows = [["They asked for", "What we changed", ""],
       ["Readable figures: unit, period, statement", "Values in words, beside the printed figure", "✓"],
@@ -270,15 +279,15 @@ async function iconData(name, color) {
 
   // 8 ── Differentiation & competition
   { const s = slide("08 · DIFFERENTIATION", "Others rate stocks or write reports. SANAD proves holdings.", "Show viability",
-    "SLIDE 8 (about 20 s). 'Research tools like AlphaSense cost about 15 to 25 thousand dollars a seat and know nothing about the client. Clerent, launched in DIFC this month, makes recommendations; SANAD never does, it checks the evidence. Our edge: every page is read once and reused for every client, so the evidence compounds, and the method is built for the regulator.'");
-    const rows = [["Today's option", "What it does", "What SANAD adds"],
-      ["Excel + an analyst", "Today's real competitor", "Minutes instead of hours, with a trail to the page"],
-      ["AlphaSense, Hebbia, Rogo", "AI research over filings, ~$15–25k a seat", "The client's own policy; refuses without evidence"],
-      ["Clerent (DIFC, Dec 2026)", "AI across the client lifecycle, incl. recommendations", "Checks evidence behind holdings; never recommends"],
-      ["BridgeWise (Emirates NBD)", "AI stock ratings, incl. Arabic", "Judges a client's holdings against that client's policy"],
-      ["Aveni (UK, £12m)", "Drafts suitability reports from conversations", "Checks the filings; UAE-first"]];
-    s.addTable(rows.map((r, i) => r.map((t, j) => ({ text: t, options: { bold: i === 0 || j === 0, color: i === 0 ? GOLD : j === 2 ? TEAL : INK, fill: { color: i === 0 ? TBL_H : TBL_R } } }))),
-      tableOpts({ x: 0.6, y: 1.95, w: 8.1, colW: [2.45, 2.85, 2.8], fontSize: 12.5, rowH: 0.72, objectName: "g1|table" }));
+    "SLIDE 8 (4:16–4:34). 'Research tools cost fifteen to twenty-five thousand dollars a seat and know nothing about the client. Clerent recommends; SANAD never does, it proves. And our evidence compounds: each page is read once and reused for every client.'");
+    const rows = [["Option", "Strength", "Limit for this job"],
+      ["Excel + an analyst", "Flexible, trusted, already paid for", "Hours a review; no trail to the page"],
+      ["AlphaSense, Hebbia, Rogo", "Deep AI search over filings", "~$15–25k a seat; no client policy"],
+      ["Clerent (DIFC, Dec 2026)", "Covers the whole client lifecycle", "Recommends; doesn't prove each figure"],
+      ["BridgeWise (Emirates NBD)", "Arabic stock ratings, bank-backed", "Rates stocks, not a client's holdings"],
+      ["Aveni (UK, £12m)", "Writes suitability reports", "Works from calls, not filings; UK-first"]];
+    s.addTable(rows.map((r, i) => r.map((t, j) => ({ text: t, options: { bold: i === 0 || j === 0, color: i === 0 ? GOLD : j === 2 ? CORAL : INK, fill: { color: i === 0 ? TBL_H : TBL_R } } }))),
+      tableOpts({ x: 0.6, y: 1.95, w: 8.1, colW: [2.45, 2.75, 2.9], fontSize: 13, rowH: 0.72, objectName: "g1|table" }));
     const moats = [["LuDatabase", "Evidence compounds", "Each page read once, reused for every client", TEAL],
       ["LuLanguages", "UAE depth", "Arabic + English filings, Sharia screens, sukuk", GOLD],
       ["LuLock", "Built for the regulator", "Refuses, cites, logs every decision", CORAL],
@@ -293,7 +302,7 @@ async function iconData(name, color) {
 
   // 9 ── Revenue model
   { const s = slide("09 · REVENUE MODEL", "A firm subscription. AI costs under 3% of the fee.", "Show viability",
-    "SLIDE 9 (about 20 s). 'Firms pay a monthly subscription: Boutique at 2,500 dirhams, Professional at 6,500, Enterprise from 25,000. Prices are a hypothesis until customers confirm them. Reading a company costs 1 to 2 dollars a reporting period, so AI stays under 3% of the fee. We break even at 12 Boutique customers, or 22 in a bad year.' All projections are estimates (BUSINESS.md 7c).");
+    "SLIDE 9 (4:34–4:52). 'Firms subscribe from 2,500 dirhams a month; prices are hypotheses we'll test. AI and hosting stay under seven percent of the fee, and margin grows as each page read serves more customers. Break-even is 12 boutiques.' Estimates: BUSINESS.md 7c (AI AED 31–61 + hosting about AED 100 a month per Boutique firm).");
     const rows = [["Plan", "Price a month", "For"],
       ["Boutique", "AED 2,500", "Up to 5 advisers · 25 companies kept current"],
       ["Professional", "AED 6,500", "Up to 20 advisers · 75 companies · Sharia screens"],
@@ -302,15 +311,15 @@ async function iconData(name, color) {
       tableOpts({ x: 0.6, y: 1.95, w: 7.2, colW: [1.8, 1.9, 3.5], fontSize: 14, rowH: 0.62, objectName: "g1|table" }));
     T(s, 1, "Prices are a hypothesis: no customer has agreed to them yet. Free 60-day pilot first.", { x: 0.6, y: 4.55, w: 7.2, h: 0.35, fontSize: 12, color: MUTED });
     glass(s, 2, 0.6, 5.05, 7.2, 1.65);
-    T(s, 2, "Cost per task (measured)", { x: 0.85, y: 5.15, w: 6.7, h: 0.4, fontSize: 16, bold: true, color: GOLD, fontFace: HEAD });
-    T(s, 2, bullets(["One page read: $0.07–0.11 · one company per period: $1–2", "One answer, client review or token check: $0, no AI call", "A Boutique customer: AED 31–61 a month of AI, under 3% of the fee"]),
+    T(s, 2, "Cost to serve", { x: 0.85, y: 5.15, w: 6.7, h: 0.4, fontSize: 16, bold: true, color: GOLD, fontFace: HEAD });
+    T(s, 2, bullets(["AI: $0.07–0.11 a page, read once · $0 per answer", "Hosting and tools: about AED 100 a month a firm (estimate)", "Margin grows with scale: one page read serves every customer"]),
       { x: 0.85, y: 5.55, w: 6.8, h: 1.1, fontSize: 13, paraSpaceAfter: 3 });
     [["93–95%", "gross margin, Boutique (estimate)", TEAL], ["12", "Boutique customers to break even (estimate)", GOLD], ["22", "in the worst case: under 3% of ~790 firms", VIOLET]]
       .forEach(([b, l, c], i) => stat(s, 3 + i, 8.1, 1.95 + i * 1.6, 4.63, 1.45, b, l, c, 30)); }
 
   // 10 ── Go-to-market
   { const s = slide("10 · GO-TO-MARKET", "Founder-led in DIFC and ADGM, with a free pilot", "Show viability",
-    "SLIDE 10 (about 15 s). 'We start founder-led in DIFC and ADGM, through the SP Jain alumni network and DIFC FinTech Hive events, with a free 60-day pilot on one anonymised client policy. Compliance consultancies that help firms answer the DFSA review are our partners. The year-one sales budget is 35,000 dirhams.' Targets are plans, not results.");
+    "SLIDE 10 (4:52–5:05). 'We start founder-led in DIFC and ADGM, with a free 60-day pilot, and compliance consultancies as partners. Target: eleven paying firms by the end of 2027.' Targets are plans, not results.");
     const q = [["Q1 2027", "10 conversations · 3 free pilots", "SP Jain and alumni networks, DIFC FinTech Hive, direct outreach", GOLD],
       ["Q2 2027", "2 compliance-consultancy partners", "They already serve firms facing the DFSA suitability review", SKY],
       ["Q3 2027", "First paid conversions", "Pilots convert to Boutique; DIFC Innovation Licence applied for", TEAL],
@@ -329,11 +338,11 @@ async function iconData(name, color) {
 
   // 11 ── Roadmap
   { const s = slide("11 · ROADMAP", "From working prototype to a live pilot by the Grand Finale", "Show viability",
-    "SLIDE 11 (about 15 s). 'Built today: the agents, 11 companies read, a tax view and the publish gate. Next: real sign-in, the commercial AI licence and 3 pilots. By the Grand Finale in May, one firm using SANAD on its own clients, then the DIFC licence and a pre-seed round of about 500 thousand dollars after 5 paying customers.'");
+    "SLIDE 11 (5:05–5:18). 'Next quarter: real sign-in and three pilots. By the Grand Finale, one firm live on its own clients. Then the DIFC licence, eleven paying firms, and the GCC in 2028.'");
     const ph = [["Built", "Today", "14 agents · 11 companies · 2,777 cited facts · tax view · publish gate", TEAL],
       ["Q1 2027", "Pilot-ready", "Real sign-in · commercial AI terms · lawyer's answers · 3 pilots", GOLD],
       ["May 2027", "Grand Finale", "One firm live on its own client policies · forecasts scored", SKY],
-      ["H2 2027", "Licensed", "DIFC Innovation Licence · 5 paying customers · top 50 global holdings", VIOLET],
+      ["H2 2027", "Licensed", "DIFC Innovation Licence · 11 paying firms by Q4 · top 50 global holdings", VIOLET],
       ["2028", "GCC", "Pre-seed ≈ USD 500k · Saudi Arabia, Bahrain, Qatar · Arabic report writer", CORAL]];
     ph.forEach(([w, h, b, c], i) => { const x = 0.6 + i * 2.46, g = 1 + i;
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.95, w: 2.3, h: 0.55, rectRadius: 0.27, fill: { color: c, transparency: i ? 80 : 0 }, line: { color: c, width: 1 }, objectName: `g${g}|phase` });
@@ -347,12 +356,15 @@ async function iconData(name, color) {
 
   // 12 ── Founder & team
   { const s = slide("12 · FOUNDER & TEAM", "Built end to end by a founder who knows enterprise systems", "Show viability",
-    "SLIDE 12 (about 15 s). PERSONALISE: add one true sentence on why this problem matters to you. 'I'm a Global MBA student at SP Jain and a former Deloitte Salesforce developer. I built SANAD end to end. What I need next is a UAE wealth-management practitioner as adviser, regulatory counsel, and a second engineer.' Add teammates and a photo if you have them.");
+    "SLIDE 12 (5:18–5:40). 'I'm a Global MBA student at SP Jain and a former Deloitte developer. I built enterprise systems where every change had to be traceable, and SANAD brings that proof to wealth advice. Next I need an industry adviser, regulatory counsel and a second engineer.' ADD ONE TRUE SENTENCE OF YOUR OWN on why this problem matters to you.");
     glass(s, 1, 0.6, 1.95, 3.6, 4.75);
-    s.addShape(pres.shapes.OVAL, { x: 1.4, y: 2.25, w: 2.0, h: 2.0, fill: { color: GOLD, transparency: 85 }, line: { color: GOLD, width: 1.25, dashType: "dash" }, objectName: "g1|photo" });
-    T(s, 1, "Photo", { x: 1.4, y: 2.25, w: 2.0, h: 2.0, fontSize: 13, color: MUTED, align: "center", valign: "middle" });
+    const face = "image/png;base64," + require("fs").readFileSync(__dirname + "/assets/founder.png").toString("base64");
+    s.addImage({ data: face, x: 1.4, y: 2.2, w: 2.0, h: 2.0, objectName: "g1|photo", altText: "Kristhiha Pasupathi, founder" });
+    s.addShape(pres.shapes.OVAL, { x: 1.4, y: 2.2, w: 2.0, h: 2.0, fill: { color: GOLD, transparency: 100 }, line: { color: GOLD, width: 2 }, objectName: "g1|photo ring" });
     T(s, 1, "Kristhiha Pasupathi", { x: 0.8, y: 4.45, w: 3.2, h: 0.45, fontSize: 18, bold: true, color: GOLD, fontFace: HEAD, align: "center" });
     T(s, 1, "Founder · product, AI and engineering", { x: 0.8, y: 4.9, w: 3.2, h: 0.4, fontSize: 13, color: MUTED, align: "center" });
+    T(s, 1, [{ text: "Hiring next", options: { bold: true, color: CORAL, breakLine: true } }, { text: "Industry adviser · regulatory counsel · second engineer" }],
+      { x: 0.85, y: 5.45, w: 3.1, h: 1.05, fontSize: 12.5, align: "center" });
     const cards = [["LuGraduationCap", "Global MBA, SP Jain", "Business strategy, finance and the UAE market", GOLD],
       ["LuCode", "Former Deloitte Salesforce developer", "Enterprise systems with audit trails and access control", SKY],
       ["LuHammer", "Built SANAD end to end", "14 agents, 844 tests, a live app and an office dashboard", TEAL]];
@@ -364,12 +376,13 @@ async function iconData(name, color) {
       T(s, g, b, { x: 5.4, y: y + 0.48, w: 7.2, h: 0.38, fontSize: 13, color: MUTED });
     }
     glass(s, 5, 4.45, 5.15, 8.28, 1.55);
-    T(s, 5, "Gaps we will fill next", { x: 4.7, y: 5.25, w: 7.8, h: 0.4, fontSize: 15.5, bold: true, color: CORAL, fontFace: HEAD });
-    T(s, 5, "A UAE wealth-management practitioner as adviser · regulatory counsel · a second engineer", { x: 4.7, y: 5.7, w: 7.8, h: 0.85, fontSize: 14 }); }
+    T(s, 5, [{ text: "Why me:  ", options: { bold: true, color: GOLD } }, { text: "at Deloitte I built systems where every change had to be traceable. Wealth advice deserves the same proof.", options: { breakLine: true } },
+      { text: "Vision:  ", options: { bold: true, color: TEAL } }, { text: "every investment claim in the GCC traceable to the page it came from." }],
+      { x: 4.7, y: 5.25, w: 7.85, h: 1.35, fontSize: 14.5, valign: "middle", paraSpaceAfter: 6 }); }
 
   // 13 ── Thank you
   { const s = slide("THANK YOU", "Try SANAD yourself", "Close",
-    "CLOSE (about 10 s). 'AI reads, code calculates, people decide. Please try SANAD at sanad-uae.streamlit.app. We are looking for three DIFC or ADGM firms for a free pilot. Thank you.'", "SANAD Content A");
+    "CLOSE (5:40–5:52). 'AI reads, code calculates, people decide. Scan the code to try SANAD. We're looking for three DIFC or ADGM firms for a free pilot. Thank you.'", "SANAD Content A");
     const qr = await QRCode.toString(`https://${APP}`, { type: "svg", margin: 1, color: { dark: "#070B1AFF", light: "#F4F1EAFF" } });
     s.addImage({ data: await png(qr, 600, 600), x: 9.55, y: 1.95, w: 3.18, h: 3.18, objectName: "g3|qr", altText: `QR code linking to ${APP}` });
     T(s, 3, "Scan to open the live app", { x: 9.55, y: 5.2, w: 3.18, h: 0.35, fontSize: 12, color: MUTED, align: "center" });
@@ -378,7 +391,8 @@ async function iconData(name, color) {
     T(s, 2, "Public demo with sample data · no sign-in needed · not investment advice", { x: 0.6, y: 3.95, w: 8.6, h: 0.4, fontSize: 14, color: MUTED });
     solid(s, 4, 0.6, 4.85, 8.6, 1.3, GOLD);
     T(s, 4, [{ text: "Our ask:  ", options: { bold: true } }, { text: "three DIFC or ADGM firms for a free 60-day pilot, and introductions to compliance consultancies." }],
-      { x: 0.9, y: 4.85, w: 8.1, h: 1.3, fontSize: 17, color: NAVY, valign: "middle" }); }
+      { x: 0.9, y: 4.85, w: 8.1, h: 1.3, fontSize: 17, color: NAVY, valign: "middle" });
+    T(s, 5, [{ text: "Contact:  ", options: { bold: true, color: GOLD } }, { text: "Kristhiha Pasupathi · kristhihapasupathi@gmail.com" }], { x: 0.6, y: 6.35, w: 8.6, h: 0.4, fontSize: 15 }); }
 
   const out = process.argv[2] || "SANAD-deck.pptx";
   await pres.writeFile({ fileName: out });
