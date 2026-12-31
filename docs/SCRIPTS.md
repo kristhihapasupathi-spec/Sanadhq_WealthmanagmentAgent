@@ -58,7 +58,7 @@ The beats and timings follow the guide's "120-second demo storyboard".
 | 4 · Demo | 1:10–3:10 | **Play the 2-minute demo video.** Say nothing over it. |
 | 5 · Architecture & safety | 3:10–3:30 | "The design is simple. The AI only reads and quotes pages. Code calculates. A publish gate blocks any figure without evidence, and a person approves everything. Client data never reaches the AI, and a test fails the build if it could." |
 | 6 · Performance | 3:30–3:50 | "On real filings, 25 out of 25 graded questions were right, including 14 correct refusals. A page costs 7 to 11 cents to read, once. And here are four bugs we found on real filings, what we changed, and the retest." |
-| 7 · User validation | 3:50–4:05 | "To be honest: we haven't interviewed advisers yet. Demand is visible in public data: the DFSA review, and AI suitability start-ups raising 12 and 21 million. Our survey is ready, and our target is ten conversations before the semi-finals." *(Update this line if you hold conversations before recording.)* |
+| 7 · User validation | 3:50–4:05 | "We interviewed four wealth managers. They told us figures were hard to read, that they needed the exact page and statement behind each number, how each holding is taxed, and who may approve what. Every one of those is now built and live. Next, ten more conversations to test price and pilots." |
 | 8 · Differentiation | 4:05–4:25 | "Research tools cost fifteen to twenty-five thousand dollars a seat and know nothing about the client. Clerent, launched in DIFC this month, makes recommendations; SANAD never does, it checks evidence. Our edge compounds: each page is read once and reused for every client." |
 | 9 · Revenue model | 4:25–4:45 | "Firms subscribe: 2,500 dirhams a month for a boutique, 6,500 for professional teams, enterprise from 25,000. These prices are hypotheses we'll test. AI costs under three percent of the fee. We break even at 12 boutique customers, or 22 in a bad year." |
 | 10 · Go-to-market | 4:45–5:00 | "We start founder-led in DIFC and ADGM, through the SP Jain network and FinTech Hive events, with a free 60-day pilot. Compliance consultancies are our partners. The target is eleven paying firms by the end of 2027." |
@@ -75,7 +75,7 @@ That leaves about 10 seconds of slack under the 6-minute limit. If you run long,
 - [ ] Rehearse the demo clicks twice on the live app. Wake it first.
 - [ ] Insert the finished demo MP4 into **slide 4**: Insert › Video › This Device, then fit it to the gold frame.
 - [ ] Slide 12: add your photo and one true sentence about why this matters to you. If you have teammates, add them.
-- [ ] Slide 7: if you hold any adviser conversations before recording, replace the "0" card with the count, roles, one quote and what you changed.
+- [ ] Slide 7 shows the 4 wealth-manager interviews and the 8 changes they led to. If you hold more before recording, update the number.
 - [ ] Export both videos at 1080p MP4. Upload each one **unlisted**. Open each link in a private window to check.
 - [ ] Portal: the app link (https://sanad-uae.streamlit.app), the deck with the video embedded, the 6-minute pitch link, and, optionally, a longer full demo.
 - [ ] Have your answers to the portal's questions ready: the 12-section AI Agent Business Canvas and the 13-prompt Agent Card (see `docs/SUBMISSION-ANSWERS.md`).

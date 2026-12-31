@@ -55,7 +55,7 @@ Keep them consistent with the deck and videos; the guide asks that all three tel
 - **Who and their day:** the managing partner of a 5-adviser DIFC boutique, who reviews client portfolios and answers to the DFSA.
 - **Frustrations:** the same duty as a private bank, with no research team. Hours per review, and no audit trail.
 - **How often they'd use it:** at every client review (monthly or quarterly) and before every new holding.
-- **Proof from real users:** none yet. No adviser interviews are recorded; the target is 10 before the semi-finals. Say this plainly.
+- **Proof from real users:** we interviewed 4 wealth managers. They asked for readable figures (unit, period, statement), the exact PDF and printed page behind each number, an explanation of look-alike documents, how each holding is taxed, roles and an audit trail, clear legal wording, plainer agent names and a phone layout. All 8 are built and live (app › Impact › Customer conversations). Price and pilot interest were not yet tested; that is the next 10 conversations.
 
 ### 7. Key differentiators
 - **Hard to replace:** evidence compounds. Each page is read once and reused for every client at no AI cost. The store already holds 2,777 cited facts.
@@ -121,14 +121,14 @@ Keep them consistent with the deck and videos; the guide asks that all three tel
   - Only fictional clients can be stored.
   - The public demo records nothing and refuses personal data.
   - Decisions go into a tamper-evident, hash-chained log.
-- **Reliability evidence:** 842 automated tests, 25/25 graded questions, and failures found on real filings that were fixed and retested (see TESTING.md).
+- **Reliability evidence:** 844 automated tests, 25/25 graded questions, and failures found on real filings that were fixed and retested (see TESTING.md).
 
 ### 12. Key partners & scale
 - **Essential partners:** the AI model provider (to move to Anthropic's commercial API), a licensed price-data vendor, compliance consultancies and pilot firms.
 - **Risks:**
   - regulatory scope (SCA, DFSA and FSRA questions for a lawyer)
   - prices not yet validated
-  - no adviser interviews yet
+  - only 4 interviews so far; price and pilot interest not yet tested
   - the trademark search is pending
 - **More users:** answers make no AI call, so more users add almost no cost. Each new company is read once.
 - **Next resources:**
@@ -200,7 +200,7 @@ Keep them consistent with the deck and videos; the guide asks that all three tel
       - approvals with roles
       - tamper-evident log
       - office dashboard
-      - 842 tests
+      - 844 tests
     - **Planned:**
       - Arabic/English Report Writer
       - real sign-in
@@ -210,7 +210,7 @@ Keep them consistent with the deck and videos; the guide asks that all three tel
       - 33 of 92 skills, each with its blocker listed
 12. **Limitations:**
     - only 11 companies read
-    - no adviser has tested it yet
+    - 4 wealth managers interviewed; none has yet run it on their own clients
     - only dirhams and US dollars
     - no OCR for scanned pages
     - roles are self-declared, with no real sign-in

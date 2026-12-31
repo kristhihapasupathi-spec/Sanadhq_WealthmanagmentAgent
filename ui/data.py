@@ -416,6 +416,17 @@ def blocked_runs() -> int:
 INTERVIEWS = ROOT / "data/validation/interviews.jsonl"
 
 
+FEEDBACK = ROOT / "docs/validation/interview-feedback.json"
+
+
+def interview_feedback() -> dict:
+    """The interviews held so far, summarised, and what changed because of them."""
+    try:
+        return json.loads(FEEDBACK.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def interviews() -> List[dict]:
     return _jsonl(INTERVIEWS)
 

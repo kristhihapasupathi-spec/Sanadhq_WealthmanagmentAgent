@@ -1,0 +1,24 @@
+{
+  "_about": "What four wealth managers asked for in interviews, and what SANAD changed as a result. No names, firms or ratings are held: only what was asked and what was built. Per-interview details (pain rating, pilot, price reaction) were not recorded and are not estimated.",
+  "interviews": 4,
+  "who": "Wealth managers",
+  "by": "2026-12-30",
+  "changes": [
+    {"asked": "Figures were hard to read: show the unit, the period and which statement each comes from",
+     "changed": "Values written in words (e.g. USD 281.7 billion) beside the printed figure, with period and statement", "status": "Built"},
+    {"asked": "Show what each cited page is, with both the PDF page and the page number printed on it",
+     "changed": "Every cited page labelled (income statement, balance sheet, notes…) with PDF and printed page", "status": "Built"},
+    {"asked": "Explain near-duplicate documents and similar-looking figures instead of leaving us to guess",
+     "changed": "A comparison tab: where documents agree or differ, without assuming why", "status": "Built"},
+    {"asked": "Tell us how each holding is taxed for this investor, and say when it is unclear",
+     "changed": "Tax view: taxable, tax-exempt or tax-uncertain by country, investor and income type, with sources", "status": "Built"},
+    {"asked": "Who may approve what, firm data kept apart, and an audit trail we can trust",
+     "changed": "Roles on every approval, client records separated by firm, tamper-evident decision log", "status": "Built; real sign-in next"},
+    {"asked": "Clear legal wording: not advice, demo data labelled, privacy and AI use disclosed",
+     "changed": "Notices on every page; demo records nothing; personal data refused", "status": "Built"},
+    {"asked": "Agent names a client would understand",
+     "changed": "Client Interviewer renamed Client Profile Specialist", "status": "Built"},
+    {"asked": "Usable on a phone and tablet, readable for everyone",
+     "changed": "Phone and tablet layout; colour contrast to the WCAG AA standard", "status": "Built"}
+  ]
+}

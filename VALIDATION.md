@@ -49,7 +49,7 @@ These figures were measured on 24 Dec 2026 from SANAD's own records. The Impact 
 
 ## 3. Customer validation: plan and status
 
-**Status on 24 Dec 2026: 0 conversations logged.** We say so plainly rather than estimate.
+**Status on 31 Dec 2026: 4 interviews with wealth managers.** What they asked for, and what we changed, is in `docs/validation/interview-feedback.json` and in the app (Impact › Customer conversations). All eight requests are built. Pain ratings, pilot interest and price reactions were not recorded for these four, so none are claimed; the next conversations are logged in full in the app.
 
 | Step | Target | Where it is recorded |
 |---|---|---|

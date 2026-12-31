@@ -50,7 +50,9 @@ TARGET = 10
 def render() -> None:
     header("Impact", "Is the problem real, what SANAD measurably does, and what advisers have told us. "
                      "Public sources, SANAD's own measurements and customer conversations are kept apart.")
-    t1, t2, t3 = st.tabs(["Measured", "The problem", f"Customer conversations · {len(data.interviews())}"])
+    fb = data.interview_feedback()
+    t1, t2, t3 = st.tabs(["Measured", "The problem",
+                          f"Customer conversations · {fb.get('interviews', 0) + len(data.interviews())}"])
     with t1:
         _measured()
     with t2:
@@ -142,7 +144,18 @@ def _problem() -> None:
          'customer conversations (next tab) test whether they hold here.</div>')
 
 
+def _feedback() -> None:
+    fb = data.interview_feedback()
+    if not fb.get("interviews"):
+        return
+    section(f"{fb['interviews']} interviews with {fb.get('who', 'advisers').lower()}", "what they asked for, and what changed")
+    table([{"They asked for": c["asked"], "What SANAD changed": c["changed"], "Status": c["status"]}
+           for c in fb.get("changes", [])])
+    html(f'<div class="note" style="margin:-.2rem 0 1rem">{escape(fb.get("_about", ""))}</div>')
+
+
 def _conversations() -> None:
+    _feedback()
     rows = data.interviews()
     n = len(rows)
     pain = [r["pain"] for r in rows if r.get("pain")]
@@ -150,14 +163,16 @@ def _conversations() -> None:
     price = Counter(r.get("price") for r in rows)
     c = st.columns(3)
     with c[0]:
-        metric("Conversations", str(n), "Real conversations logged below. Nothing is pre-filled.",
-               "ok" if n >= TARGET else "warn", sub=f"/ {TARGET}", note="target before the semi-final")
+        held = n + data.interview_feedback().get("interviews", 0)
+        metric("Conversations", str(held), "Interviews summarised above plus conversations logged in detail below. "
+               "Nothing is pre-filled.", "ok" if held >= TARGET else "warn", sub=f"/ {TARGET}",
+               note=f"{held - n} summarised · {n} logged in detail")
     with c[1]:
         metric("Average pain", f"{sum(pain) / len(pain):.1f}" if pain else "–", sub="/ 5" if pain else "",
-               definition="How painful they rated proving suitability today, 1 (no problem) to 5 (major problem).")
+               definition="From detailed logs only: how painful they rated proving suitability today, 1 (no problem) to 5 (major problem).")
     with c[2]:
         metric("Would pilot", f"{pilot.get('Yes', 0)}", sub=f"of {n}" if n else "",
-               definition="Said yes to a free 60-day pilot.", note=f"{pilot.get('Maybe', 0)} maybe")
+               definition="From detailed logs only: said yes to a free 60-day pilot.", note=f"{pilot.get('Maybe', 0)} maybe")
     if n:
         section("What they said")
         quotes = [r for r in rows if r.get("quote")]
@@ -167,8 +182,8 @@ def _conversations() -> None:
         table([{"Price reaction": k or "Not asked", "People": v} for k, v in price.most_common()])
     else:
         st.write("")
-        html('<div class="empty"><b>No conversations logged yet</b>Talk to advisers or compliance officers '
-             'using the guide in docs/validation/interview-guide.md, then log each one here.</div>')
+        html('<div class="empty"><b>No conversation logged in detail yet</b>Log the next ones here, using the guide '
+             'in docs/validation/interview-guide.md: pain, pilot interest and the price reaction.</div>')
 
     section("Log a conversation", "no names: role and firm type only")
     html(f'<div class="note" style="margin-bottom:.6rem">{escape(PRIVACY_NOTICE.format(contact=config.PRIVACY_CONTACT))}</div>')

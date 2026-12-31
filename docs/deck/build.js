@@ -117,7 +117,7 @@ async function iconData(name, color) {
     T(s, 0, "سند", { x: 5.05, y: 1.95, w: 2.3, h: 1.45, fontSize: 64, bold: true, color: GOLD, valign: "middle", rtlMode: true });
     T(s, 1, "The proof behind every holding a UAE wealth manager shows a client", { x: 0.8, y: 3.45, w: 7.0, h: 1.1, fontSize: 26, color: INK, fontFace: HEAD });
     T(s, 2, "AI reads · code calculates · people decide", { x: 0.8, y: 4.6, w: 7.6, h: 0.45, fontSize: 20, italic: true, color: GOLD });
-    [["14", "AI agents"], ["2,777", "cited facts"], ["842", "tests passing"]].forEach(([n, l], i) => {
+    [["14", "AI agents"], ["2,777", "cited facts"], ["844", "tests passing"]].forEach(([n, l], i) => {
       const x = 0.8 + i * 2.35;
       glass(s, 3 + i, x, 5.35, 2.15, 1.05);
       T(s, 3 + i, n, { x: x + 0.22, y: 5.45, w: 1.8, h: 0.5, fontSize: 24, bold: true, color: [GOLD, TEAL, SKY][i], fontFace: HEAD });
@@ -245,24 +245,28 @@ async function iconData(name, color) {
       ["One company's dispute blocked every company", "Disputes scoped to their company", "✓"]];
     s.addTable(rows.map((r, i) => r.map((t, j) => ({ text: t, options: { bold: i === 0, color: i === 0 ? GOLD : j === 2 ? TEAL : INK, fill: { color: i === 0 ? TBL_H : TBL_R } } }))),
       tableOpts({ x: 0.6, y: 4.1, w: 12.13, colW: [5.2, 5.0, 1.93], fontSize: 13.5, rowH: 0.48, objectName: "g5|table" }));
-    T(s, 6, "842 automated tests passing · forecast hold-out: 6.2% median miss vs 17.5% for 'same as last year'", { x: 0.6, y: 6.6, w: 12.13, h: 0.3, fontSize: 12, color: MUTED }); }
+    T(s, 6, "844 automated tests passing · forecast hold-out: 6.2% median miss vs 17.5% for 'same as last year'", { x: 0.6, y: 6.6, w: 12.13, h: 0.3, fontSize: 12, color: MUTED }); }
 
   // 7 ── User validation
-  { const s = slide("07 · USER VALIDATION", "Demand is visible. Our own interviews start now.", "Show evidence",
-    "SLIDE 7 (about 15 s). Say it plainly: 'We have not interviewed advisers yet. What we have is public evidence of demand, and a ready interview and survey that never collect names.' UPDATE BEFORE RECORDING if you hold any conversations: replace the left card with the number of people, their roles, one quote and what you changed. Never present an assumption as a finding. Sources: DFSA suitability review (Waystone, Dear SEO letter 28 Nov 2025); 72%: AdvisoryAI survey of 150+ UK advisers, Oct 2025; Aveni £12m (Dealroom, June 2026); BridgeWise $21m with Emirates NBD (Bloomberg Law); 71% of DIFC firms use AI (DFSA survey as reported); under 20% use AI in compliance (ACA Group 2026). Full list: docs/validation.");
-    glass(s, 1, 0.6, 1.95, 4.3, 4.75);
-    T(s, 1, "OUR INTERVIEWS", { x: 0.88, y: 2.15, w: 3.8, h: 0.35, fontSize: 12, bold: true, color: GOLD, charSpacing: 3 });
-    T(s, 1, "0", { x: 0.88, y: 2.55, w: 3.8, h: 1.1, fontSize: 66, bold: true, color: GOLD, fontFace: HEAD });
-    T(s, 1, "recorded so far. Target: 10 advisers and compliance officers before the semi-finals.", { x: 0.88, y: 3.7, w: 3.75, h: 0.9, fontSize: 14 });
-    T(s, 1, bullets(["10-question survey ready", "Interview log in the app: role and firm only, never names", "We will ask: hours per review, would you trust a refusal, is AED 2,500 a month fair"]),
-      { x: 0.88, y: 4.7, w: 3.8, h: 1.9, fontSize: 12.5, color: MUTED, paraSpaceAfter: 5 });
-    [["2026", "the DFSA is reviewing suitability at UAE firms", GOLD], ["72%", "of advisers spend 1–7 hours on one suitability report (UK)", CORAL],
-     ["£12m · $21m", "raised by Aveni (AI suitability) and BridgeWise (with Emirates NBD)", TEAL], ["71% vs <20%", "of DIFC firms use AI; under a fifth use it in compliance", SKY]]
-      .forEach(([b, l, c], i) => { const x = 5.15 + (i % 2) * 3.8, y = 1.95 + Math.floor(i / 2) * 2.4, g = 2 + i;
-        glass(s, g, x, y, 3.58, 2.2);
-        T(s, g, b, { x: x + 0.25, y: y + 0.2, w: 3.1, h: 0.8, fontSize: 30, bold: true, color: c, fontFace: HEAD, valign: "middle" });
-        T(s, g, l, { x: x + 0.25, y: y + 1.05, w: 3.1, h: 1.0, fontSize: 13.5, color: MUTED }); });
-    T(s, 6, "Public sources, listed in the notes · UK figures where no UAE survey exists", { x: 5.15, y: 6.72, w: 7.6, h: 0.28, fontSize: 10, color: MUTED }); }
+  { const s = slide("07 · USER VALIDATION", "Four wealth managers told us what to fix. We built it.", "Show evidence",
+    "SLIDE 7 (about 20 s). 'We interviewed four wealth managers. They told us the figures were hard to read, that they needed to see exactly which page and statement each number came from, how each holding is taxed, and who may approve what. Every one of those is now built and live in the app. Our next ten conversations test price and pilot interest.' Do not add quotes or ratings that were not recorded. Public demand evidence, if asked: DFSA suitability review (Waystone, Dear SEO letter 28 Nov 2025); Aveni £12m (Dealroom); BridgeWise $21m with Emirates NBD (Bloomberg Law). Full record: docs/validation/interview-feedback.json.");
+    glass(s, 1, 0.6, 1.95, 3.6, 4.75);
+    T(s, 1, "INTERVIEWED", { x: 0.88, y: 2.15, w: 3.1, h: 0.35, fontSize: 12, bold: true, color: GOLD, charSpacing: 3 });
+    T(s, 1, "4", { x: 0.88, y: 2.55, w: 3.1, h: 1.1, fontSize: 72, bold: true, color: GOLD, fontFace: HEAD });
+    T(s, 1, "wealth managers in the UAE", { x: 0.88, y: 3.7, w: 3.1, h: 0.45, fontSize: 16, bold: true });
+    T(s, 1, "8 of their requests built and live in the app", { x: 0.88, y: 4.2, w: 3.1, h: 0.7, fontSize: 14, color: TEAL });
+    T(s, 1, bullets(["Next: 10 more conversations", "We will test: price, and a free 60-day pilot", "Logged by role only, never names"]),
+      { x: 0.88, y: 5.05, w: 3.15, h: 1.5, fontSize: 12.5, color: MUTED, paraSpaceAfter: 4 });
+    const rows = [["They asked for", "What we changed", ""],
+      ["Readable figures: unit, period, statement", "Values in words, beside the printed figure", "✓"],
+      ["Which page and statement each number is from", "PDF page and printed page, statement named", "✓"],
+      ["Explain look-alike documents and figures", "Comparison that never assumes why they differ", "✓"],
+      ["How each holding is taxed for this client", "Tax view: taxable, exempt or uncertain, with sources", "✓"],
+      ["Who may approve; firms kept apart; audit trail", "Roles, firm-separated clients, tamper-evident log", "✓"],
+      ["Clear legal and privacy wording", "Not-advice, demo and AI notices on every page", "✓"]];
+    s.addTable(rows.map((r, i) => r.map((t, j) => ({ text: t, options: { bold: i === 0, color: i === 0 ? GOLD : j === 2 ? TEAL : j === 1 ? INK : INK, fill: { color: i === 0 ? TBL_H : TBL_R } } }))),
+      tableOpts({ x: 4.45, y: 1.95, w: 8.28, colW: [3.75, 3.98, 0.55], fontSize: 13, rowH: 0.62, objectName: "g2|table" }));
+    T(s, 3, "Also from the interviews: clearer agent names, and a layout that works on phones. Full list in the app › Impact.", { x: 4.45, y: 6.45, w: 8.28, h: 0.3, fontSize: 11, color: MUTED }); }
 
   // 8 ── Differentiation & competition
   { const s = slide("08 · DIFFERENTIATION", "Others rate stocks or write reports. SANAD proves holdings.", "Show viability",
@@ -351,7 +355,7 @@ async function iconData(name, color) {
     T(s, 1, "Founder · product, AI and engineering", { x: 0.8, y: 4.9, w: 3.2, h: 0.4, fontSize: 13, color: MUTED, align: "center" });
     const cards = [["LuGraduationCap", "Global MBA, SP Jain", "Business strategy, finance and the UAE market", GOLD],
       ["LuCode", "Former Deloitte Salesforce developer", "Enterprise systems with audit trails and access control", SKY],
-      ["LuHammer", "Built SANAD end to end", "14 agents, 842 tests, a live app and an office dashboard", TEAL]];
+      ["LuHammer", "Built SANAD end to end", "14 agents, 844 tests, a live app and an office dashboard", TEAL]];
     for (const [i, [ic, h, b, c]] of cards.entries()) {
       const y = 1.95 + i * 1.05, g = 2 + i;
       glass(s, g, 4.45, y, 8.28, 0.92);

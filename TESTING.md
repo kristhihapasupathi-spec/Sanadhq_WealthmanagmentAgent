@@ -107,6 +107,6 @@ results. This is the one accuracy claim we deliberately cannot make yet.
 - The client and the token are fictional test cases.
 - 33 of 92 skills are not built. Each one's blocker is shown on the Skills screen.
 - The AI reader runs on the operator's machine. The public demo shows its log and does not read live.
-- No user testing with advisers yet: no adviser interview is recorded. Results will be added here when there are some.
+- Four wealth managers were interviewed and their eight requests built (`docs/validation/interview-feedback.json`). No adviser has yet run SANAD on their own clients; that is the pilot.
 - The tax view covers three investor profiles and three income types under UAE and US rules checked on 30 Dec 2026. Every other case is reported as uncertain, never guessed (`tests/test_tax.py`).
 - Firms are separated in the client store (`tests/test_clients.py`), but there is no real sign-in: roles on the approvals form are self-declared, and the public demo records nothing.

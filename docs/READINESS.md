@@ -13,7 +13,7 @@ professional; nothing marked ⚖️ is settled by this repository.
 | ☐ | Full registration terms read, eligibility confirmed (see LEGAL.md › The competition) | Entrant | Check |
 | ☐ | Live app shared publicly (Streamlit › Settings › Sharing) | Entrant | To do |
 | ☐ | Two-minute demo video recorded for the deck's demo slide | Entrant | To do |
-| ☐ | At least 5 customer conversations logged (VALIDATION.md promises 5) | Entrant | 0 logged |
+| ◐ | At least 5 customer conversations logged (VALIDATION.md promises 5) | Entrant | 4 wealth-manager interviews; 8 requests built |
 | ☐ | Price question asked in the conversations or the survey | Entrant | To do |
 | ☑ | Not-advice line on every app page and on every generated brief | Code | Done |
 | ☑ | Demo banner on every page; decisions and logs locked on the public app | Code | Done |
