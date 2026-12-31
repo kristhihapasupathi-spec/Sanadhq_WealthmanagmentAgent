@@ -5,6 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from sanad import autopilot as ap
+from sanad import markets
 from sanad.agents.router import ANALYSES
 from ui import data
 from html import escape
@@ -37,10 +38,9 @@ def render() -> None:
 
     if choice == "company":
         with st.container(border=True, key="card-task-1"):
-            subjects = sorted({d["subject"] for d in data.documents()}, key=data.name)
+            subjects = markets.ordered({d["subject"] for d in data.documents()}, data.name)
             c1, c2 = st.columns(2)
-            subject = c1.selectbox("Company", subjects, format_func=lambda s: data.name(s) + (
-                f" · {data.REGION[s]}" if s in data.REGION else ""))
+            subject = c1.selectbox("Company", subjects, format_func=data.label)
             qs = {None: "Let SANAD decide what it can answer"} | {a.id: a.question for a in ANALYSES}
             aid = c2.selectbox("Question", list(qs), format_func=qs.get)
             st.caption("To see a refusal: Dubai Islamic Bank with the question about room above the regulator's "

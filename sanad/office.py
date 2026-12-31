@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import quote as urlquote
 
+from sanad import markets
 from sanad.agents import weakest
 from sanad.agents.brief import build_brief
 from sanad.agents.router import offers
@@ -192,6 +193,7 @@ def _company(store, subject: str, as_at: str, forecasts, ledger, bilingual,
         })
     return {
         "id": subject, "name": NAMES.get(subject, subject.upper()),
+        "group": markets.group(subject), "listing": markets.listing(subject),
         "latest": when(brief.latest_balance_sheet) if brief.latest_balance_sheet else "",
         "answers": answers,
         "refusals": [{"id": r.analysis, "question": r.question,
@@ -305,7 +307,8 @@ from sanad.config import APP_URL  # noqa: E402  (one place for every setting)
 def build(store, as_at: Optional[str] = None, forecasts=None, ledger=None,
           bilingual: Optional[dict] = None, limit: int = 100,
           filings: Path = Path("data/filings")) -> dict:
-    subjects = sorted({f.subject for f in store.all() if f.subject})
+    subjects = markets.ordered({f.subject for f in store.all() if f.subject},
+                               lambda s: NAMES.get(s, s.upper()))
     as_at = as_at or date.today().isoformat()
     return {
         "built": day(as_at), "facts": store.count(), "app": APP_URL,

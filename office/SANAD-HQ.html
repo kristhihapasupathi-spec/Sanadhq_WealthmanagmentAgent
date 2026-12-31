@@ -813,6 +813,8 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 .task .meta{display:block}
 .task .meta .sep{margin:0 6px}
 .chips button.on,.chips button[aria-pressed=true],.chip.on,.pick button.on,.pick .on{background:rgba(227,176,75,.18)!important;border-color:var(--accent)!important;color:var(--gold-2)!important}
+.co-group{display:block;width:100%;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin:.5rem 0 .25rem}
+.co-group:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -978,7 +980,7 @@ body.alt #vGraph{background:linear-gradient(180deg,transparent,#050914 150px)}
 <script>
 /* SANAD-DATA:START written by `sanad office`, do not edit */
 const SANAD = {
- "built": "30 Dec 2026",
+ "built": "31 Dec 2026",
  "facts": 2777,
  "app": "https://sanad-uae.streamlit.app",
  "pages": {
@@ -989,6 +991,8 @@ const SANAD = {
   {
    "id": "airarabia",
    "name": "AIRARABIA",
+   "group": "UAE & GCC",
+   "listing": "UAE",
    "latest": "31 Dec 2025",
    "answers": [
     {
@@ -1312,6 +1316,8 @@ const SANAD = {
   {
    "id": "aldar",
    "name": "Aldar",
+   "group": "UAE & GCC",
+   "listing": "UAE",
    "latest": "31 Dec 2025",
    "answers": [
     {
@@ -1892,1185 +1898,10 @@ const SANAD = {
    "pagesSpent": 17
   },
   {
-   "id": "alphabet",
-   "name": "ALPHABET",
-   "latest": "31 Dec 2025",
-   "answers": [
-    {
-     "id": "corporate-leverage",
-     "question": "How leveraged is this company, on each defensible basis?",
-     "value": {
-      "big": "0.11x",
-      "what": "net debt to EBITDA"
-     },
-     "charts": [
-      {
-       "kind": "bars",
-       "title": "One choice moves the answer",
-       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
-       "rows": [
-        {
-         "label": "Notes counted as debt",
-         "parts": [
-          {
-           "name": "Net debt to EBITDA",
-           "value": 0.11,
-           "say": "0.11x"
-          }
-         ],
-         "total": "0.11x",
-         "mark": null
-        }
-       ]
-      },
-      {
-       "kind": "bars",
-       "title": "What goes into it",
-       "note": "USD billion, as cited below.",
-       "rows": [
-        {
-         "label": "Long term debt",
-         "parts": [
-          {
-           "name": "31 Dec 2025",
-           "value": 46.5,
-           "say": "46.5"
-          }
-         ],
-         "total": "46.5",
-         "mark": null
-        },
-        {
-         "label": "Cash and cash equivalents",
-         "parts": [
-          {
-           "name": "31 Dec 2025",
-           "value": 30.7,
-           "say": "30.7"
-          }
-         ],
-         "total": "30.7",
-         "mark": null
-        },
-        {
-         "label": "Income from operations",
-         "parts": [
-          {
-           "name": "FY2025",
-           "value": 129.0,
-           "say": "129.0"
-          }
-         ],
-         "total": "129.0",
-         "mark": null
-        },
-        {
-         "label": "Depreciation of property and equipment",
-         "parts": [
-          {
-           "name": "FY2025",
-           "value": 21.1,
-           "say": "21.1"
-          }
-         ],
-         "total": "21.1",
-         "mark": null
-        }
-       ]
-      }
-     ],
-     "sentence": "ALPHABET net debt to EBITDA is 0.11x on the accounting basis, from 4 cited figures.",
-     "gate": "ALLOWED",
-     "gateReasons": [],
-     "weak": [],
-     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
-     "hasLimit": false,
-     "inputs": [
-      {
-       "label": "long term debt",
-       "value": "46,547 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 49,
-       "quote": "Long-term debt 10,883 46,547",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
-      },
-      {
-       "label": "cash and cash equivalents",
-       "value": "30,708 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 49,
-       "quote": "Cash and cash equivalents $ 23,466 $ 30,708",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
-      },
-      {
-       "label": "income from operations",
-       "value": "129,039 USD_MN",
-       "when": "FY2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 50,
-       "quote": "Income from operations 84,293 112,390 129,039",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
-      },
-      {
-       "label": "depreciation of property and equipment",
-       "value": "21,136 USD_MN",
-       "when": "FY2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 53,
-       "quote": "Depreciation of property and equipment 11,946 15,311 21,136",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=53"
-      }
-     ]
-    },
-    {
-     "id": "business-health",
-     "question": "How healthy is this business, on the standard ratios?",
-     "value": {
-      "big": "5 of 8",
-      "what": "health ratios calculated, FY2025"
-     },
-     "charts": [
-      {
-       "kind": "bars",
-       "title": "Growth, margins and returns",
-       "note": "Per cent, from cited figures.",
-       "rows": [
-        {
-         "label": "Revenue growth",
-         "parts": [
-          {
-           "name": "revenue growth",
-           "value": 15.1,
-           "say": "15.1%"
-          }
-         ],
-         "total": "15.1%",
-         "mark": null
-        },
-        {
-         "label": "Net profit margin",
-         "parts": [
-          {
-           "name": "net profit margin",
-           "value": 32.8,
-           "say": "32.8%"
-          }
-         ],
-         "total": "32.8%",
-         "mark": null
-        },
-        {
-         "label": "Return on assets",
-         "parts": [
-          {
-           "name": "return on assets",
-           "value": 25.3,
-           "say": "25.3%"
-          }
-         ],
-         "total": "25.3%",
-         "mark": null
-        }
-       ]
-      },
-      {
-       "kind": "bars",
-       "title": "Liquidity and gearing",
-       "note": "Times, from cited figures.",
-       "rows": [
-        {
-         "label": "Current ratio",
-         "parts": [
-          {
-           "name": "current ratio",
-           "value": 2.01,
-           "say": "2.01x"
-          }
-         ],
-         "total": "2.01x",
-         "mark": null
-        }
-       ]
-      }
-     ],
-     "sentence": "ALPHABET business health for FY2025, from 9 cited figures: revenue growth 15.1%; net profit margin 32.8%; current ratio 2.01x; return on assets 25.3%; free cash flow USD 73,266 mn. Not calculated, because figures are not read or not reported: EBITDA margin, debt to equity, return on equity.",
-     "gate": "ALLOWED",
-     "gateReasons": [],
-     "weak": [
-      {
-       "title": "Some ratios could not be calculated",
-       "detail": "3 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); debt to equity (not read: total debt (31 Dec 2025), total equity (31 Dec 2025)); return on equity (not read: equity attributable to owners (31 Dec 2024, 31 Dec 2025)). They are left blank, not estimated."
-      }
-     ],
-     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
-     "hasLimit": false,
-     "inputs": [
-      {
-       "label": "revenues",
-       "value": "402,836 USD_MN",
-       "when": "FY2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 50,
-       "quote": "Revenues $ 307,394 $ 350,018 $ 402,836",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
-      },
-      {
-       "label": "revenues",
-       "value": "350,018 USD_MN",
-       "when": "FY2024",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 50,
-       "quote": "Revenues $ 307,394 $ 350,018 $ 402,836",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
-      },
-      {
-       "label": "net income",
-       "value": "132,170 USD_MN",
-       "when": "FY2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 50,
-       "quote": "Net income $ 73,795 $ 100,118 $ 132,170",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
-      },
-      {
-       "label": "total current assets",
-       "value": "206,038 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 49,
-       "quote": "Total current assets 163,711 206,038",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
-      },
-      {
-       "label": "total current liabilities",
-       "value": "102,745 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 49,
-       "quote": "Total current liabilities 89,122 102,745",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
-      },
-      {
-       "label": "total assets",
-       "value": "450,256 USD_MN",
-       "when": "31 Dec 2024",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 49,
-       "quote": "Total assets $ 450,256 $ 595,281",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
-      },
-      {
-       "label": "total assets",
-       "value": "595,281 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 49,
-       "quote": "Total assets $ 450,256 $ 595,281",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
-      },
-      {
-       "label": "net cash provided by operating activities",
-       "value": "164,713 USD_MN",
-       "when": "FY2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 53,
-       "quote": "Net cash provided by operating activities 101,746 125,299 164,713",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=53"
-      },
-      {
-       "label": "purchases of property and equipment",
-       "value": "-91,447 USD_MN",
-       "when": "FY2025",
-       "doc": "alphabet-10k-2025.pdf",
-       "page": 53,
-       "quote": "Purchases of property and equipment (32,251) (52,535) (91,447)",
-       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=53"
-      }
-     ]
-    }
-   ],
-   "refusals": [
-    {
-     "id": "bank-capital-rebuild",
-     "question": "Do this bank's published capital ratios follow from its own components?",
-     "text": "cannot answer for ALPHABET: no agent has read CET1 capital (31 Dec 2025), Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025), credit risk-weighted assets (31 Dec 2025), market risk-weighted assets (31 Dec 2025), operational risk-weighted assets (31 Dec 2025).",
-     "neverRead": true
-    },
-    {
-     "id": "bank-capital-headroom",
-     "question": "How much room does this bank have above the regulator's floors?",
-     "text": "cannot answer for ALPHABET: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
-     "neverRead": true
-    },
-    {
-     "id": "bank-capital-change",
-     "question": "Why did this bank's capital ratio move?",
-     "text": "cannot explain a change for ALPHABET: that needs a full capital stack at two balance sheet dates, and no two of the 2 dates in evidence (31 Dec 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for ALPHABET: no agent has read CET1 capital (31 Dec 2024), Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
-     "neverRead": true
-    },
-    {
-     "id": "bank-review",
-     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
-     "text": "no bank review for ALPHABET: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
-     "neverRead": false
-    },
-    {
-     "id": "market-multiples",
-     "question": "What does the market pay for this company?",
-     "text": "cannot say what the market pays for ALPHABET: no share price or market value has been read. Read the price from a results presentation or exchange page.",
-     "neverRead": false
-    }
-   ],
-   "forecasts": [],
-   "documents": [
-    {
-     "doc": "alphabet-10k-2025.pdf",
-     "facts": 154,
-     "pages": [
-      49,
-      50,
-      53
-     ]
-    }
-   ],
-   "disagreements": 0,
-   "bilingual": null,
-   "pagesSpent": 3
-  },
-  {
-   "id": "amazon",
-   "name": "AMAZON",
-   "latest": "31 Dec 2025",
-   "answers": [
-    {
-     "id": "corporate-leverage",
-     "question": "How leveraged is this company, on each defensible basis?",
-     "value": {
-      "big": "-0.13x",
-      "what": "net debt to EBITDA"
-     },
-     "charts": [
-      {
-       "kind": "bars",
-       "title": "One choice moves the answer",
-       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
-       "rows": [
-        {
-         "label": "Notes counted as debt",
-         "parts": [
-          {
-           "name": "Net debt to EBITDA",
-           "value": -0.13,
-           "say": "-0.13x"
-          }
-         ],
-         "total": "-0.13x",
-         "mark": null
-        }
-       ]
-      },
-      {
-       "kind": "bars",
-       "title": "What goes into it",
-       "note": "USD billion, as cited below.",
-       "rows": [
-        {
-         "label": "Current portion of long term debt",
-         "parts": [
-          {
-           "name": "31 Dec 2025",
-           "value": -2.7,
-           "say": "-2.7"
-          }
-         ],
-         "total": "-2.7",
-         "mark": null
-        },
-        {
-         "label": "Long term debt",
-         "parts": [
-          {
-           "name": "31 Dec 2025",
-           "value": 65.6,
-           "say": "65.6"
-          }
-         ],
-         "total": "65.6",
-         "mark": null
-        },
-        {
-         "label": "Cash and cash equivalents",
-         "parts": [
-          {
-           "name": "31 Dec 2025",
-           "value": 86.8,
-           "say": "86.8"
-          }
-         ],
-         "total": "86.8",
-         "mark": null
-        },
-        {
-         "label": "Operating income",
-         "parts": [
-          {
-           "name": "FY2025",
-           "value": 80.0,
-           "say": "80.0"
-          }
-         ],
-         "total": "80.0",
-         "mark": null
-        },
-        {
-         "label": "Depreciation and amortization",
-         "parts": [
-          {
-           "name": "FY2025",
-           "value": 65.8,
-           "say": "65.8"
-          }
-         ],
-         "total": "65.8",
-         "mark": null
-        }
-       ]
-      }
-     ],
-     "sentence": "AMAZON net debt to EBITDA is -0.13x on the accounting basis, from 5 cited figures.",
-     "gate": "ALLOWED",
-     "gateReasons": [],
-     "weak": [],
-     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
-     "hasLimit": false,
-     "inputs": [
-      {
-       "label": "current portion of long term debt",
-       "value": "-2,748 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 69,
-       "quote": "Less: current portion of long-term debt (5,017) (2,748)",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=69"
-      },
-      {
-       "label": "long term debt",
-       "value": "65,648 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 50,
-       "quote": "Long-term debt 52,623 65,648",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
-      },
-      {
-       "label": "cash and cash equivalents",
-       "value": "86,810 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 50,
-       "quote": "Cash and cash equivalents $ 78,779 $ 86,810",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
-      },
-      {
-       "label": "operating income",
-       "value": "79,975 USD_MN",
-       "when": "FY2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 48,
-       "quote": "Operating income 36,852 68,593 79,975",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=48"
-      },
-      {
-       "label": "depreciation and amortization",
-       "value": "65,756 USD_MN",
-       "when": "FY2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 47,
-       "quote": "operating lease assets, and other 48,663 52,795 65,756",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
-      }
-     ]
-    },
-    {
-     "id": "business-health",
-     "question": "How healthy is this business, on the standard ratios?",
-     "value": {
-      "big": "5 of 8",
-      "what": "health ratios calculated, FY2025"
-     },
-     "charts": [
-      {
-       "kind": "bars",
-       "title": "Growth, margins and returns",
-       "note": "Per cent, from cited figures.",
-       "rows": [
-        {
-         "label": "Revenue growth",
-         "parts": [
-          {
-           "name": "revenue growth",
-           "value": 12.4,
-           "say": "12.4%"
-          }
-         ],
-         "total": "12.4%",
-         "mark": null
-        },
-        {
-         "label": "Net profit margin",
-         "parts": [
-          {
-           "name": "net profit margin",
-           "value": 10.8,
-           "say": "10.8%"
-          }
-         ],
-         "total": "10.8%",
-         "mark": null
-        },
-        {
-         "label": "Return on assets",
-         "parts": [
-          {
-           "name": "return on assets",
-           "value": 10.8,
-           "say": "10.8%"
-          }
-         ],
-         "total": "10.8%",
-         "mark": null
-        }
-       ]
-      },
-      {
-       "kind": "bars",
-       "title": "Liquidity and gearing",
-       "note": "Times, from cited figures.",
-       "rows": [
-        {
-         "label": "Current ratio",
-         "parts": [
-          {
-           "name": "current ratio",
-           "value": 1.05,
-           "say": "1.05x"
-          }
-         ],
-         "total": "1.05x",
-         "mark": null
-        }
-       ]
-      }
-     ],
-     "sentence": "AMAZON business health for FY2025, from 9 cited figures: revenue growth 12.4%; net profit margin 10.8%; current ratio 1.05x; return on assets 10.8%; free cash flow USD 7,695 mn. Not calculated, because figures are not read or not reported: EBITDA margin, debt to equity, return on equity.",
-     "gate": "ALLOWED",
-     "gateReasons": [],
-     "weak": [
-      {
-       "title": "Some ratios could not be calculated",
-       "detail": "3 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); debt to equity (not read: total debt (31 Dec 2025), total equity (31 Dec 2025)); return on equity (not read: equity attributable to owners (31 Dec 2024, 31 Dec 2025)). They are left blank, not estimated."
-      }
-     ],
-     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
-     "hasLimit": false,
-     "inputs": [
-      {
-       "label": "total net sales",
-       "value": "716,924 USD_MN",
-       "when": "FY2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 48,
-       "quote": "Total net sales 574,785 637,959 716,924",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=48"
-      },
-      {
-       "label": "total net sales",
-       "value": "637,959 USD_MN",
-       "when": "FY2024",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 48,
-       "quote": "Total net sales 574,785 637,959 716,924",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=48"
-      },
-      {
-       "label": "net income",
-       "value": "77,670 USD_MN",
-       "when": "FY2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 47,
-       "quote": "Net income 30,425 59,248 77,670",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
-      },
-      {
-       "label": "total current assets",
-       "value": "229,083 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 50,
-       "quote": "Total current assets 190,867 229,083",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
-      },
-      {
-       "label": "total current liabilities",
-       "value": "218,005 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 50,
-       "quote": "Total current liabilities 179,431 218,005",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
-      },
-      {
-       "label": "total assets",
-       "value": "624,894 USD_MN",
-       "when": "FY2024",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 50,
-       "quote": "Total assets $ 624,894 $ 818,042",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
-      },
-      {
-       "label": "total assets",
-       "value": "818,042 USD_MN",
-       "when": "31 Dec 2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 50,
-       "quote": "Total assets $ 624,894 $ 818,042",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
-      },
-      {
-       "label": "net cash from operating activities",
-       "value": "139,514 USD_MN",
-       "when": "FY2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 47,
-       "quote": "Net cash provided by (used in) operating activities 84,946 115,877 139,514",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
-      },
-      {
-       "label": "purchases of property and equipment",
-       "value": "-131,819 USD_MN",
-       "when": "FY2025",
-       "doc": "amazon-annual-report-2025.pdf",
-       "page": 47,
-       "quote": "Purchases of property and equipment (52,729) (82,999) (131,819)",
-       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
-      }
-     ]
-    }
-   ],
-   "refusals": [
-    {
-     "id": "bank-capital-rebuild",
-     "question": "Do this bank's published capital ratios follow from its own components?",
-     "text": "cannot answer for AMAZON: no agent has read CET1 capital (31 Dec 2025), Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025), credit risk-weighted assets (31 Dec 2025), market risk-weighted assets (31 Dec 2025), operational risk-weighted assets (31 Dec 2025).",
-     "neverRead": true
-    },
-    {
-     "id": "bank-capital-headroom",
-     "question": "How much room does this bank have above the regulator's floors?",
-     "text": "cannot answer for AMAZON: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
-     "neverRead": true
-    },
-    {
-     "id": "bank-capital-change",
-     "question": "Why did this bank's capital ratio move?",
-     "text": "cannot explain a change for AMAZON: that needs a full capital stack at two balance sheet dates, and no two of the 3 dates in evidence (31 Dec 2025, 31 Dec 2024, 31 Dec 2023) both carry one. The newest gap: cannot answer for AMAZON: no agent has read CET1 capital (31 Dec 2024), Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
-     "neverRead": true
-    },
-    {
-     "id": "bank-review",
-     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
-     "text": "no bank review for AMAZON: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
-     "neverRead": false
-    },
-    {
-     "id": "market-multiples",
-     "question": "What does the market pay for this company?",
-     "text": "cannot say what the market pays for AMAZON: no share price or market value has been read. Read the price from a results presentation or exchange page.",
-     "neverRead": false
-    }
-   ],
-   "forecasts": [],
-   "documents": [
-    {
-     "doc": "amazon-annual-report-2025.pdf",
-     "facts": 187,
-     "pages": [
-      47,
-      48,
-      50,
-      69
-     ]
-    }
-   ],
-   "disagreements": 0,
-   "bilingual": null,
-   "pagesSpent": 4
-  },
-  {
-   "id": "apple",
-   "name": "APPLE",
-   "latest": "",
-   "answers": [
-    {
-     "id": "corporate-leverage",
-     "question": "How leveraged is this company, on each defensible basis?",
-     "value": {
-      "big": "0.43x",
-      "what": "net debt to EBITDA"
-     },
-     "charts": [
-      {
-       "kind": "bars",
-       "title": "One choice moves the answer",
-       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
-       "rows": [
-        {
-         "label": "Notes counted as debt",
-         "parts": [
-          {
-           "name": "Net debt to EBITDA",
-           "value": 0.43,
-           "say": "0.43x"
-          }
-         ],
-         "total": "0.43x",
-         "mark": null
-        }
-       ]
-      },
-      {
-       "kind": "bars",
-       "title": "What goes into it",
-       "note": "USD billion, as cited below.",
-       "rows": [
-        {
-         "label": "Commercial paper",
-         "parts": [
-          {
-           "name": "FY2025",
-           "value": 8.0,
-           "say": "8.0"
-          }
-         ],
-         "total": "8.0",
-         "mark": null
-        },
-        {
-         "label": "Term debt current",
-         "parts": [
-          {
-           "name": "FY2025",
-           "value": 12.4,
-           "say": "12.4"
-          }
-         ],
-         "total": "12.4",
-         "mark": null
-        },
-        {
-         "label": "Term debt non current",
-         "parts": [
-          {
-           "name": "FY2025",
-           "value": 78.3,
-           "say": "78.3"
-          }
-         ],
-         "total": "78.3",
-         "mark": null
-        },
-        {
-         "label": "Cash and cash equivalents",
-         "parts": [
-          {
-           "name": "FY2025",
-           "value": 35.9,
-           "say": "35.9"
-          }
-         ],
-         "total": "35.9",
-         "mark": null
-        },
-        {
-         "label": "Operating income",
-         "parts": [
-          {
-           "name": "FY2025",
-           "value": 133.1,
-           "say": "133.1"
-          }
-         ],
-         "total": "133.1",
-         "mark": null
-        },
-        {
-         "label": "Depreciation and amortization",
-         "parts": [
-          {
-           "name": "FY2025",
-           "value": 11.7,
-           "say": "11.7"
-          }
-         ],
-         "total": "11.7",
-         "mark": null
-        }
-       ]
-      }
-     ],
-     "sentence": "APPLE net debt to EBITDA is 0.43x on the accounting basis, from 6 cited figures.",
-     "gate": "ALLOWED",
-     "gateReasons": [],
-     "weak": [],
-     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
-     "hasLimit": false,
-     "inputs": [
-      {
-       "label": "commercial paper",
-       "value": "7,979 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Commercial paper 7,979 9,967",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "term debt current",
-       "value": "12,350 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Term debt 12,350 10,912",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "term debt non current",
-       "value": "78,328 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Term debt 78,328 85,750",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "cash and cash equivalents",
-       "value": "35,934 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Cash and cash equivalents $ 35,934 $ 29,943",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "operating income",
-       "value": "133,050 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 32,
-       "quote": "Operating income 133,050 123,216 114,301",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
-      },
-      {
-       "label": "depreciation and amortization",
-       "value": "11,698 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 36,
-       "quote": "Depreciation and amortization 11,698 11,445 11,519",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=36"
-      }
-     ]
-    },
-    {
-     "id": "business-health",
-     "question": "How healthy is this business, on the standard ratios?",
-     "value": {
-      "big": "7 of 8",
-      "what": "health ratios calculated, FY2025"
-     },
-     "charts": [
-      {
-       "kind": "bars",
-       "title": "Growth, margins and returns",
-       "note": "Per cent, from cited figures.",
-       "rows": [
-        {
-         "label": "Revenue growth",
-         "parts": [
-          {
-           "name": "revenue growth",
-           "value": 6.4,
-           "say": "6.4%"
-          }
-         ],
-         "total": "6.4%",
-         "mark": null
-        },
-        {
-         "label": "Net profit margin",
-         "parts": [
-          {
-           "name": "net profit margin",
-           "value": 26.9,
-           "say": "26.9%"
-          }
-         ],
-         "total": "26.9%",
-         "mark": null
-        },
-        {
-         "label": "Return on equity",
-         "parts": [
-          {
-           "name": "return on equity",
-           "value": 171.4,
-           "say": "171.4%"
-          }
-         ],
-         "total": "171.4%",
-         "mark": null
-        },
-        {
-         "label": "Return on assets",
-         "parts": [
-          {
-           "name": "return on assets",
-           "value": 30.9,
-           "say": "30.9%"
-          }
-         ],
-         "total": "30.9%",
-         "mark": null
-        }
-       ]
-      },
-      {
-       "kind": "bars",
-       "title": "Liquidity and gearing",
-       "note": "Times, from cited figures.",
-       "rows": [
-        {
-         "label": "Current ratio",
-         "parts": [
-          {
-           "name": "current ratio",
-           "value": 0.89,
-           "say": "0.89x"
-          }
-         ],
-         "total": "0.89x",
-         "mark": null
-        },
-        {
-         "label": "Debt to equity",
-         "parts": [
-          {
-           "name": "debt to equity",
-           "value": 1.34,
-           "say": "1.34x"
-          }
-         ],
-         "total": "1.34x",
-         "mark": null
-        }
-       ]
-      }
-     ],
-     "sentence": "APPLE business health for FY2025, from 14 cited figures: revenue growth 6.4%; net profit margin 26.9%; current ratio 0.89x; debt to equity 1.34x (debt added up from its parts); return on equity 171.4%; return on assets 30.9%; free cash flow USD 98,767 mn. Not calculated, because figures are not read or not reported: EBITDA margin.",
-     "gate": "ALLOWED",
-     "gateReasons": [],
-     "weak": [
-      {
-       "title": "Some ratios could not be calculated",
-       "detail": "1 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently). They are left blank, not estimated."
-      }
-     ],
-     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
-     "hasLimit": false,
-     "inputs": [
-      {
-       "label": "total net sales",
-       "value": "416,161 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 32,
-       "quote": "Total net sales 416,161 391,035 383,285",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
-      },
-      {
-       "label": "total net sales",
-       "value": "391,035 USD_MN",
-       "when": "FY2024",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 32,
-       "quote": "Total net sales 416,161 391,035 383,285",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
-      },
-      {
-       "label": "net income",
-       "value": "112,010 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 32,
-       "quote": "Net income $ 112,010 $ 93,736 $ 96,995",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
-      },
-      {
-       "label": "total current assets",
-       "value": "147,957 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Total current assets 147,957 152,987",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "total current liabilities",
-       "value": "165,631 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Total current liabilities 165,631 176,392",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "commercial paper",
-       "value": "7,979 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Commercial paper 7,979 9,967",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "term debt current",
-       "value": "12,350 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Term debt 12,350 10,912",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "term debt non current",
-       "value": "78,328 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Term debt 78,328 85,750",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "total shareholders equity",
-       "value": "73,733 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Total shareholders’ equity 73,733 56,950",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "total shareholders equity",
-       "value": "56,950 USD_MN",
-       "when": "FY2024",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Total shareholders’ equity 73,733 56,950",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "total assets",
-       "value": "364,980 USD_MN",
-       "when": "FY2024",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Total assets $ 359,241 $ 364,980",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "total assets",
-       "value": "359,241 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 34,
-       "quote": "Total assets $ 359,241 $ 364,980",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
-      },
-      {
-       "label": "cash generated by operating activities",
-       "value": "111,482 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 36,
-       "quote": "Cash generated by operating activities 111,482 118,254 110,543",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=36"
-      },
-      {
-       "label": "payments for property plant and equipment",
-       "value": "-12,715 USD_MN",
-       "when": "FY2025",
-       "doc": "apple-10k-fy2025.pdf",
-       "page": 36,
-       "quote": "Payments for acquisition of property, plant and equipment (12,715) (9,447) (10,959)",
-       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=36"
-      }
-     ]
-    }
-   ],
-   "refusals": [
-    {
-     "id": "bank-capital-rebuild",
-     "question": "Do this bank's published capital ratios follow from its own components?",
-     "text": "cannot answer for APPLE: no balance sheet date is in evidence.",
-     "neverRead": false
-    },
-    {
-     "id": "bank-capital-headroom",
-     "question": "How much room does this bank have above the regulator's floors?",
-     "text": "cannot answer for APPLE: no balance sheet date is in evidence.",
-     "neverRead": false
-    },
-    {
-     "id": "bank-capital-change",
-     "question": "Why did this bank's capital ratio move?",
-     "text": "cannot explain a change for APPLE: that needs two balance sheet dates in evidence and there are none.",
-     "neverRead": false
-    },
-    {
-     "id": "bank-review",
-     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
-     "text": "no bank review for APPLE: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
-     "neverRead": false
-    },
-    {
-     "id": "market-multiples",
-     "question": "What does the market pay for this company?",
-     "text": "cannot say what the market pays for APPLE: no share price or market value has been read. Read the price from a results presentation or exchange page.",
-     "neverRead": false
-    }
-   ],
-   "forecasts": [],
-   "documents": [
-    {
-     "doc": "apple-10k-fy2025.pdf",
-     "facts": 164,
-     "pages": [
-      32,
-      34,
-      36
-     ]
-    }
-   ],
-   "disagreements": 0,
-   "bilingual": null,
-   "pagesSpent": 3
-  },
-  {
    "id": "cbd",
    "name": "CBD",
+   "group": "UAE & GCC",
+   "listing": "UAE",
    "latest": "30 Jun 2026",
    "answers": [
     {
@@ -3479,6 +2310,8 @@ const SANAD = {
   {
    "id": "dib",
    "name": "Dubai Islamic Bank",
+   "group": "UAE & GCC",
+   "listing": "UAE",
    "latest": "31 Dec 2025",
    "answers": [
     {
@@ -4235,6 +3068,8 @@ const SANAD = {
   {
    "id": "enbd",
    "name": "Emirates NBD",
+   "group": "UAE & GCC",
+   "listing": "UAE",
    "latest": "30 Sep 2026",
    "answers": [
     {
@@ -4630,6 +3465,8 @@ const SANAD = {
   {
    "id": "gfh",
    "name": "GFH",
+   "group": "UAE & GCC",
+   "listing": "Bahrain (DFM-listed)",
    "latest": "31 Dec 2025",
    "answers": [
     {
@@ -4742,8 +3579,1193 @@ const SANAD = {
    "pagesSpent": 1
   },
   {
+   "id": "alphabet",
+   "name": "ALPHABET",
+   "group": "Global holdings",
+   "listing": "United States",
+   "latest": "31 Dec 2025",
+   "answers": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "value": {
+      "big": "0.11x",
+      "what": "net debt to EBITDA"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "One choice moves the answer",
+       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
+       "rows": [
+        {
+         "label": "Notes counted as debt",
+         "parts": [
+          {
+           "name": "Net debt to EBITDA",
+           "value": 0.11,
+           "say": "0.11x"
+          }
+         ],
+         "total": "0.11x",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "What goes into it",
+       "note": "USD billion, as cited below.",
+       "rows": [
+        {
+         "label": "Long term debt",
+         "parts": [
+          {
+           "name": "31 Dec 2025",
+           "value": 46.5,
+           "say": "46.5"
+          }
+         ],
+         "total": "46.5",
+         "mark": null
+        },
+        {
+         "label": "Cash and cash equivalents",
+         "parts": [
+          {
+           "name": "31 Dec 2025",
+           "value": 30.7,
+           "say": "30.7"
+          }
+         ],
+         "total": "30.7",
+         "mark": null
+        },
+        {
+         "label": "Income from operations",
+         "parts": [
+          {
+           "name": "FY2025",
+           "value": 129.0,
+           "say": "129.0"
+          }
+         ],
+         "total": "129.0",
+         "mark": null
+        },
+        {
+         "label": "Depreciation of property and equipment",
+         "parts": [
+          {
+           "name": "FY2025",
+           "value": 21.1,
+           "say": "21.1"
+          }
+         ],
+         "total": "21.1",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "ALPHABET net debt to EBITDA is 0.11x on the accounting basis, from 4 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "long term debt",
+       "value": "46,547 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Long-term debt 10,883 46,547",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "cash and cash equivalents",
+       "value": "30,708 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Cash and cash equivalents $ 23,466 $ 30,708",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "income from operations",
+       "value": "129,039 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 50,
+       "quote": "Income from operations 84,293 112,390 129,039",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
+      },
+      {
+       "label": "depreciation of property and equipment",
+       "value": "21,136 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 53,
+       "quote": "Depreciation of property and equipment 11,946 15,311 21,136",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=53"
+      }
+     ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "5 of 8",
+      "what": "health ratios calculated, FY2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Revenue growth",
+         "parts": [
+          {
+           "name": "revenue growth",
+           "value": 15.1,
+           "say": "15.1%"
+          }
+         ],
+         "total": "15.1%",
+         "mark": null
+        },
+        {
+         "label": "Net profit margin",
+         "parts": [
+          {
+           "name": "net profit margin",
+           "value": 32.8,
+           "say": "32.8%"
+          }
+         ],
+         "total": "32.8%",
+         "mark": null
+        },
+        {
+         "label": "Return on assets",
+         "parts": [
+          {
+           "name": "return on assets",
+           "value": 25.3,
+           "say": "25.3%"
+          }
+         ],
+         "total": "25.3%",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "Liquidity and gearing",
+       "note": "Times, from cited figures.",
+       "rows": [
+        {
+         "label": "Current ratio",
+         "parts": [
+          {
+           "name": "current ratio",
+           "value": 2.01,
+           "say": "2.01x"
+          }
+         ],
+         "total": "2.01x",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "ALPHABET business health for FY2025, from 9 cited figures: revenue growth 15.1%; net profit margin 32.8%; current ratio 2.01x; return on assets 25.3%; free cash flow USD 73,266 mn. Not calculated, because figures are not read or not reported: EBITDA margin, debt to equity, return on equity.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Some ratios could not be calculated",
+       "detail": "3 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); debt to equity (not read: total debt (31 Dec 2025), total equity (31 Dec 2025)); return on equity (not read: equity attributable to owners (31 Dec 2024, 31 Dec 2025)). They are left blank, not estimated."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "revenues",
+       "value": "402,836 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 50,
+       "quote": "Revenues $ 307,394 $ 350,018 $ 402,836",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
+      },
+      {
+       "label": "revenues",
+       "value": "350,018 USD_MN",
+       "when": "FY2024",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 50,
+       "quote": "Revenues $ 307,394 $ 350,018 $ 402,836",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
+      },
+      {
+       "label": "net income",
+       "value": "132,170 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 50,
+       "quote": "Net income $ 73,795 $ 100,118 $ 132,170",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=50"
+      },
+      {
+       "label": "total current assets",
+       "value": "206,038 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Total current assets 163,711 206,038",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "total current liabilities",
+       "value": "102,745 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Total current liabilities 89,122 102,745",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "total assets",
+       "value": "450,256 USD_MN",
+       "when": "31 Dec 2024",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Total assets $ 450,256 $ 595,281",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "total assets",
+       "value": "595,281 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 49,
+       "quote": "Total assets $ 450,256 $ 595,281",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=49"
+      },
+      {
+       "label": "net cash provided by operating activities",
+       "value": "164,713 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 53,
+       "quote": "Net cash provided by operating activities 101,746 125,299 164,713",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=53"
+      },
+      {
+       "label": "purchases of property and equipment",
+       "value": "-91,447 USD_MN",
+       "when": "FY2025",
+       "doc": "alphabet-10k-2025.pdf",
+       "page": 53,
+       "quote": "Purchases of property and equipment (32,251) (52,535) (91,447)",
+       "href": "../data/filings/alphabet/alphabet-10k-2025.pdf#page=53"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for ALPHABET: no agent has read CET1 capital (31 Dec 2025), Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025), credit risk-weighted assets (31 Dec 2025), market risk-weighted assets (31 Dec 2025), operational risk-weighted assets (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for ALPHABET: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for ALPHABET: that needs a full capital stack at two balance sheet dates, and no two of the 2 dates in evidence (31 Dec 2025, 31 Dec 2024) both carry one. The newest gap: cannot answer for ALPHABET: no agent has read CET1 capital (31 Dec 2024), Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "text": "no bank review for ALPHABET: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
+     "neverRead": false
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for ALPHABET: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "alphabet-10k-2025.pdf",
+     "facts": 154,
+     "pages": [
+      49,
+      50,
+      53
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 3
+  },
+  {
+   "id": "amazon",
+   "name": "AMAZON",
+   "group": "Global holdings",
+   "listing": "United States",
+   "latest": "31 Dec 2025",
+   "answers": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "value": {
+      "big": "-0.13x",
+      "what": "net debt to EBITDA"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "One choice moves the answer",
+       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
+       "rows": [
+        {
+         "label": "Notes counted as debt",
+         "parts": [
+          {
+           "name": "Net debt to EBITDA",
+           "value": -0.13,
+           "say": "-0.13x"
+          }
+         ],
+         "total": "-0.13x",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "What goes into it",
+       "note": "USD billion, as cited below.",
+       "rows": [
+        {
+         "label": "Current portion of long term debt",
+         "parts": [
+          {
+           "name": "31 Dec 2025",
+           "value": -2.7,
+           "say": "-2.7"
+          }
+         ],
+         "total": "-2.7",
+         "mark": null
+        },
+        {
+         "label": "Long term debt",
+         "parts": [
+          {
+           "name": "31 Dec 2025",
+           "value": 65.6,
+           "say": "65.6"
+          }
+         ],
+         "total": "65.6",
+         "mark": null
+        },
+        {
+         "label": "Cash and cash equivalents",
+         "parts": [
+          {
+           "name": "31 Dec 2025",
+           "value": 86.8,
+           "say": "86.8"
+          }
+         ],
+         "total": "86.8",
+         "mark": null
+        },
+        {
+         "label": "Operating income",
+         "parts": [
+          {
+           "name": "FY2025",
+           "value": 80.0,
+           "say": "80.0"
+          }
+         ],
+         "total": "80.0",
+         "mark": null
+        },
+        {
+         "label": "Depreciation and amortization",
+         "parts": [
+          {
+           "name": "FY2025",
+           "value": 65.8,
+           "say": "65.8"
+          }
+         ],
+         "total": "65.8",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "AMAZON net debt to EBITDA is -0.13x on the accounting basis, from 5 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "current portion of long term debt",
+       "value": "-2,748 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 69,
+       "quote": "Less: current portion of long-term debt (5,017) (2,748)",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=69"
+      },
+      {
+       "label": "long term debt",
+       "value": "65,648 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Long-term debt 52,623 65,648",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "cash and cash equivalents",
+       "value": "86,810 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Cash and cash equivalents $ 78,779 $ 86,810",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "operating income",
+       "value": "79,975 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 48,
+       "quote": "Operating income 36,852 68,593 79,975",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=48"
+      },
+      {
+       "label": "depreciation and amortization",
+       "value": "65,756 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 47,
+       "quote": "operating lease assets, and other 48,663 52,795 65,756",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
+      }
+     ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "5 of 8",
+      "what": "health ratios calculated, FY2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Revenue growth",
+         "parts": [
+          {
+           "name": "revenue growth",
+           "value": 12.4,
+           "say": "12.4%"
+          }
+         ],
+         "total": "12.4%",
+         "mark": null
+        },
+        {
+         "label": "Net profit margin",
+         "parts": [
+          {
+           "name": "net profit margin",
+           "value": 10.8,
+           "say": "10.8%"
+          }
+         ],
+         "total": "10.8%",
+         "mark": null
+        },
+        {
+         "label": "Return on assets",
+         "parts": [
+          {
+           "name": "return on assets",
+           "value": 10.8,
+           "say": "10.8%"
+          }
+         ],
+         "total": "10.8%",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "Liquidity and gearing",
+       "note": "Times, from cited figures.",
+       "rows": [
+        {
+         "label": "Current ratio",
+         "parts": [
+          {
+           "name": "current ratio",
+           "value": 1.05,
+           "say": "1.05x"
+          }
+         ],
+         "total": "1.05x",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "AMAZON business health for FY2025, from 9 cited figures: revenue growth 12.4%; net profit margin 10.8%; current ratio 1.05x; return on assets 10.8%; free cash flow USD 7,695 mn. Not calculated, because figures are not read or not reported: EBITDA margin, debt to equity, return on equity.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Some ratios could not be calculated",
+       "detail": "3 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently); debt to equity (not read: total debt (31 Dec 2025), total equity (31 Dec 2025)); return on equity (not read: equity attributable to owners (31 Dec 2024, 31 Dec 2025)). They are left blank, not estimated."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "total net sales",
+       "value": "716,924 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 48,
+       "quote": "Total net sales 574,785 637,959 716,924",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=48"
+      },
+      {
+       "label": "total net sales",
+       "value": "637,959 USD_MN",
+       "when": "FY2024",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 48,
+       "quote": "Total net sales 574,785 637,959 716,924",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=48"
+      },
+      {
+       "label": "net income",
+       "value": "77,670 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 47,
+       "quote": "Net income 30,425 59,248 77,670",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
+      },
+      {
+       "label": "total current assets",
+       "value": "229,083 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Total current assets 190,867 229,083",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "total current liabilities",
+       "value": "218,005 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Total current liabilities 179,431 218,005",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "total assets",
+       "value": "624,894 USD_MN",
+       "when": "FY2024",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Total assets $ 624,894 $ 818,042",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "total assets",
+       "value": "818,042 USD_MN",
+       "when": "31 Dec 2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 50,
+       "quote": "Total assets $ 624,894 $ 818,042",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=50"
+      },
+      {
+       "label": "net cash from operating activities",
+       "value": "139,514 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 47,
+       "quote": "Net cash provided by (used in) operating activities 84,946 115,877 139,514",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
+      },
+      {
+       "label": "purchases of property and equipment",
+       "value": "-131,819 USD_MN",
+       "when": "FY2025",
+       "doc": "amazon-annual-report-2025.pdf",
+       "page": 47,
+       "quote": "Purchases of property and equipment (52,729) (82,999) (131,819)",
+       "href": "../data/filings/amazon/amazon-annual-report-2025.pdf#page=47"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for AMAZON: no agent has read CET1 capital (31 Dec 2025), Additional Tier 1 capital (31 Dec 2025), Tier 2 capital (31 Dec 2025), credit risk-weighted assets (31 Dec 2025), market risk-weighted assets (31 Dec 2025), operational risk-weighted assets (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for AMAZON: no agent has read CBUAE minimum CET1 ratio (31 Dec 2025), CBUAE minimum Tier 1 ratio (31 Dec 2025), CBUAE minimum total capital ratio (31 Dec 2025).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for AMAZON: that needs a full capital stack at two balance sheet dates, and no two of the 3 dates in evidence (31 Dec 2025, 31 Dec 2024, 31 Dec 2023) both carry one. The newest gap: cannot answer for AMAZON: no agent has read CET1 capital (31 Dec 2024), Additional Tier 1 capital (31 Dec 2024), Tier 2 capital (31 Dec 2024), credit risk-weighted assets (31 Dec 2024), market risk-weighted assets (31 Dec 2024), operational risk-weighted assets (31 Dec 2024).",
+     "neverRead": true
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "text": "no bank review for AMAZON: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
+     "neverRead": false
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for AMAZON: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "amazon-annual-report-2025.pdf",
+     "facts": 187,
+     "pages": [
+      47,
+      48,
+      50,
+      69
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 4
+  },
+  {
+   "id": "apple",
+   "name": "APPLE",
+   "group": "Global holdings",
+   "listing": "United States",
+   "latest": "",
+   "answers": [
+    {
+     "id": "corporate-leverage",
+     "question": "How leveraged is this company, on each defensible basis?",
+     "value": {
+      "big": "0.43x",
+      "what": "net debt to EBITDA"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "One choice moves the answer",
+       "note": "Net debt to EBITDA, by how the hybrid notes are treated.",
+       "rows": [
+        {
+         "label": "Notes counted as debt",
+         "parts": [
+          {
+           "name": "Net debt to EBITDA",
+           "value": 0.43,
+           "say": "0.43x"
+          }
+         ],
+         "total": "0.43x",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "What goes into it",
+       "note": "USD billion, as cited below.",
+       "rows": [
+        {
+         "label": "Commercial paper",
+         "parts": [
+          {
+           "name": "FY2025",
+           "value": 8.0,
+           "say": "8.0"
+          }
+         ],
+         "total": "8.0",
+         "mark": null
+        },
+        {
+         "label": "Term debt current",
+         "parts": [
+          {
+           "name": "FY2025",
+           "value": 12.4,
+           "say": "12.4"
+          }
+         ],
+         "total": "12.4",
+         "mark": null
+        },
+        {
+         "label": "Term debt non current",
+         "parts": [
+          {
+           "name": "FY2025",
+           "value": 78.3,
+           "say": "78.3"
+          }
+         ],
+         "total": "78.3",
+         "mark": null
+        },
+        {
+         "label": "Cash and cash equivalents",
+         "parts": [
+          {
+           "name": "FY2025",
+           "value": 35.9,
+           "say": "35.9"
+          }
+         ],
+         "total": "35.9",
+         "mark": null
+        },
+        {
+         "label": "Operating income",
+         "parts": [
+          {
+           "name": "FY2025",
+           "value": 133.1,
+           "say": "133.1"
+          }
+         ],
+         "total": "133.1",
+         "mark": null
+        },
+        {
+         "label": "Depreciation and amortization",
+         "parts": [
+          {
+           "name": "FY2025",
+           "value": 11.7,
+           "say": "11.7"
+          }
+         ],
+         "total": "11.7",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "APPLE net debt to EBITDA is 0.43x on the accounting basis, from 6 cited figures.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "commercial paper",
+       "value": "7,979 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Commercial paper 7,979 9,967",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "term debt current",
+       "value": "12,350 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Term debt 12,350 10,912",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "term debt non current",
+       "value": "78,328 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Term debt 78,328 85,750",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "cash and cash equivalents",
+       "value": "35,934 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Cash and cash equivalents $ 35,934 $ 29,943",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "operating income",
+       "value": "133,050 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 32,
+       "quote": "Operating income 133,050 123,216 114,301",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
+      },
+      {
+       "label": "depreciation and amortization",
+       "value": "11,698 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 36,
+       "quote": "Depreciation and amortization 11,698 11,445 11,519",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=36"
+      }
+     ]
+    },
+    {
+     "id": "business-health",
+     "question": "How healthy is this business, on the standard ratios?",
+     "value": {
+      "big": "7 of 8",
+      "what": "health ratios calculated, FY2025"
+     },
+     "charts": [
+      {
+       "kind": "bars",
+       "title": "Growth, margins and returns",
+       "note": "Per cent, from cited figures.",
+       "rows": [
+        {
+         "label": "Revenue growth",
+         "parts": [
+          {
+           "name": "revenue growth",
+           "value": 6.4,
+           "say": "6.4%"
+          }
+         ],
+         "total": "6.4%",
+         "mark": null
+        },
+        {
+         "label": "Net profit margin",
+         "parts": [
+          {
+           "name": "net profit margin",
+           "value": 26.9,
+           "say": "26.9%"
+          }
+         ],
+         "total": "26.9%",
+         "mark": null
+        },
+        {
+         "label": "Return on equity",
+         "parts": [
+          {
+           "name": "return on equity",
+           "value": 171.4,
+           "say": "171.4%"
+          }
+         ],
+         "total": "171.4%",
+         "mark": null
+        },
+        {
+         "label": "Return on assets",
+         "parts": [
+          {
+           "name": "return on assets",
+           "value": 30.9,
+           "say": "30.9%"
+          }
+         ],
+         "total": "30.9%",
+         "mark": null
+        }
+       ]
+      },
+      {
+       "kind": "bars",
+       "title": "Liquidity and gearing",
+       "note": "Times, from cited figures.",
+       "rows": [
+        {
+         "label": "Current ratio",
+         "parts": [
+          {
+           "name": "current ratio",
+           "value": 0.89,
+           "say": "0.89x"
+          }
+         ],
+         "total": "0.89x",
+         "mark": null
+        },
+        {
+         "label": "Debt to equity",
+         "parts": [
+          {
+           "name": "debt to equity",
+           "value": 1.34,
+           "say": "1.34x"
+          }
+         ],
+         "total": "1.34x",
+         "mark": null
+        }
+       ]
+      }
+     ],
+     "sentence": "APPLE business health for FY2025, from 14 cited figures: revenue growth 6.4%; net profit margin 26.9%; current ratio 0.89x; debt to equity 1.34x (debt added up from its parts); return on equity 171.4%; return on assets 30.9%; free cash flow USD 98,767 mn. Not calculated, because figures are not read or not reported: EBITDA margin.",
+     "gate": "ALLOWED",
+     "gateReasons": [],
+     "weak": [
+      {
+       "title": "Some ratios could not be calculated",
+       "detail": "1 of 8 lines have no value: EBITDA margin (the company reports no EBITDA, and SANAD does not build one: each company defines it differently). They are left blank, not estimated."
+      }
+     ],
+     "break": "No limit for this figure has been read from a filing, so SANAD does not state a break point.",
+     "hasLimit": false,
+     "inputs": [
+      {
+       "label": "total net sales",
+       "value": "416,161 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 32,
+       "quote": "Total net sales 416,161 391,035 383,285",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
+      },
+      {
+       "label": "total net sales",
+       "value": "391,035 USD_MN",
+       "when": "FY2024",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 32,
+       "quote": "Total net sales 416,161 391,035 383,285",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
+      },
+      {
+       "label": "net income",
+       "value": "112,010 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 32,
+       "quote": "Net income $ 112,010 $ 93,736 $ 96,995",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=32"
+      },
+      {
+       "label": "total current assets",
+       "value": "147,957 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total current assets 147,957 152,987",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "total current liabilities",
+       "value": "165,631 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total current liabilities 165,631 176,392",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "commercial paper",
+       "value": "7,979 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Commercial paper 7,979 9,967",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "term debt current",
+       "value": "12,350 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Term debt 12,350 10,912",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "term debt non current",
+       "value": "78,328 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Term debt 78,328 85,750",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "total shareholders equity",
+       "value": "73,733 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total shareholders’ equity 73,733 56,950",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "total shareholders equity",
+       "value": "56,950 USD_MN",
+       "when": "FY2024",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total shareholders’ equity 73,733 56,950",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "total assets",
+       "value": "364,980 USD_MN",
+       "when": "FY2024",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total assets $ 359,241 $ 364,980",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "total assets",
+       "value": "359,241 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 34,
+       "quote": "Total assets $ 359,241 $ 364,980",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=34"
+      },
+      {
+       "label": "cash generated by operating activities",
+       "value": "111,482 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 36,
+       "quote": "Cash generated by operating activities 111,482 118,254 110,543",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=36"
+      },
+      {
+       "label": "payments for property plant and equipment",
+       "value": "-12,715 USD_MN",
+       "when": "FY2025",
+       "doc": "apple-10k-fy2025.pdf",
+       "page": 36,
+       "quote": "Payments for acquisition of property, plant and equipment (12,715) (9,447) (10,959)",
+       "href": "../data/filings/apple/apple-10k-fy2025.pdf#page=36"
+      }
+     ]
+    }
+   ],
+   "refusals": [
+    {
+     "id": "bank-capital-rebuild",
+     "question": "Do this bank's published capital ratios follow from its own components?",
+     "text": "cannot answer for APPLE: no balance sheet date is in evidence.",
+     "neverRead": false
+    },
+    {
+     "id": "bank-capital-headroom",
+     "question": "How much room does this bank have above the regulator's floors?",
+     "text": "cannot answer for APPLE: no balance sheet date is in evidence.",
+     "neverRead": false
+    },
+    {
+     "id": "bank-capital-change",
+     "question": "Why did this bank's capital ratio move?",
+     "text": "cannot explain a change for APPLE: that needs two balance sheet dates in evidence and there are none.",
+     "neverRead": false
+    },
+    {
+     "id": "bank-review",
+     "question": "How does this bank stand on profitability, capital, asset quality and liquidity?",
+     "text": "no bank review for APPLE: no regulatory capital figure has been read, so nothing in evidence says it is a bank.",
+     "neverRead": false
+    },
+    {
+     "id": "market-multiples",
+     "question": "What does the market pay for this company?",
+     "text": "cannot say what the market pays for APPLE: no share price or market value has been read. Read the price from a results presentation or exchange page.",
+     "neverRead": false
+    }
+   ],
+   "forecasts": [],
+   "documents": [
+    {
+     "doc": "apple-10k-fy2025.pdf",
+     "facts": 164,
+     "pages": [
+      32,
+      34,
+      36
+     ]
+    }
+   ],
+   "disagreements": 0,
+   "bilingual": null,
+   "pagesSpent": 3
+  },
+  {
    "id": "microsoft",
    "name": "MICROSOFT",
+   "group": "Global holdings",
+   "listing": "United States",
    "latest": "30 Jun 2025",
    "answers": [
     {
@@ -5134,6 +5156,8 @@ const SANAD = {
   {
    "id": "nvidia",
    "name": "NVIDIA",
+   "group": "Global holdings",
+   "listing": "United States",
    "latest": "25 Jan 2026",
    "answers": [
     {
@@ -7243,10 +7267,13 @@ const appHref = id => SANAD.app ? `${SANAD.app}/companies?company=${encodeURICom
 const appLink = c => appHref(c.id) ? `<a class="btn ghost app-link" href="${appHref(c.id)}" target="_blank" rel="noopener" title="Profile, valuation and bank review on the app's Companies page">Full analysis in the app ↗</a>` : '';
 function drawCompanies(){
   const c = companyById(selCompany), el = $id('coBody');
-  $id('coPick').innerHTML = SANAD.companies.map(x =>
-    `<button class="chip${x.id === c.id ? ' on' : ''}" data-co="${x.id}">${esc(x.name)}</button>`).join('');
+  // Two groups: the UAE & GCC home market first, then Global holdings (own currency, never mixed with AED).
+  const groups = [...new Set(SANAD.companies.map(x => x.group || 'UAE & GCC'))];
+  $id('coPick').innerHTML = groups.map(g => `<span class="co-group">${esc(g)}</span>` + SANAD.companies
+    .filter(x => (x.group || 'UAE & GCC') === g).map(x =>
+    `<button class="chip${x.id === c.id ? ' on' : ''}" data-co="${x.id}">${esc(x.name)}</button>`).join('')).join('');
   $id('coPick').querySelectorAll('[data-co]').forEach(b => b.onclick = () => openCompany(b.dataset.co));
-  $id('coMeta').innerHTML = `latest balance sheet ${esc(c.latest)} · ${c.pagesSpent} pages read ${appLink(c)}`;
+  $id('coMeta').innerHTML = `${esc(c.group || 'UAE & GCC')}${c.listing ? ' · ' + esc(c.listing) : ''} · latest balance sheet ${esc(c.latest)} · ${c.pagesSpent} pages read ${appLink(c)}`;
   const gaps = c.refusals.filter(r => !r.neverRead), unfit = c.refusals.filter(r => r.neverRead);
   el.innerHTML = `<div class="cols">
     ${c.answers.map((a, n) => `<div class="card" data-an="${n}"><h4>${esc(askFor(c, a.id))}</h4>${answerHtml(c, a, true)}</div>`).join('')}

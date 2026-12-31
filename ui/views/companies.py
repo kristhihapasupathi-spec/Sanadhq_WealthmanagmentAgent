@@ -23,6 +23,7 @@ from sanad.agents.profile import DERIVED, DISPUTED, MISSING, NOT_APPLICABLE, com
 from sanad.agents.valuer import BLOCKED, PEER_COLUMNS, peers, valuation
 from sanad.calc import valuation as v
 from sanad.calc.money import in_millions
+from sanad import markets
 from sanad.labels import when
 from ui import data, theme
 from ui.components import confirm_decision, empty, header, html, metric, section, status, table
@@ -62,7 +63,11 @@ def render() -> None:
     # ?company=dib opens one company directly, so another page (or the office) can link to it.
     asked = st.query_params.get("company", "")
     default = subjects.index(asked) if asked in subjects else (subjects.index("aldar") if "aldar" in subjects else 0)
-    subject = st.selectbox("Company", subjects, index=default, format_func=data.name)
+    subjects = markets.ordered(subjects, data.name)
+    default = subjects.index(asked) if asked in subjects else (subjects.index("aldar") if "aldar" in subjects else 0)
+    subject = st.selectbox("Company", subjects, index=default, format_func=data.label,
+                           help="UAE and GCC companies first, then Global holdings: companies UAE clients often "
+                                "own through global portfolios, answered in their own currency, never mixed with dirhams.")
     st.query_params["company"] = subject
     store = data.store()
 
@@ -71,7 +76,7 @@ def render() -> None:
     val = _try(valuation, store, subject)
     is_bank = (profile.is_bank if profile else review is not None)
 
-    region = data.REGION.get(subject, "UAE")
+    region = f"{markets.group(subject)} · {markets.listing(subject)}"
     kind = "Bank" if is_bank else ("Property" if val and val.kind == "property" else "Company")
     html(f'<div class="note" style="margin:-.3rem 0 .8rem">{escape(kind)} · {escape(region)}'
          + (f' · years read: {", ".join(str(y) for y in profile.years)}' if profile else "")

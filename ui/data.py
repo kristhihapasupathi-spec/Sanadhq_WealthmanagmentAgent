@@ -35,8 +35,13 @@ MODEL = config.MODEL
 DEMO = config.DEMO
 
 NAMES = dict(ap.NAMES, aldar="Aldar Properties", gfh="GFH Financial Group")
-REGION = {"apple": "US", "microsoft": "US", "nvidia": "US", "amazon": "US", "alphabet": "US",
-          "gfh": "Bahrain (DFM-listed)"}
+from sanad import markets  # noqa: E402
+REGION = markets.LISTING
+
+
+def label(subject: str) -> str:
+    """'Apple · Global holdings', or just the name for the home market."""
+    return name(subject) + (f" · {markets.GLOBAL}" if markets.group(subject) == markets.GLOBAL else "")
 
 
 def name(subject: str) -> str:
