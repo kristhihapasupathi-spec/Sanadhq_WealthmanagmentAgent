@@ -635,10 +635,11 @@ ol.steps li{margin-bottom:5px}
   font-size:16px;font-weight:500;text-align:center;box-shadow:0 14px 50px rgba(0,0,0,.6)}
 #caption[hidden]{display:none}
 body.demo #saqr{display:none}
+#saqr{display:none !important}   /* the ask bar is retired: the office is a replay, not a chat */
 /* the suggestions float over the office; on a page of text they would cover it */
 body.alt #saqr-prompts{display:none}
 .agent-card .nm,.agent-card .ro{display:block}
-#officeStat{max-width:max(120px,calc(100% - 480px))}
+#officeStat{top:auto;bottom:var(--s2);left:50%;transform:translateX(-50%);max-width:min(640px,calc(100% - 32px))}
 @media(max-width:900px){
   #top{gap:var(--s1);padding:0 12px}
   #nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
@@ -7707,11 +7708,11 @@ function placeCamera(){
   camera.lookAt(camTarget);
   if (scene.fog){ scene.fog.near = camDist; scene.fog.far = camDist + 230; }     // the haze is beyond the building, however far back we stand
 }
-function flyTo(x, z, zoom, pol){
-  flight = {t:0, a:[camTarget.x, camTarget.y, camTarget.z, userZoom, camPol, camAz], b:[x, HOME.ty, z, zoom, pol, camAz + Math.atan2(Math.sin(HOME.az - camAz), Math.cos(HOME.az - camAz))]};
+function flyTo(x, z, zoom, pol, secs){
+  flight = {t:0, d:secs || 1.5, a:[camTarget.x, camTarget.y, camTarget.z, userZoom, camPol, camAz], b:[x, HOME.ty, z, zoom, pol, camAz + Math.atan2(Math.sin(HOME.az - camAz), Math.cos(HOME.az - camAz))]};
 }
 function fly(dt){
-  if (!flight) return; flight.t = Math.min(1, flight.t + dt / 1.5);
+  if (!flight) return; flight.t = Math.min(1, flight.t + dt / flight.d);
   const k = flight.t * flight.t * (3 - 2 * flight.t), v = flight.a.map((a, i) => a + (flight.b[i] - a) * k);
   camTarget.set(v[0], v[1], v[2]); userZoom = v[3]; camPol = v[4]; camAz = v[5]; if (flight.t >= 1) flight = null;
 }
@@ -8290,6 +8291,21 @@ Object.values(tags).forEach(el => {
   el._wMini = el.offsetWidth || 21;
 });
 deptTags.forEach(d => { d.el._w = d.el.offsetWidth || 104; });
+// Widths are measured again once the web fonts have arrived, and every second
+// or so after: a label measured in the fallback font is narrower than it ends
+// up, and the declutter would let its neighbours sit on it.
+function remeasure(){
+  Object.values(tags).forEach(el => {
+    const was = el.classList.contains('mini');
+    el.classList.remove('mini'); el._wOpen = el.offsetWidth || el._wOpen;
+    el.classList.add('mini'); el._wMini = el.offsetWidth || el._wMini;
+    if (!was) el.classList.remove('mini');
+  });
+  deptTags.forEach(d => { d.el._w = d.el.offsetWidth || d.el._w; });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+setInterval(remeasure, 1500);
+let BRAINBOX = null;           // the evidence-store caption's box, reserved before any other label
 const brainTag = document.createElement('div');
 brainTag.id = 'brainTag3d';
 // Taken from the cabin each frame, so the label cannot drift away from the
@@ -8457,6 +8473,13 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ stopTour(); stepRoom(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); }
   if (e.key === 'Escape') resetView();
 });
+// A guided walk-through for the recorded demo: arrive from outside, then visit
+// rooms in the order the work moves. Camera only; it changes no data.
+window.SANAD_TOUR = {
+  arrive(secs){ leaveRoom(); userZoom = 2.4; camPol = 1.22; camAz = HOME.az - 1.1; flyTo(HOME.tx, HOME.tz, 1, HOME.pol, secs || 6); },
+  room(id, secs){ const z = Z[id]; flyTo((z.x1 + z.x2) / 2, (z.z1 + z.z2) / 2, roomZoom(z), .66, secs || 2.2); enterRoom(id); },
+  home(secs){ leaveRoom(); flyTo(HOME.tx, HOME.tz, 1, HOME.pol, secs || 2.5); },
+};
 function roomTick(dt, elapsed){
   if (inRoom && roomDrift && !flight && !drag) camAz += elapsed * .07;
   if (tourIn && !flight && (tourIn -= elapsed) <= 0){ tourIn = 7; stepRoom(1); }
@@ -8786,7 +8809,7 @@ function labelPass(w, h){
 
   CANDS.sort((a, b) => (b.prio - a.prio) || (a.d - b.d));
 
-  const placed = [];
+  const placed = BRAINBOX ? [BRAINBOX] : [];
   for (const c of CANDS){
     const L = c.x - c.bw / 2, R = c.x + c.bw / 2;
     const T = c.anchor === 'bottom' ? c.y - c.bh : c.y - c.bh / 2;
@@ -8794,7 +8817,7 @@ function labelPass(w, h){
     let clash = false;
     for (let i = 0; i < placed.length; i++){
       const q = placed[i];
-      if (L < q.R + 5 && R > q.L - 5 && T < q.B + 4 && B > q.T - 4){ clash = true; break; }
+      if (L < q.R + 9 && R > q.L - 9 && T < q.B + 6 && B > q.T - 6){ clash = true; break; }
     }
     if (clash){ c.el.style.opacity = 0; c.el.style.pointerEvents = 'none'; continue; }
     placed.push({ L, R, T, B });
@@ -8921,12 +8944,17 @@ function frame(now){
   ambientTick(dt, now);
 
   const w = canvas.clientWidth, h = canvas.clientHeight;
-  labelPass(w, h);
   // Taken from the brain mesh itself, so the pin lands on the object rather
-  // than near where it was last known to be.
+  // than near where it was last known to be. Placed before the other labels,
+  // which then keep clear of it.
   brainCore.getWorldPosition(brainAnchor);
   v.copy(brainAnchor).project(camera);
   const brainOn = v.z < 1 && Math.abs(v.x) < 1.02 && Math.abs(v.y) < 1.02;
+  if (brainOn){
+    const bx = (v.x*0.5+0.5)*w, by = (-v.y*0.5+0.5)*h, bw = brainTag.offsetWidth || 200, bh = brainTag.offsetHeight || 24;
+    BRAINBOX = { L: bx - bw / 2, R: bx + bw / 2, T: by, B: by + bh };
+  } else BRAINBOX = null;
+  labelPass(w, h);
   brainTag.style.opacity = brainOn ? 1 : 0;
   // No pin and no stem: the caption is on the screen, not tethered to a
   // floating object, so the leader line has nothing left to point at.
