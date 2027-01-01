@@ -121,7 +121,7 @@ Cost barely grows with users. Answers come from stored evidence, so a new user o
 ## Page 4: Technical
 
 ### Development approach
-Full-stack, built from scratch in Python by the founder: 14 agents, 59 working skills and 844 automated tests. There is no low-code layer.
+Full-stack, built from scratch in Python by the two founders, Kristhiha Pasupathi and Sathvik Sakinala: 14 agents, 59 working skills and 844 automated tests. There is no low-code layer.
 
 ### Technology stack
 - **AI model:** Claude Opus 5.5 (Anthropic), used only to read filing pages. It runs through Claude Code today and is ready for Anthropic's API, with fallback models.
