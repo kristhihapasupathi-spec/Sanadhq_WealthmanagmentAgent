@@ -60,7 +60,7 @@ customers are marked **(hypothesis)**.
 | Sales and events (DIFC / ADGM) | 35,000 |
 | **Total** | **≈ 360,000 (≈ AED 30,000 a month)** |
 
-**Break-even:** about **12 Boutique or 5 Professional customers**.
+**Break-even:** about **13 Boutique customers** (AED 30,000 a month ÷ about AED 2,340 gross margin each), or about 5 Professional.
 
 ## 5. Revenue and funding
 

@@ -107,7 +107,7 @@ Cost per task:
 - one company per reporting period: about $1–2
 - each goal run: $0, because answers make no AI call
 
-AI is under 3% of the Boutique fee, so gross margin is 93–95% **(estimate)**. Break-even is 12 Boutique customers, or 22 in a bad year **(estimate)**. A pre-seed round of about USD 500k follows the first 5 paying customers.
+AI is under 3% of the Boutique fee, so gross margin is 93–95% **(estimate)**. Break-even is about 13 Boutique customers, or 22 in a bad year **(estimate)**. A pre-seed round of about USD 500k follows the first 5 paying customers.
 
 ### Scalability and future development
 Cost barely grows with users. Answers come from stored evidence, so a new user or client adds almost nothing, and each new company is read once per reporting period. Performance holds because each goal runs in under 0.2 seconds of code once the evidence is stored. Next:
