@@ -77,6 +77,7 @@ a {{color:var(--emerald)}}
 [data-testid="stSidebarNavLink"][aria-current="page"] span {{color:#fff !important; font-weight:600}}
 [data-testid="stSidebarNavSeparator"] {{display:none}}
 .brand {{white-space:nowrap; padding:0.471rem 0.941rem 1.294rem}}
+.brand .mark {{width:2.35rem; height:2.35rem; vertical-align:-0.55rem; margin-right:0.55rem; color:var(--gold); filter:drop-shadow(0 0 5px rgba(227,176,75,.45))}}
 .brand .word {{font-family:var(--serif); font-size:2rem; font-weight:600; color:var(--gold) !important; letter-spacing:.06em}}
 .brand .ar {{font-family:var(--serif); font-size:1.412rem; color:var(--gold) !important; opacity:.8; margin-left:0.471rem}}
 .brand .tag {{font-size:0.765rem; color:#8d97a0 !important; margin-top:0.235rem; line-height:1.4}}

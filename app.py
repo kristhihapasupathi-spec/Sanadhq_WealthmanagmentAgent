@@ -17,7 +17,8 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-st.set_page_config(page_title="SANAD · سند", page_icon="◆", layout="wide", initial_sidebar_state="auto")
+st.set_page_config(page_title="SANAD · سند", page_icon=str(ROOT / "ui" / "assets" / "favicon.png"), layout="wide",
+                   initial_sidebar_state="auto")
 
 from ui import data, nav, theme  # noqa: E402
 from ui.components import footer, notices  # noqa: E402
@@ -42,7 +43,12 @@ P["activity"] = st.Page(activity.render, title="Activity", icon=":material/histo
 P["settings"] = st.Page(settings.render, title="Settings", icon=":material/settings:", url_path="settings")
 
 with st.sidebar:
-    st.markdown('<div class="brand"><span class="word">SANAD</span><span class="ar">سند</span>'
+    # The gold rosette, the same mark as the office top bar and the deck.
+    _petal = ('<path d="M0-46 14-24 0-10-14-24zM0-46 40-23M0-32 28-16 0-10M0-10 9-5"/><circle cy="-40" r="1.2"/>')
+    _mark = ('<svg class="mark" viewBox="-52 -52 104 104" fill="none" stroke="currentColor" stroke-width="2.6" '
+             'stroke-linejoin="round" aria-hidden="true">'
+             + "".join(f'<g transform="rotate({a})">{_petal}</g>' for a in range(0, 360, 60)) + '<circle r="4"/></svg>')
+    st.markdown('<div class="brand">' + _mark + '<span class="word">SANAD</span><span class="ar">سند</span>'
                 '<div class="tag">AI agents for UAE wealth managers</div></div>',
                 unsafe_allow_html=True)
 
